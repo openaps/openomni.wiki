@@ -1,3 +1,4 @@
+### Unpaired
 When unpaired, the address fields appear to be set to 0xff:
 
 ```
@@ -14,6 +15,7 @@ When unpaired, the address fields appear to be set to 0xff:
 3146ms: ffffffffa3ffffffff040607041f01482b037f8d
 ```
 
+### Paired
 When paired status packets appear as triplets.  The first packet is from the PDM, the next one is from the POD, and the last is from the PDM.
 
 ```
@@ -34,7 +36,7 @@ This one is interesting, because in the last packet the second address copy is a
 1f01482b5400000000ea
 ```
 
-## Status packets from @dan:
+### Status packets from @dan:
 
 ```
 1f02d5adb11f02d5ad0c030e010002bf48
