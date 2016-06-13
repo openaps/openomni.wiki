@@ -1,3 +1,4 @@
+From @t1djoe:
 Had to replace my pod today.  These are captures from those sequences.  I set a 40 byte packet length to try and ensure i get the entire packets.  I set 0x54C3 as the sync word, so those were stripped from the beginning.
 
 *note*: the packets need to be flipped and trimmed -pete
