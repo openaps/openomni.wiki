@@ -17,7 +17,6 @@ When unpaired, the address fields appear to be set to 0xff:
 When paired status packets appear as triplets.  The first packet is from the PDM, the next one is from the POD, and the last is from the PDM.
 
 ```
-==============
 ab3c1f01482bbf1f01482b30030e010002ef04
 ab3c1f01482be01f01482b340a1d18002640000000abff835bb5
 ab3c1f01482b411f01482bc9
@@ -29,8 +28,7 @@ ab3c1f01482b4a1f01482b76
 ```
 
 This one is interesting, because in the last packet the second address copy is all zeros. Did the PDM not hear the pod, and indicate so in the last packet (which seems like it might be a kind of ack)?
-
-==============
+```
 ab3c1f01482bb21f01482b04030e0100035ec0
 (response from pod too loud)
 ab3c1f01482b5400000000ea
@@ -39,7 +37,6 @@ ab3c1f01482b5400000000ea
 ## Status packets from @dan:
 
 ```
-==============
 ab3c1f02d5adb11f02d5ad0c030e010002bf48
 ab3c1f02d5ad531f02d5ad27
 
