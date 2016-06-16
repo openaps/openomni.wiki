@@ -6,6 +6,7 @@ This is 10% for 30m
 3350ms: 1f01482b4e0000000005
 ```
 
+### temp basal annotated by signal strength readout from sdr
 Here is a better capture.  5% for 30m.  Based on signal strength, I've broken them down by which device it was sent from.
 ```
 PDM: 1418ms: 1f01482bb51f01482b20201a0e46081e26010095013840000e000e160e0000009300bad7d6
