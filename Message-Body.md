@@ -1,5 +1,3 @@
-# Message Body
-
 Messages are embedded in packets; some messages have to be split up into multiple packets.  At most, 23 message bytes can be put into a single packet.  For example, the following 32 byte message is split up into two packets: one containing 23 bytes, and a continuation packet containing 9 bytes.
 
 ```
