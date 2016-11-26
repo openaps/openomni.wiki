@@ -8,5 +8,5 @@ Messages are embedded in packets; some messages have to be split up into multipl
 2016-11-25T15:49:21.615540 ID1:1f014829 PTYPE:CON SEQ:16 CON:00000515752a00828e CRC:12
 ```
 
-The last two bytes of a message appear to be a [checksum](MessageBodyChecksum) of some sort.
+The last two bytes of a message appear to be a [checksum](Message Body Checksum) of some sort.
 
