@@ -1,4 +1,4 @@
-#### Current understanding of command bytes:
+#### Current understanding of codes for commands:
 
 * Status: 0e01
 * POD Status Response: 1d18
