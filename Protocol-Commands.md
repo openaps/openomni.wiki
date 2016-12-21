@@ -8,4 +8,4 @@
 * Resume Basal Insulin: 1a1e
 * Basal Program: 1a1# 
 * Cancel Bolus: 1f05
-* Change time: 1a12
+* Change time and/ord restart basal delivery: 1a12
