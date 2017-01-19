@@ -13,3 +13,5 @@
 |  | 10 |  |  |  |  |  |  |  |  |  |  | 21 | GND |
 |  |  | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |  |  |
 |  |  | SCL | SDA |  |  |  |  |  |  |  | GND |  |  |
+
+[![IMG_20170119_205200.jpg](https://s23.postimg.org/oy5z133jv/IMG_20170119_205200.jpg)](https://postimg.org/image/h5fb93xkn/)
