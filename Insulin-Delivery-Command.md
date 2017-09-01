@@ -1,5 +1,8 @@
 # Insulin Delivery Command (mtype=1a0e)
 
+Both bolus and set temp basal share the same command mtype. They also share the property that there is a 4 byte field at the beginning of the body (after mtype) that appears to have cryptographic properties; i.e. it appears to be statistically fairly random. We've taken to calling it a 'nonce', on the theory that it may be present to prevent replay attacks.
+
+Take an example message `1a0e2afe19890100d3013840012c012c160e7c000bb8000927c00bb8000927c0001e`.  The nonce is `2afe1989` in this case.
 
 ## Set Temp Basal 
 
