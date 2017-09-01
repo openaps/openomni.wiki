@@ -1,10 +1,27 @@
-Messages are embedded in packets; some messages have to be split up into multiple packets.  At most, 25 message bytes (including mtype) can be put into a single packet.  For example, the following 32 byte message is split up into two packets: one containing 25 bytes, and a continuation packet containing 7 bytes.  The last 4 bytes of the CON packet are the 16 bit message crc (not to be confused with the 8 bit packet crc)
+## Message assembly from packets
 
-```
-2016-11-25T15:49:21.073098 ID1:1f014829 PTYPE:PDM SEQ:14 ID2:1f014829 B9:28 BLEN:32 MTYPE:1a0e BODY:36518ae101007901384000000000160e7c00000515752a CRC:89
-2016-11-25T15:49:21.432360 ID1:1f014829 PTYPE:ACK SEQ:15 ID2:1f014829 CRC:c7
-2016-11-25T15:49:21.615540 ID1:1f014829 PTYPE:CON SEQ:16 CON:00000515752a00828e CRC:12
-```
+Messages are assembled from one or more packets. Here's an example of a series of packets that make up a temp basal being issued.
+
+First packet from PDM to POD: `1f07b1eeb91f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be550` is decoded as `ID1:1f07b1ee PTYPE:PDM SEQ:25 ID2:1f07b1ee B9:30 BLEN:32 MTYPE:1a0e BODY:bee0a2d001007d01384000020002160e40000015051be5 CRC:50`
+
+Then the POD acks with: `1f07b1ee5a1f07b1ee30`
+
+Second packet from PDM to POD is a CON packet `1f07b1ee9b6d0015051be56d8137f3`, which is decoded as `ID1:1f07b1ee PTYPE:CON SEQ:27 CON:6d0015051be56d8137 CRC:f3`
+
+The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d8137`.
+
+## Message Structure
+
+Let's break the above message down into parts, in order:
+
+* Pod ID (4 bytes): `1f07b1ee`
+* B9 (1 byte): `30`
+* BLEN (1 byte): `20`
+* Message Type (2 bytes): `1a03`
+* Body (variable, up to 201 bytes): `bee0a2d001007d01384000020002160e40000015051be51f07b1ee9b6d0015051be56d81`
+* CRC16 (2 bytes): `8137`
+
+## Message Patterns
 
 #### Status Packet Exchange
 
