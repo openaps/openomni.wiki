@@ -6,3 +6,30 @@ Messages are embedded in packets; some messages have to be split up into multipl
 2016-11-25T15:49:21.615540 ID1:1f014829 PTYPE:CON SEQ:16 CON:00000515752a00828e CRC:12
 ```
 
+#### Status Packet Exchange
+
+ * PDM (0e01) (Status Request)
+ * POD (1d18) (Status Response)
+ * ACK
+
+#### Bolus Packet Exchange
+
+ * PDM (0e01) (Status Request)
+ * POD (1d18) (Status Response)
+ * ACK
+ * PDM (1a0e) (Bolus Request)
+ * ACK
+ * CON
+ * POD (1d**) (Delivery Confirmation??)
+ * CON
+ * PDM (0e01) (Status Request)
+ * POD (1d18) (Status Response)
+ * ACK
+
+#### Temp Basal Packet Exchange
+
+ * PDM (1a0e) (Basal Change Request)
+ * ACK
+ * CON
+ * POD (1d**) (Basal Confirmation)
+ * ACK
