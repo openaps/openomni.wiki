@@ -17,9 +17,11 @@ Let's break the above message down into parts, in order:
 * Pod ID (4 bytes): `1f07b1ee`
 * B9 (1 byte): `30`
 * BLEN (1 byte): `20`
-* Message Type (2 bytes): `1a03`
-* Body (variable, up to 201 bytes): `bee0a2d001007d01384000020002160e40000015051be51f07b1ee9b6d0015051be56d81`
+* Message Type (2 bytes): `1a0e`
+* Body (variable, up to 201 bytes): `bee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
 * CRC16 (2 bytes): `8137`
+
+The length of the message type + body above is 0x20 bytes, matching the BLEN.
 
 ## Message Patterns
 
