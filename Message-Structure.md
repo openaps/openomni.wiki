@@ -8,7 +8,7 @@ Then the POD acks with: `1f07b1ee5a1f07b1ee30`
 
 Second packet from PDM to POD is a CON packet `1f07b1ee9b6d0015051be56d8137f3`, which is decoded as `ID1:1f07b1ee PTYPE:CON SEQ:27 CON:6d0015051be56d8137 CRC:f3`
 
-The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d8137`.
+The final message is `1f07b1ee30321a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d8137`.
 
 ## Message Structure
 
@@ -16,7 +16,7 @@ Let's break the above message down into parts, in order:
 
 * Pod ID (4 bytes): `1f07b1ee`
 * B9 (1 byte): `30`
-* BLEN (1 byte): `20`
+* BLEN (1 byte): `32`
 * Message Type (2 bytes): `1a0e`
 * Body (variable, up to 201 bytes): `bee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
 * CRC16 (2 bytes): `8137`
