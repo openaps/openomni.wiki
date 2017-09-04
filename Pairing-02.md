@@ -100,7 +100,7 @@ Start (Insert the needle)
 2017-09-04T14:14:10.737725 ID1:1f08ced0 PTYPE:ACK SEQ:10 ID2:1f08ced0 CRC:ad
 ```
 
-Ok question?
+Ok question
 -------------------
 ```
 1f08ced0ec1f08ced0040a1d18001bf000000023ff02f8e6
