@@ -1,7 +1,7 @@
 Init new Pod
 ============
 
-First step
+First step when init a new Pod
 -----------
 ```
 ffffffffa0ffffffff040607041f08ced0822fff
@@ -44,7 +44,7 @@ ffffffff861f08ced0815a08
 2017-09-04T14:11:46.938980 ID1:1f08ced0 PTYPE:ACK SEQ:18 ID2:1f08ced0 CRC:2c
 ```
 
-Filling Pod
+Filling the Pod
 ------------
 ```
 1f08ced0b31f08ced0200c190aacf076ca380010a4030201ddd3
@@ -100,7 +100,7 @@ Start (Insert the needle)
 2017-09-04T14:14:10.737725 ID1:1f08ced0 PTYPE:ACK SEQ:10 ID2:1f08ced0 CRC:ad
 ```
 
-After Ok question?
+Ok question?
 -------------------
 ```
 1f08ced0ec1f08ced0040a1d18001bf000000023ff02f8e6
