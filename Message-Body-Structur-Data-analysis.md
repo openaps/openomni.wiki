@@ -1,4 +1,12 @@
-•Body (variable, up to 201 bytes):  
+## Message Body Structure
+
+Message Body break upp into parts, in order:
+```
+fc0fdf2b 01008d 08 3840 0001 78011 60e40000 078072 70e24 (TB 0.15U/h 4.0h)
+```
+* Nonce (4 bytes): `fc0fdf2b`
+* To be determined (3 bytes): `01008d`
+* TB LEN (1 byte): `08` In steps of 0.5h.
 
 Test TB in U
 -------------
