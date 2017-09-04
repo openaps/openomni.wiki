@@ -2,7 +2,7 @@
 
 Messages are assembled from one or more packets. Here's an example of a series of packets that make up a temp basal being issued.
 
-First packet from PDM to POD: `1f07b1eeb91f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be550` is decoded as `ID1:1f07b1ee PTYPE:PDM SEQ:25 ID2:1f07b1ee B9:30 BLEN:32 MTYPE:1a0e BODY:bee0a2d001007d01384000020002160e40000015051be5 CRC:50`
+First packet from PDM to POD: `1f07b1eeb91f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be550` is decoded as `ID1:1f07b1ee PTYPE:PDM SEQ:25 Contents:1f07b1ee30321a0ebee0a2d001007d01384000020002160e40000015051be5 CRC:50`
 
 Then the POD acks with: `1f07b1ee5a1f07b1ee30`
 
