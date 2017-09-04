@@ -5,7 +5,7 @@ Welcome to the openomni wiki!
 * Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
 * The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
 * Packets are assembled into [messages](Message-Structure).
-* Messages are exchanged to issue [commands](Protocol-Commands).
+* Messages are exchanged to issue [commands](Message-Types).
 
 
 ***
