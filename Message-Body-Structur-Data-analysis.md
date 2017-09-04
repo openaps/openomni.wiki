@@ -43,7 +43,7 @@ Above Message Body  break down into parts, in order:
 
 #### Analys to find TB (in U) Len
 ```
-PodID       PodId    B9 L  Cmd  Nonce                                              CRC16
+PodID       PodID    B9 L  Cmd  Nonce                                              CRC16
 1f08ced0 b1 1f08ced0 20 20 1a0e 3fa53f55 010079 01 3840 0000 00001 60e7c000 0006b4 9d287 0.0/Off 0.5h
 1f08ced0 b3 1f08ced0 20 20 1a0e b2536392 01007d 01 3840 0002 00021 60e40000 019044 aa252 0.25U/h 0.5h
 1f08ced0 be 1f08ced0 38 20 1a0e 5e891a9a 01007d 01 3840 0002 00021 60e40000 019044 aa205 0.25U/h 0.5h
