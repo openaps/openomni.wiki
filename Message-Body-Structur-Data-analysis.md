@@ -6,7 +6,7 @@ fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
 Above Message Body  break down into parts, in order:
 * Nonce (4 bytes): `fc0fdf2b`
 * To be determined (3 bytes): `01008d`
-* TB LEN (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0,5h = 4h)
+* TB LEN (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
 * ...
 
 ### Test TB in U
