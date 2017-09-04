@@ -9,7 +9,7 @@ Above Message Body  break down into parts, in order:
 * TB LEN (1 byte): `08` Temp Basal Length in steps of 0.5h
 * ...
 
-#### Test TB in U
+### Test TB in U
 ```
 1f08ced0b31f08ced020201a0eb253639201007d01384000020002160e40000019044aa252 0.25U/h 0.5h
 1f08ced0be1f08ced038201a0e5e891a9a01007d01384000020002160e40000019044aa205 0.25U/h 0.5h
@@ -30,7 +30,7 @@ Above Message Body  break down into parts, in order:
 1f08ced0b81f08ced008201a0efc0fdf2b01008d08384000017801160e4000007807270e24 0.15U/h 4.0h
 ```
 
-### Analys
+#### Analys to find TB Len
 -------
 ```
 PodID       PodId    B9 L  Cmd  Nonce                                              CRC16
