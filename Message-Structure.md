@@ -15,8 +15,8 @@ The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e4000001505
 Let's break the above message down into parts, in order:
 
 * Pod ID (4 bytes): `1f07b1ee`. This is assigned by the PDM, often in an incrementing fashion, with each pod getting a subsequent id.
-* B9 (1 byte): `30`.  There is a counter in the middle four bits: `00xxxx00`
-* BLEN (1 byte): `20`. Total length of the message body. 
+* B9 (1 byte): `30`.  Bit format: ABCCCCLL. Bits A and B have unknown meaning. Bits CCCC are a 4-bit counter. Bits LL are the top bits of the message body length.
+* BLEN (1 byte): `20`. Bits LL and BLEN specify the total length of the message body. 
 * Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
     * The first two bytes (`1a0e`) seem to be a [message type](Protocol-Commands) 
 * CRC16 (2 bytes): `8137`. This is a [pseudo CRC16](https://github.com/openaps/openomni/blob/12cd96c0df0e5d360d40ecf1b703adf532693c3d/openomni/crc16.py)
