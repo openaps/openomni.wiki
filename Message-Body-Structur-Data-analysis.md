@@ -63,7 +63,7 @@ PodID       PodID    B9 L  Cmd  Nonce                                           
 1f08ced0 b8 1f08ced0 08 20 1a0e fc0fdf2b 01008d 08 3840 0001 78011 60e40000 078072 70e24 0.15U/h 4.0h
 ```
 
-#### Analys to find TB size in U - Under progress
+#### Analys to find TB size in U - Work in progress
 ```
 TB = (x - 1) / 8 * 0,05
 TB = y / 10
