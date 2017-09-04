@@ -14,7 +14,7 @@ The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e4000001505
 
 Let's break the above message down into parts, in order:
 
-* Pod ID (4 bytes): `1f07b1ee`. This is assigned by the PDM.
+* Pod ID (4 bytes): `1f07b1ee`. This is assigned by the PDM, often in an incrementing fashion, with each pod getting a subsequent id.
 * B9 (1 byte): `30`.  There is a counter in the middle four bits: `00xxxx00`
 * BLEN (1 byte): `20`. Total length of the message body. 
 * Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
