@@ -10,7 +10,6 @@ Above Message Body  break down into parts, in order:
 * ...
 
 ### Test TB in U
--------------
 ```
 1f08ced0b31f08ced020201a0eb253639201007d01384000020002160e40000019044aa252 0.25U/h 0.5h
 1f08ced0be1f08ced038201a0e5e891a9a01007d01384000020002160e40000019044aa205 0.25U/h 0.5h
