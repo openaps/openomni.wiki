@@ -41,7 +41,7 @@ Above Message Body  break down into parts, in order:
 1f08ced0b41f08ced038281a100796a8850100a504168800001000180116144000000d00fa  +5% 1.5h
 ```
 
-#### Analys to find TB in U Len
+#### Analys to find TB (in U) Len
 ```
 PodID       PodId    B9 L  Cmd  Nonce                                              CRC16
 1f08ced0 b1 1f08ced0 20 20 1a0e 3fa53f55 010079 01 3840 0000 00001 60e7c000 0006b4 9d287 0.0/Off 0.5h
