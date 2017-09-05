@@ -8,7 +8,7 @@ Above Message Body  break down into parts, in order:
 * ??? (3 bytes): `01008d`
 * TB LEN (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
 * ??? (2 bytes): `0100`
-* TB Total Insulin (1 byte): `8d` Is not exact calculated with ( 141(8d) - 122 ) / 32
+* TB Total Insulin (1 byte): `8d` Approximately calculated with (141 - 122) / 32
 * ...
 
 ### Test TB in U
