@@ -5,10 +5,12 @@ fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
 
 Above Message Body  break down into parts, in order:
 * Nonce (4 bytes): `fc0fdf2b`
-* ??? (3 bytes): `01008d`
-* TB LEN (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
 * ??? (2 bytes): `0100`
 * TB Total Insulin (1 byte): `8d` Approximately calculated with (141 - 122) / 32
+* TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
+* ??? (3 bytes): `384000`
+* TB Rate 1 (1 byte): `01` Temp Basal Rate * 10. Calculated with  01 / 10 = 0.10u/h, on low rate an diff excites to the input rate of 0.15U/h.
+
 * ...
 
 ### Test TB in U
