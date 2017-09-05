@@ -1,18 +1,36 @@
 ## Temp Basal in U - Message Body Structure
 ```
+1316396e01008101384000040004160e4000002802aea564 (TB 0.40U/h 0.5h)
+1316396e 0100 81 01 384000 04 00 041 60e4000 002802ae a564
+```
+
+Above Message Body  break down into parts, in order:
+* Nonce (4 bytes): `1316396e`
+* ??? (2 bytes): `0100`
+* TB Total Insulin (1 byte): `81` Approximately calculated with (`81` - 122) / 32 = 0.22U
+* TB LEN 1 (1 byte): `01` Temp Basal Length in steps of 0.5h `01` * 0.5h = 0.5h
+* ??? (3 bytes): `384000`
+* TB Rate 2 (1 byte): `04` Temp Basal Rate * 10. Calc with  `04` / 10 = 0.40U/h
+* TB LEN 2 (1 byte): `00` Temp Basal Length. Approx calc with `00` / 32 + 0,5 = 0.5h
+* TB Rate 1 (1 byte and 4 bits): `041` Temp Basal Rate. Approx calc with `041` / 8 * 0,05 = 0.40U/h
+* ??? (4 bits and 3 bytes): `60e4000`
+* ??? (4 bytes): `002802ae`
+* CRC16 (2 bytes): `a564`
+```
+
 fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
-fc0fdf2b 0100 8d 08384000 01 78 011 60e4000 00780727 0e24 
+fc0fdf2b 0100 8d 08 384000 01 78 011 60e4000 00780727 0e24 
 ```
 
 Above Message Body  break down into parts, in order:
 * Nonce (4 bytes): `fc0fdf2b`
 * ??? (2 bytes): `0100`
-* TB Total Insulin (1 byte): `8d` Approximately calculated with (`8d` - 122) / 32
-* TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h `08` * 0.5h = 4h
+* TB Total Insulin (1 byte): `8d` Approximately calculated with (`8d` - 122) / 32 = 0.59U
+* TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h `08` * 0.5h = 4.0h
 * ??? (3 bytes): `384000`
 * TB Rate 2 (1 byte): `01` Temp Basal Rate * 10. Calc with  `01` / 10 = 0.10U/h
 * TB LEN 2 (1 byte): `78` Temp Basal Length. Approx calc with `78` / 32 + 0,5 = 4.25h
-* TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate. Approx calc with 17 / 8 * 0,05 = 0.10U/h
+* TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate. Approx calc with `011` / 8 * 0,05 = 0.10U/h
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `00780727`
 * CRC16 (2 bytes): `0e24`
