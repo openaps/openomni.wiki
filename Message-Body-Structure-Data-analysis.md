@@ -7,12 +7,12 @@ fc0fdf2b 0100 8d 08384000 01 78 011 60e4000 00780727 0e24
 Above Message Body  break down into parts, in order:
 * Nonce (4 bytes): `fc0fdf2b`
 * ??? (2 bytes): `0100`
-* TB Total Insulin (1 byte): `8d` Approximately calculated with (141 - 122) / 32
-* TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
+* TB Total Insulin (1 byte): `8d` Approximately calculated with (`8d` - 122) / 32
+* TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h (`08` * 0.5h = 4h)
 * ??? (3 bytes): `384000`
-* TB Rate 2 (1 byte): `01` Temp Basal Rate * 10. Calculated with  01 / 10 = 0.10U/h (Diff to input 0.15U/h)
-* TB LEN 2 (1 byte): `78` Temp Basal Length. Approximately calculated with 120 / 32 + 0,5 = 4.25h
-* TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate Approximately calculated with 17 / 8 * 0,05 = 0.10U/h (Diff to input 0.15U/h)
+* TB Rate 2 (1 byte): `01` Temp Basal Rate * 10. Calc with  `01` / 10 = 0.10U/h (Diff to input 0.15U/h)
+* TB LEN 2 (1 byte): `78` Temp Basal Length. Approx calc with `78` / 32 + 0,5 = 4.25h
+* TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate. Approx calc with 17 / 8 * 0,05 = 0.10U/h (Diff to input 0.15U/h)
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `00780727`
 * CRC16 (2 bytes): `0e24`
