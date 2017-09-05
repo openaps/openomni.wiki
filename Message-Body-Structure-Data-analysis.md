@@ -9,8 +9,9 @@ Above Message Body  break down into parts, in order:
 * TB Total Insulin (1 byte): `8d` Approximately calculated with (141 - 122) / 32
 * TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h (08 * 0.5h = 4h)
 * ??? (3 bytes): `384000`
-* TB Rate 1 (1 byte): `01` Temp Basal Rate * 10. Calculated with  01 / 10 = 0.10u/h, on low rate an diff excites to the input rate of 0.15U/h.
-
+* TB Rate 2 (1 byte): `01` Temp Basal Rate * 10. Calculated with  01 / 10 = 0.10U/h (Diff to input 0.15U/h)
+* TB LEN 2 (1 byte): `78` Temp Basal Length. Approximately calculated with 120 / 32 + 0,5 = 4.25h
+* TB Rate 1 (1 byte and 4 bites): `011` Temp Basal Rate Approximately calculated with 17 / 8 * 0,05 = 0.10U/h (Diff to input 0.15U/h)
 * ...
 
 ### Test TB in U
