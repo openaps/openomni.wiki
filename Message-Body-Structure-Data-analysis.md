@@ -1,7 +1,7 @@
 ## Temp Basal in U - Message Body Structure
 ```
 fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
-fc0fdf2b 0100 8d 08384000 01 78 011 60e40000 0780727 0e24 
+fc0fdf2b 0100 8d 08384000 01 78 011 60e4000 00780727 0e24 
 ```
 
 Above Message Body  break down into parts, in order:
@@ -12,8 +12,10 @@ Above Message Body  break down into parts, in order:
 * ??? (3 bytes): `384000`
 * TB Rate 2 (1 byte): `01` Temp Basal Rate * 10. Calculated with  01 / 10 = 0.10U/h (Diff to input 0.15U/h)
 * TB LEN 2 (1 byte): `78` Temp Basal Length. Approximately calculated with 120 / 32 + 0,5 = 4.25h
-* TB Rate 1 (1 byte and 4 bites): `011` Temp Basal Rate Approximately calculated with 17 / 8 * 0,05 = 0.10U/h (Diff to input 0.15U/h)
-* ...
+* TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate Approximately calculated with 17 / 8 * 0,05 = 0.10U/h (Diff to input 0.15U/h)
+* ??? (4 bits and 3 bytes): `60e4000`
+* ??? (4 bytes): `00780727`
+* CRC16 (2 bytes): `0e24`
 
 ### Test TB in U
 ```
