@@ -89,27 +89,7 @@ PodID       PodID    B9 L  Cmd  Nonce                                           
 1f08ced0 b8 1f08ced0 08 20 1a0e fc0fdf2b 01008d 08 3840 0001 78011 60e40000 078072 70e24 0.15U/h 4.0h
 ```
 
-#### Analys to find TB size in U - Work in progress
-```
-PodID       PodID    B9 L  Cmd  Nonce          v             y  z   x                 CRC16   v  y   z   x
-1f08ced0 b1 1f08ced0 20 20 1a0e 3fa53f55 0100 79 01 3840 00 00 00 001 60e7c000 0006b4 9d287 121  0   0  01 0.0/Off 0.5h
-1f08ced0 b3 1f08ced0 20 20 1a0e b2536392 0100 7d 01 3840 00 02 00 021 60e40000 019044 aa252 125  2   0  33 0.25U/h 0.5h 
-1f08ced0 be 1f08ced0 38 20 1a0e 5e891a9a 0100 7d 01 3840 00 02 00 021 60e40000 019044 aa205 125  2   0  33 0.25U/h 0.5h
-1f08ced0 a5 1f08ced0 10 20 1a0e a248b610 0100 7f 01 3840 00 03 00 031 60e40000 01e039 38758 126  3   0  49 0.30U/h 0.5h
-1f08ced0 ba 1f08ced0 38 20 1a0e 1316396e 0100 81 01 3840 00 04 00 041 60e40000 02802a ea564 129  4   0  49 0.40U/h 0.5h
-1f08ced0 a6 1f08ced0 08 20 1a0e 93fe524d 0100 83 01 3840 00 05 00 051 60e40000 032022 55118 131  5   0  81 0.50U/h 0.5h
-1f08ced0 bc 1f08ced0 38 20 1a0e 8877e69d 0100 8d 01 3840 00 0a 00 0a1 60e40000 064011 2a8d6 141 10   0 161 1.00U/h 0.5h 
-1f08ced0 b9 1f08ced0 00 20 1a0e bb1a5b4e 0100 98 02 3840 00 0a 10 0a1 60e40000 0c8011 2a88b 152 10  16 161 1.00U/h 1.0h 
-1f08ced0 b0 1f08ced0 28 20 1a0e 9f727081 0100 a1 01 3840 00 14 00 141 60e40000 0c8008 95460 161 20   0 321 2.00U/h 0.5h 
-1f08ced0 bb 1f08ced0 00 20 1a0e c7ed05da 0100 a1 01 3840 00 14 00 141 60e40000 0c8008 9545f 161 20   0 321 2.00U/h 0.5h 
-1f08ced0 a6 1f08ced0 18 20 1a0e 75958812 0100 b6 02 3840 00 14 10 141 60e40000 190008 9546f 182 20  16 321 2.00U/h 1.0h 
-1f08ced0 ae 1f08ced0 28 20 1a0e 87e8d03a 0100 cb 03 3840 00 14 20 141 60e40000 258008 9542c 203 20  32 321 2.00U/h 1.5h 
-1f08ced0 a4 1f08ced0 18 20 1a0e 63cf4d8f 0100 7e 04 3840 00 00 38 001 60e40000 014157 52a00 126  0  56   1 0.05U/h 2.0h
-1f08ced0 aa 1f08ced0 28 20 1a0e 4e2c2717 0100 7f 05 3840 00 00 48 001 60e40000 019157 52a62 127  0  72   1 0.05U/h 2.5h
-1f08ced0 a2 1f08ced0 18 20 1a0e 9ab753c7 0100 81 06 3840 00 00 58 001 60e40000 01e157 52ae3 129  0  88   1 0.05U/h 3.0h
-1f08ced0 aa 1f08ced0 28 20 1a0e eff8e4e0 0100 87 07 3840 00 01 60 011 60e40000 0460ab a95c7 135  1  96  17 0.10U/h 3.5h
-1f08ced0 b8 1f08ced0 08 20 1a0e fc0fdf2b 0100 8d 08 3840 00 01 78 011 60e40000 078072 70e24 141  1 120  17 0.15U/h 4.0h
-```
+#### Analys to find TB Message bytes
 ```
 Index                                                                          0           8            10         18        20        22        26        34     36     38        40       42     46     46      48        50       52        55          63          70      74    Input!                            Test                 Test                Test                   Test                     Test    Test      122                                     
 RAW                                                                            PodID 1     Typ / SEC    PodID 2    B9        Len       Cmd       Nonce                   Tot Ins   Len 1                          Rate 2    Len 2    Rate 1                            CRC16         Rate    Len     Tot Insuling      Len 1    Diff        Len 2    Diff       Rate 1    Diff         Rate 2    Diff           Tot Ins Tot Ins   Diff 1          2,5 Diff 2       3,3875 
