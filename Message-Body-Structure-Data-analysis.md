@@ -1,7 +1,7 @@
 ## Temp Basal in U - Message Body Structure
 ```
-772fe30201008101384000040004160e4000002802aea5 40002802aea540830b5c0e016004ac2a25abe135347aff3082acd341466283 (TB 0.40U/h 0.5h)
-772fe302 0100 81 01 384000 04 00 041 60e4000 002802ae a5 40002802aea540830b5c0e016004ac2a25abe135347aff3082acd34146 6283
+772fe30201008101384000040004160e4000002802aea5 (TB 0.40U/h 0.5h)
+772fe302 0100 81 01 384000 04 00 041 60e4000 002802ae a5
 ```
 
 Above Message Body  break down into parts, in order:
@@ -16,8 +16,8 @@ Above Message Body  break down into parts, in order:
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `002802ae`
 * ??? (1 byte): `a5`
-* ??? (29? bytes): `40002802aea540830b5c0e016004ac2a25abe135347aff3082acd34146`
-* CRC16 (2 bytes): `6283`
+* ??? (?? bytes): `...`
+* CRC16 (2 bytes): `...`
 
 ```
 fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
