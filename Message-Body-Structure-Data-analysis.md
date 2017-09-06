@@ -19,6 +19,7 @@ Above Message Body  break down into parts, in order:
 * ??? (29? bytes): `40002802aea540830b5c0e016004ac2a25abe135347aff3082acd34146`
 * CRC16 (2 bytes): `6283`
 
+```
 fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
 fc0fdf2b 0100 8d 08 384000 01 78 011 60e4000 00780727 0e24 
 ```
