@@ -15,7 +15,7 @@ Above Message Body  break down into parts, in order:
 * TB Rate 1 (1 byte and 4 bits): `041` Temp Basal Rate. Approx calc with `041` / 8 * 0,05 = 0.40U/h
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `002802ae`
-* CRC16 (2 bytes): `a564`
+* CRC?? (2 bytes): `a564`
 ```
 
 fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
@@ -92,7 +92,7 @@ PodID       PodID    B9 L  Cmd  Nonce                                           
 #### Analys to find TB Message bytes
 ```
 Index                                                                          0           8            10         18        20        22        26        34     36     38        40       42     46     46      48        50       52        55          63          70      74    Input!                            Test                 Test                Test                   Test                     Test    Test      122                                     
-RAW                                                                            PodID 1     Typ / SEC    PodID 2    B9        Len       Cmd       Nonce                   Tot Ins   Len 1                          Rate 2    Len 2    Rate 1                            CRC16         Rate    Len     Tot Insuling      Len 1    Diff        Len 2    Diff       Rate 1    Diff         Rate 2    Diff           Tot Ins Tot Ins   Diff 1          2,5 Diff 2       3,3875 
+RAW                                                                            PodID 1     Typ / SEC    PodID 2    B9        Len       Cmd       Nonce                   Tot Ins   Len 1                          Rate 2    Len 2    Rate 1                            CRC??         Rate    Len     Tot Insuling      Len 1    Diff        Len 2    Diff       Rate 1    Diff         Rate 2    Diff           Tot Ins Tot Ins   Diff 1          2,5 Diff 2       3,3875 
 1f08ced0b31f08ced020201a0eb253639201007d01384000020002160e40000019044aa252     1f08ced0    b3           1f08ced0   20        20        1a0e      b2536392  01     00     7d        01       3840          00      02        00       021       60e40000    019044a     a252          0,25    0,5     0,125             0,5      0,0         0,50     0,000      0,20      -0,05        0,20      -0,05          125     0,09      -0,03     0,03125   -0,00625  0,00625   
 1f08ced0be1f08ced038201a0e5e891a9a01007d01384000020002160e40000019044aa205     1f08ced0    be           1f08ced0   38        20        1a0e      5e891a9a  01     00     7d        01       3840          00      02        00       021       60e40000    019044a     a205          0,25    0,5     0,125             0,5      0,0         0,50     0,000      0,20      -0,05        0,20      -0,05          125     0,09      -0,03     0,03125   -0,00625  0,00625   
 1f08ced0a61f08ced008201a0e93fe524d01008301384000050005160e4000003202255118     1f08ced0    a6           1f08ced0   08        20        1a0e      93fe524d  01     00     83        01       3840          00      05        00       051       60e40000    0320225     5118          0,50    0,5     0,250             0,5      0,0         0,50     0,000      0,50      0,00         0,50      0,00           131     0,28      0,03      0,03125   0,03125   0,03125   
