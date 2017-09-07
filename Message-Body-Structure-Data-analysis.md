@@ -1,11 +1,11 @@
 ## Temp Basal in U - Message Body Structure
 ```
-772fe30201008101384000040004160e4000002802aea5 (TB 0.40U/h 0.5h)
-772fe302 0100 81 01 384000 04 00 041 60e4000 002802ae a5
+9891474a01008101384000040004160e4000002802aea5 40002802aea540 800e (TB 0.40U/h 0.5h)
+9891474a 0100 81 01 384000 04 00 041 60e4000 002802ae a5
 ```
 
 Above Message Body  break down into parts, in order:
-* Nonce (4 bytes): `772fe302`
+* Nonce (4 bytes): `9891474a`
 * ??? (2 bytes): `0100`
 * TB Total Insulin (1 byte): `81` Approximately calculated with (`81` - 122) / 32 = 0.22U
 * TB LEN 1 (1 byte): `01` Temp Basal Length in steps of 0.5h `01` * 0.5h = 0.5h
@@ -16,7 +16,7 @@ Above Message Body  break down into parts, in order:
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `002802ae`
 * ??? (1 byte): `a5`
-* ??? (?? bytes): `...`
+* ??? (7 bytes): `40002802aea540`
 * CRC16 (2 bytes): `...`
 
 ```
