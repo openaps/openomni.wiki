@@ -20,12 +20,12 @@ Above Message Body  break down into parts, in order:
 * CRC16 (2 bytes): `800e`
 
 ```
-fc0fdf2b01008d08384000017801160e4000007807270e24 (TB 0.15U/h 4.0h)
-fc0fdf2b 0100 8d 08 384000 01 78 011 60e4000 00780727 0e24 
+bd7e233501008d08384000017801160e4000007807270e 00007807270e0000b4 (TB 0.15U/h 4.0h)
+bd7e2335 0100 8d 08 384000 01 78 011 60e4000 00780727 0e 00007807270e00 00b4
 ```
 
 Above Message Body  break down into parts, in order:
-* Nonce (4 bytes): `fc0fdf2b`
+* Nonce (4 bytes): `bd7e2335`
 * ??? (2 bytes): `0100`
 * TB Total Insulin (1 byte): `8d` Approximately calculated with (`8d` - 122) / 32 = 0.59U
 * TB LEN 1 (1 byte): `08` Temp Basal Length in steps of 0.5h `08` * 0.5h = 4.0h
@@ -35,7 +35,9 @@ Above Message Body  break down into parts, in order:
 * TB Rate 1 (1 byte and 4 bits): `011` Temp Basal Rate. Approx calc with `011` / 8 * 0,05 = 0.10U/h
 * ??? (4 bits and 3 bytes): `60e4000`
 * ??? (4 bytes): `00780727`
-* CRC16 (2 bytes): `0e24`
+* ??? (1 byte): `0e`
+* ??? (7 bytes): `00007807270e00`
+* CRC16 (2 bytes): `00b4`
 
 ### Test TB in U
 ```
