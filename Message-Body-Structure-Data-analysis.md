@@ -38,7 +38,7 @@ Above Message Body  break down into parts, in order:
 * ??? (1 byte): `0e`
 * ??? (7 bytes): `00007807270e00`
 * CRC16 (2 bytes): `00b4`
-```
+
 
 ### More knowledge to update adobe
 ```
