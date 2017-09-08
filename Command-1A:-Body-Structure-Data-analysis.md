@@ -81,7 +81,7 @@ The FieldA values vary according to the percentage, but not in any obvious way.
 ### Bolus schedule
 
 An example bolus schedule:
-```...1a 0e fcc35735 02 006d 01 0060 0006 0006 170d... 0.30U
+```...1a 0e fcc35735 02 006d 01 0060 0006 0006 170d... 0.30U```
 
 The TableNum is $02 for a bolus, different from the previous commands.
 
