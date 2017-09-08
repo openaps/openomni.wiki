@@ -38,6 +38,19 @@ Above Message Body  break down into parts, in order:
 * ??? (1 byte): `0e`
 * ??? (7 bytes): `00007807270e00`
 * CRC16 (2 bytes): `00b4`
+```
+
+### More knowledge to update adobe
+```
+"...more on the command 1A format, which is trickier than you'd expect.
+From the structure analysis page is the command: 0.15U/h for 4.0h: 1a 0efc0fdf2b01 008d 08 3840 0001 7801
+The tricky thing is that the device apparently only handles increments of 0.1 U/h. The word 0001 indicates 0.1 U/h. So how does it handle 0.05?
+The 7801 word has three parts. The top nibble 7, the flag bit 8, and the value 001.
+7 indicates 7 extra repetitions. The flag bit indicates add 1 to every other repetition. The value 001 is 0.1 U/h, while adding 1 will make 0.2 U/h. Putting this all together, there are 8 schedule entries (30 minutes long each) indicating 4 hours. It will alternate between 0.1 U/h for 30 minutes and 0.2 U/h for 30 minutes, averaging 0.15 U/h.
+Finally, the 008d is a byte checksum of the 5 following bytes and then the table entries generated from the last word.
+And the last word can be repeated, so you can have arbitrary unit rates changing every 30 minutes.
+To explain the checksum on the above: 0x008d = 0x8+0x38+0x40+1 + 1+2+1+2+1+2+1+2"
+```
 
 ### Test TB in U
 ```
