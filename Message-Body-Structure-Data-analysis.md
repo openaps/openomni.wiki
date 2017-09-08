@@ -1,6 +1,7 @@
-## Temp Basal in U - Message Body Structure
+# The 1A command: providing an insulin schedule.
 
-The 1A command type provides an insulin schedule.
+Several important messages include the "1A" command, which gives an insulin schedule on 30 minute intervals.
+This page describes how that command is constructed.
 
 For example, consider this command:
 ```
