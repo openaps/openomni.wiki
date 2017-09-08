@@ -40,7 +40,7 @@ Above Message Body  break down into parts, in order:
 * CRC16 (2 bytes): `00b4`
 
 
-### More knowledge to update adobe
+### More knowledge to update above
 ```
 "...how the 1A0E submessage gets parsed (but not the semantic meaning of the pieces.
 A typical submessage is 1A 0E 2A FE 19 89 01 00 D3 01 38 40 01 2C 01 2C. It starts with 1A (mtype) and 0E (length of remainder of message). Next is the 4-byte nonce 2A FE 19 89.
