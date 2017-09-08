@@ -4,7 +4,7 @@ The 1A command type provides an insulin schedule.
 
 For example, consider this command:
 ```
-1a0e9891474a01008101384000040004160e4000002802aea540002802aea540800e (TB 0.40U/h 0.5h)
+...1a0e9891474a01008101384000040004160e... (TB 0.40U/h 0.5h)
 1a 0e 9891474a 01 0081 01 3840 0004 00 04 160e...
 ```
 This command is parsed as:
@@ -49,7 +49,7 @@ Thus, the generated table has the 8 entries:
 As you can see, this works out to the desired 0.15U/h for 4.0 hours.
 
 The command supports multiple UnitRateSchedule words, so you can have arbitrarily complex schedules.
-(I don't know if this is used in practice or not.)
+(The % test examples use this.)
 
 The schedule algorithm was determined by examining the firmware.
 
@@ -59,11 +59,43 @@ The checksum is the byte sum of the bytes in time, fieldA, and UnitRate in the c
 
 In the example above, the checksum is $008d. The field bytes that get summed are $08 38 40 00 01. The schedule bytes are 01 02 01 02 01 02 01 02. You can verify that these bytes sum to $8d.  
 
-The meaning of fieldA is currently unknown. 14400 is 24*60*10, which suggests this is related to minutes in a day. Perhaps 10 days in minutes?  This value must be <= $3840 (decimal 14400).
+The meaning of fieldA is currently unknown. 14400 is 24\*60\*10, which suggests this is related to minutes in a day. Perhaps 10 days in minutes?  This value must be <= $3840 (decimal 14400).
 
 It's unclear why the command contains UnitRate, since this is redundant with the UnitRateSchedule.  This value must be <= $384 (decimal 900). In the examples, it matches the lower value from UnitRateSchedule.
 
-The TableNum field can have the value 0, 1, or 2. It specifies which internal table holds the schedule. Presumably there are three different types of schedule. It needs to be determined what these are.
+The TableNum field can have the value 0, 1, or 2. It specifies which internal table holds the schedule. Table 1 is for a rate schedule, while Table 2 is for bolus. Table 0 remains to be discovered.
+
+### % schedules
+
+The second block of test data below provides % increase commands. For example:
+`...1a 10 0796a885 01 00a5 04 1688 0000 1000 1801 1614...  +5% 1.5h`
+
+Note that the length is $10, corresponding to the two UnitSchedule values "1000 1801". This generates the schedule "00 00 00 01" using the above algorithm.
+
+More analysis will be needed to determine how the % schedules work. There's nothing obvious distinguishing % schedule commands from U schedules; it could just be the user interface.
+
+One puzzle is the Time field matches the number of schedule entries, but it doesn't match the time interval in the text. The above example has a time period of 4 and a 4-entry schedule, but says "1.5h".
+
+The FieldA values vary according to the percentage, but not in any obvious way. 
+
+### Bolus schedule
+
+An example bolus schedule:
+```...1a 0e fcc35735 02 006d 01 0060 0006 0006 170d... 0.30U
+
+The TableNum is $02 for a bolus, different from the previous commands.
+
+The Time is $01, which indicates a half hour.
+
+The UnitRate and UnitSchedule are in units of 0.05U, e.g. $6 corresponds to 0.30U.
+This is probably actually a unit of 0.1U/h (as for the rate), expressed over half an hour.
+I.e. a 0.30U bolus is 0.60U/h for 30 minutes.
+
+FieldA is $10 * the UnitRate.
+
+Note that the command following a bolus schedule is $17, not $16 as before. 
+
+## Test data
 
 ### Test TB in U
 ```
