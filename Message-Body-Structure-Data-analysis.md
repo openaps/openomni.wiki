@@ -42,6 +42,17 @@ Above Message Body  break down into parts, in order:
 
 ### More knowledge to update adobe
 ```
+"...how the 1A0E submessage gets parsed (but not the semantic meaning of the pieces.
+A typical submessage is 1A 0E 2A FE 19 89 01 00 D3 01 38 40 01 2C 01 2C. It starts with 1A (mtype) and 0E (length of remainder of message). Next is the 4-byte nonce 2A FE 19 89.
+This is followed by a selector byte 00, 01, or 02. The next word is 00D3, followed by 01.
+The next field 38 40 (decimal 14400) must be <= 14400, so it's at the maximum.
+The next field 01 2C (decimal 900) must be <= 900 so it is also at the maximum.
+The final field 01 2C appears once here, but can be a repeated word. The length (0E) indicates how many times the last field is repeated.
+Hopefully someone can look at multiple messages with various insulin values and figure out what these fields do.
+The 1A submessage is followed (in the same message) by a 16 submessage (the bolus commands I've seen), a 13 submessage, or a 17 submessage."
+
+"..the field before 3840 is the time in 30 minute units (e.g. 01 = 0.5 hours). The field after the 3840 is the U/h * 10. E.g. 2.00U/h = 2*10 = 20 = 0x0014. The field after that handles U/h under 0.1, which appear to be implemented separately."
+
 "...more on the command 1A format, which is trickier than you'd expect.
 From the structure analysis page is the command: 0.15U/h for 4.0h: 1a 0efc0fdf2b01 008d 08 3840 0001 7801
 The tricky thing is that the device apparently only handles increments of 0.1 U/h. The word 0001 indicates 0.1 U/h. So how does it handle 0.05?
