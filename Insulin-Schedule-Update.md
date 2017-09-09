@@ -1,4 +1,4 @@
-# Insulin Delivery Command (mtype=1a0e)
+# Insulin Schedule Update (mtype=1a, length=0e)
 
 For a detailed explanation, see [[Message Body Structure Data analysis]].
 
