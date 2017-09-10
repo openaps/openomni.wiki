@@ -2,5 +2,5 @@
 
 * 0e: Status
 * 1d: POD Status Response
-* 1a: [Insulin Schedule Update]([Insulin-Delivery-Command])
+* 1a: [Insulin Schedule Command]([Insulin-Schedule-Command])
 * 1f: Cancel Bolus
