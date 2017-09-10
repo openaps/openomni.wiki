@@ -14,7 +14,7 @@ This command is parsed as:
 * Nonce (4 bytes): `9891474a`
 * TableNum (1 byte): `01`
 * Checksum (2 bytes): `0081`
-* Time (1 byte): `01` (in 30 minute units)
+* Duration (1 byte): `01` (in 30 minute units)
 * FieldA (2 bytes): `3840`.
 * UnitRate (2 bytes): `0004`. U/h in increments of 0.1.
 * UnitRateSchedule (0+ words): `0004`
