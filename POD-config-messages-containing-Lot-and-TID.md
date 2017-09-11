@@ -1,4 +1,4 @@
-The mtypes 01 and 03 appear to be status messages from the POD, which comes in several lengths. 
+The mtypes 01 and 03 appear to be config messages from the POD, which comes in several lengths. 
 
 An example from [[Pod setup with known Lot and TID]]:
 
