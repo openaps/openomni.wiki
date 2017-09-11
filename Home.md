@@ -2,11 +2,11 @@ Welcome to the openomni wiki!
 
 ## Communications
 
+* The protocol is described top-to-bottom at [[Protocol]].
 * Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
 * The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
 * Packets are assembled into [messages](Message-Structure).
 * We are currently working on understanding the different [message types](Message-Types).
-* Also see the omni-firmware [NOTES.md](https://github.com/NightscoutFoundation/omni-firmware/blob/master/NOTES.md ) file.
 
 ***
 
