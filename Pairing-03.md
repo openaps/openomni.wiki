@@ -1,7 +1,7 @@
 Init new Pod
 ============
 
-The numbers on the Pod was: L42560, 0661771
+The numbers on the Pod was: L42560, 0621607
 
 First step when init a new Pod
 -----------
