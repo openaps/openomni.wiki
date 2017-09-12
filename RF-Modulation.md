@@ -3,6 +3,9 @@
 * [2-FSK](https://en.wikipedia.org/wiki/Frequency-shift_keying), with 26.37kHz deviation
 * 40625bps data rate (before manchester)
 * [Manchester](https://en.wikipedia.org/wiki/Manchester_code) coded, non-ieee
+* SYNCM_CARRIER_16_of_16 (16/16 sync word bits detected)
+* MFMCFG1_NUM_PREAMBLE_8 (8 bytes of preamble)
+* Sync word: 0x54c3
 * 8-bit crc with standard/common polynomal
 
 #### RF HARDWARE used to RECEIVE transmissions from PDM or Pod
