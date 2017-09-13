@@ -5,53 +5,50 @@ Lot: L4311 TID: 160308
 
 ### Capture Nonce
 ```
-* 26db48d4 Paring Nonce
-* 4ec0b9ca Paring Nonce
-* e1212269 Paring Nonce
-* 892bf4f8 Paring Nonce ?
-* e2617a54 Bolus Nonce
-* 873d99b8 Bolus Nonce
-* fe7c3369 Bolus Nonce
-* fe942af0 Bolus Nonce
-* f5b0ed2b Bolus Nonce
-* 5cab7431 TB Nonce
-* 672cee66 TB Cancel Nonce ?
-* 099805ee TB Nonce
-* ec4706a1 TB Cancel Nonce ?
-* ee33da7a TB Nonce
-* 6240b6a4 TB Cancel Nonce ?
-* 6fa204cc TB Nonce
-* 2d227d87 TB Cancel Nonce ?
-* a32fd8f2 TB Nonce
-* d53c7c16 TB Cancel Nonce ?
+26db48d4 Paring Nonce
+4ec0b9ca Paring Nonce
+e1212269 Paring Nonce
+892bf4f8 Paring Nonce ?
+e2617a54 Bolus Nonce
+873d99b8 Bolus Nonce
+fe7c3369 Bolus Nonce
+fe942af0 Bolus Nonce
+f5b0ed2b Bolus Nonce
+5cab7431 TB Nonce
+672cee66 TB Cancel Nonce ?
+099805ee TB Nonce
+ec4706a1 TB Cancel Nonce ?
+ee33da7a TB Nonce
+6240b6a4 TB Cancel Nonce ?
+6fa204cc TB Nonce
+2d227d87 TB Cancel Nonce ?
+a32fd8f2 TB Nonce
+d53c7c16 TB Cancel Nonce ?
 ```
 ### Generated Nonce
 ```
-26DB48D4
-4EC0B9CA
-E1212269
-892BF4F8
-8EF4BC42
-89EF4A07
-37435E28
-E2617A54
-873D99B8
-FE7C3369
-FE942AF0
-F5B0ED2B
-5CAB7431
-672CEE66
-099805EE
-EC4706A1
-EE33DA7A
-6240B6A4
-6FA204CC
-2D227D87
-A32FD8F2
-D53C7C16
-4748CB8A
-3D8C5664
-042639DA
+26DB48D4 - Matching
+4EC0B9CA - Matching
+E1212269 - Matching
+892BF4F8 - Matching
+8EF4BC42 - Matching
+89EF4A07 - Matching
+37435E28 - ??
+E2617A54 - Matching
+873D99B8 - Matching
+FE7C3369 - Matching
+FE942AF0 - Matching
+F5B0ED2B - Matching
+5CAB7431 - Matching
+672CEE66 - Matching
+099805EE - Matching
+EC4706A1 - Matching
+EE33DA7A - Matching
+6240B6A4 - Matching
+6FA204CC - Matching
+2D227D87 - Matching
+A32FD8F2 - Matching
+D53C7C16 - Matching
 ```
 ### RF Trace
 ```
