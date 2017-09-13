@@ -1,5 +1,28 @@
-```
+Lot: L4311 TID: 0005044
+Paring
+5 Bolus
+5 Temp Basal
 
+26db48d4 Paring Nonce
+4ec0b9ca Paring Nonce
+e1212269 Paring Nonce
+892bf4f8 Paring Nonce ??
+e2617a54 Bolus Nonce
+873d99b8 Bolus Nonce
+fe7c3369 Bolus Nonce
+fe942af0 Bolus Nonce
+f5b0ed2b Bolus Nonce
+5cab7431 TB Nonce
+672cee66 TB Cancel Nonce ??
+099805ee TB Nonce
+ec4706a1 TB Cancel Nonce ??
+ee33da7a TB Nonce
+6240b6a4 TB Cancel Nonce ??
+6fa204cc TB Nonce
+2d227d87 TB Cancel Nonce ??
+a32fd8f2 TB Nonce
+d53c7c16 TB Cancel Nonce ??
+```
 ffffffffa5ffffffff040607041f08ced382251b
 2017-09-13T11:13:35.553687 ID1:ffffffff PTYPE:PDM SEQ: 5 ID2:ffffffff B9:04 BLEN:6 MTYPE:0704 BODY:1f08ced38225 CRC:1b
 ffffffffe6ffffffff0817011502070002070002020000a867000272348c1f08ced303af51
