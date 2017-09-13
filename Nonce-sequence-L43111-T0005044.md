@@ -1,7 +1,7 @@
 Lot: L4311 TID: 0005044
-Paring
-5 Bolus
-5 Temp Basal
+* Paring
+* 5 Bolus
+* 5 Temp Basal
 ```
 * 26db48d4 Paring Nonce
 * 4ec0b9ca Paring Nonce
