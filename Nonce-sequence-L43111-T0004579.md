@@ -8,21 +8,26 @@ Lot: L4311 TID: 0004579
 * 56114645 Paring Nonce
 * ae8ac677 Paring Nonce ?
 * 303d599e Paring Nonce ?
-* -e2617a54 Bolus Nonce
-* -873d99b8 Bolus Nonce
-* -fe7c3369 Bolus Nonce
-* -fe942af0 Bolus Nonce
-* -f5b0ed2b Bolus Nonce
-* -5cab7431 TB Nonce
-* -672cee66 TB Cancel Nonce ?
-* -099805ee TB Nonce
-* -ec4706a1 TB Cancel Nonce ?
-* -ee33da7a TB Nonce
-* -6240b6a4 TB Cancel Nonce ?
-* -6fa204cc TB Nonce
-* -2d227d87 TB Cancel Nonce ?
-* -a32fd8f2 TB Nonce
-* -d53c7c16 TB Cancel Nonce ?
+* fbec61a8 Bolus Nonce
+* 81d5c930 Bolus Nonce
+* 35ee5c6b Bolus Nonce
+
+Two bolus nonce is missing, between 13:08:34.013036 and 13:08:38.661876
+2017-09-13T13:08:34.013036 ID1:1f08ced0 PTYPE:ACK SEQ:13 ID2:1f08ced0 CRC:84
+....................
+2017-09-13T13:08:38.661876 ID1:1f08ced0 PTYPE:PDM SEQ:14 ID2:1f08ced0 B9:08 BLEN:3 MTYPE:0e01 BODY:000020 CRC:d3
+
+* 928cc143 TB Nonce
+* a0b65ed4 TB Cancel Nonce ?
+* 6ddd0e93 TB Nonce
+* 6eea9f35 TB Cancel Nonce ?
+* cb7a8d2d TB Nonce
+* bdc5f79d TB Cancel Nonce ?
+* d871e42a TB Nonce
+* 96cd3909 TB Cancel Nonce ?
+* 90462499 TB Nonce
+* c7d6d279 TB Cancel Nonce ?
+
 ```
 ```
 ffffffffe5ffffffff0417011502070002070002020000a8670002e726981f08ced0807fc4
