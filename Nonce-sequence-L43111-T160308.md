@@ -1,4 +1,4 @@
-Lot: L4311 TID: 0005044 
+Lot: L4311 TID: 160308
 * Paring
 * 5 Bolus 0.05U
 * 5 Temp Basal 0.05U 0.5h
