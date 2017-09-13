@@ -2,6 +2,8 @@ Lot: L4311 TID: 190246
 * Paring
 * 5 Bolus 0.05U
 * 5 Temp Basal 0.05U 0.5h
+
+### Capture Nonce
 ```
 * 17a9b6a4 Paring Nonce
 * 2d843997 Paring Nonce
@@ -29,6 +31,10 @@ Two bolus nonce is missing, between 13:08:34.013036 and 13:08:38.661876
 * c7d6d279 TB Cancel Nonce ?
 
 ```
+### Generated Nonce
+```
+```
+### RF Trace
 ```
 ffffffffe5ffffffff0417011502070002070002020000a8670002e726981f08ced0807fc4
 2017-09-13T13:06:42.948465 ID1:ffffffff PTYPE:POD SEQ: 5 ID2:ffffffff B9:04 BLEN:23 MTYPE:0115 BODY:02070002070002020000a8670002e726981f08ced0807f CRC:c4 TID:2e726!!
