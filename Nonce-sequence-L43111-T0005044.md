@@ -2,7 +2,7 @@ Lot: L4311 TID: 0005044
 Paring
 5 Bolus
 5 Temp Basal
-
+```
 * 26db48d4 Paring Nonce
 * 4ec0b9ca Paring Nonce
 * e1212269 Paring Nonce
@@ -22,6 +22,7 @@ Paring
 * 2d227d87 TB Cancel Nonce ??
 * a32fd8f2 TB Nonce
 * d53c7c16 TB Cancel Nonce ??
+```
 ```
 ffffffffa5ffffffff040607041f08ced382251b
 2017-09-13T11:13:35.553687 ID1:ffffffff PTYPE:PDM SEQ: 5 ID2:ffffffff B9:04 BLEN:6 MTYPE:0704 BODY:1f08ced38225 CRC:1b
