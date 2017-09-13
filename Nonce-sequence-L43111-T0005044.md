@@ -3,8 +3,8 @@ Paring
 5 Bolus
 5 Temp Basal
 
-26db48d4 Paring Nonce
-4ec0b9ca Paring Nonce
+* 26db48d4 Paring Nonce
+* 4ec0b9ca Paring Nonce
 e1212269 Paring Nonce
 892bf4f8 Paring Nonce ??
 e2617a54 Bolus Nonce
