@@ -8,8 +8,8 @@ Lot: L4311 TID: 190246
 * 17a9b6a4 Paring Nonce
 * 2d843997 Paring Nonce
 * 56114645 Paring Nonce
-* ae8ac677 Paring Nonce ?
-* 303d599e Paring Nonce ?
+* ae8ac677 Paring Nonce?
+* 303d599e Paring Nonce?
 * fbec61a8 Bolus Nonce
 * 81d5c930 Bolus Nonce
 * 35ee5c6b Bolus Nonce
@@ -20,19 +20,41 @@ Two bolus nonce is missing, between 13:08:34.013036 and 13:08:38.661876
 2017-09-13T13:08:38.661876 ID1:1f08ced0 PTYPE:PDM SEQ:14 ID2:1f08ced0 B9:08 BLEN:3 MTYPE:0e01 BODY:000020 CRC:d3
 
 * 928cc143 TB Nonce
-* a0b65ed4 TB Cancel Nonce ?
+* a0b65ed4 TB Cancel Nonce
 * 6ddd0e93 TB Nonce
-* 6eea9f35 TB Cancel Nonce ?
+* 6eea9f35 TB Cancel Nonce
 * cb7a8d2d TB Nonce
-* bdc5f79d TB Cancel Nonce ?
+* bdc5f79d TB Cancel Nonce
 * d871e42a TB Nonce
-* 96cd3909 TB Cancel Nonce ?
+* 96cd3909 TB Cancel Nonce
 * 90462499 TB Nonce
-* c7d6d279 TB Cancel Nonce ?
+* c7d6d279 TB Cancel Nonce
 
 ```
 ### Generated Nonce
 ```
+17A9B6A4 - Matching
+2D843997 - Matching
+56114645 - Matching
+AE8AC677 - Matching
+303D599E - Matching
+640ED3C4
+A1B73EAC
+FBEC61A8 - Matching
+81D5C930 - Matching
+35EE5C6B - Matching
+D32C1A9A - Trace missing
+6EAAFA24 - Trace missing
+928CC143 - Matching
+A0B65ED4 - Matching
+6DDD0E93 - Matching
+6EEA9F35 - Matching
+CB7A8D2D - Matching
+BDC5F79D - Matching
+D871E42A - Matching
+96CD3909 - Matching
+90462499 - Matching
+C7D6D279 - Matching
 ```
 ### RF Trace
 ```
