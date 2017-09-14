@@ -1,3 +1,7 @@
+I paired a new pod, lot_id = `42539` tid = `310475`
+
+The first nonce, for priming, was `57fc33c2`.  A few other nonces appeared for various commands. After leaving the pod alone for an hour or so, I issued a .1U bolus from the PDM.  The PDM reused the first nonce, which it looks like the POD may have rejected, via a `0603` message.  The PDM then send another insulin command, with a nonce that doesn't show up in our prediction list.
+
 ```
 2017-09-13T18:27:30.245990 ID1:ffffffff PTYPE:PDM SEQ:13 ID2:ffffffff B9:00 BLEN:6 BODY:07041f00ee858144 CRC:9e
 2017-09-13T18:27:30.512369 ID1:ffffffff PTYPE:PDM SEQ:13 ID2:ffffffff B9:00 BLEN:6 BODY:07041f00ee858144 CRC:9e
