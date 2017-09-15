@@ -1,6 +1,6 @@
 # 4 Confirm messages/instances. PDM => Confirm=> ACK
 
-`ID1:1f051709 PTYPE:PDM SEQ:02 ID2:1f051709 B9:34 BLEN:3 MTYPE:0e01 BODY:000223 CRC:d7`
+`ID1:1f051709 PTYPE:PDM SEQ:02 ID2:1f051709 B9:34 BLEN:3 MTYPE:0e01 BODY:000223 CRC:d7`  
 `ID1:1f051709 PTYPE:POD SEQ:03 ID2:1f051709 B9:38 BLEN:10 MTYPE:1d18 BODY:01692895000bb3ff8197 CRC:74`
 `ID1:1f051709 PTYPE:ACK SEQ:04 ID2:1f051709 CRC:e4`
 
@@ -18,16 +18,13 @@
 
 **Message pattern:**
 
-**Click Confirm button. PDM sends packet:**
+**Click Confirm button. PDM sends packet:**  
 
 `ID1:1f051709 PTYPE:PDM SEQ:02 ID2:1f051709 B9:34 BLEN:3 MTYPE:0e01 BODY:000223 CRC:d7`
 
-ID1:1f051709 (Pod ID)
-
-PTYPE:PDM (Packet sent from PDM)
-
-SEQ:02 (Sequence number of sent packets)
-
+ID1:1f051709 (Pod ID)  
+PTYPE:PDM (Packet sent from PDM)  
+SEQ:02 (Sequence number of sent packets)  
 ID2:1f051709 (Pod ID)
 
 B9:34
