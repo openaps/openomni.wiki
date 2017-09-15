@@ -35,6 +35,7 @@ CRC:d7
 **Pod sends status response:**
 
 `ID1:1f051709 PTYPE:POD SEQ:03 ID2:1f051709 B9:38 BLEN:10 MTYPE:1d18 BODY:01692895000bb3ff8197 CRC:74`    
+    
 ID1: 1f051709 (Pod ID)    
 PTYPE:POD (Packet sent from pod)     
 SEQ:03 (third packet in this sequence)    
@@ -46,7 +47,7 @@ CRC:74
 
 **PDM sends ACK:**
 
-`ID1:1f051709 PTYPE:ACK SEQ:04 ID2:1f051709 CRC:e4`    
+`ID1:1f051709 PTYPE:ACK SEQ:04 ID2:1f051709 CRC:e4`        
 ID1:1f051709  (Pod ID)    
 **PTYPE:ACK**    
 SEQ:04     
