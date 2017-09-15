@@ -18,7 +18,7 @@
 
 **Message pattern:**
 
-Click Confirm button. PDM sends packet:
+**Click Confirm button. PDM sends packet:**
 
 ID1:1f051709 PTYPE:PDM SEQ:02 ID2:1f051709 B9:34 BLEN:3 MTYPE:0e01 BODY:000223 CRC:d7
 
@@ -34,7 +34,7 @@ B9:34
 
 BLEN:3 (Length of body=3 bytes)
 
-MTYPE:0e01 (PDM status request)
+**MTYPE:0e01 (PDM status request)**
 
 BODY:000223  
 
@@ -66,7 +66,7 @@ ID1:1f051709 PTYPE:ACK SEQ:04 ID2:1f051709 CRC:e4
 
 ID1:1f051709  (Pod ID)
 
-PTYPE:ACK  
+**PTYPE:ACK  **
 
 SEQ:04
 
