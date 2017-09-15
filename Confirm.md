@@ -26,9 +26,7 @@ ID1:1f051709 (Pod ID)
 PTYPE:PDM (Packet sent from PDM)  
 SEQ:02 (Sequence number of sent packets)  
 ID2:1f051709 (Pod ID)
-
 B9:34
-
 BLEN:3 (Length of body=3 bytes)
 
 **MTYPE:0e01 (PDM status request)**
