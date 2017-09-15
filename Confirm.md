@@ -16,7 +16,7 @@
 `ID1:1f051709 PTYPE:POD SEQ:21 ID2:1f051709 B9:00 BLEN:10 MTYPE:1d18 BODY:01c7c000000ec7ff017e CRC:51`
 `ID1:1f051709 PTYPE:ACK SEQ:22 ID2:1f051709 CRC:12`
 
-**Message pattern:**
+## Message pattern
 
 **Click Confirm button. PDM sends packet:**  
 
