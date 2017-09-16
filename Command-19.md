@@ -1,0 +1,24 @@
+Command 19 is sent from the PDM during initial setup, but its meaning is unknown.
+
+The message starts with a 4-byte nonce.
+
+The remainder of the message is structured as three words.
+ * Word 1: IIIIAB?N|NNNNNNNN: The top 4 bits (IIII) are an index selecting one of 8 tables. Bits A and B control something. The bottom 9 bits (N) form a number (e.g. 0, 55, 110) that is multiplied by 60, so it could be hours or minutes.
+ * Word 2: ??NNNNNN|NNNNNNNN: The N bits form a 14-bit number (e.g. 5, 10, 100, 200). If bit B is set in word 1, this value is doubled and must not exceed 1000 (after doubling). If bit B is clear, this value must not exceed 4800.
+* Word 3:  Two separate bytes, generally small (1 to 8).
+
+The three-word entries can be repeated an arbitrary number of times (to set different tables), but typically there is just one entry.
+
+Example messages, showing the mtype/mlen, the nonce, and the three words. Examples can be found at [[Pod setup with known Lot and TID]], [[Pairing 02]] and [[Pairing 03]]. The initialization sequence typically sends command 19 three times, for indices 4, 7 and 3. Different initialization sequences are very similar, but can differ in word 2.
+```
+190a 8c61ee59 4c00 00c8 0102
+190a c0256620 7837 0005 0802
+190a acf076ca 3800 10a4 0302
+190a b83db892 4c00 0064 0102
+190a d14d9c49 7837 0005 0802
+190a fddb8e55 3800 0ff0 0302
+190a c8a1e987 4c00 00c8 0102
+190a e3955e60 7837 0005 0802
+190a b76fae1a 3800 10a4 0302
+```
+
