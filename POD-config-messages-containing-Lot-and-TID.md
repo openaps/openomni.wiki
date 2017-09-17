@@ -17,10 +17,8 @@ The bytes `02 ... 00 02` are hardcoded. This is followed by a status byte, Lot T
 
 There is also a shorter mtype 01 message of length 0c, but I haven't seen that in a trace yet. The unseen mtype 01 message of length 04 has port data, not the Lot/TID.
 
-The mtype 03 message contains the pod address, Lot, and TID in a different order:
+The [[mtype 03|Command 03]] message contains the pod address, Lot, and TID in a different order:
 ```
 mtype 03 mlen 13 1f00ee87 140404050d1634 0000a377 0003ab37
 mtype 03 mlen 13 1f08ced2 1404090b110b08 0000a640 00097c27
 ```
-The meaning of the middle bytes is not yet determined.
-
