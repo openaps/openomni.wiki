@@ -8,6 +8,6 @@ def crc16(msg):
     return acc
 ```
 
-ID2, B9 and BODY all affect the checksum.
+ID2, B9, LEN and BODY all affect the checksum.
 
 B9 appears to act as a data layer counter, always incrementing by 4 and wrapping around at 0x3F. Thus every 16th message.
