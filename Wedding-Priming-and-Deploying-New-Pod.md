@@ -1,5 +1,10 @@
 James Wedding 9/17/2017
 
+`PM: 2.7.0/PI: 2.7.0`
+`LOT L42877`
+`TID T420541`
+Lot/TID match numbers on case
+
 Priming
 
 
