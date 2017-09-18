@@ -49,7 +49,7 @@ It's unclear if the message got lost in the tracing (which occasionally happens)
 
 The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Wedding Priming and Deploying New Pod]].
 
-# Deactivate
+# [[Deactivate POD]]
 ```
 0e01 to pod, 1d18 response: status request, config.
 1f05 to pod, 1d08 response.
@@ -61,3 +61,20 @@ The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup
 ```
 This operation sends multiple status (0e) requests to the pod and gets large responses back.
 For some reason, these request/responses don't increment the message sequence numbers but reuse 13/14.
+
+# [[Insulin Delivery Error during priming]]
+
+This sequence proceeds like the typical pairing/priming until:
+```
+190a to pod, 0216 response: This response indicates that a fault was logged (in this case 0x5C).
+```
+At this point, the sequence is similar to the deactivate sequence above but with some differences:
+```
+0e01 (1) to pod, 0213 response.
+0e01 (46) to pod, 027c response. (Message sequence numbers 9 and 10 reused multiple times.)
+0e01 (50) to pod, 02cb response. (0e01 not seen in trace; probably in the packets that are missing from the trace at this point.)
+0e01 (51) to pod, 020b response. (Compare with 02cb in deactivate.)
+1c04 to pod, 0603 response. (Compare with 1d0f in deactivate. 0603 here indicates a bad nonce in the 1c command.)
+1c04 to pod, 0216 response. (PDM tries again with the right nonce?)
+
+
