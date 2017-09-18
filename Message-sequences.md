@@ -44,7 +44,7 @@ It's unclear if the message got lost in the tracing (which occasionally happens)
 
 # Cancel
 ```
-1f05 to pod, 1e28 response.
+1f05 to pod, 1d18 response.
 ```
 
 The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Wedding Priming and Deploying New Pod]].
