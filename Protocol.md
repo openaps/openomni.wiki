@@ -1,7 +1,12 @@
 This page describes the different layers of the protocol stack from top to bottom.
 
+# Operations
+
+The PDM and Pod use a request-response protocol, where the PDM sends a message containing commands to the Pod, and the Pod sends a message back containing a response. One high-level operation (e.g. pairing, status, bolus) may use a single request/response or multiple request/response pairs.
+Examples of the messages that make up a high-level operation are at [[Message sequences]].
+
 # Command / response
-The high level protocol consists of a command or response sub-message. The PDM sends commands to the Pod, and the Pod sends responses back.
+A single command or response inside a message is called a "sub-message". 
 
 Each sub-message has the form:
 * 1 byte mtype. The type of the sub-message.
@@ -35,7 +40,7 @@ A packet consists of 32 bytes:
 
 The type is POD (111) for a packet from the Pod, PDM (101) for a packet from the PDM, CON (100) for a continuation packet, and ACK (010) for an acknowledgement packet. 
 
-The type and sequence numbers are used by the receiver to re-assemble data chunks into a message ([[example|Message Structure]]).
+The type and sequence numbers are used by the receiver to re-assemble data chunks into a message ([[example|Message Structure]]) even if packets are lost and need to be retransmitted.
 
 The packet and message layers roughly correspond to the [[transport|https://en.wikipedia.org/wiki/OSI_model#Layer_4:_Transport_Layer]] and [[network|https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer]] layers in the [[OSI model|https://en.wikipedia.org/wiki/OSI_model]].
 
