@@ -6,7 +6,7 @@ Command format:
  * dword: Pod address; stored in Flash.
  * byte: ignored.
  * byte: unknown meaning.
- * 5 bytes: stored in Flash. The bottom bytes change slightly each pairing.
+ * 5 bytes: date and time, stored in Flash.
  * dword: Lot (long form only).
  * dword: TID (long form only).
 
