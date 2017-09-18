@@ -1,10 +1,6 @@
 This page lists the messages exchanged for various operations.
 While the raw traces show the packets, this page condenses that down to show the high-level operations that can be obscured by the details of packet retransmissions and continuations.
 
-The message sequence numbers are the key to determining what messages are being exchanged.
-(The message sequence numbers are the 4 bits in the middle of B9, and are different from the packet sequence numbers.)
-The request and response have message sequence numbers in order. For instance, a request will have message sequence number 8 and the response will have message sequence number 9. The next request will have message sequence number 10, and so on. Except sometimes during pairing, the message to the pod apparently has an even sequence number, and the response has an odd sequence number. 
-
 The numbers below are the mtype and mlength.
 
 # Init
@@ -33,7 +29,7 @@ It's unclear if the message got lost in the tracing (which occasionally happens)
 
 # Ok question or status query
 ```
-0e01 to pod, 1d18 response.
+0e01 to pod, 1d18 response: status request, config.
 ```
 
 # Bolus
@@ -51,4 +47,17 @@ It's unclear if the message got lost in the tracing (which occasionally happens)
 1f05 to pod, 1e28 response.
 ```
 
-This analysis is based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Wedding Priming and Deploying New Pod]].
+The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Wedding Priming and Deploying New Pod]].
+
+# Deactivate
+```
+0e01 to pod, 1d18 response: status request, config.
+1f05 to pod, 1d08 response.
+0e01 (arg 1) to pod, 0213 response: status request, config 02.
+0e01 (arg 46) to pod, 027c response: status request, config 02.
+0e01 (arg 50) to pod, 02cb response: status request, config 02.
+0e01 (arg 51) to pod, 02cb response: status request, config 02.
+1c04 to pod, 1d0f response.
+```
+This operation sends multiple status (0e) requests to the pod and gets large responses back.
+For some reason, these request/responses don't increment the message sequence numbers but reuse 13/14.
