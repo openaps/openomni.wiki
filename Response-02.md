@@ -88,17 +88,29 @@ Response format:
 
 [[Example|Deactivate POD]]: ```027c460079 1f00ee841f00ee84ff00ff00ffffffffffff0000...```
 
-## Type 0x50 / 0x51
+## Type 0x50
 
 This response dumps data from the flash log. It's unclear what this logs; some sort of analog data.
+0x50 dumps the last 50 entries from the log (or less, depending on log length).
 
 Response format:
  * 02
- * byte: length.
- * 50 or 51: type
- * data
+ * byte: length = 4*N + 3, where N is the number of log entries in the response.
+ * 50: type
+ * word: index of last log entry
+ * dword*N: the log entries
 
-[[Example|Deactivate POD]]: ```02cb5000900063298005622f80086229800d622f8010622a8...```
+[[Example|Deactivate POD]]: ```02cb50 0090 00632980 05622f80 08622980 0d622f80...```
 
-[[Example|Deactivate POD]]: ```02cb5100320061228005632680086022800d61268010612180...```
+## Type 0x51
+This is similar to 0x50, except it dumps the (up to ) 50 entries before the last 50 dumped by 0x50.
+
+Response format:
+ * 02
+ * byte: length = 4*N + 3, where N is the number of log entries in the response.
+ * 51: type
+ * word: N: the number of log entries
+ * dword*N: the log entries
+
+[[Example|Deactivate POD]]: ```02cb51 0032 00612280 05632680 08602280 0d612680 10612180...```
 
