@@ -102,10 +102,15 @@ PDM: "Fill a new pod with insulin, listen for 2 beeps, then press next":
 2017-09-28T19:19:32.552706 ID1:1f0b3557 PTYPE:ACK SEQ:26 ID2:1f0b3557 CRC:0a
 ```
 PDM: "Prepare infusion site. Remove Pod's needle cap If cannula sticks out as shown below, press "discard".
+
 I Press "Next"
+
 PDM: "Remove pod's adhesive backing... apply to site".
+
 I press "Next"
+
 "Press Start to insert cannula"...
+
 I press "Start"
 ```
 2017-09-28T19:26:12.485844 ID1:1f0b3557 PTYPE:PDM SEQ:27 ID2:1f0b3557 B9:a8 BLEN:52 BODY:1a163f29f5680003252609e000026008f00cf00c400c300813 CRC:d1
@@ -126,6 +131,7 @@ I press "Start"
 2017-09-28T19:26:14.906451 ID1:1f0b3557 PTYPE:ACK SEQ:11 ID2:1f0b3557 CRC:5a
 ```
 "Is Cannula properly inserted?"
+
 I press "Yes"
 ```
 2017-09-28T19:28:02.905063 ID1:1f0b3557 PTYPE:PDM SEQ:12 ID2:1f0b3557 B9:00 BLEN:3 BODY:0e0100813e CRC:89
