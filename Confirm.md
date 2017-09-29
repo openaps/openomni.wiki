@@ -57,6 +57,10 @@ ID2:1f051709  (Pod ID)
 CRC:e4
 
 ---
+
+***
+
+___
 Wake up Pod by pressing Home button, then press"Confirm":
 ```
 2017-09-28T19:35:33.066436 ID1:1f0b3557 PTYPE:PDM SEQ:15 ID2:1f0b3557 B9:08 BLEN:3 BODY:0e01008230 CRC:91
