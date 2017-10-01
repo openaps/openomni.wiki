@@ -139,7 +139,7 @@ I press "Yes"
 2017-09-28T19:28:02.959354 ID1:1f0b3557 PTYPE:ACK SEQ:14 ID2:1f0b3557 CRC:b7
 ```
 ---
-# 01 Oct 2017. Change Pod. Deactivate Lot L42983 TID 0520973 (from above) and activate, Prime etc. L 42983 TID 0440669
+### 01 Oct 2017. Change Pod. Deactivate Lot L42983 TID 0520973 (from above) and activate, Prime etc. L 42983 TID 0440669
 
 Wake Pod, navigate to "Change Pod, confirm:
 ```
