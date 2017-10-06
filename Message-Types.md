@@ -1,5 +1,4 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command.
-* 01: [Get Config1 Command](POD-config-messages-containing-Lot-and-TID)
 * 03: [[Get Config3 Command|Command 03]]
 * 07: Pairing
 * 0e: [[Get Status Command|Command 0E]]
@@ -7,8 +6,8 @@ Messages can have multiple commands in them.  Each command starts with a single 
 * 1f: [[Cancel Bolus|Command 1F]]
 
 Responses:
- * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a 01 config response.
- * Commands 0E generates a 02 status response.
+ * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a [[Response 01]].
+ * Command 0E generates a [[Response 02]].
  * Other commands normally generate a [[POD Status Response|Status response 1D]].
  * A 06 error response is returned if there is a nonce error or internal error.
 
