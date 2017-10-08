@@ -12,7 +12,7 @@ This command is parsed as:
 * Mtype (1 byte): `1a`: This specifies the command type.
 * Length (1 byte): `0e`: The length of this command. (I.e. number of bytes following the length.)
 * Nonce (4 bytes): `9891474a`
-* TableNum (1 byte): `01`
+* TableNum (1 byte): `01` (Basal = 0, Temp Basal = 1, Bolus = 2)
 * Checksum (2 bytes): `0081`
 * Duration (1 byte): `01` (in 30 minute units)
 * FieldA (2 bytes): `3840`.
