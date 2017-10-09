@@ -1,7 +1,7 @@
-I copied and edited [https://github.com/openaps/openomni/blob/master/README.md]() to reflect my successful experience doing an installation of a python distribution and dependencies for running `omni_listen_rfcat` on a MacOS machine with an RFcat dongle: [http://int3.cc/products/rfcat]()
+I copied and edited <https://github.com/openaps/openomni/blob/master/README.md> to reflect my successful experience doing an installation of a python distribution and dependencies for running `omni_listen_rfcat` on a MacOS machine with an RFcat dongle: <http://int3.cc/products/rfcat>
 
 # OpenOmni
-Documentation and python library for decoding omnipod communications. [Join the Slack channel](https://omniaps.slack.com/) to discuss this work. This is the wiki where all can contribute [https://github.com/openaps/openomni/wiki]() . The main github page is [https://github.com/openaps/openomni]()
+Documentation and python library for decoding omnipod communications. [Join the Slack channel](https://omniaps.slack.com/) to discuss this work. This is the wiki where all can contribute <https://github.com/openaps/openomni/wiki> . The main github page is <https://github.com/openaps/openomni>
 
 ## Installation
 
@@ -13,7 +13,7 @@ One easy way is to use the Anaconda python distribution. It targets multiple pla
 
 You might as well download the current Anaconda python 3.6 distribution-- there are easy tools explained here to quickly setup an environment for python 2.7 that has specific other dependencies for using the RFcat device.
 
-* [https://www.anaconda.com/download/]()
+* <https://www.anaconda.com/download/>
 
 Then from your terminal application in your user directory this will make sure the Anaconda distribution is up to date:
 
