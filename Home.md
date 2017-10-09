@@ -1,4 +1,5 @@
 Welcome to the openomni wiki!
+[[Alternate installation instructions for using RFcat]]
 
 ## Communications
 
