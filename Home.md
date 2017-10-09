@@ -27,3 +27,4 @@ Please add pages containing packet captures, along with what you were doing to c
 * [[Cancel Bolus packets]]
 * [[Cancel Temp Basal packets]]
 * [[Suspend insulin delivery packets]]
+* [[Resume insulin delivery packets]]
