@@ -50,7 +50,7 @@ The chip hardware sends packets at the link layer over RF:
 
 * 4 byte connection ID. The hardware adds this to sent packets, and checks this on received packets.
 * 32 bytes of packet data.
-* 1 byte CRC-8.
+* 1 byte CRC-8 (Description http://crcmod.sourceforge.net/crcmod.predefined.html)
 
 In the OSI model, this is the data link layer, transmitting  [[frames|https://en.wikipedia.org/wiki/Frame_(networking)]].
 
