@@ -13,19 +13,5 @@ Welcome to the openomni wiki!
 ***
 
 
-Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI. 
+Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture to the [[Packet-Captures]] page
 
-#### Captures
-
-* [[Status Packets]]
-* [[Confirm]]
-* [[Pairing]]
-* [[Temp Basal Packets]]
-* [["Change Pod now" packets]]
-* [[Change Pod packets]]
-* [[Enable Different Preset Basal packets]]
-* [[Bolus]] packets
-* [[Bolus and Cancel Bolus packets]]
-* [[Cancel Temp Basal packets]]
-* [[Suspend insulin delivery packets]]
-* [[Resume insulin delivery packets]]
