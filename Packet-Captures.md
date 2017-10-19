@@ -4,6 +4,7 @@
 * [[Confirm]]
 * [[Pairing]]
 * [[Temp Basal Packets]]
+* [[Temp Basal Packets 02]]
 * [["Change Pod now" packets]]
 * [[Change Pod packets]]
 * [[Enable Different Preset Basal packets]]
