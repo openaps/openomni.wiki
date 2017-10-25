@@ -1,4 +1,4 @@
-The 1D status response is sent from the Pod to provide information on its internal state.
+The 1D status response is sent from the Pod to provide information on its internal state, including pod active time, and reservoir level.
 The meanings of these state values needs to be determined, but this page explains how the different values are packed into the response.
 
 The 1D response has the following form:
