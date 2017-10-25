@@ -1,7 +1,7 @@
 ## Packet captures
 
 * [[Status Packets]]
-* [[Status packets. 40U in reservoir.]]
+* [[Status packets 40U in reservoir]]
 * [[Pod Status Request (Wedding)]]
 * [[Confirm]]
 * [[Pairing]]
