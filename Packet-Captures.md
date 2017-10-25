@@ -17,3 +17,4 @@
 * [[Cancel Temp Basal packets]]
 * [[Suspend insulin delivery packets]]
 * [[Resume insulin delivery packets]]
+* [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
