@@ -6,7 +6,11 @@ The 1D response has the following form:
  * byte 1D: The message type.
  * byte: bits ABCDEEEE. Bits A, B, C, D indicate values of internal table 7. 4-bit value EEEE is an important internal state value.
  * dword: 4 zero bits. 13 bits with Table1[2]. 4 bits (maybe message sequence number). 11 bits (sum of various Table entries divided by 10 and rounded up).
- * dword: 1 bit (indicates event 0x14 was logged). 8 bits (internal value). 13 bits (Tab1[1]). 10 bits (Tab1[0]).
+ * dword: 
+   * 1 bit (indicates event 0x14 was logged)
+   * 8 bits (internal value)
+   * 13 bits Pod time active (Tab1[1]) 
+   * 10 bits Reservoir level (Tab1[0])
 
 Unlike other messages, the second byte holds data rather than the message length. The reason for this is unknown.
 
