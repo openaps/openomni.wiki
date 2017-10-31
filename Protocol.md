@@ -42,6 +42,8 @@ The type is POD (111) for a packet from the Pod, PDM (101) for a packet from the
 
 The type and sequence numbers are used by the receiver to re-assemble data chunks into a message ([[example|Message Structure]]) even if packets are lost and need to be retransmitted.
 
+ACK or Response with a packet from the other device (acts also as an implicit ACK) should be done in 30 milliseconds.
+
 The packet and message layers roughly correspond to the [[transport|https://en.wikipedia.org/wiki/OSI_model#Layer_4:_Transport_Layer]] and [[network|https://en.wikipedia.org/wiki/OSI_model#Layer_3:_Network_Layer]] layers in the [[OSI model|https://en.wikipedia.org/wiki/OSI_model]].
 
 # Hardware
