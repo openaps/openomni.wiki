@@ -9,7 +9,7 @@ Responses:
  * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a [[Response 01]].
  * Command 0E generates a [[Response 02]].
  * Other commands normally generate a [[POD Status Response|Status response 1D]].
- * A 06 error response is returned if there is a nonce error or internal error.
+ * A [[06|Response-06]] error response is returned if there is a nonce error or internal error.
 
 Many message types have currently unknown meanings. Some speculative notes:
  * 8: 8-byte request.
