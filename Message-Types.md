@@ -1,6 +1,6 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command.
 * 03: [[Get Config3 Command|Command 03]]
-* 07: Pairing
+* 07: [[Pairing|Command-07]]
 * 0e: [[Get Status Command|Command 0E]]
 * 1a: [Insulin Schedule Command](Insulin-Schedule-Command)
 * 1f: [[Cancel Bolus|Command 1F]]
