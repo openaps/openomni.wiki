@@ -1,9 +1,13 @@
-Command 19 is sent from the PDM during initial setup, but its meaning is unknown.
+Command 19 is sent from the PDM during initial setup, it should stops basal.
+This command also following a [[Command-1F]] basal.  
 
 The message starts with a 4-byte nonce.
 
 The remainder of the message is structured as three words.
- * Word 1: IIIIAB?N|NNNNNNNN: The top 4 bits (IIII) are an index selecting one of 8 tables. Bits A and B control something. The bottom 9 bits (N) form a number (e.g. 0, 55, 110) that is multiplied by 60, so it could be hours or minutes. Seems that Time=N+15 minutes : To be checked !
+ * Word 1: IIIIAB?N|NNNNNNNN: The top 4 bits (IIII) are an index selecting one of 8 tables. Bits A and B control something. The bottom 9 bits (N) form a number (e.g. 0, 55, 110) that is multiplied by 60, so it could be hours or minutes. 
+
+Cancel duration in minutes = N(9bits)+15
+
  * Word 2: ??NNNNNN|NNNNNNNN: The N bits form a 14-bit number (e.g. 5, 10, 100, 200). If bit B is set in word 1, this value is doubled and must not exceed 1000 (after doubling). If bit B is clear, this value must not exceed 4800.
 * Word 3:  Two separate bytes, generally small (1 to 8).
 
