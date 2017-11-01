@@ -4,7 +4,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 * 0e: [[Get Status Command|Command 0E]]
 * 1a: [Insulin Schedule Command](Insulin-Schedule-Command)
 * 1f: [[Cancel Bolus|Command 1F]]
-* 19: [[Cancel Basal|Command-19]]
+* 19: [[Cancel Basal|Command-19---Cancel-basal]]
 
 Responses:
  * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a [[Response 01]].
