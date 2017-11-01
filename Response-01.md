@@ -13,6 +13,7 @@ The mtype 01 message with len 15 is parsed slightly differently but also contain
 mtype 01 mlen 15 02070002070002 02 0000a377 0003ab37 9f 1f00ee87
 mtype 01 mlen 15 02070002070002 02 0000a640 00097c27 9c 1f08ced2
 ```
-The bytes `02 ... 00 02` are hardcoded. This is followed by a status byte, Lot TID, a radio signal (RLG/RSSI) byte, and the pod address.
+The 4 bytes `0207000` are the PM version, the following 4 bytes `0207000` are the PI version.
+This is followed by a status byte, Lot TID, a radio signal (RLG/RSSI) byte, and the pod address.
 
 There is also a shorter mtype 01 message of length 0c, but I haven't seen that in a trace yet. The unseen mtype 01 message of length 04 has port data, not the Lot/TID.
