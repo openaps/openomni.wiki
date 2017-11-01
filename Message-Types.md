@@ -5,12 +5,13 @@ Messages can have multiple commands in them.  Each command starts with a single 
 * 1a: [Insulin Schedule Command](Insulin-Schedule-Command)
 * 1f: [[Cancel Bolus|Command 1F]]
 * 19: [[Cancel Basal|Command-19---Cancel-basal]]
+* 1E: [[Diagnose command|Command-1E]]
 
 Responses:
  * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a [[Response 01]].
- * Command 0E generates a [[Response 02]].
- * Other commands normally generate a [[POD Status Response|Status response 1D]].
- * A [[06|Response-06]] error response is returned if there is a nonce error or internal error.
+ * Command 0E with a type other than 0 generates a [[Response 02]].
+ * Command 0E with type 0 and other commands normally generate a [[POD Status Response|Status response 1D]] which could be understand as an acknowledge for this layer.
+ * A [[06|Response-06]] error response is returned if there is a nonce resynchronisation request or error.
 
 Many message types have currently unknown meanings. Some speculative notes:
  * 8: 8-byte request.
@@ -23,7 +24,6 @@ Many message types have currently unknown meanings. Some speculative notes:
  * 19
  * 1B
  * 1C
- * 1E
  * 21
  * 30: 8-byte request. Returns data from info log?
  * 31: Sets a lot of parameters. 7-byte request.
