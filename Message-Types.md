@@ -6,7 +6,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 * 1f: [[Cancel Bolus|Command 1F]]
 * 19: [[Cancel Basal|Command-19---Cancel-basal]]
 * 1E: [[Diagnose command|Command-1E]]
-* 1C: [[Desactive POD?|Command-1C]]
+* 1C: [[Desactive POD|Command-1C]]
 
 Responses:
  * Commands 03, 07, 30, 32, 35, 36, 29, 3a generate a [[Response 01]].
