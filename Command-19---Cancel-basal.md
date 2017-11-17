@@ -1,5 +1,5 @@
 Command 19 is sent from the PDM during initial setup, it should stops basal.
-This command also following a [[Command-1F]] basal.  
+This command also following a [[Cancel-Commands-(1F)]] basal.  
 
 The message starts with a 4-byte nonce.
 
