@@ -1,4 +1,4 @@
-|       |    | V<br>D<br>D<br>R<br>F | V<br>S<br>S<br>R<br>F | V<br>C<br>C<br>R<br>F | R<br>F<br>T<br>R<br>X<br>2   | V<br>S<br>S<br>P<br>A | R<br>F<br>T<br>R<br>X<br>1 | T<br>P<br>-<br>N<br>C | L<br>O<br>A<br>D<br>1<br>_ | L<br>O<br>A<br>D<br>1<br> | P<br>V<br>D<br>D<br>_<br>1 |    |      |
+|       |    | V<br>D<br>D<br>R<br>F | V<br>S<br>S<br>R<br>F | V<br>C<br>C<br>R<br>F | R<br>F<br>T<br>R<br>X<br>2   | V<br>S<br>S<br>P<br>A | R<br>F<br>T<br>R<br>X<br>1 | N<br>C | L<br>O<br>A<br>D<br>1<br>_ | L<br>O<br>A<br>D<br>1<br> | P<br>V<br>D<br>D<br>_<br>1 |    |      |
 |-------|----|------|-----|------|----|-----|------|----|----|----|-----|----|-------|
 |       |    | 30   | 29  | 28   | 27 | 26  | 25   | 24 | 23 | 22 | 21  |    |       |
 |  VDDIF| 31 | 2\1  |  1  |  1   |  1 |  2  |  1   | 0! |  2 |  2 | 2/2 | 20 |PVDD_2|
