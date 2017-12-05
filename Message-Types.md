@@ -18,7 +18,7 @@ Responses:
 | `0x01` | [Response 01](Response-01) | Partial | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
 | `0x02` | [Response 02](Response-02) | Not Started | Command 0E with a type other than 0 produces this |
 | `0x1D` | [POD Status Response](Status-response-1D) | Partial | Command 0E with a type = 0 and other commands produce this as an acknowledgement |
-| 0x06 | [Error Response](Response-06) | Not Started | Returned if there is a nonce resynchronisation request or error |
+| `0x06` | [Error Response](Response-06) | Not Started | Returned if there is a nonce resynchronisation request or error |
 
 
 
