@@ -44,19 +44,19 @@ Derived from [[Insulin Schedule Command]]:
 14. Checksum (below is only the body shown)
 
 ```
-1a 0e 0b9da677 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
-1a 0e a467bb37 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
-1a 0e 30bfc04b 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
-1a 0e bca175cb 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
+1a 0e 0b9da677 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e a467bb37 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e 30bfc04b 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e bca175cb 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
 ```
 ### Bolus Request 1u as a comparison
 ```
-1a 0e 5c9c201d 02 006a 01 0140 0014 0014 170d3c 00c8 0003 0d40
+1a 0e 5c9c201d 02 006a 01 0140 0014 0014 17 0d 3c 00c8 0003 0d40
 ```
 Same for 1 unit: hexadecimal 0014 = 20 decimal = 20 x 0,05 = 1,0u
 ### Bolus Request 0.5u as a comparison
 ```
-1a 0e 83705d7b 02 00b5 01 00a0 000a 000a 170d3c 0064 0003 0d40
+1a 0e 83705d7b 02 00b5 01 00a0 000a 000a 17 0d 3c 0064 0003 0d40
 ```
 0,5 units: hexadecimal 000a = 10 x 0,05 = 0,5u
                                                                                                        
