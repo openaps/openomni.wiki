@@ -34,7 +34,7 @@ Derived from [[Insulin Schedule Command]]:
 6. Duration in 30 minutes (01) 
 7. Value for confirmation later? (0280)
 7. UnitRate in hexadecimal / 0.05 (0028)
-8. UnitType in hexadecimal / 0.05 (0028)
+8. UnitRateSchedule in hexadecimal / 0.05 (0028)
 9. Next command (17) [[Command-17---Bolus-extra]]
 10. Length 13 (0d) short form for immediate bolus
 11. Checksum? (3c)
