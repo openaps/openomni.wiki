@@ -1,5 +1,3 @@
-[[raw/json file bolustempdelivery]]
-
 ```
 "2017-12-27T22:50:48.279311 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:18 BLEN:3 BODY:0e0100814d CRC:62", 
 "2017-12-27T22:50:48.405218 ID1:1f05e708 PTYPE:POD SEQ:20 ID2:1f05e708 B9:1c BLEN:10 BODY:1d18040b1075003053ff80fc CRC:15", 
@@ -13,5 +11,5 @@
 # Temp bolus
 ```
 1a 16 01e475cb 02 012907 0280 0028 0028 100d 000e 100d 000e 17
-bolus               FieldA 2u        4u in 3hrs          next command
+bolus                  FieldA 2u        4u in 3hrs          next command
 ```
