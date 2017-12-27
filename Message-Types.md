@@ -31,8 +31,8 @@ Many message types have currently unknown meanings. Some speculative notes:
 | `0x09` | |
 | `0x11` | |
 | `0x13` | |
-| `0x16` | |
-| `0x17` | |
+| `0x16` | Temp Basal (Extra command in temp basal command) |
+| `0x17` | [[Command-17---Bolus-extra]](Extra command in bolus command) |
 | `0x18` | |
 | `0x19` | |
 | `0x1B` | |
@@ -51,5 +51,4 @@ Many message types have currently unknown meanings. Some speculative notes:
 | `0x3A` | RF-related? |
 | `0x3B` | Sets a lot of parameters. 15-byte request. |
 | `0x3C` | |
-
 
