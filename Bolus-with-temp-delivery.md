@@ -11,5 +11,7 @@
 ```
 
 # Temp bolus
+```
 1a 16 01e475cb 02 012907 0280 0028 0028 100d 000e 100d 000e 17
-               bolus   FieldA 2u        4u in 3hrs          next command
+bolus               FieldA 2u        4u in 3hrs          next command
+```
