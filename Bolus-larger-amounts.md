@@ -1,4 +1,7 @@
 # Added 2,0 units Bolus, 3 times
+[[raw/json 1]]
+[[raw/json 2]]
+[[raw/json 3]]
 
 ## Status Request 
 ```"2017-12-25T20:43:21.393117 ID1:1f05e708 PTYPE:PDM SEQ:26 ID2:1f05e708 B9:20 BLEN:3 BODY:0e010002f9 CRC:cd"
