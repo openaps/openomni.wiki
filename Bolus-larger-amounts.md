@@ -31,10 +31,12 @@
 7. Value for confirmation later? (0280)
 7. UnitRate in hexadecimal / 0.05 (0028)
 8. UnitType in hexadecimal / 0.05 (0028)
-9. Not known yet (170d3c)
-10. Looks dependent on unit amount (0190)
-11. Looks like a fixed number (0003)
-12. Looks like a fixed byte for bolus (0d40)
+9. Next command? (17)
+10. Unknown (0d3c)
+11. Looks dependent on unit amount (2.0=0190/1.0=00c8/0.5=0064)
+12. Fixed number (0003)
+13. Fixed byte for bolus (0d40)
+14. Checksum
 
 ```
 1a 0e 0b9da677 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
