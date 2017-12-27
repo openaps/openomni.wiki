@@ -11,5 +11,15 @@
 # Temp bolus
 ```
 1a 16 01e475cb 02 012907 0280 0028 0028 100d 000e 100d 000e 17
-bolus                  FieldA 2u        4u in 3hrs          next command
+bolus                  FieldA 1x40      2x13 1x14 2x13 1x13 next command
 ```
+
+* 3 hr = 6 x 30 minutes
+* 4 units/6 = 0,66667 units
+* 0,05 per unit = 0,6667/0,05 = 13,33 = 0d
+* `100d` (10=2x) (0d=13)= 26
+* `100e` (10=2x) (0e=14)= 14
+* `100d` (10=2x) (0d=13)= 26
+* `100e` (10=2x) (0e=14)= 14
+                          80 x 0,05 units = 4
+
