@@ -1,17 +1,17 @@
-Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command.
+Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Command Type Byte | Main/sub command | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
-| ----------------- | -------- | ----------- | --------------------- | ----- |
-| `0x03` | Main | [Get Config3 Command](Command-03) | Partial | |
-| `0x07` | Main | [Pairing](Command-07) | Not Started | |
-| `0x0E` | Main | [Get Status Command](Command-0E) | Not Started |  |
-| `0x1A` | Main | [Insulin Schedule Command](Insulin-Schedule-Command) | Partial | |
-| `0x1F` | Main | [Cancel Bolus](Command-1F) | Framework Only |  |
-| `0x19` | Main | [Cancel Basal](Command-19---Cancel-basal) | Not Started | |
-| `0x1E` | Main | [Diagnose command](Command-1E) | Not Started | |
-| `0x1C` | Main | [Desactive POD](Command-1C) | Not Started | |
-| `0x16` | Sub | Temp Basal (Extra command in temp basal command) |  Not Started | |
-| `0x17` | Sub | [[Command-17---Bolus-extra]](Extra command in bolus command) |  Not Started | |
+| Command Type Byte | Part of | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
+| ----------------- | -- | ----------- | --------------------- | ----- |
+| `0x03` |  | [Get Config3 Command](Command-03) | Partial | |
+| `0x07` |  | [Pairing](Command-07) | Not Started | |
+| `0x0E` |  | [Get Status Command](Command-0E) | Not Started |  |
+| `0x1A` |  | [Insulin Schedule Command](Insulin-Schedule-Command) | Partial | |
+| `0x16` | `0x1A` | Temp Basal |  Not Started | |
+| `0x17` | `0x1A` | [[Command-17---Bolus-extra]] |  Not Started | |
+| `0x1F` |  | [Cancel Bolus](Command-1F) | Framework Only |  |
+| `0x19` |  | [Cancel Basal](Command-19---Cancel-basal) | Not Started | |
+| `0x1E` |  | [Diagnose command](Command-1E) | Not Started | |
+| `0x1C` |  | [Desactive POD](Command-1C) | Not Started | |
 
 Responses:
 
