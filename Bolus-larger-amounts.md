@@ -27,7 +27,7 @@
 ## Bolus Request 2.0 Units
 Derived from [[Insulin Schedule Command]]:
 1. Insulin schedule (1a) 
-2. 14 bytes (0e)
+2. Len 14 bytes (0e)
 3. nounce (b9da677)
 4. Bolus type (02) 
 5. Checksum (00d3) 
@@ -36,7 +36,8 @@ Derived from [[Insulin Schedule Command]]:
 7. UnitRate in hexadecimal / 0.05 (0028)
 8. UnitType in hexadecimal / 0.05 (0028)
 9. Next command (17 = [[Command-17---Bolus-extra]])
-10. Unknown (0d3c)
+10.Len 13 (0d)
+11. (3c)
 11. Looks dependent on unit amount (2.0=0190/1.0=00c8/0.5=0064)
 12. Fixed number (0003)
 13. Fixed byte for bolus (0d40)
