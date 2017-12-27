@@ -18,7 +18,10 @@ This command is parsed as:
 * FieldA (2 bytes): `3840`.
 * UnitRate (2 bytes): `0004`. U/h in increments of 0.1.
 * UnitRateSchedule (0+ words): `0004`
-* Next command. Command 1A is followed (in the same message) by another command, typically 1C.
+* Next command. Command 1A is followed (in the same message) by another command:
+   * Command 1C
+   * [Command 17]([[Command-17---Bolus-extra]])  for bolus 
+   * Command 16 for temp basal.
 
 You can see in the above command that the UnitRate specifies 0.4U/h and the Time specifies 0.5h.
 
