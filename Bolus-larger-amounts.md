@@ -36,7 +36,7 @@
 11. Looks dependent on unit amount (2.0=0190/1.0=00c8/0.5=0064)
 12. Fixed number (0003)
 13. Fixed byte for bolus (0d40)
-14. Checksum
+14. Checksum (below is only the body shown)
 
 ```
 1a 0e 0b9da677 02 00d3 01 0280 0028 0028 170d3c 0190 0003 0d40
