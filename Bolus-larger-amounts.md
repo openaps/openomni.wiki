@@ -25,6 +25,7 @@
 ```
 
 ## Bolus Request 2.0 Units
+Derived from [[https://github.com/openaps/openomni/wiki/Insulin-Schedule-Command]]:
 1. Insulin schedule (1a) 
 2. 14 bytes (0e)
 3. nounce (b9da677)
