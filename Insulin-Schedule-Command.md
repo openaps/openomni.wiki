@@ -19,7 +19,6 @@ This command is parsed as:
 * UnitRate (2 bytes): `0004`. U/h in increments of 0.1.
 * UnitRateSchedule (0+ words): `0004`
 * Next command. Command 1A is followed (in the same message) by another command:
-   * Command 1C
    * [Command 17]([[Command-17---Bolus-extra]])  for bolus 
    * Command 16 for temp basal.
 
