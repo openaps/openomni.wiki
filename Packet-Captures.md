@@ -14,6 +14,7 @@
 * [[Bolus]] packets
 * [[Bolus larger amounts]]
 * [[Bolus with temp delivery]]
+* [[Bolus on top of bolus with temp delivery]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
 * [[Cancel Temp Basal packets]]
