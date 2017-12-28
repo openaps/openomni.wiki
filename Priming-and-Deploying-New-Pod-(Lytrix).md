@@ -30,7 +30,9 @@ POD RESPONSE             :
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
 * `0c 1c 11 14 2d`      : 12-28-17 20:45 (month/day/year hour:minute)
-* `80b3` as a Checksum in CON
+* `0000a922` : 43298 (LOT)
+* `0005f99a` : 0391578 (TID)
+* `83f0` as a Checksum?
 
 Set Basal schedule
 ```
