@@ -24,10 +24,10 @@
 * `21920919` Nonce
 * `02`   Bolus
 * `0160` Checksum
-* `04`   Duration
+* `04`   Duration = 4x30min = 1,5 hrs + direct bolus
 * `03c0` Field A
 * `003c` 
-* `003c` 60x 0,05 units = 3 units
-* `180d` (1=2x)(8=???) (0d=13) 2 x 13 x 0,05 = 1,65
-* `0006` 1x     6 x 0,05                     = 0,3
-                                Total units  = 1,95
+* `003c` (00=1x)(3x=60)  60 x 0,05 units = 3 units
+* `180d` (10=2x)(8=???) (0d=13) 2 x 13 x 0,05 = 1,65
+* `0006` (00=1x)(06=6) 6 x 0,05               = 0,3
+                                 Total units  = 1,95
