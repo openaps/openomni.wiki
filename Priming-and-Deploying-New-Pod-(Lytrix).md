@@ -21,16 +21,15 @@ Creation of new ID
 "2017-12-28T20:46:38.358137 ID1:ffffffff PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:f7", 
 ```
 
-* PDM SEND NEW ID + LOT+TID: 
+PDM SEND NEW ID + LOT+TID: 
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
-* POD RESPONSE             : 
+POD RESPONSE             : 
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
-* `0c 1c 11 14 2d`      : 12-28-17 20:45 (2017-12-28T20:46:38.145216 recorded sequence date time)
-* Current date time in  : month/day/year hour:minute      
+* `0c 1c 11 14 2d`      : 12-28-17 20:45 (month/day/year hour:minute)
 * `80b3` as a Checksum in CON
 
 Set Basal schedule
