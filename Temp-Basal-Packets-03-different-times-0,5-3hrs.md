@@ -12,6 +12,8 @@
 1,5 hrs example:
 ```
 1a 0e 2f26136b 01 00b3 03 3840 000e 200e 16 0e 3c 0001 a4 00c4 2f 
+1a 0e ab7e7a93 01 00b7 03 3840 000f 200f 16 0e 3c 0001 c2 00b7 1b
+                                                       c2 and 00b7 changed because of unit value 1,4>1,5
 ```
 2 hrs example:
 ```
