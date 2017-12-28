@@ -6,7 +6,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x07` |  | [Pairing](Command-07) | Not Started | |
 | `0x0E` |  | [Get Status Command](Command-0E) | Not Started |  |
 | `0x1A` |  | [Insulin Schedule Command](Insulin-Schedule-Command) | Partial | |
-| `0x16` | `0x1A` | Temp Basal |  Not Started | |
+| `0x16` | `0x1A` | [[Command 16 Temp Basal]] |  Not Started | |
 | `0x17` | `0x1A` | [[Command-17---Bolus-extra]] |  Not Started | |
 | `0x1F` |  | [Cancel Bolus](Command-1F) | Framework Only |  |
 | `0x19` |  | [Cancel Basal](Command-19---Cancel-basal) | Not Started | |
