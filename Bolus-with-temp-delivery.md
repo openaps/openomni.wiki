@@ -10,16 +10,26 @@
 
 # Temp bolus
 ```
-1a 16 01e475cb 02 012907 0280 0028 0028 100d 000e 100d 000e 17
-bolus                  FieldA 1x40      2x13 1x14 2x13 1x13 next command
+1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e 17
 ```
-
-* 3 hr = 6 x 30 minutes
-* 4 units/6 = 0,66667 units
-* 0,05 per unit = 0,6667/0,05 = 13,33 = 0d
+* `1a` Insulin Schedule
+* `16` length of bytes
+* `01e475cb` Nonce
+* `02` Bolus type
+* `0129` Checksum
+* `07` Duration (7x30min.= 3 hr + 30min direct bolus)
+* `0280` Field A 
+*  0028` UnitRate
+* `0028` 40 x 0,05 = 2,0 units
 * `100d` (10=2x) (0d=13)= 26
 * `100e` (10=2x) (0e=14)= 14
 * `100d` (10=2x) (0d=13)= 26
 * `100e` (10=2x) (0e=14)= 14
-                          80 x 0,05 units = 4
+                          80 x 0,05 units = 4,0 Units over 3 hrs
+* '17' next command
 
+3 hr = 6 x 30 minutes
+
+4 units/6 = 0,66667 units
+
+0,05 per unit = 0,6667/0,05 = 13,33 = 0d
