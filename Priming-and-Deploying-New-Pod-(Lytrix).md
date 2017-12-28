@@ -48,6 +48,11 @@ PDM SEND NEW ID + LOT+TID
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
+* `03` Activate POD command
+* `13` Length of message
+* `1f05e709` Newly created ID
+* `14` unknown, B9 or byte to indicate datetime format?
+* `04` length of following message: date time, lot, did, checksum
 * `0c 1c 11 14 2d`      : 12-28-17 20:45 (month-day-year hour:minute)
 * `0000a922` : 43298 (LOT)
 * `0005f99a` : 0391578 (TID)
