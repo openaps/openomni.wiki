@@ -35,16 +35,17 @@
 ```
 01 1b 13881008340a50 020700 020700 02 03 0000a922 0005f99a
 ```
-`01` Response command
-`1b` message length = 27 bytes
-`13881008340a50 ` Fixed bytes
-`020700` PM version 2.7.0
-`020700` PI version 2.7.0
-`02` Status old
-`03` Status new
-`0000a922` 43298 (LOT)
-`0005f99a` 0391578 (TID)
-Set Basal schedule
+* `01` Response command
+* `1b` message length = 27 bytes
+* `13881008340a50 ` Fixed bytes
+* `020700` PM version 2.7.0
+* `020700` PI version 2.7.0
+* `02` Status old
+* `03` Status new
+* `0000a922` 43298 (LOT)
+* `0005f99a` 0391578 (TID)
+
+### Set Basal schedule
 ```
 "2017-12-28T20:46:38.744120 ID1:1f05e709 PTYPE:PDM SEQ:02 ID2:1f05e709 B9:08 BLEN:12 BODY:190ae3b052654c00009601028056 CRC:24", 
 "2017-12-28T20:46:39.085393 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:0c BLEN:10 BODY:1d0300001000000003ff83a2 CRC:cf", 
