@@ -1,4 +1,4 @@
-### Numbers from POD on the side
+### Numbers taken from physical POD on the backside
 * LOT: L43298
 * TID: 0391578
 * PM: 0714-L60207 (not needed yet)
