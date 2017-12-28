@@ -22,7 +22,7 @@
 1a 0e 5810d610 01 00e0 06 3840 000e 500e 16 0e 3c 0003 48 00c4 2f
 ```
 
-# Example
+# 1hr Example
 Added 1,4 U/h for 1 hr, or 0,5U/h for 1 hr on top of 0,9 U/hr
 
 
