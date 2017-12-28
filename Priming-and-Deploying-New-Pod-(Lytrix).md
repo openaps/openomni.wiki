@@ -7,12 +7,12 @@
 * Previous Pod ID1:1f05e708
 * Newly created POD ID: 1f05e709
 
-# Initialize new POD
+### Pairing ([[Command-07]])
 ```
 "2017-12-28T20:46:37.321135 ID1:ffffffff PTYPE:PDM SEQ:26 ID2:ffffffff B9:00 BLEN:6 BODY:07041f05e7090343 CRC:ce", 
 "2017-12-28T20:46:37.331135 ID1:ffffffff PTYPE:POD SEQ:27 ID2:ffffffff B9:04 BLEN:23 BODY:011502070002070002020000a9220005f99a9a1f05e7090348 CRC:67", 
 ```
-### Pairing ([[Command-07]])
+
 ```07 04 1f05e709 0343```
 * `07` Pairing command
 * `04` length of message
