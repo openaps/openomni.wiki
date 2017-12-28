@@ -6,7 +6,7 @@ Command format:
  * dword: Pod address; stored in Flash.
  * byte: ignored.
  * byte: unknown meaning.
- * 5 bytes: date and time :  Day/Month/Year since 2000/Hour/Minutes stored in Flash.
+ * 5 bytes: date and time :  Month/Day/Year since 2000/Hour/Minutes stored in Flash.
  * dword: Lot (long form only).
  * dword: TID (long form only).
 
