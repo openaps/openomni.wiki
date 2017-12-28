@@ -54,8 +54,28 @@ second one did not need an ack
 
 # BODY TEMP BASAL RATE
 ```
-1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f
-1a 0e 7f48b8b4 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f (second one is the same)
+1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
+(second one is the same)
+```
+0,5 hrs example:
+```
+1a 0e 673190a4 01 0095 01 3840 000e 000e 160e 3c 0000 8c 00c4 2f
+```
+1 hr example:
+```
+1a 0e 7f48b8b4 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f
+```
+1,5 hrs example:
+```
+1a 0e 2f26136b 01 00b3 03 3840 000e 200e 160e 3c 0001 a4 00c4 2f 
+```
+2 hrs example:
+```
+1a 0e 41b2d054 01 00c2 04 3840 000e 300e 160e 3c 0002 30 00c4 2f
+```
+2 hrs example:
+```
+1a 0e 5810d610 01 00e0 06 3840 000e 500e 160e 3c 0003 48 00c4 2f
 ```
 
 * `1a` Insulin schedule
