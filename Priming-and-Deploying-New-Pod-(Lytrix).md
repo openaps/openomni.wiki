@@ -1,6 +1,7 @@
 ### Numbers from POD on the side
 * LOT: L43298
 * TID: 0391578
+* PM: 0714-L60207 (not needed yet)
 
 ### POD ID
 * Previous Pod ID1:1f05e708
@@ -21,11 +22,7 @@ Creation of new ID
 "2017-12-28T20:46:38.358137 ID1:ffffffff PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:f7", 
 ```
 
-PDM SEND NEW ID + LOT+TID: 
-```
-03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
-```
-POD RESPONSE             : 
+PDM SEND NEW ID + LOT+TID: ([[Command-03]])
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
@@ -34,6 +31,19 @@ POD RESPONSE             :
 * `0005f99a` : 0391578 (TID)
 * `83f0` as a Checksum?
 
+POD RESPONSE ([[Response-01]])            : 
+```
+01 1b 13881008340a50 020700 020700 02 03 0000a922 0005f99a
+```
+`01` Response command
+`1b` message length = 27 bytes
+`13881008340a50 ` Fixed bytes
+`020700` PM version 2.7.0
+`020700` PI version 2.7.0
+`02` Status old
+`03` Status new
+`0000a922` 43298 (LOT)
+`0005f99a` 0391578 (TID)
 Set Basal schedule
 ```
 "2017-12-28T20:46:38.744120 ID1:1f05e709 PTYPE:PDM SEQ:02 ID2:1f05e709 B9:08 BLEN:12 BODY:190ae3b052654c00009601028056 CRC:24", 
