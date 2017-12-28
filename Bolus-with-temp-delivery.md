@@ -19,7 +19,7 @@
 * `0129` Checksum
 * `07` Duration (7x30min.= 3 hr + 30min direct bolus)
 * `0280` Field A 
-*  0028` UnitRate
+* `0028` UnitRate
 * `0028` 40 x 0,05 = 2,0 units
 * `100d` (10=2x) (0d=13)= 26
 * `100e` (10=2x) (0e=14)= 14
