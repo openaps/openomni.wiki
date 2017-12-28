@@ -50,4 +50,4 @@ Many message types have currently unknown meanings. Some speculative notes:
 | `0x39` | 4-byte request. RF-related? | 
 | `0x3A` | RF-related? |
 | `0x3B` | Sets a lot of parameters. 15-byte request. |
-| `0x3C` | |
+| `0x3C` | Subcommand used in temp basal statement |
