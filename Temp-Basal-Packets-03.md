@@ -67,9 +67,9 @@ second one did not need an ack
 * `3840` FieldA
 * `000e` UnitRate (0e=14) 
 * '100e` UnitRateSchedule (10=2x)(0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
-* '160e' unknown
-* `3c`unknown
+* `160e` unknown
+* `3c` unknown
 * `0001`unknown
 * `18` Next command
-* `00c4'unknown
-* '2f'unknown
+* `00c4` unknown
+* '2f` unknown
