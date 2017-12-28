@@ -18,6 +18,19 @@
 * `04` length of message
 * `1f05e709` new serialised ID
 * `0343` Unknown
+### POD RESPONSE ([[Response-01]]) 
+```01 15 020700 020700 02 02 0000a922 0005f99a 9a 1f05e709 0348```
+* `01` Response command
+* `15` message length
+* `020700` PM version 2.7.0
+* `020700` PI version 2.7.0
+* `02` POD Status old
+* `02` POD Status new (03 to be active, 02 for current state) 
+* `0000a922` 43298 (LOT)
+* `0005f99a` 0391578 (TID)
+* `9a` Unknown 
+* `1f05e709` new serialised ID
+* `0348` Unknown
 
 ### Creation of new ID
 ```
