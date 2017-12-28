@@ -62,9 +62,10 @@ The checksum is the byte sum of the bytes in time, fieldA, and UnitRate in the c
 
 In the example above, the checksum is $008d. The field bytes that get summed are $08 38 40 00 01. The schedule bytes are 01 02 01 02 01 02 01 02. You can verify that these bytes sum to $8d.  
 
+field A
 The meaning of fieldA is currently unknown. 14400 is 24\*60\*10, which suggests this is related to minutes in a day. Perhaps 10 days in minutes?  This value must be <= $3840 (decimal 14400).
-
 It's unclear why the command contains UnitRate, since this is redundant with the UnitRateSchedule.  This value must be <= $384 (decimal 900). In the examples, it matches the lower value from UnitRateSchedule.
+It looks like fieldA is always $3840 when changing basal rates, but uses $10xUnitRate when bolussing.
 
 The TableNum field can have the value 0, 1, or 2. It specifies which internal table holds the schedule. Table 1 is for a rate schedule, while Table 2 is for bolus. Table 0 remains to be discovered.
 
@@ -77,7 +78,9 @@ Note that the length is $10, corresponding to the two UnitSchedule values "1000 
 
 More analysis will be needed to determine how the % schedules work. There's nothing obvious distinguishing % schedule commands from U schedules; it could just be the user interface.
 
+Duration
 One puzzle is the Time field matches the number of schedule entries, but it doesn't match the time interval in the text. The above example has a time period of 4 and a 4-entry schedule, but says "1.5h".
+It seems more obvious when using the command in combination with bolus + temp, then you can say: 3x30min=1,5h + 1 duration for instant bolus.
 
 The FieldA values vary according to the percentage, but not in any obvious way. 
 
