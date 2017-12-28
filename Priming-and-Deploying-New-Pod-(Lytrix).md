@@ -14,9 +14,10 @@
 ```
 ### Pairing ([[Command-07]])
 ```07 04 1f05e709 0343```
-`07` Pairing command
-`04` length of message
-`1f05e709` new serialised ID
+* `07` Pairing command
+* `04` length of message
+* `1f05e709` new serialised ID
+* `0343` Unknown
 
 ### Creation of new ID
 ```
