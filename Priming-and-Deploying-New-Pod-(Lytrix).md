@@ -3,7 +3,7 @@
 * TID: 0391578
 * PM: 0714-L60207 (not needed yet)
 
-### Package ID 
+### Package ID when communicating with POD
 * Previous ID:1f05e708
 * Newly created ID: 1f05e709
 
