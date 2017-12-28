@@ -2,6 +2,9 @@ Numbers from POD on the side:
 LOT: L43298
 TID: 0391578
 
+Previous Pod ID1:1f05e708
+Newly created POD ID: 1f05e709
+
 # Initialize new POD
 ```
 "2017-12-28T20:46:37.321135 ID1:ffffffff PTYPE:PDM SEQ:26 ID2:ffffffff B9:00 BLEN:6 BODY:07041f05e7090343 CRC:ce", 
