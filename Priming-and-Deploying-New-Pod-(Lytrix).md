@@ -1,9 +1,10 @@
-Numbers from POD on the side:
-LOT: L43298
-TID: 0391578
+### Numbers from POD on the side
+* LOT: L43298
+* TID: 0391578
 
-Previous Pod ID1:1f05e708
-Newly created POD ID: 1f05e709
+### POD ID
+* Previous Pod ID1:1f05e708
+* Newly created POD ID: 1f05e709
 
 # Initialize new POD
 ```
