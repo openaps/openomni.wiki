@@ -1,9 +1,6 @@
 
 # ONLY CHANGED 0,5-3 HRS 
-```
-1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
-(second one is the same)
-```
+
 0,5 hrs example:
 ```
 1a 0e 673190a4 01 0095 01 3840 000e 000e 160e 3c 0000 8c 00c4 2f
@@ -80,6 +77,11 @@ second one did not need an ack
 "2017-12-28T02:43:04.343885 ID1:1f05e708 PTYPE:ACK SEQ:17 ID2:00000000 CRC:d9"
 ```
 
+
+```
+1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
+(second one is the same)
+```
 * `1a` Insulin schedule
 * `0e` length
 * `2b846ad5` Nonce
