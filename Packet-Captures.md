@@ -7,6 +7,7 @@
 * [[Pairing]]
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
+* [[Temp Basal Packets 03]]
 * [["Change Pod now" packets]]
 * [[Change Pod packets]]
 * [[Priming and Deploying New Pod (Wedding)]]
