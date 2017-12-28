@@ -1,5 +1,7 @@
 Temp basal subcommand Command 0x16 looks quite consistent with a numbering, corresponding with for what is seems the hours and a specific following byte c, 18, a4, 30, 48
 
+It could be  time when the beep sounds when the temp basal is done?
+ 
 ```
 0,5hr 1a 0e 673190a4 01 0095 01 3840 000e 000e 16 0e 3c 0000 8c 00c4 2f
 1,0hr 1a 0e 7f48b8b4 01 00a4 02 3840 000e 100e 16 0e 3c 0001 18 00c4 2f
