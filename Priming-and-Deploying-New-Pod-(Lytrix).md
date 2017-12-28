@@ -3,9 +3,9 @@
 * TID: 0391578
 * PM: 0714-L60207 (not needed yet)
 
-### POD ID
-* Previous Pod ID1:1f05e708
-* Newly created POD ID: 1f05e709
+### Package ID 
+* Previous ID:1f05e708
+* Newly created ID: 1f05e709
 
 ### Pairing ([[Command-07]])
 ```
