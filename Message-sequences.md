@@ -47,7 +47,7 @@ It's unclear if the message got lost in the tracing (which occasionally happens)
 1f05 to pod, 1d18 response.
 ```
 
-The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Wedding Priming and Deploying New Pod]].
+The above are based on the traces in [[Pairing 02]], [[Pairing 03]], [[Pod setup with known Lot and TID]] and [[Priming-and-Deploying-New-Pod-(Wedding)]].
 
 # [[Deactivate POD]]
 ```
@@ -76,5 +76,4 @@ At this point, the sequence is similar to the deactivate sequence above but with
 0e01 (51) to pod, 020b response. (Compare with 02cb in deactivate.)
 1c04 to pod, 0603 response. (Compare with 1d0f in deactivate. 0603 here indicates a bad nonce in the 1c command.)
 1c04 to pod, 0216 response. (PDM tries again with the right nonce?)
-
 
