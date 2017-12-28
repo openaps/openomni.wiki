@@ -7,7 +7,6 @@
 * [[Pairing]]
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
-* [[Temp Basal Packets 03]]
 * [[Temp Basal Packets 03 (Lytrix)]]
 * [["Change Pod now" packets]]
 * [[Change Pod packets]]
