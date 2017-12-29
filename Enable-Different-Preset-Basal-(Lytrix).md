@@ -71,22 +71,21 @@
 1,5 00:00-04:00|1,0 08-24 = 1a 14 37286f04 00 027b 05 0b60 0003 700f f00a f00a 70 0a 1314 40
 ```
 
-The preset is build up from 3x 4 Words elements like 'f00a' In above examples you can clearly see if you split it up in 3x8 =24 hours, it splits the sequence also in parts of 3x 16(f)x0.5hours x 10(a) x 0.1 U/h
-So 1 element consists of 4 bits each counting the following: 
+The preset is build up from 3x 4 Words elements like 'f00a' In above examples you can clearly see if you split it up in 3x8 =24 hours. 1 element consists of 4 bits each counting the following: 
 * '7' = 8x  (0 counts as 1)
-* '0' = 1x  first half hour half a dose (0 counts as 1)
-* '0' = 1x  second half hour half a dose (0 counts as 1)
+* '0' = 1x  0.5 half hour (0 counts as 1)
+* '0' = 1x  0.5 half dosage (0 counts as 1)
 * 'f' = 15x 0.1 U/h = 1.5 U/h
 
 ```
-1 0.75U 0.5h first
-2 0.75U 0.5h second
-3 0.75U 0.5h first
-4 0.75U 0.5h second
-5 0.75U 0.5h first
-6 0.75U 0.5h second
-7 0.75U 0.5h first
-8 0.75U 0.5h second
+1 0.75U 0.5h
+2 0.75U 0.5h
+3 0.75U 0.5h
+4 0.75U 0.5h
+5 0.75U 0.5h
+6 0.75U 0.5h
+7 0.75U 0.5h
+8 0.75U 0.5h
   1.5 U/h for 4.0h
 ```
 
@@ -98,10 +97,6 @@ So 1 element consists of 4 bits each counting the following:
 * `03` Duration 3x30min
 * `1548` FieldA
 * `0003` number of Unitschedules
-* `f0` 240 Unit 1
-* `0a` 10 
-* `f0` 240 Unit 2
-* `0a` 10 
-* `f00a` 240(f0)x 10(0a) Unit 3 
-
-0.1 0,5h
+* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
+* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
+* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
