@@ -11,22 +11,44 @@
 0,75 00-01|1,5 01-24 = 1a 14 d201e0ce 00 038a 07 02c0 0000 1807 f00f f00f d0 0f 1314 40
 ```
 
-The preset is build up from 3x 4 Words elements like 'f00a' In above examples you can clearly see if you split it up in 3x8 =24 hours. 1 element consists of 4 bits each counting the following: 
-* '7'  = 7 (0 counts as 1, so adds to 7+1= 8 records)
-* '0'  = Units/1 (0 counts as 1)
-* '0f' = 15
+The basal preset consists of 3 elements like 'f00a f00a f00a' In above examples. You can clearly see this if you split it up in 3x8 hours it equals to 24 hours. 
 
+1 element is build up like this:
+* '7'  = Amount of 0.5 hours = 8 (0 counts as 1, so adds to 7+1)
+* '0'  = Add the first byte of 0000 or 1000 (if it is 8) as an extra step to the steps on each second half hour.
+* '0f' = Step amount per 0.5 hour = 15 steps x 0,05 (=unit step size) = 0,75 Units per 0.5 hour 
+
+* '1'  = 1 (0 counts as 1 so adds to 1+1= 2x 0.5 hour)
+* '8'  = + 1 (8 = 1000 byte, uses only first byte)
+* '09' = 9
+
+### '700f' 1.5U/h for 4.0 Hours
 ```
-1 0.75U 0.5h    7 x 0.05 x 0.5 h     = 0,35
-2 0.75U 0.5h    8 x 0.05 x 0.5 h     = 0.40 (`1807` uses the 8 as a 1000 byte to add +1 to unit)
-3 0.75U 0.5h                           0.75 U/h for 1.0h
-4 0.75U 0.5h    9 x 0.05 x 0.5 h     = 0,45
-5 0.75U 0.5h   10 x 0.05 x 0.5 h     = 0,50
-6 0.75U 0.5h                           0.95 U/h for 1.0h
-7 0.75U 0.5h
-8 0.75U 0.5h
-  1.5 U/h for 4.0h
+1 15 x 0,05 = 0.75 for 0.5h
+2 15 x 0,05 = 0.75 for 0.5h
+3 15 x 0,05 = 0.75 for 0.5h
+4 15 x 0,05 = 0.75 for 0.5h
+5 15 x 0,05 = 0.75 for 0.5h
+6 15 x 0,05 = 0.75 for 0.5h
+7 15 x 0,05 = 0.75 for 0.5h
+8 15 x 0,05 = 0.75 for 0.5h
+              1.50 U/h for 4.0h
 ```
+
+### `1807` 0,75 U/h for 1 hour
+```
+1 7 x 0.05 for 0.5 h     = 0,35
+2 8 x 0.05 for 0.5 h     = 0.40 (`1807` uses the 8 as a 1000 byte to add +1 to second half hour)
+                         0.75 U/h for 1.0h
+```
+
+### `1809` 0,95 U/h for 1 hour
+```
+1 0.75U 0.5h    9 x 0.05 for 0.5 h     = 0,45
+2 0.75U 0.5h   10 x 0.05 for 0.5 h     = 0,50
+                                       0.95 U/h for 1.0h
+```
+
 
 * `1a` Insulin schedule
 * `12` length
