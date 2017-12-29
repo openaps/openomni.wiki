@@ -92,7 +92,7 @@ second one did not need an ack
 * `02` Duration 2x30min
 * `3840` FieldA
 * `000e` UnitRate (0e=14) 
-* '100e` UnitRateSchedule (10=2x)(0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
+* `100e` UnitRateSchedule (10=2x)(0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
 * `160e` unknown
 * `3c` unknown (60 decimal)
 * `0001`unknown
