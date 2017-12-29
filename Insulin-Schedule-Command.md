@@ -27,31 +27,38 @@ You can see in the above command that the UnitRate specifies 0.4U/h and the Time
 ### The schedule
 
 This command generates a schedule table, which is the insulin rate for every 30 minute interval of the time period.
-
-In particular, the schedule allows a rate of 0.05U/h even though the unit step size is 0.1U/h. It does this by creating a schedule that alternates between 0 and 0.1 every 30 minutes.
-
+ 
 For example, consider the test example below:
 ```
-... 1a0efc0fdf2b01008d08384000017801 ... 0.15U/h 4.0h
+... 1a0efc0fdf2b01008d083840 0001 7801 ... 0.15U/h 4.0h
 ```
-The UnitRateSchedule word is `7801`. This value is parsed as bits: NNNNHUUUUUUUUUUU, where N is a number, H indicates "half", and U is the units. In this case, N = 7, H = 1, and U = 1.
+The UnitRateSchedule word is `7 8 01`. Where 7 is a number (N), 8 indicates the first bit of this byte: 1000 (H), and 01 the the step size (U). In this case, N = 7, H = 1, and U = 1.
 
-A value N indicates N+1 entries in the schedule. (I.e. 0 is a single entry and it increases from there.) So in this case we have 8 entries. U is the units/H in steps of 0.1 (as before). Finally, H indicates alternating values are increased by 1 to provide a half step.
+A value N indicates N+1 entries in the schedule. (I.e. 0 is a single entry and it increases from there.) So in this case we have 8 entries. U are the number of steps of 0.05. Finally, H indicates alternating values are increased by 1 to provide a half step.
 
 Thus, the generated table has the 8 entries:
 ```
-0001 0.1U/h for .5 H
-0002 0.2U/h for .5 H
-0001 0.1U/h for .5 H
-0002 0.2U/h for .5 H
-0001 0.1U/h for .5 H
-0002 0.2U/h for .5 H
-0001 0.1U/h for .5 H
-0002 0.2U/h for .5 H
+0001 0.05U/h for .5 H
+0002 0.10U/h for .5 H
+0001 0.05U/h for .5 H
+0002 0.10U/h for .5 H
+0001 0.05U/h for .5 H
+0002 0.10U/h for .5 H
+0001 0.05U/h for .5 H
+0002 0.10U/h for .5 H
 ```
 As you can see, this works out to the desired 0.15U/h for 4.0 hours.
 
-The command supports multiple UnitRateSchedule words, so you can have arbitrarily complex schedules.
+At first the idea was that the schedule allows a rate of 0.05U/h even though the unit step size is 0.1U/h. It does this by creating a schedule that alternates between 0 and 0.1 every 30 minutes. But when testing it to other basal presets I could not use the 0.1 0.5hr + 0.2 0.2hr method to get to 0.75 U/h for example. It did work with 0.05 as a step size and using the 8 byte as a +1 to the given step size. 
+
+More examples can be found here: [[Enable-Different-Preset-Basal-(Lytrix)]]
+
+The schedule command supports multiple UnitRateSchedule words, but consists at a minimum of 3 sets like 3x 8 hour sets, so you can have arbitrarily complex schedules for example like this:
+
+**0,15 U/h from 0:00-04:00 (`f00a`) and 1,0 U/h from 04:00-24:00 (`f00a f00a`)**
+```
+1a 14 b415a62e 00 0203 07 3728 0001 7801 f00a f00a 70 0a 1314 40
+```
 (The % test examples use this.)
 
 The schedule algorithm was determined by examining the firmware.
