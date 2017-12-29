@@ -13,6 +13,7 @@
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
 * [[Enable Different Preset Basal packets]]
+* [[Enable Different Preset Basal (Lytrix)]]
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus with temp delivery (Lytrix)]]
