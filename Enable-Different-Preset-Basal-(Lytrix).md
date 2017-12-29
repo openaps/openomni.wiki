@@ -63,7 +63,7 @@
 "2017-12-29T02:54:36.375665 ID1:1f05e709 PTYPE:POD SEQ:05 ID2:1f05e709 B9:30 BLEN:10 BODY:1d18009ad8000005c3ff02ed CRC:42", 
 "2017-12-29T02:54:36.376378 ID1:1f05e709 PTYPE:ACK SEQ:06 ID2:1f05e709 CRC:89"
 ```
-
+## Set Basal Preset
 ```
 1,0 00:00-24:00           = 1a 12 52fd9e12 00 0243 03 1548 0003 f00a f00a f00a 13 0e 4000 11
 1,5 00:00-24:00           = 1a 12 3728d58b 00 0322 05 2a18 000b f00f f00f f00f 13 0e 4000 19
@@ -71,6 +71,8 @@
 1,5 00:00-04:00|1,0 08-24 = 1a 14 37286f04 00 027b 05 0b60 0003 700f f00a f00a 70 0a 1314 40
 ```
 
+The preset is build up from 3x 4 Words elements like 'f00a' In above examples you can clearly see if you split it up in 3x8 =24 hours, it splits the sequence also in parts of 3x 16(f)x0.5hours x 10(a) x 0.1 U/h
+So 1 element consists of 4 bits each counting the following: 
 * '7' = 8x  (0 counts as 1)
 * '0' = 1x  first half hour half a dose (0 counts as 1)
 * '0' = 1x  second half hour half a dose (0 counts as 1)
