@@ -22,7 +22,7 @@ The basal preset consists of 3 elements like 'f00a f00a f00a' In above examples.
 * '8'  = + 1 (8 = 1000 byte, uses only first byte)
 * '09' = 9
 
-### '700f' 1.5U/h for 4.0 Hours
+### `700f` 1.5U/h for 4.0 Hours
 ```
 1 15 x 0,05 = 0.75 for 0.5h
 2 15 x 0,05 = 0.75 for 0.5h
