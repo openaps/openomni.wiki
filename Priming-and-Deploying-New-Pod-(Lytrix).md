@@ -87,6 +87,24 @@ PDM SEND NEW ID + LOT+TID
 "2017-12-28T20:46:40.985906 ID1:1f05e709 PTYPE:ACK SEQ:12 ID2:1f05e709 CRC:54"
 ```
 
+```1a 0e 244f342d 02 010a 01 01a0 0034 0034 17 0d 0002 0800 01 86a0```
+
+* `1a` Insulin schedule
+* `0e` length
+* `244f342d` Nonce
+* `02` Bolus? weird for basal preset
+* `010a` Checksum
+* `01` Duration 1x30min
+* `01a0` FieldA
+* `0034` UnitRate (34=52) 
+* '0034` UnitRateSchedule (00=1x)(34=52) 52x0,05 = 2,6 (daily should be 25 units)
+* `17` Bolus? weird for basal preset
+* `0d` length
+* `0002` unknown
+* `0800` unknown
+* `01` unknown
+* '86a0` unknown
+
 # 4. Ready to Insert status
 ```
 "2017-12-28T20:47:35.544512 ID1:1f05e709 PTYPE:PDM SEQ:13 ID2:1f05e709 B9:20 BLEN:12 BODY:190afd1c449e380010a40302812b CRC:b1", 
