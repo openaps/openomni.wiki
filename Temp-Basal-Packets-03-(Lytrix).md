@@ -1,5 +1,25 @@
+## Body message which sets the Units/hour en duration
+```
+1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
+```
+* `1a` Insulin schedule
+* `0e` length
+* `2b846ad5` Nonce
+* `01` Basal
+* `00a4` Checksum
+* `02` Duration 2x30min
+* `3840` FieldA
+* `000e` UnitRate (0e=14) 
+* `100e` UnitRateSchedule (10=2x)(0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
+* `160e` unknown
+* `3c` unknown (60 decimal)
+* `0001`unknown
+* `18` Next command
+* `00c4` unknown
+* '2f` unknown
 
-# ONLY CHANGED 0,5-3 HRS 
+
+# Only changed the time duration from 0,5 to 3 HRS 
 
 0,5 hrs example:
 ```
@@ -78,24 +98,3 @@ second one did not need an ack
 "2017-12-28T02:08:20.838762 ID1:1f05e708 PTYPE:ACK SEQ:27 ID2:00000000 CRC:04"
 "2017-12-28T02:43:04.343885 ID1:1f05e708 PTYPE:ACK SEQ:17 ID2:00000000 CRC:d9"
 ```
-
-
-```
-1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
-(second one is the same)
-```
-* `1a` Insulin schedule
-* `0e` length
-* `2b846ad5` Nonce
-* `01` Basal
-* `00a4` Checksum
-* `02` Duration 2x30min
-* `3840` FieldA
-* `000e` UnitRate (0e=14) 
-* `100e` UnitRateSchedule (10=2x)(0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
-* `160e` unknown
-* `3c` unknown (60 decimal)
-* `0001`unknown
-* `18` Next command
-* `00c4` unknown
-* '2f` unknown
