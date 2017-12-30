@@ -1,4 +1,4 @@
-## Body message which sets the Units/hour en duration
+## Body message which sets the Units/hour en duration for 1 hour and 1,4 U/h
 ```
 1a 0e 2b846ad5 01 00a4 02 3840 000e 100e 160e 3c 0001 18 00c4 2f 
 ```
