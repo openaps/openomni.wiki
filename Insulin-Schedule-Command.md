@@ -65,6 +65,9 @@ The schedule algorithm was determined by examining the firmware.
 
 ### Other command fields
 
+```
+1a 0e 9891474a 01 0081 01 3840 0004 00 04 160e
+```
 The checksum is the byte sum of the bytes in time, fieldA, and UnitRate in the command, along with the bytes in the schedule generated from UnitRateSchedule.
 
 In the example above, the checksum is $008d. The field bytes that get summed are $08 38 40 00 01. The schedule bytes are 01 02 01 02 01 02 01 02. You can verify that these bytes sum to $8d.  
