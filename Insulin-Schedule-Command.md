@@ -66,11 +66,22 @@ The schedule algorithm was determined by examining the firmware.
 ### Other command fields
 
 ```
-1a 0e 9891474a 01 0081 01 3840 0004 00 04 160e
+1a 0e fc0fdf2b 01 008d 08 3840 0001 7801 ...
 ```
 The checksum is the byte sum of the bytes in time, fieldA, and UnitRate in the command, along with the bytes in the schedule generated from UnitRateSchedule.
 
-In the example above, the checksum is $008d. The field bytes that get summed are $08 38 40 00 01. The schedule bytes are 01 02 01 02 01 02 01 02. You can verify that these bytes sum to $8d.  
+In the example above, the checksum is $008d. The field bytes that get summed are $08 38 40 00 01.
+The schedule bytes are 01 02 01 02 01 02 01 02. You can verify that these bytes sum to $8d (=141 decimal) shown in python below:
+```
+hex_data = '083840000100010002000100020001000200010002'
+b = bytearray.fromhex(hex_data)
+print(b)  # b'\x088@\x00\x01\x00\x01\x00\x02\x00\x01\x00\x02\x00\x01\x00\x02\x00\x01\x00\x02'
+checksum = sum((b))
+print(checksum)  # 141
+print(hex(checksum))  # 0x8d
+```
+
+
 
 field A
 The meaning of fieldA is currently unknown. 14400 is 24\*60\*10, which suggests this is related to minutes in a day. Perhaps 10 days in minutes?  This value must be <= $3840 (decimal 14400).
