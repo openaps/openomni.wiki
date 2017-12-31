@@ -1,3 +1,6 @@
+```
+17 0d 3c 0190 0003 0d40
+```
 The PDM sends message 0x17 to the POD after the insulin schedule 0x1A message. Unlike 0x1A, this command is not repeated, so presumably, this message either contains non-vital information or is duplicated in part in the 0x1A message. This command comes in a short form and a long form. The short form is used for immediate bolus and its purpose is unknown. The long form is used for combo bolus and presumably will contain details on the immediate and delayed bolus portion.
 
 Command format:
