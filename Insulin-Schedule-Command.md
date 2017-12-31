@@ -17,7 +17,7 @@ This command is parsed as:
 * Duration (1 byte): `01` (in 30 minute units)
 * FieldA (2 bytes): `3840`.
 * UnitRate (2 bytes): `0004`. U/h in increments of 0.1.
-* UnitRateSchedule (0+ words): `0004`
+* UnitRateSchedule (0+ words): `0004` `0`=1x (no. of repeats) `0`= 0 (or 8 When 8 it iterates using 1x/2x)`04`=4x (of 0,05) makes 1x1x4x0,05 = 0,2 in 30 minutes
 * Next command. Command 1A is followed (in the same message) by another command:
    * [Command 17]([[Command-17---Bolus-extra]])  for bolus 
    * [Command 16]([[Command-16-Temp-Basal]]) for temp basal.
