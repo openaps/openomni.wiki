@@ -20,16 +20,16 @@
 * `07` Duration (7x30min.= 3 hr + 30min direct bolus)
 * `0280` Field A 
 * `0028` UnitRate
-* `0028` (00=1x) (28=40) 40 x 0,05 = 2,0 units
-* `100d` (10=2x) (0d=13)= 26
-* `000e` (00=1x) (0e=14)= 14
-* `100d` (10=2x) (0d=13)= 26
-* `000e` (00=1x) (0e=14)= 14
-                          80 x 0,05 units = 4,0 Units over 3 hrs
+* `0028` (0=1x)(0=1x)(28=40) 1x1x40x0,05 = 2,0  immediate
+* `100d` (1=2x)(0=1x)(0d=13) 2x1x13x0,05 = 0,75 30 minutes
+                                           0,75 30 minutes
+* `000e` (0=1x)(0=1x)(0e=14) 1x1x14x0,05 = 0,70 30 minutes
+* `100d` (1=2x)(0=1x)(0d=13) 2x1x13x0,05 = 0,75 30 minutes
+                                           0,75 30 minutes
+* `000e` (0=1x)(0=1x)(0e=14) 1x1x14x0,05 = 0,70 30 minutes 
+                                           4,0  Units over 4 hours
 * '17' next command
 
 3 hr = 6 x 30 minutes
-
 4 units/6 = 0,66667 units
-
 0,05 per unit = 0,6667/0,05 = 13,33 = 0d
