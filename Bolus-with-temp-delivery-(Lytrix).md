@@ -9,6 +9,9 @@
 ```
 
 # Temp bolus
+
+2,0 Units immediate, 4,0 Units over 4 hours
+
 ```
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e 17
 ```
@@ -22,12 +25,12 @@
 * `0028` UnitRate
 * `0028` (0=1x)(0=1x)(28=40) 1x1x40x0,05 = 2,0  immediate
 * `100d` (1=2x)(0=1x)(0d=13) 2x1x13x0,05 = 0,75 30 minutes
-                                           0,75 30 minutes
+*                                          0,75 30 minutes
 * `000e` (0=1x)(0=1x)(0e=14) 1x1x14x0,05 = 0,70 30 minutes
 * `100d` (1=2x)(0=1x)(0d=13) 2x1x13x0,05 = 0,75 30 minutes
-                                           0,75 30 minutes
+*                                          0,75 30 minutes
 * `000e` (0=1x)(0=1x)(0e=14) 1x1x14x0,05 = 0,70 30 minutes 
-                                           4,0  Units over 4 hours
+*                                          4,0  over 4 hours
 * '17' next command
 
 3 hr = 6 x 30 minutes
