@@ -4,7 +4,28 @@ Command format:
 
 byte 17: The mtype.
 byte: 0x0D or 0x10. The length for the short form or long form. (Short form is used for immediate bolus, and long for combo bolus.)
-byte 7C: unknown
-dword: checksum?
+byte 3C or 7C: 3C looks like sync word 7C is unknown
+dword: checksum? Gives a different value when changing bolus amount
 00 03 0D 40 00 00 00 00 00 00: (short form) unknown, but this bitstream appears for all immediate boluses
 dword: unknown
+
+## Immediate boluses examples
+### 2.0 Unit on different times:
+```
+1a 0e 0b9da677 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e a467bb37 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e 30bfc04b 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+1a 0e bca175cb 02 00d3 01 0280 0028 0028 17 0d 3c 0190 0003 0d40
+```
+0190 = 400 x 0,05 = 20 (= same sort of checksum used for 0140 which is also 10xUnitRate)
+
+### 1.0 Unit
+```
+1a 0e 5c9c201d 02 006a 01 0140 0014 0014 17 0d 3c 00c8 0003 0d40
+```
+00c8 = 200 x 0,05 = 10 
+### 0.5 Unit
+```
+1a 0e 83705d7b 02 00b5 01 00a0 000a 000a 17 0d 3c 0064 0003 0d40
+```
+0064 = 100 decimal
