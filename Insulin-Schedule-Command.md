@@ -20,7 +20,7 @@ This command is parsed as:
 * UnitRateSchedule (0+ words): `0004`
 * Next command. Command 1A is followed (in the same message) by another command:
    * [Command 17]([[Command-17---Bolus-extra]])  for bolus 
-   * Command 16 for temp basal.
+   * [Command 16]([[Command-16-Temp-Basal]]) for temp basal.
 
 You can see in the above command that the UnitRate specifies 0.4U/h and the Time specifies 0.5h.
 
