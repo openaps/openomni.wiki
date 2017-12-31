@@ -2,10 +2,10 @@ The PDM sends message 0x17 to the POD after the insulin schedule 0x1A message. U
 
 Command format:
 
-byte 17: The mtype.
-byte: 0x0D or 0x10. The length for the short form or long form. (Short form is used for immediate bolus, and long for combo bolus.)
-byte 3C or 7C: 3C looks like sync word 7C is unknown
-dword: checksum? Gives a different value when changing bolus amount
+byte `17`: The mtype.
+byte: `0D` or `10`. The length for the short form or long form. (Short form is used for immediate bolus, and long for combo bolus.)
+byte `3C` or `7C`: 3C looks like sync word, 7C is unknown
+dword `0190`: Checksum? It Gives a 10x UnitRate x 0,05
 00 03 0D 40 00 00 00 00 00 00: (short form) unknown, but this bitstream appears for all immediate boluses
 dword: unknown
 
