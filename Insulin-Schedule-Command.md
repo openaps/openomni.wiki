@@ -51,7 +51,9 @@ As you can see, this works out to the desired 0.15U/h for 4.0 hours.
 
 At first the idea was that the schedule allows a rate of 0.05U/h even though the unit step size is 0.1U/h. It does this by creating a schedule that alternates between 0 and 0.1 every 30 minutes. But when testing it to other basal presets I could not use the 0.1 0.5hr + 0.2 0.2hr method to get to 0.75 U/h for example. It did work with 0.05 as a step size and using the 8 byte as a +1 to the given step size. 
 
-More examples can be found here: [[Enable-Different-Preset-Basal-(Lytrix)]]
+More schedule examples can be found here: 
+* [[Enable-Different-Preset-Basal-(Lytrix)]]
+* [[Bolus-with-temp-delivery-(Lytrix)]]
 
 The schedule command supports multiple UnitRateSchedule words, but consists at a minimum of 3 sets like 3x 8 hour sets, so you can have arbitrarily complex schedules for example like this:
 
