@@ -15,8 +15,7 @@
 * `3c` sync word? (60 decimal)
 * `00` unknown
 * `0118` checksum?: UnitRate in decimal * 10 * duration
-* `00c4` unknown
-* `2f` unknown
+* `00c42f` unknown but only changes when units change
 
 
 # Time examples
