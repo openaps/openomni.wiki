@@ -14,7 +14,7 @@
 * `16` Next basal command
 * `3c` sync word? (60 decimal)
 * `0001`Time in hours rounded down, so 0000 for 0,5 hours
-* `18` checksum of Unit/h * 100
+* `18` checksum of Unit/h * 100 for 0,5 hr
 * `00c4` unknown
 * '2f` unknown
 
