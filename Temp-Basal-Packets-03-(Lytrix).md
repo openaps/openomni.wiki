@@ -16,7 +16,7 @@
 * `00` unknown
 * `0118` checksum?: UnitRate in decimal * 10 * duration
 * `00c4` unknown
-* '2f` unknown
+* `2f` unknown
 
 
 # Time examples
