@@ -11,10 +11,10 @@
 * `3840` FieldA
 * `000e` UnitRate (0e=14) 
 * `100e` UnitRateSchedule (1=2x)(0=+0 to iterating units) (0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
-* `160e` unknown
+* `16` Next basal command
 * `3c` sync word? (60 decimal)
-* `0001`unknown
-* `18` Next command
+* `0001`Time in hours rounded down, so 0000 for 0,5 hours
+* `18` checksum of Unit/h * 100
 * `00c4` unknown
 * '2f` unknown
 
