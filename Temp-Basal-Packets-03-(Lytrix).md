@@ -13,8 +13,8 @@
 * `100e` UnitRateSchedule (1=2x)(0=+0 to iterating units) (0e=14) 14x0,05 = 0,7 per 30 min = 1,4 U/hr
 * `16` Next basal command
 * `3c` sync word? (60 decimal)
-* `0001`Time in hours rounded down, so 0000 for 0,5 hours
-* `18` checksum of Unit/h * 100 for 0,5 hr
+* `00` unknown
+* `0118` checksum: UnitRate in decimal * 10 * duration
 * `00c4` unknown
 * '2f` unknown
 
@@ -23,20 +23,21 @@
 
 0,5 hrs example:
 ```
-1a 0e 673190a4 01 0095 01 3840 000e 000e 16 0e 3c 0000 8c 00c4 2f (1,40U/H)
-1a 0e c00f7d2b 01 0087 01 3840 0007 0007 16 0e 3c 0000 46 0188 5e (0.7U/H)
-1a 0e b0045309 01 0087 01 3840 0007 0007 16 0e 3c 0000 46 0188 5e (0.7U/H new pod)
-1a 0e 1a4b342d 01 008d 01 3840 000a 000a 16 0e 3c 0000 64 0112 a8 (1.0U/H)
+1a 0e 673190a4 01 0095 01 3840 000e 000e 16 0e 3c 00 008c 00c4 2f (1,40U/H) 008c = 140
+1a 0e c00f7d2b 01 0087 01 3840 0007 0007 16 0e 3c 00 0046 0188 5e (0.7U/H)
+1a 0e b0045309 01 0087 01 3840 0007 0007 16 0e 3c 00 0046 0188 5e (0.7U/H new pod)
+1a 0e 1a4b342d 01 008d 01 3840 000a 000a 16 0e 3c 00 0064 0112 a8 (1.0U/H)
 ```
 1 hr example:
 ```
-1a 0e 7f48b8b4 01 00a4 02 3840 000e 100e 16 0e 3c 0001 18 00c4 2f (1,40U/H)
+1a 0e 7f48b8b4 01 00a4 02 3840 000e 100e 16 0e 3c 00 0118 00c4 2f (1,40U/H)   0118=280 =2x1,4 x100
+1a 0e 79243945 01 0098 02 3840 000a 100a 16 0e 3c 00 00c8 0112 a8 (1,00U/H)   00c8=200 =2x1,0 x100
 ```
 1,5 hrs example:
 ```
-1a 0e 2f26136b 01 00b3 03 3840 000e 200e 16 0e 3c 0001 a4 00c4 2f (1,40U/H)
-1a 0e ab7e7a93 01 00b7 03 3840 000f 200f 16 0e 3c 0001 c2 00b7 1b (1,50U/H)
-                                                       c2 and 00b7 changed because of unit value 1,4>1,5
+1a 0e 2f26136b 01 00b3 03 3840 000e 200e 16 0e 3c 00 01a4 00c4 2f (1,40U/H)   01a4=420 =3x1,4 x100 
+1a 0e ab7e7a93 01 00b7 03 3840 000f 200f 16 0e 3c 00 01c2 00b7 1b (1,50U/H)   01c2=450 =3x1,5 x100 
+                                                      c2 and 00b7 changed because of unit value 1,4>1,5
 ```
 2 hrs example:
 ```
