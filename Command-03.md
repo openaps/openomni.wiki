@@ -16,3 +16,10 @@ Examples:
 0313 1f08ced2 14 04 090b110b08 0000a640 00097c27
 0313 1f0218c3 14 04 060c100d2f 0000a4be 0004e4a1
 ```
+
+datetime example: 
+`06` =6 
+`0c` =12 (December)
+`10` =16 (+2000 = 2016)
+`0d` = 13 (Hour)
+`2f` = 47 (Minutes)
