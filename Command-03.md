@@ -18,8 +18,8 @@ Examples:
 ```
 
 datetime example: 
-`06` =6 
-`0c` =12 (December)
-`10` =16 (+2000 = 2016)
-`0d` = 13 (Hour)
-`2f` = 47 (Minutes)
+* `06` =6 
+* `0c` =12 (December)
+* `10` =16 (+2000 = 2016)
+* `0d` = 13 (Hour)
+* `2f` = 47 (Minutes)
