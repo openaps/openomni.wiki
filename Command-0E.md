@@ -18,7 +18,7 @@ Command format:
    * `0x46`
    * `0x50`
    * `0x51`
- * 4 bytes: CRC16
+ * 4 bytes: [CRC16]([[Message-Body-Checksum]])
 
 A request of type 0 (the usual PDM status request) yields a [[Status response 1D]]. Other requests yield a [[Response 02]], returning different data depending on the request type.
 
