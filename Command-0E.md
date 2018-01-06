@@ -23,10 +23,10 @@ Command format:
 A request of type 0 (the usual PDM status request) yields a [[Status response 1D]]. Other requests yield a [[Response 02]], returning different data depending on the request type.
 
 Reponse 01 example:
-```0e 01 00 01af``` regular request status from PDM
-```1d 19 061f 68 0004 4295 e803 11``` POD response with new 0004 statement
-`0e 01 01 018c` PDM response back to POD: switched 00>01 to reset statement 
-```1d 19 0621 20 0000 42b9 e401 ae``` POD response back to 0000
+* ```0e 01 00 01af``` regular request status from PDM
+* ```1d 19 061f 68 0004 4295 e803 11``` POD response with new 0004 statement
+* `0e 01 01 018c` PDM response back to POD: switched 00>01 to reset statement 
+* ```1d 19 0621 20 0000 42b9 e401 ae``` POD response back to 0000
 
 
 More Examples can be found here: 
