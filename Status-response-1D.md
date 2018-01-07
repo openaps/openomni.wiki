@@ -45,7 +45,7 @@ Freshly started started POD's first response:
       * `1` Basal running
       * `2` Temp basal running
       * `4` Not yet known
-      * `5` Error or cannot read? Not sure yet
+      * `5` Cannot read while applying Bolus 
  * `8` second byte
       * `8` +50 Units
       * `9` <50 Units
@@ -54,6 +54,7 @@ Freshly started started POD's first response:
       *  `0000` Normal running state
       *  `0100` Bolus running? Not sure yet
       *  `0004` Replace POD state announcement to PDM
+      *  `4900` Fail to Read error state when in replace status `4` and `9` low on insulin. Not sure yet (`1d 59 0635 58 4900 4475 bc 8 2 41`)
       *  `0500` Fail to Read error state? Not sure yet
 * `000b` time counter
 * `ff` starts at 255 goes to 0 every 4 minutes
