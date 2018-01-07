@@ -102,5 +102,5 @@ Runs again if failure occurs, then gets a normal response back
 * ```1d 19 065a f8 0000 4491 71 8 1 a8``` 18u 2018-01-07T01:55:00.64 
 ### 12. Replace POD `0040` third warning after 2 hours: 17u left
 * ```1d 19 0663f8 0040 4581 5f 0 2 9e``` 0e 01 00 8336 //Normal status request returns 0040
-* ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 6000 23``` 0e 01 01 8315 triggers new response request
+* ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 6000 23```0e 01 01 8315 triggers new response request
 * ```19 0a 4e62 7c7d 7927 003c 0502 0342``` new 19 command
