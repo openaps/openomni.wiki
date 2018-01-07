@@ -36,7 +36,7 @@ On closer inspection of [[Status Response 1D long run (Lytrix)]] some state and 
 
 Freshly started started POD's first response:
 ```
-1d 18 001 b f0 0000 000b ff 0 3 9a
+1d 18 001b f0 0000 000b ff 0 3 9a
 ```
 
  * `1d` status response command
@@ -49,7 +49,8 @@ Freshly started started POD's first response:
  * `8` second byte
       * `8` +50 Units
       * `9` <50 Units
- * `0001bf0` sequence? not sure yet
+ * `0001b` sequence? not sure yet
+ * `f0` part of sequence?
  * `0000` Important state commands
       *  `0000` Normal running state
       *  `0100` Bolus running? Not sure yet
