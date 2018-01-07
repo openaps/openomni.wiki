@@ -4,7 +4,7 @@ The meanings of these state values needs to be determined, but this page explain
 The 1D response has the following form:
 
  * byte 1D: The message type.
- * byte: bits ABCDEEEE. Bits A, B, C, D indicate values of internal table 7. 4-bit value EEEE is an important internal state value.
+ * byte: bits ABCDEEEE. Bits A, B, C, D indicate values of internal table 7. 4-bit value EEEE is an important internal state value. 
  * dword: 4 zero bits. 13 bits with Table1[2]. 4 bits (maybe message sequence number). 11 bits (sum of various Table entries divided by 10 and rounded up).
  * dword: 
    * 1 bit (indicates event 0x14 was logged)
@@ -32,8 +32,36 @@ Example 1D responses:
 1d 18 001c7000 000017ff 
 ```
 
+On closer inspection of [[Status Response 1D long run (Lytrix)]] some state and other values were discovered:
+
+Freshly started started POD's first response:
+```
+1d 18 001 b f0 0000 000b ff 0 3 9a
+```
+
+ * `1d` status réponse command
+ * `1` first byte:      
+      * `0` interrupted insulin schedule
+      * `1` Basal running
+      * `2` Temp basal running
+      * `4` Not yet known
+      * `5` Error or cannot read? Not sure yet
+ * `8` second byte
+      * `8` +50 Units
+      * `9` <50 Units
+ * `0001bf0` sequence? not sure yet
+ * `0000` Important state commands
+      *  `0000` Normal running state
+      *  `0100` Bolus running? Not sure yet
+      *  `0004` Replace POD state announcement to PDM
+      *  `0500` Fail to Read error state? Not sure yet
+* `000b` time counter
+* `ff` starts at 255 goes to 0 every 4 minutes
+* '0'  switches between 0 and 8 every 
+* '3`  counts down probably every 4 minutes to 0, then switches the above 0 to 8. Could be the 32 sequence together
+* `9a` checksum?
 ---
-PDM: press "Home" then "Status":
+Example: PDM: press "Home" then "Status":
 ```
 2017-09-29T17:03:54.111984 ID1:1f0b3557 PTYPE:PDM SEQ:27 ID2:1f0b3557 B9:34 BLEN:3 BODY:0e0100808f CRC:da
 2017-09-29T17:03:54.396382 ID1:1f0b3557 PTYPE:PDM SEQ:27 ID2:1f0b3557 B9:34 BLEN:3 BODY:0e0100808f CRC:da
