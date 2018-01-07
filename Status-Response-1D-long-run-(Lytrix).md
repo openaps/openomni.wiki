@@ -95,7 +95,12 @@ Runs again if failure occurs, then gets a normal response back
 * ```1d 29 062a 98 0000 4389 d1 0 2 8a``` 23u 2018-01-07T00:48:26.66 status response with temp basal still active
 ### Stopped Temp Basal
 * ```1d 19 0635 18 0000 4475 bc 0 2 03``` 22u 2018-01-07T01:48:00.89 0e 01 00 8038
-# Replace POD second warning after 15 minutes
+# Replace POD `0040` second warning after 15 minutes
+* ```1d 19 06 5ad8 0040 4491 71 8 1 3c``` 0e 01 00 03 10 
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 1e81 bd``` 0e 01 01 80 1b // Replace pod state from PDM
 * ```19 0a 68dd 5c58 7962 003c 0502 0339``` new 19 command, added a 3,65 bolus, could this be a late response?
 * ```1d 19 065a f8 0000 4491 71 8 1 a8``` 18u 2018-01-07T01:55:00.64 
+### Replace POD `0040` third warning after 2 hours: 17u left
+* ```1d 19 0663f8 0040 4581 5f 0 2 9e``` 0e 01 00 8336 //Normal status request returns 0040
+* ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 6000 23``` 0e 01 01 8315 triggers new response request
+* ```19 0a 4e62 7c7d 7927 003c 0502 0342``` new 19 command
