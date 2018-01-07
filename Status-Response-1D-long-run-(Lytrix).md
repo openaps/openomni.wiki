@@ -1,9 +1,10 @@
 ### Captured may status responses, from the start and especially when <50 units and near replacement time
 
-first status after ok insert:
+### first status after ok insert
 * ```1d 18 001b f0 0000 000b ff 0 3 9a```  0bff = 3071 seconds after 0 2018-01-04T00:50:38.77 3038 seconds after 0
 * ```1d 18 001b f0 0000 000b ff 0 3 9a```
 * ```1d 18 0024 f0 0000 0103 ff 8 1 da``` 
+### 44U left
 * ```1d 19 0556 20 0000 3a1b 7a 0 1 bb``` 44u 2018-01-06T14:44:09.12 home status 44 left (7xA=46) 4700 
 * ```1d 19 0556 20 0000 3a1f 7a 8 2 38``` 44u 2018-01-06T14:46:21.59 home (diff time = 2 minutes b=11 - f=15 = 4)
 * ```1d 19 0556 a0 0000 3a23 79 0 0 22``` 44u 2018-01-06T14:46:24.44 status
@@ -39,8 +40,12 @@ first status after ok insert:
 * ```1d 19 057d f0 0000 3b97 2b 8 2 b3``` 39u 2018-01-06T16:24:09.32 home
 * ```1d 19 0588 08 0000 3ba7 16 0 1 ff``` 39u 2018-01-06T16:24:12.15 status (1,0 bolus added still no proper insulin response still high) 
 * ```1d 19 0588 88 0000 3bb7 15 0 3 c3``` 39u 2018-01-06T16:28:15.11 status
+### Failure message
 * ```1d 59 059c 68 0500 3be2 ee 0 0 4d``` 37u 2018-01-06T16:42:48.34 home (59, maybe cannot read while adding bolus?)
+
+Runs again if failure occurs, then gets a normal response back
 * ```1d 19 059e b8 0000 3bf2 e9 0 1 2d``` 37u 2018-01-06T16:42:51.40 status request        0e 01 00 8336
+
 * ```1d 19 05a9 b8 0100 3c16 d3 0 0 64``` 36u 2018-01-06T16:51:50.91 status
 * ```1d 19 05aa 38 0100 3c22 d2 8 2 38``` 36u 2018-01-06T16:58:39.32 home + status request 0e 01 00 001e
 * ```1d 19 05aa b8 0100 3c32 d1 0 2 d8``` 36u 2018-01-06T16:58:43.28 status request        0e 01 00 0082
@@ -51,6 +56,7 @@ first status after ok insert:
 * status before interuption removes status `8` (finally bloodsugar is dropping)
 * ```1d 19 05b1 38 0100 3cd2 c4 0 3 d6``` 35u 2018-01-06T17:39:34.59 status request        0e 01 00 8287
 * status interupted = `09`
+### Interupted basal
 * ```1d 09 05b1 60 0100 3cd6 c4 8 1 3d``` 35u 2018-01-06T17:39:37    status request        0e 01 00 8115 196
 * ```1d 09 0605 58 0000 414a 1c 8 1 a1``` 27u 2018-01-06T22:24:45    status suspended      0e 01 00 8038
 * status activated again status `8` keeps away:
@@ -72,15 +78,19 @@ first status after ok insert:
 * ```1d 19 05fd c0 0000 40a2 2b 8 2 05``` 28u
 * ```1d 19 05ff 40 0000 40c6 28 8 3 70``` 27u
 * ```1d 19 0604 c0 0000 413e 1d 0 3 8e``` 27u 2018-01-06T22:25:13.38 status request
-* ```1d 19 060b f8 0000 41d6 0f 0 1 c0``` 26u 2018-01-06T23:00:49.27 status request                       15 12,1 23:10 -> 3 uur: 1U: hoeveel zak ik?  
+* ```1d 19 060b f8 0000 41d6 0f 0 1 c0``` 26u 2018-01-06T23:00:49.27 status request        
+### Discovered `f5` restarts the 255 counting down              
 * ```1d 19 0618 e8 0000 4209 f5 0 2 b6``` 25u 2018-01-06T23:13:00.08 status request        0e 01 00 83aa 245 f=15= 2 5 255/60 = 4 minutes
 * ```1d 19 061b 68 0000 423d f0 8 2 2d``` 24u 2018-01-06T23:25:29.84 status request        0e 01 00 80a4
 * ```1d 19 061c e8 0000 4261 ed 0 2 82``` 24u 2018-01-06T23:35:01.22 status request        0e 01 00 8038
+### Replace POD in 1 Hour response
 * ```1d 19 061f 68 0000 428d e8 0 3 eb``` 24u 2018-01-06T23:45:37.30 status request        0e 01 00 02a1
 * ```1d 19 061f 68 0004 4295 e8 0 3 11``` 24u 2018-01-06T23:47:28.79 first status replace  0e 01 00 01af //0004 is replace POD status
 * ```11 05 049a 48 da 0880 ff```              2018-01-06T23:47:34.55 replacement status PDM0e 01 01 018c //switched 00>01 on new response from PDM
 * ```1d 19 0621 20 0000 42b9 e4 0 1 ae``` 24u 2018-01-06T23:57:00.58 status request        0e 01 00 02a1 //PDM set 0004 back to 0000
+### Started Temp Basal
 * ```1d 29 0622 38 0000 42d9 e2 8 3 ed``` 24u 2018-01-07T00:04:48.34 status request after adding temp basal 1hr
+### Replace POD response
 * ```1d 29 0626 b8 0000 4335 d9 8 3 f8``` 23u 2018-01-07T00:28:06.30 statue request        0e 01 00 8336
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0010 e102 08```     specific 01 request   0e 01 01 00a1 // Replace pod state from PDM
 * ```1d 29 062a 98 0000 4389 d1 0 2 8a``` 23u 2018-01-07T00:48:26.66 status response
