@@ -39,7 +39,7 @@ Freshly started started POD's first response:
 1d 18 001 b f0 0000 000b ff 0 3 9a
 ```
 
- * `1d` status réponse command
+ * `1d` status response command
  * `1` first byte:      
       * `0` interrupted insulin schedule
       * `1` Basal running
