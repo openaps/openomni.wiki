@@ -58,7 +58,7 @@ Runs again if failure occurs, then gets a normal response back
 ### 5. Interupted basal `09`
 * ```1d 09 05b1 60 0100 3cd6 c4 8 1 3d``` 35u 2018-01-06T17:39:37    0e 01 00 8115 196
 * ```1d 09 0605 58 0000 414a 1c 8 1 a1``` 27u 2018-01-06T22:24:45    0e 01 00 8038
-* status activated again status `8` keeps away:
+### 6. Activated basal again status `8` at position 9 keeps away:
 * ```1d 19 05b1 10 0100 3cd6 c4 8 3 1d``` 35u 2018-01-06T17:39:47.21     
 * ```1d 19 05b6 90 0100 3d5e b9 8 1 2a``` 34u 2018-01-06T18:14:23.03 0e 01 00 821b 185
 * ```1d 19 05b7 10 0100 3d6e b8 0 3 7c``` 34u 2018-01-06T18:34:16.87     0e 01 00 8115 184
@@ -78,29 +78,29 @@ Runs again if failure occurs, then gets a normal response back
 * ```1d 19 05ff 40 0000 40c6 28 8 3 70``` 27u
 * ```1d 19 0604 c0 0000 413e 1d 0 3 8e``` 27u 2018-01-06T22:25:13.38 
 * ```1d 19 060b f8 0000 41d6 0f 0 1 c0``` 26u 2018-01-06T23:00:49.27 
-### 6. Discovered `f5` restarts the 255 counting down      
+### 7. Discovered `f5` restarts the 255 counting down      
 * ```1d 19 0618 e8 0000 4209 f5 0 2 b6``` 25u 2018-01-06T23:13:00.08 0e 01 00 83aa 245 f=15= 2 5 255/60 = 4 minutes
 * ```1d 19 061b 68 0000 423d f0 8 2 2d``` 24u 2018-01-06T23:25:29.84 0e 01 00 80a4
 * ```1d 19 061c e8 0000 4261 ed 0 2 82``` 24u 2018-01-06T23:35:01.22 0e 01 00 8038
-### 7. Replace POD in 1 Hour response
+### 8. Replace POD in 1 Hour response
 * ```1d 19 061f 68 0000 428d e8 0 3 eb``` 24u 2018-01-06T23:45:37.30 0e 01 00 02a1
 * ```1d 19 061f 68 0004 4295 e8 0 3 11``` 24u 2018-01-06T23:47:28.79 0e 01 00 01af //0004 is replace POD status
 * ```11 05 049a 48 da 0880 ff```      2018-01-06T23:47:34.55 replacement status PDM0e 01 01 018c //switched 00>01 on new response from PDM
 * ```1d 19 0621 20 0000 42b9 e4 0 1 ae``` 24u 2018-01-06T23:57:00.58 0e 01 00 02a1 //PDM set 0004 back to 0000
-### 8. Started Temp Basal
+### 9. Started Temp Basal
 * ```1d 29 0622 38 0000 42d9 e2 8 3 ed``` 24u 2018-01-07T00:04:48.34  after adding temp basal 1hr
-### 9. Replace POD response
+### 10. Replace POD response
 * ```1d 29 0626 b8 0000 4335 d9 8 3 f8``` 23u 2018-01-07T00:28:06.30 0e 01 00 8336
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0010 e102 08```   0e 01 01 00a1 // Replace pod state from PDM
 * ```1d 29 062a 98 0000 4389 d1 0 2 8a``` 23u 2018-01-07T00:48:26.66 status response with temp basal still active
-### 10. Stopped Temp Basal
+### 11. Stopped Temp Basal
 * ```1d 19 0635 18 0000 4475 bc 0 2 03``` 22u 2018-01-07T01:48:00.89 0e 01 00 8038
-### 11. Replace POD `0040` second warning after 15 minutes
+### 12. Replace POD `0040` second warning after 15 minutes
 * ```1d 19 06 5ad8 0040 4491 71 8 1 3c``` 2018-01-07T01:54:56.77 0e 01 00 03 10 
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 1e81 bd``` 0e 01 01 80 1b // Replace pod state from PDM
 * ```19 0a 68dd 5c58 7962 003c 0502 0339``` new 19 command, added a 3,65 bolus, could this be a late response?
 * ```1d 19 065a f8 0000 4491 71 8 1 a8``` 18u 2018-01-07T01:55:00.64 
-### 12. Replace POD `0040` third warning after 2 hours: 17u left
+### 13. Replace POD `0040` third warning after 2 hours: 17u left
 * ```1d 19 0663f8 0040 4581 5f 0 2 9e``` 0e 01 00 8336 //Normal status request returns 0040
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 6000 23```0e 01 01 8315 triggers new response request
 * ```19 0a 4e62 7c7d 7927 003c 0502 0342``` new 19 command
