@@ -97,4 +97,5 @@ Runs again if failure occurs, then gets a normal response back
 * ```1d 19 0635 18 0000 4475 bc 0 2 03``` 22u 2018-01-07T01:48:00.89 0e 01 00 8038
 # Replace POD second warning after 15 minutes
 * ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0011 1e81 bd``` 0e 01 01 80 1b // Replace pod state from PDM
-* ```1d 19 065a f8 0000 4491 71 8 1 a8``` 
+* ```19 0a 68dd 5c58 7962 003c 0502 0339``` new 19 command, added a 3,65 bolus, could this be a late response?
+* ```1d 19 065a f8 0000 4491 71 8 1 a8``` 18u 2018-01-07T01:55:00.64 
