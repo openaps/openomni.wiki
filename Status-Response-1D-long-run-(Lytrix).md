@@ -90,6 +90,8 @@ Runs again if failure occurs, then gets a normal response back
 ### Started Temp Basal
 * ```1d 29 0622 38 0000 42d9 e2 8 3 ed``` 24u 2018-01-07T00:04:48.34  after adding temp basal 1hr
 ### Replace POD response
-* ```1d 29 0626 b8 0000 4335 d9 8 3 f8``` 23u 2018-01-07T00:28:06.30 statue request0e 01 00 8336
-* ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0010 e102 08```     specific 01 request   0e 01 01 00a1 // Replace pod state from PDM
-* ```1d 29 062a 98 0000 4389 d1 0 2 8a``` 23u 2018-01-07T00:48:26.66 status response
+* ```1d 29 0626 b8 0000 4335 d9 8 3 f8``` 23u 2018-01-07T00:28:06.30 0e 01 00 8336
+* ```02 13 0100 0000 0000 0000 0000 0000 0000 0000 0010 e102 08```   0e 01 01 00a1 // Replace pod state from PDM
+* ```1d 29 062a 98 0000 4389 d1 0 2 8a``` 23u 2018-01-07T00:48:26.66 status response with temp basal still active
+### Stopped Temp Basal
+* ```1d 19 0635 18 0000 4475 bc 0 2 03``` 22u 2018-01-07T01:48:00.89 0e 01 00 8038
