@@ -2,7 +2,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 
 | Command Type Byte | Part of | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
 | ----------------- | -- | ----------- | --------------------- | ----- |
-| `0x03` |  | [Get Config3 Command](Command-03) | Partial | |
+| `0x03` |  | [Verify paired POD](Command-03-Verify-POD) | Partial | |
 | `0x07` |  | [Pairing](Command-07-Pairing-new-POD) | Not Started | |
 | `0x0E` |  | [Get Status Command](Command-0E) | Not Started |  |
 | `0x1A` |  | [Insulin Schedule Command](Insulin-Schedule-Command) | Partial | |
