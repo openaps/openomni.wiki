@@ -59,7 +59,7 @@ Freshly started started POD's first response:
       *  `0500` Fail to Read error state? Not sure yet
 * `000b` time counter
 * `ff` starts at 255 goes to 0 every 4 minutes
-* '0'  switches between 0 and 8 every 
+* '0'  switches between 0 and 8 after every 4 steps (3,2,1,0) in the next byte:
 * '3`  counts down probably every 4 minutes to 0, then switches the above 0 to 8. Could be the 32 sequence together
 * `9a` checksum?
 ---
