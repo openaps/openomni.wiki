@@ -1,7 +1,20 @@
 Welcome to the openomni wiki!
 
+## Roadmap
+Discover all message types and meaning of the bytes in the messages. We've managed to get a 
+CRC and Nonce to establish a proper communication between the PDM and POD.
+
+We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
+1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
+2. [AndroidAPS](https://github.com/MilosKozak/AndroidAPS) Android device driver
+3. [Rileylink](https://github.com/ps2/rileylink_ios) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
+
 ## Installation of a radio frequency usb reader
 You can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). If you're using a windows machine, you can follow this install guide: [[Alternate installation instructions for using RFcat]]
+
+## C# dump of PDM chip
+The discovery of the CRC and Nonce has been achieved also by looking at the C# dump of the PDM chip which can be found [here](https://github.com/ps2/omni)
+
 
 ## Communications
 
@@ -10,6 +23,7 @@ You can follow the readme guide on OSX computers on the [main page](https://gith
 * The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
 * Packets are assembled into a specific **[message structure](2.-Message-Structure)**.
 * We are currently working on understanding the different **[Message Types](3.-Message-Types)**.
+
 
 ***
 
