@@ -17,7 +17,7 @@ Add your packet captures here and add new discovered bytes in the main command p
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
 
-### 1A Insulin Scedule
+### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 Basal
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
