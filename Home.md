@@ -4,7 +4,7 @@ Welcome to the openomni wiki!
 
 * The protocol is described top-to-bottom at **[Protocol](Protocol)**.
 * Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
-* The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
+* The lowest level of information exchange is **[packet exchange](https://github.com/openaps/openomni/tree/master/packets)**.
 * Packets are assembled into a specific **[message structure](Message-Structure)**.
 * We've managed to get the CRC and Nonce decoded to establish a proper communication between the PDM and POD.
 * We are currently working on understanding the different **[Message Types](Message-Types)**.
