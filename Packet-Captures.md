@@ -1,6 +1,6 @@
 ## Packet captures
 
-Add your packet captures here and add new discovered bytes in the main command pages:
+Add your packet captures here and explain the new discovered bytes in the message pages:
 
 ### [1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
