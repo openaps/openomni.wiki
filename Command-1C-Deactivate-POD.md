@@ -10,3 +10,7 @@ Example of last messages before deactivate:
 * #11 PDM 0e(1)->Get Status type 50
 * #11 PDM 0e(1)->Get Status type 51
 * #11 PDM 1c(4)->0x1C:Desactivate POD Nonce:a1dc7c8a(0) 
+
+Some examples:
+*  [[Deactivate-POD-Normally-(Lytrix)]]
+*  [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
