@@ -13,4 +13,4 @@ Message decoding
 * [C# RTLSDR dongle sniffer](https://github.com/F5OEO/rtlomni)
 
 Device driver development
-* Python omniforloop (https://github.com/openaps/openomni/blob/master/openomni/bin/omni_forloop)
+* [omniforloop](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_forloop)
