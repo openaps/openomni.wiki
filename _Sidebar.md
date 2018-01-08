@@ -1,5 +1,6 @@
-Communication
 * [[Home]]
+
+Communication
 * [[Protocol]]
 * [[Message-Structure]]
 
