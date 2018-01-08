@@ -1,8 +1,7 @@
 ### Captured may status responses, from the start and especially when <50 units and near replacement time
 
 ### 1. First status after ok insert
-* ```1d 18 001b f0 0000 000b ff 0 3 9a```  0bff = 3071 seconds after 2018-01-04T00:50:38.77 from 47 minutes = 3038 seconds
-* ```1d 18 001b f0 0000 000b ff 0 3 9a```
+* ```1d 18 001b f0 0000 000b ff 0 3 9a```  
 * ```1d 18 0024 f0 0000 0103 ff 8 1 da``` 
 ### 2. 44U left
 * ```1d 19 0556 20 0000 3a1b 7a 0 1 bb``` 44u 2018-01-06T14:44:09.12  
