@@ -1,6 +1,7 @@
 Communication
 * [[Home]]
 * [[Protocol]]
+* [[Message-Structure]]
 
 Message decoding
 * [[Message-Types]]
