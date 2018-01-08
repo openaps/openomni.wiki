@@ -1,31 +1,48 @@
 ## Packet captures
 
+Add your packet captures here and add new discovered bytes in the main command pages:
+
+### 1D Status request
 * [[Status Packets]]
+* [[Pod Status Request (Wedding)]]
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
-* [[Pod Status Request (Wedding)]]
+
+### 07 Paring/03 Verifing
+
 * [[Confirm]]
-* [[Temp Basal Packets]]
-* [[Temp Basal Packets 02]]
-* [[Temp Basal Packets 03 (Lytrix)]]
-* [[Change Pod now packets]]
-* [[Change Pod packets]]
-* [[Deactivate-POD-Normally-(Lytrix)]]
-* [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Pairing]]
 * [[Pairing-02]]
 * [[Pairing-03]]
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
+
+### 1A Insulin Scedule
+Basal
+* [[Temp Basal Packets]]
+* [[Temp Basal Packets 02]]
+* [[Temp Basal Packets 03 (Lytrix)]]
+* [[Cancel Temp Basal packets]]
+
+* [[Suspend insulin delivery packets]]
+* [[Resume insulin delivery packets]]
+
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
+
+Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus with temp delivery (Lytrix)]]
 * [[Bolus on top of bolus with temp delivery (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
-* [[Cancel Temp Basal packets]]
-* [[Suspend insulin delivery packets]]
-* [[Resume insulin delivery packets]]
+
+### 1C Change/Deactivate POD
+* [[Change Pod now packets]]
+* [[Change Pod packets]]
+* [[Deactivate-POD-Normally-(Lytrix)]]
+* [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
+
+### Error/Failures
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
