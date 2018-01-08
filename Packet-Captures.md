@@ -38,7 +38,7 @@ Bolus
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
 
-### 1C Change/Deactivate POD
+### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
 * [[Change Pod packets]]
 * [[Deactivate-POD-Normally-(Lytrix)]]
