@@ -1,4 +1,0 @@
-Sidebar
-[[Home]]
-[[Protocol]]
-[[Package]]
