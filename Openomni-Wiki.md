@@ -1,4 +1,5 @@
-Welcome to the openomni wiki!
+Welcome to the openomni wiki! 
+Here we describe how the Omnipod and PDM communicate with each other. 
 
 ## Communications
 
