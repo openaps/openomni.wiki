@@ -1,5 +1,19 @@
 Welcome to the openomni wiki!
 
+## Communications
+
+* The protocol is described top-to-bottom at **[Protocol](Protocol)**.
+* Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
+* The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
+* Packets are assembled into a specific **[message structure](Message-Structure)**.
+* We are currently working on understanding the different **[Message Types](Message-Types)**.
+
+## How to help
+
+Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture here:
+ 
+**[Packet-Captures](Packet-Captures)**
+
 ## Roadmap
 Discover all message types and meaning of the bytes in the messages. We've managed to get a 
 CRC and Nonce to establish a proper communication between the PDM and POD.
@@ -14,21 +28,3 @@ You can follow the readme guide on OSX computers on the [main page](https://gith
 
 ## C# dump of PDM chip
 The discovery of the CRC and Nonce has been achieved also by looking at the C# dump of the PDM chip which can be found [here](https://github.com/ps2/omni)
-
-
-## Communications
-
-* The protocol is described top-to-bottom at **[Protocol](1.-Protocol)**.
-* Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
-* The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
-* Packets are assembled into a specific **[message structure](2.-Message-Structure)**.
-* We are currently working on understanding the different **[Message Types](3.-Message-Types)**.
-
-
-***
-
-## How to help
-
-Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture here:
- 
-**[Packet-Captures](4.-Packet-Captures)**
