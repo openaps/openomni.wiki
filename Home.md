@@ -4,13 +4,13 @@ Welcome to the openomni wiki!
 
 ## Communications
 
-* The protocol is described top-to-bottom at [[1.-Protocol]].
+* The protocol is described top-to-bottom at **[Protocol](1.-Protocol)**.
 * Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
 * The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
 * Packets are assembled into [messages](2.-Message-Structure).
-* We are currently working on understanding the different [message types](3.-Message-Types).
+* We are currently working on understanding the different **[Message Types](3.-Message-Types)**.
 
 ***
 
 
-Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture to the [[4.-Packet-Captures]] page
+Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture to the **[Packet-Captures](4.-Packet-Captures)** page
