@@ -1,1 +1,0 @@
-Renamed page to: [[3.-Message-Types]]
