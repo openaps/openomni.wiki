@@ -1,7 +1,8 @@
 * [[Home]]
 
-Communication
+Communications
 * [[Protocol]]
+* [Packet exchange](https://github.com/openaps/openomni/tree/master/packets)
 * [[Message-Structure]]
 
 Message decoding
