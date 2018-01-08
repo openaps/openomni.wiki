@@ -12,7 +12,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x19` |[Cancel Basal](Command-19-Cancel-basal) | Not Started | |
 | `0x1E` |[Diagnose POD](Command-1E-Diagnose-POD) | Not Started | |
 | `0x1C` |[Deactivate POD](Command-1C-Deactivate-POD) | Not Started | |
-| `0x01` |[Version response](Command-01-Version-response) | Partial | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
+| `0x01` |[Version Response](Command-01-Version-response) | Partial | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
 | `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Command 0E with a type other than 0 produces this |
 | `0x1D` |[POD Status Response](Command-1D-Status-response) | Partial | Command 0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x06` |[Status Error Response bad nonce](Command-06-Error-response-bad-nonce) | Not Started | Returned if there is a nonce resynchronisation request or error |
