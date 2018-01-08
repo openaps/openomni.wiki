@@ -10,8 +10,8 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x17` | `0x1A` | [Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | |
 | `0x1F` |  | [Cancel Bolus](Command-1F-Cancel-Request) | Framework Only |  |
 | `0x19` |  | [Cancel Basal](Command-19-Cancel-basal) | Not Started | |
-| `0x1E` |  | [Diagnose command](Command-1E) | Not Started | |
-| `0x1C` |  | [Desactive POD](Command-1C) | Not Started | |
+| `0x1E` |  | [Diagnose POD](Command-1E-Diagnose-POD) | Not Started | |
+| `0x1C` |  | [Deactivate POD](Command-1C-Deactivate-POD) | Not Started | |
 
 Responses:
 
