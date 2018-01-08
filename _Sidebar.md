@@ -7,5 +7,5 @@ Communications
 * [[Message-Types]]
 
 Message decoding
-* [PDM dump](https://github.com/ps2/omni)
 * [[Packet-Captures]]
+* [PDM dump](https://github.com/ps2/omni)
