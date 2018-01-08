@@ -1,6 +1,7 @@
 Welcome to the openomni wiki!
 
-[[Alternate installation instructions for using RFcat]]
+## Installation of a radio frequency usb reader
+You can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). If you're using a windows machine, you can follow this install guide: [[Alternate installation instructions for using RFcat]]
 
 ## Communications
 
