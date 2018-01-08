@@ -9,7 +9,7 @@ Add your packet captures here as a new page and explain the new discovered bytes
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
 
-### [07 Paring](Command-07-Pairing-new-POD)/03 Verifing
+### [07 Paring](Command-07-Pairing-new-POD) / [03 Verifing](Command-03-Verify-POD)
 
 
 * [[Pairing]]
