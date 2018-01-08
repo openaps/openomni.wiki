@@ -8,7 +8,7 @@ Add your packet captures here and add new discovered bytes in the main command p
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
 
-### 07 Paring/03 Verifing
+### [07 Paring](Command-07-Pairing-new-POD)/03 Verifing
 
 * [[Confirm]]
 * [[Pairing]]
