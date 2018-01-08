@@ -2,7 +2,7 @@ The 02 response provides status information, typically responding to a [[Command
 
 ## Type 0
 
-The most common 0E status command is type 0. This returns a [[Status response 1D]], unless there is a fault event. In that case, a 02 response type 2 (below) is returned.
+The most common 0E status command is type 0. This returns a [[Command-1D-Status-response]], unless there is a fault event. In that case, a 02 response type 2 (below) is returned.
 
 ## Type 1
 
