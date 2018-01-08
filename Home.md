@@ -1,3 +1,4 @@
+# Openomni Wiki
 Welcome to the openomni wiki! 
 Here we describe how the Omnipod and PDM communicate with each other. 
 
@@ -26,4 +27,4 @@ We also need help in development of 3 types of device drivers to integrate in th
 You can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). If you're using a windows machine, you can follow this install guide: [[Alternate installation instructions for using RFcat]]
 
 ## C# dump of PDM chip
-The discovery of the CRC and Nonce has been achieved also by looking at the C# dump of the PDM chip which can be found [here](https://github.com/ps2/omni)
+The discovery of the CRC and Nonce has been achieved also by looking at the C# dump of the PDM chip:  [[https://github.com/ps2/omni]]
