@@ -1,6 +1,6 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Command | Description | [omniforloop](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
+| Command | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
 | ----------------- | ----------- | --------------------- | ----- |
 | `0x03` |[Verify paired POD](Command-03-Verify-POD) | Partial | |
 | `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | |
