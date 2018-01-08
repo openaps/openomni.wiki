@@ -13,4 +13,4 @@ Welcome to the openomni wiki!
 ***
 
 
-Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture to the [[Packet-Captures]] page
+Please add pages containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture to the [[4.-Packet-Captures]] page
