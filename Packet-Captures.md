@@ -4,13 +4,14 @@ Add your packet captures here and add new discovered bytes in the main command p
 
 ### [1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
+* [[Confirm]]
 * [[Pod Status Request (Wedding)]]
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
 
 ### [07 Paring](Command-07-Pairing-new-POD)/03 Verifing
 
-* [[Confirm]]
+
 * [[Pairing]]
 * [[Pairing-02]]
 * [[Pairing-03]]
