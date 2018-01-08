@@ -6,6 +6,7 @@ Welcome to the openomni wiki!
 * Communications between PDM and pod are sent over [radio frequencies](RF-Modulation).
 * The lowest level of information exchange is [packet exchange](https://github.com/openaps/openomni/tree/master/packets).
 * Packets are assembled into a specific **[message structure](Message-Structure)**.
+* We've managed to get the CRC and Nonce decoded to establish a proper communication between the PDM and POD.
 * We are currently working on understanding the different **[Message Types](Message-Types)**.
 
 ## How to help
@@ -15,9 +16,6 @@ Please add pages containing packet captures, along with what you were doing to c
 **[Packet-Captures](Packet-Captures)**
 
 ## Roadmap
-Discover all message types and meaning of the bytes in the messages. We've managed to get a 
-CRC and Nonce to establish a proper communication between the PDM and POD.
-
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [AndroidAPS](https://github.com/MilosKozak/AndroidAPS) Android device driver
