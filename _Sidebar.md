@@ -1,4 +1,4 @@
-* [[Home]]
+* [[Openomni-Wiki]]
 
 Communications
 * [[Protocol]]
