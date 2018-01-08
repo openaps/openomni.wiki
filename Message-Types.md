@@ -1,6 +1,6 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Command Type Byte | Part of | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
+| Command | Part of | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
 | ----------------- | -- | ----------- | --------------------- | ----- |
 | `0x03` |  | [Verify paired POD](Command-03-Verify-POD) | Partial | |
 | `0x07` |  | [Pairing](Command-07-Pairing-new-POD) | Not Started | |
@@ -15,7 +15,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 
 Responses:
 
-| Command Type Byte | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
+| Command | Description | [Implementation](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
 | ----------------- | ----------- | --------------------- | ----- |
 | `0x01` | [Version response](Command-01-Version-response) | Partial | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
 | `0x02` | [Status Error response](Command-02-Status-Error-response) | Not Started | Command 0E with a type other than 0 produces this |
