@@ -2,10 +2,10 @@
 
 Communications
 * [[Protocol]]
-* [radio frequencies](RF-Modulation)
-* [Packet exchange](https://github.com/openaps/openomni/tree/master/packets)
-* [[Message-Structure]]
-* [[Message-Types]]
+* [Radio Frequencies](RF-Modulation)
+* [Packet Exchange](https://github.com/openaps/openomni/tree/master/packets)
+* [Message-Structure]](Message-Structure)
+* [Message Types](Message-Types)
 
 Message decoding
 * [[Packet-Captures]]
