@@ -70,7 +70,7 @@ example when normal change response occurs:
 34 30 303f 3931 313f 3c31 2f3f 4131 323f 4430 323f 4931 333f 4c30 323f 5130 33
 3f 54 3130 3f59 3133 3f5c 3130 bf61 3133 bf64 3031 bf01 3035 8180 e1
 ```
-13. PDM [1C]([[Command-1C]])
+13. PDM [[Command-1C]]
 ```
 1c 04 5615 71ca 8061
 ```
