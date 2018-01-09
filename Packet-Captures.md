@@ -1,6 +1,6 @@
 ## Packet captures
 
-First time adding a package? Read this how to do it: [[How-to-add-a-new-packet-Page]].
+First time adding a package? Read this how to contribute: [[How-to-add-a-new-packet-Page]].
 
 ### [1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
