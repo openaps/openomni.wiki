@@ -17,5 +17,5 @@ Device driver development
 * [omniforloop](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_forloop)
 
 Hardware
-* [PDM C# dump](https://github.com/ps2/omni)
+* [PDM C# dump of logic board](https://github.com/ps2/omni)
 * [Pin schema PDM SC9508ER](https://github.com/openaps/openomni/wiki/SC9S08ER)
