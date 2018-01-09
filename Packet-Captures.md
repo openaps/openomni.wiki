@@ -1,6 +1,6 @@
 ## Packet captures
 
-Add your packet captures here as a new page and explain the new discovered bytes in the [message types pages](Message-Types):
+First time adding a package? Read this how to do it: [[How-to-add-a-new-packet-Page]]
 
 ### [1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
