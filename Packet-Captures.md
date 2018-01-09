@@ -15,6 +15,7 @@ First time adding a package? Read this how to do it: [[How-to-add-a-new-packet-P
 * [[Pairing]]
 * [[Pairing-02]]
 * [[Pairing-03]]
+* [[Pod-setup-with-known-Lot-and-TID]]
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
 
