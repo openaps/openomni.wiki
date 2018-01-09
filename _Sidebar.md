@@ -6,6 +6,8 @@ Communications
 * [Packet Exchange](https://github.com/openaps/openomni/tree/master/packets)
 * [Message Structure](Message-Structure)
 * [Message Types](Message-Types)
+* [Message Checksum](Message-Body-Checksum)
+* [Nonce]
 
 Message decoding
 * [Packet-Captures](Packet-Captures)
