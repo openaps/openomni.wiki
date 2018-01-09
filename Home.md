@@ -17,6 +17,8 @@ Please add pages using [this convention](How-to-add-a-new-packet-Page) containin
  
 **[Packet-Captures](Packet-Captures)**
 
+We currently focus on the [1D status response](Command-1D-Status-response). So if you can help decipher this first, that would be great!
+
 ## Roadmap
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
