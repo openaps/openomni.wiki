@@ -9,7 +9,7 @@ First time adding a package? Read this how to do it: [[How-to-add-a-new-packet-P
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
 
-### [07 Paring](Command-07-Pairing-new-POD) / [03 Verifing](Command-03-Verify-POD)
+### [07 Pairing](Command-07-Pairing-new-POD) / [03 Verifing](Command-03-Verify-POD)
 
 
 * [[Pairing]]
