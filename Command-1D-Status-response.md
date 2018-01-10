@@ -40,13 +40,13 @@ Freshly started started POD's first response:
 ```
 
  * `1d` status response command
- * `1` 4bitMSB:      
+ * `1` 4bitMSB can have values:      
       * `0` interrupted insulin schedule
       * `1` Basal running
       * `2` Temp basal running
       * `4` Not yet known
       * `5` Cannot read while applying Bolus 
- * `8` 4bitLSB:
+ * `8` 4bitLSB can have values:
       * `8` +50 Units
       * `9` <50 Units
  * `0001b` sequence? not sure yet
