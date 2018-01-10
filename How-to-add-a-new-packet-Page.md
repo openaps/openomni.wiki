@@ -1,6 +1,6 @@
 When adding a new page to the wiki use the following conventions:
 
-1. Edit the packet page
+1. Edit the [[Packet-Captures]] page.
 2. Add the name of the command which is already used, for example Status or Temp Basal.
 3. Add your name between () for future reference
 4. Fill the empty page with your captured data from different pods and commands using omni_listen_rfcat.
