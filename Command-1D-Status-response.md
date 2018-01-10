@@ -51,7 +51,7 @@ Freshly started started POD's first response:
       * `9` <50 Units
  * `0001b` sequence? not sure yet
  * `f0` part of sequence?
- * `0000` Important state commands
+ * `0000` Important state commands, can have values:
       *  `0000` Normal running state
       *  `0100` Bolus running? Not sure yet
       *  `0004` Replace POD state announcement to PDM
