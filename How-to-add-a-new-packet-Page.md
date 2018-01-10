@@ -11,5 +11,7 @@ For example: [**Status Response 1D (Lytrix)**](https://github.com/openaps/openom
 If you are sure what the bytes are representing, add an explanation of this part of the message
 to the message type page, for example 1D status: [[Command-1D-Status-response]]
 
+Add your LOTID (L43298) and TID number (0481603) in the beginning of your page to have testable captures later on.
+These numbers can be found on the POD itself ([example](https://raw.githubusercontent.com/Lytrix/lytrix.github.io/master/images/Omnipod_LotID_and_Tid.jpg)).
 
 Start decoding fields for individual commands. A good way to start doing this is to repeatedly perform a certain type of action on the PDM tweaking 1 thing each time, and inspecting the generated packets to see which bytes differ.
