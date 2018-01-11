@@ -4,13 +4,29 @@ The meanings of these state values needs to be determined, but this page explain
 The 1D response has the following form:
 
  * byte 1D: The message type.
- * byte: bits ABCDEEEE. Bits A, B, C, D indicate values of internal table 7. 4-bit value EEEE is an important internal state value. 
- * dword: 4 zero bits. 13 bits with Table1[2]. 4 bits (maybe message sequence number). 11 bits (sum of various Table entries divided by 10 and rounded up).
+ * byte: bits ABCDEEEE.
+   * Bits ABCD (table 7):is the Insulin status
+     * 0 : Interupt basal
+     * 1 : Running basal
+     * 2 : Temp basal running
+     * 4: Purging 
+   * 4-bit value EEEE is the General POD Status
+     * 3:Pairing success
+     * 4:Purging"
+     * 5:Ready for injection
+     * 6:Injection done
+     * 8:Normal running
+     * 9:Running with low insulin
+     * 15:Inactive (after a cancel POD) 
+ * dword: 4 zero bits.
+   * 13 bits with Table1[2]:Total insulin (in 0.05U)
+   * 4 bits (message sequence number)
+   * 11 bits Insulin not delivered if cancelled by user(in 0.05U)
  * dword: 
-   * 1 bit (indicates event 0x14 was logged)
-   * 8 bits (internal value)
+   * 1 bit (indicates event 0x14 was logged): never seen yet
+   * 8 bits (Alarm to PDM : peremption)
    * 13 bits Pod time active (Tab1[1]) 
-   * 10 bits Reservoir level (Tab1[0])
+   * 10 bits Reservoir level (Tab1[0]) if less than 50U
 
 Unlike other messages, the second byte holds data rather than the message length. The reason for this is unknown.
 
@@ -44,7 +60,7 @@ Freshly started started POD's first response:
       * `0` interrupted insulin schedule
       * `1` Basal running
       * `2` Temp basal running
-      * `4` Not yet known
+      * `4` Purging
       * `5` Cannot read while applying Bolus 
  * `8` 4bitLSB can have values:
       * `8` +50 Units
