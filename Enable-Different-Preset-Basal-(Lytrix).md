@@ -1,5 +1,6 @@
 ## Set Basal Preset schedule Body
 ```
+U/h  time | U/h time
 1,0  00-24           = 1a 12 52fd9e12 00 0243 03 1548 0003 f00a f00a f00a 13 0e 4000 11
 1,5  00-24           = 1a 12 3728d58b 00 0322 05 2a18 000b f00f f00f f00f 13 0e 4000 19
 1,5  00-08|1,0 08-24 = 1a 12 bef5c42d 00 02e3 05 1890 0006 f00f f00a f00a 13 14 4000 06
