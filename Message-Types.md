@@ -1,21 +1,22 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Command | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | Comment |
-| ----------------- | ----------- | --------------------- | ----- |
-| `0x01` |[Version Response](Command-01-Version-response) | Partial | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
-| `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Command 0E with a type other than 0 produces this |
-| `0x03` |[Verify paired POD](Command-03-Verify-POD) | Partial | |
-| `0x06` |[Status Error Response bad nonce](Command-06-Error-response-bad-nonce) | Not Started | Returned if there is a nonce resynchronisation request or error |
-| `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | |
-| `0x0E` |[Get Status](Command-0E-Status-Request) | Not Started |  |
-| `0x16` |[Temp Basal](Command-16-Temp-Basal) |  Not Started | Submessage of `0x1A` |
-| `0x17` |[Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Submessage of `0x1A` |
-| `0x19` |[Cancel Basal](Command-19-Cancel-basal) | Not Started | |
-| `0x1A` |[Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | |
-| `0x1C` |[Deactivate POD](Command-1C-Deactivate-POD) | Not Started | |
-| `0x1D` |[POD Status Response](Command-1D-Status-response) | Partial | Command 0E with a type = 0 and other commands produce this as an acknowledgement |
-| `0x1E` |[Diagnose POD](Command-1E-Diagnose-POD) | Not Started | |
-| `0x1F` |[Cancel Bolus](Command-1F-Cancel-Request) | Framework Only |  |
+| Command | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Status | Comment |
+| ----------------- | ----------- | --------------------- | --------------------- | ----- |
+| `0x01` |[Version Response](Command-01-Version-response) | Partial | Complete | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
+| `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Partial | Command 0E with a type other than 0 produces this |
+| `0x03` |[Verify paired POD](Command-03-Verify-POD) | Partial | Complete | |
+| `0x06` |[Status Error Response bad nonce](Command-06-Error-response-bad-nonce) | Not Started | Complete (nonce) | Returned if there is a nonce resynchronisation request or error |
+| `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | |
+| `0x0E` |[Get Status](Command-0E-Status-Request) | Not Started | Complete |  |
+| `0x13` |[Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Submessage of `0x1A` |
+| `0x16` |[Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Submessage of `0x1A` |
+| `0x17` |[Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Partial | Submessage of `0x1A` |
+| `0x19` |[Cancel Basal](Command-19-Cancel-basal) | Not Started | Complete | |
+| `0x1A` |[Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial(Bolus) | |
+| `0x1C` |[Deactivate POD](Command-1C-Deactivate-POD) | Not Started | Complete | |
+| `0x1D` |[POD Status Response](Command-1D-Status-response) | Partial | Complete | Command 0E with a type = 0 and other commands produce this as an acknowledgement |
+| `0x1E` |[Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Partial | |
+| `0x1F` |[Cancel Bolus](Command-1F-Cancel-Request) | Framework Only | Complete |  |
 
 
 Many message types have currently unknown meanings. Some speculative notes:
@@ -26,7 +27,6 @@ Many message types have currently unknown meanings. Some speculative notes:
 | `0x08` | 8-byte request, used in 1d message to state >50 units |
 | `0x09` | used in 1d message to state <50 units |
 | `0x11` | |
-| `0x13` | |
 | `0x18` | |
 | `0x19` | |
 | `0x1B` | |
