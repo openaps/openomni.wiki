@@ -18,12 +18,12 @@ The basal preset consists of 3 elements like 'f00a f00a f00a' In above examples.
 * `7` Number of 0.5 hours + 1 = 8 (0 counts as 1, so adds to 7+1)
 * `0` Alternating values yes or no. When yes the value is `8`:
      `0000` or `1000` binary. When 1000 then add an extra count on each alternating 0.5 hour.
-* '0f' = Step amount per 0.5 hour = 15 steps x 0,05 (=unit step size) = 0,75 Units per 0.5 hour 
+* `0f` = Step amount per 0.5 hour = 15 steps x 0,05 (=unit step size) = 0,75 Units per 0.5 hour 
 
 Example with alternating values:
-* '1'  = Number of 0.5 hours + 1 = 2x 0.5 hour
-* '8'  = add + 1 to next value so alternate step is 10 instead of 9
-* '09' = 9
+* `1`  = Number of 0.5 hours + 1 = 2x 0.5 hour
+* `8`  = add + 1 to next value so alternate step is 10 instead of 9
+* `09` = 9
 
 ### `700f` 1.5U/h for 4.0 Hours
 ```
