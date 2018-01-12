@@ -1,3 +1,7 @@
+> POD 01(21)->ResTid:PM 2.7.0/PI 2.7.0. State 02 Lot=a848(L43080) Tid=69202(T430594) RSSI=8d Pod Add=1f108959
+
+***
+
 The mtype 01 is a config response from the POD, which comes in several lengths. It can occur in response to request mtypes [[Command 03]], [[Command 07]], 30, 32, 35, 36, 39, 3A.
 
 An example from [[Pod setup with known Lot and TID]]:
