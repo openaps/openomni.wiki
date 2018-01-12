@@ -14,13 +14,15 @@ U/h  time | U/h time
 
 The basal preset consists of 3 elements like 'f00a f00a f00a' In above examples. You can clearly see this if you split it up in 3x8 hours it equals to 24 hours. 
 
-1 element is build up like this:
-* '7'  = Amount of 0.5 hours = 8 (0 counts as 1, so adds to 7+1)
-* '0'  = Add the first byte of 0000 or 1000 (if it is 8) as an extra step to the steps on each second half hour.
+`700f` is build up like this:
+* `7` Number of 0.5 hours + 1 = 8 (0 counts as 1, so adds to 7+1)
+* `0` Alternating values yes or no. When yes the value is `8`:
+     `0000` or `1000` binary. When 1000 then add an extra count on each alternating 0.5 hour.
 * '0f' = Step amount per 0.5 hour = 15 steps x 0,05 (=unit step size) = 0,75 Units per 0.5 hour 
 
-* '1'  = 1 (0 counts as 1 so adds to 1+1= 2x 0.5 hour)
-* '8'  = + 1 (8 = 1000 byte, uses only first byte)
+Example with alternating values:
+* '1'  = Number of 0.5 hours + 1 = 2x 0.5 hour
+* '8'  = add + 1 to next value so alternate step is 10 instead of 9
 * '09' = 9
 
 ### `700f` 1.5U/h for 4.0 Hours
