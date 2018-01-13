@@ -7,13 +7,17 @@ If we take only the schedule BYTES:
 ```
 01f3 60e8 0276 0262 5a00 
 ```
+The schedule starts from 00:00
+
 ###  0.45:0 a 0h30
 `01f3`
 * `0`=1 x 0,5h
 * `1`= << 1 
 * `f`  not clear yet in this case 
 * `3`= 3
-calculation = 3 << 1 + 6 makes 9x0.05 = 0.45 U from 00:00 - 00:30 
+calculation = 3 << 1 + 6 makes 
+
+00:00 - 00:30 9x0.05 = 0.45 U
 
 ###  0.45:0 a 0h30
 `60e8`
