@@ -2,6 +2,8 @@
 
 First time adding a package? Read this how to contribute: [[How-to-add-a-new-packet-Page]].
 
+[[Occlusion Alarm packets (yeagerm)]]
+
 ### [1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
 * [[Confirm]]
