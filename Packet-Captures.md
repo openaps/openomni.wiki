@@ -24,6 +24,7 @@ Basal
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
 * [[Temp Basal Packets 03 (Lytrix)]]
+* [[Temp Basal Packets 04 (Lytrix)]]
 * [[Cancel Temp Basal packets]]
 
 * [[Suspend insulin delivery packets]]
