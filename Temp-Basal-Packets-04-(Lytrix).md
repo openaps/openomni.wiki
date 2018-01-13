@@ -4,8 +4,9 @@ Basal Extra Type:02 Bolus    4002 006b002dc6c0                          0280 015
 Basal Extra Type:03 All      4003 006801d905c0       002d 02625a00      0230 015752a0     0596 01f3 60e8 0276 0262 5a00 
 ```
 If we take only the schedule BYTES:
+### 0.4 : 0h00-4h ; 0.55 4-17h ;0.45 17h-00h
 ```
-01f3 60e8 0276 0262 5a00 
+01f3 60e8 0276 0262
 ```
 The schedule starts from 00:00
 
