@@ -12,7 +12,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x16` |[Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Submessage of `0x1A` |
 | `0x17` |[Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Partial | Submessage of `0x1A` |
 | `0x19` |[Cancel Basal](Command-19-Cancel-basal) | Not Started | Complete | |
-| `0x1A` |[Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial(Bolus) | |
+| `0x1A` |[Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial(Bolus/Basal checksum error) | |
 | `0x1C` |[Deactivate POD](Command-1C-Deactivate-POD) | Not Started | Complete | |
 | `0x1D` |[POD Status Response](Command-1D-Status-response) | Partial | Complete | Command 0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x1E` |[Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Partial | |
