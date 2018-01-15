@@ -19,7 +19,9 @@ The 0x13 command is a subcommand of 0x1A for Temp Basal.
 * '13'
 * '1440'
 * '0006'
-##an other Record
+
+
+## an other Record
 
 #14 PDM 1a(24)->Insulin Schedule:Nonce:742c3a4d(-1) Type:00 Basal CheckSum:01df/071a Duration:19(750 minutes) FiledA:23b8 Unit schedules:6/6 
 Schedule 0:b004 :  Duration 360min Alternate0 Basal 0.40
