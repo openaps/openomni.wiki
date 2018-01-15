@@ -48,6 +48,7 @@ Raw= 400201db01cdecc8002d02625a0001b802aea54004ba01f360e8027602625a00
 ```
 4002 01db 01cd ecc8 002d 0262 5a00 01b8 02ae a540 04ba 01f3 60e8 0276 0262 5a00
 ```
+* '400' Insulin Type
 
 ## Status when injection is ok:
 ```
