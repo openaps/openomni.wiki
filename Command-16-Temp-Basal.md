@@ -1,5 +1,10 @@
 Temp basal subcommand Command 0x16 looks quite consistent with a numbering, corresponding with for what is seems the hours and a specific following byte c, 18, a4, 30, 48
 
+The 16 command's data is 8 bytes followed by 6-byte chunks (just one chunk in this case). Each chunk is a word followed by a dword. In this case $0bb8 (= decimal 3000) followed by $000927c0 (decimal 600000).
+Note the nice round decimal values in the command.
+I've found the code that parses the chunks and puts them into tables Tab9 and Tab11 (presumably for processing elsewhere).
+
+
 It could be the time when the beep sounds when the temp basal is done?
  
 ```
