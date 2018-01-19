@@ -1,6 +1,6 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Command | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
+| Com- mand | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
 | ----------------- | ----------- | ------------- | ----------- | ---------- | ----- |
 | `0x01` |[Version Response](Command-01-Version-response) | Partial | Complete | Not Started | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
 | `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Partial |  Not Started | Command 0E with a type other than 0 produces this |
