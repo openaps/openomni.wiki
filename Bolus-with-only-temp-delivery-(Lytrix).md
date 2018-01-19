@@ -9,3 +9,8 @@
 * `0000` 8hr nothing
 * `0000` 8hr nothing
 * `100a` 1+1 * 10 (=a)*0,05 unit = 1,0 unit for 2x0,5hr
+
+### add temp basal 1,0 1HR
+```
+1a 0e 5b00d0da 01 0098 02 3840 000a 100a 160e 3c 0000 c801 12a8 2718 0274 716e 6d6a 138b 7e7d 85
+```
