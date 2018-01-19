@@ -1,3 +1,15 @@
+### Temp bolus 1,0 after canceling every temps
+```
+1a 10 c50d9eec 02 0017 03 0000 0000 0000 100a 17 0d 3c 0000 0003 70 0b 2f54 e348 5a06 2cdd 0e00 62 1,0 bolus, 0,50 temp 1 hr
+1a 10 2d312781 02 0017 03 0000 0000 0000 100a 17 0d 3c 0000 0003 5c 04 2ff3 40ca ca2d 3b4b 6f33 ac 1,0 bolus temp 1 hr
+1a 10 2d312781 02 0017 03 0000 0000 0000 100a 17 0d 3c 0000 0003 5c 13 bc3a 997e 3a43 3340 34eb e1
+```
+`0000` 8hr nothing
+`0000` 8hr nothing
+`0000` 8hr nothing
+`100a` 1+1 * 10 (=a)*0,05 unit = 1,0 unit for 2x0,5hr
+
+### bolus 0,5 on top of temp basal 1,10 1 hr
 ```
 1a 0e c1337277 02 0025 01 0020 0002 0002 17 0d 3c 0014 0003 0d40 b3 2a 4105 0174 a115 be28 56ac 68 1,00 bolus
 
@@ -24,15 +36,7 @@
 
 1a 0e 3ff38ed0 02 00b5 01 00a0 000a 000a 17 0d 3c 0064 0003 0d40 fa 04 06a5 5c1f 10f5 70d1 f1f2 10 0,50 bolus verlengd
 1a 0e 3ff38ed0 02 00b5 01 00a0 000a 000a 17 0d 3c 0064 0003 0d40 fa 36 2238 3740 e6b0 147a 278e 0a
-
-Temp bolus:
-1a 10 c50d9eec 02 0017 03 0000 0000 0000 10 0a 17 0d 3c 0000 0003 70 0b 2f54 e348 5a06 2cdd 0e00 62 1,0 bolus, 0,50 temp 1 hr
-1a 10 2d312781 02 0017 03 0000 0000 0000 10 0a 17 0d 3c 0000 0003 5c 04 2ff3 40ca ca2d 3b4b 6f33 ac 1,0 bolus temp 1 hr
-1a 10 2d312781 02 0017 03 0000 0000 0000 10 0a 17 0d 3c 0000 0003 5c 13 bc3a 997e 3a43 3340 34eb e1
 ```
-                          8 uur 8 uur 8 uur 
-
-
 1a =26
 4d =77
 f6 =246
