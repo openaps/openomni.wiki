@@ -6,7 +6,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Partial |  Not Started | Command 0E with a type other than 0 produces this |
 | `0x03` |[Verify paired POD](Command-03-Verify-POD) | Partial | Complete | Not Started |  |
 | `0x06` |[Status Error Response bad nonce](Command-06-Error-response-bad-nonce) | Not Started | Complete (nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
-| `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | Not Started |  |
+| `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | Partial |  |
 | `0x0E` |[Get Status](Command-0E-Status-Request) | Not Started | Complete | Complete |   |
 | `0x13` |[Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started | Submessage of `0x1A` |
 | `0x16` |[Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Not Started | Submessage of `0x1A` |
