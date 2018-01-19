@@ -20,7 +20,7 @@ An other example : +5% for 30 minutes / (basal = 0.55)
 ```
 1a 0e 154b8080 01 0083 01 3840 0005 0005 16 0e 00 0000 3901e1db43003901e1db43
 CRC16=01d4/01d4#2 PDM 1a(14)->Insulin Schedule:Nonce:154b8080(-1) Type:01 Temp Basal 
-#2 PDM 16(14)->Submessage not parsed :16(14) 00 0000 3901e1db43003901e1db43 : 0039=0.57U -> 0.55+5%
+#2 PDM 16(14)->Submessage not parsed :16(14) 0000 0039 01e1 db 43 0039 01e1 db 43 : 0039=0.57U -> 0.55+5%
 
 1d2802469000002fbbff CRC16=03fc/03fc
 #3 POD 1d(10)->Resp Status:Temp Basal running PODState:Normal running Insulin(total):58.25u PODMsg#2 Insulin not delivered:0.00u Alert:Normal POD Active for 2 days 2 hours 54 minutes 
