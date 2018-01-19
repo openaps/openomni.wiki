@@ -42,6 +42,7 @@ Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus with temp delivery (Lytrix)]]
+* [[Bolus-with-only-temp-delivery-(Lytrix)]]
 * [[Bolus on top of bolus with temp delivery (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
