@@ -53,6 +53,7 @@ Bolus
 ### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
 * [[Change Pod packets]]
+* [[Change and activate new pod 2 (yeagerm)]]
 * [[Deactivate-POD-Normally-(Lytrix)]]
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 
