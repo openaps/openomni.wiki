@@ -3,6 +3,8 @@ POD L43363 ID 0721834
 10.65 U bolus, 9 u in reservoir
 
 "As a result of the pod alarm, your temp basal and bolus were both canceled."
+
+Recorded using https://github.com/Lytrix/openomni/tree/package_downloader
 ```
 {
     "Action": "occlusion", 
