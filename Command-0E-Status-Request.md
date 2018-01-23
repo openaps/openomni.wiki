@@ -20,7 +20,7 @@ Command format:
    * `0x51`
  * 4 bytes: [CRC16]([[Message-Body-Checksum]])
 
-A request of type 0 (the usual PDM status request) yields a [[Status response 1D]]. Other requests yield a [[Response 02]], returning different data depending on the request type.
+A request of type 0 (the usual PDM status request) yields a [[Status response 1D]]. Other requests yield a [[Command-02-Status-Error-response]], returning different data depending on the request type.
 
 Reponse 01 example:
 * ```0e 01 00 01af``` regular request status from PDM
