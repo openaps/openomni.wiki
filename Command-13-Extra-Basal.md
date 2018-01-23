@@ -22,28 +22,21 @@ The 0x13 command is a subcommand of 0x1A for Temp Basal.
 
 
 ## an other Record
-
-#14 PDM 1a(24)->Insulin Schedule:Nonce:742c3a4d(-1) Type:00 Basal CheckSum:01df/071a Duration:19(750 minutes) FiledA:23b8 Unit schedules:6/6 
-
-
-Schedule 0:b004 :  Duration 360min Alternate0 Basal 0.40
-
-Schedule 1:0006 :  Duration 30min Alternate0 Basal 0.60
-
+```
+(0:0)	Command 1a->1a->ee3a1351000182111c70000210049803f8055805d804#14 PDM 1a(22)->[34mInsulin Schedule:Nonce:ee3a1351(-1) Type:00 Basal Duration:11(510 minutes) FiledA:1c70(22.75U) Unit schedules:5/5 
+Schedule 0:1004 :  Duration 60min Alternate0 Basal 0.40
+Schedule 1:9803 :  Duration 300min Alternate1 Basal 0.35
 Schedule 2:f805 :  Duration 480min Alternate1 Basal 0.55
+Schedule 3:5805 :  Duration 180min Alternate1 Basal 0.55
+Schedule 4:d804 :  Duration 420min Alternate1 Basal 0.45CheckSum:0182/0180 
 
-Schedule 3:4805 :  Duration 150min Alternate1 Basal 0.55
+(0:1)	Command 13->13->4002038c019246e0002d02625a0001810310bcdb04ba01f360e8027602625a00#14 PDM 13(32)-[34mBasal Extra Type:02 Bolus  CheckSum:9246/01cb Duration:e0(6720 minutes) 
+002d02625a00
+01810310bcdb
+04ba01f360e8
+027602625a00
 
-Schedule 4:0005 :  Duration 30min Alternate0 Basal 0.50
-
-Schedule 5:c804 :  Duration 390min Alternate1 Basal 0.45
-
-Min total=1440
-
-Raw= 742c3a4d0001df1923b80003b0040006f80548050005c804
-#14 PDM 13(32)->Basal Extra Type:02 Bolus  
-
-Raw= 400201db01cdecc8002d02625a0001b802aea54004ba01f360e8027602625a00
+```
 
 ```
 4002 01db 01cd ecc8 002d 0262 5a00 01b8 02ae a540 04ba 01f3 60e8 0276 0262 5a00
