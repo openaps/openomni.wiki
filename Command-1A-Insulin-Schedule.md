@@ -19,7 +19,7 @@ This command is parsed as:
 * UnitRate (2 bytes): `0004`. U/h in increments of 0.1.
 * UnitRateSchedule (0+ words): `0004` `0`=1x (no. of repeats) `0`= 0 (or 8 When 8 it iterates using 1x/2x)`04`=4x (of 0.05) makes 1x1x4x0,05 = 0.2 in 0.5h for this 1 schedule, which can be multiple after each other.
 * Next command. Command 1A is followed (in the same message) by another command:
-   * [Command 17]([[Command-17---Bolus-extra]])  for bolus 
+   * [Command 17]([[Command-17-Bolus-extra]])  for bolus 
    * [Command 16]([[Command-16-Temp-Basal]]) for temp basal.
 
 You can see in the above command that the UnitRate specifies 0.4U/h and the Time specifies 0.5h.
