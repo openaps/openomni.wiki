@@ -1,23 +1,30 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Com- mand | Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
+| Com- mand | Submsg | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) | 
+ Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
+| ----------------- |---- | ----------- | ------------- | ----------- | ---------- | ----- |
+(nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
+| `0x07` | | [Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | Partial |  |
+| `0x0E` | | [Get Status](Command-0E-Status-Request) | Not Started | Complete | Complete |   |
+| `0x13` | [Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started | Submessage of `0x1A` |
+| `0x16` | | [Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Not Started | Submessage of `0x1A` |
+| `0x17` | | [Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Complete | Complete |  Submessage of `0x1A` |
+| `0x19` | | [Cancel Basal](Command-19-Cancel-basal) | Not Started | Complete | Not Started |  |
+| `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial (Bolus/Basal checksum error) | Partial(Bolus) |  |
+| `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started | Submessage of `0x1A` |
+| `0x1C` | | [Deactivate POD](Command-1C-Deactivate-POD) | Not Started | Complete | Not Started |  |
+| `0x1E` | | [Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Partial | Not Started |  |
+| `0x1F` | | [Cancel Bolus](Command-1F-Cancel-Request) | Framework Only | Complete | Not Started |   |
+
+
+| Ans- wer |  Description | [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
 | ----------------- | ----------- | ------------- | ----------- | ---------- | ----- |
 | `0x01` |[Version Response](Command-01-Version-response) | Partial | Complete | Not Started | Commands 03, 07, 30, 32, 35, 36, 29, 3a produce this |
 | `0x02` |[Status Error Response](Command-02-Status-Error-response) | Not Started | Partial |  Not Started | Command 0E with a type other than 0 produces this |
 | `0x03` |[Verify paired POD](Command-03-Verify-POD) | Partial | Complete | Not Started |  |
 | `0x06` |[Status Error Response bad nonce](Command-06-Error-response-bad-nonce) | Not Started | Complete (nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
-| `0x07` |[Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | Partial |  |
-| `0x0E` |[Get Status](Command-0E-Status-Request) | Not Started | Complete | Complete |   |
-| `0x13` |[Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started | Submessage of `0x1A` |
-| `0x16` |[Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Not Started | Submessage of `0x1A` |
-| `0x17` |[Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Complete | Complete |  Submessage of `0x1A` |
-| `0x19` |[Cancel Basal](Command-19-Cancel-basal) | Not Started | Complete | Not Started |  |
-| `0x1A` |[Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial (Bolus/Basal checksum error) | Partial(Bolus) |  |
-| `0x1C` |[Deactivate POD](Command-1C-Deactivate-POD) | Not Started | Complete | Not Started |  |
 | `0x1D` |[POD Status Response](Command-1D-Status-response) | Partial | Complete | Not Started |  Command 0E with a type = 0 and other commands produce this as an acknowledgement |
-| `0x1E` |[Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Partial | Not Started |  |
-| `0x1F` |[Cancel Bolus](Command-1F-Cancel-Request) | Framework Only | Complete | Not Started |   |
-
+  |
 
 Many message types have currently unknown meanings. Some speculative notes:
 
