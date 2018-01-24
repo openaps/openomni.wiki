@@ -5,7 +5,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | ----------------- |---- | ----------- | ------------- | ----------- | ---------- | 
 | `0x07` | | [Pairing](Command-07-Pairing-new-POD) | Not Started | Complete | Partial |
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | Not Started | Complete | Complete |
-| `0x19` | | [Cancel Basal](Command-19-Cancel-basal) | Not Started | Complete | Not Started |
+| `0x19` | | [Cancel Basal](Command-19-Cancel-basal) | Not Started | Partial | Not Started |
 | `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial (Bolus/ Basal checksum error) | Partial(Bolus) |
 | `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started |
 | `0x1A` | `0x16` | [Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Not Started |
