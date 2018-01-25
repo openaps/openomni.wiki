@@ -2,6 +2,8 @@
 Welcome to the openomni wiki! 
 Here we describe how the Omnipod and PDM communicate with each other. 
 
+Because of the pod's safety mechanism of erring out when it gets direction from two devices, we have to completely replicate the PDM. Sending a single basal will not be enough. It's the initialization, setting the programs, etc. And we have to have the ability to set up at least some of the basic profiles in whatever application we choose to program the pod so that it can have the normal basals in addition to all the temporary changes. Read further if you want to help decode the messages to be able to write device drivers for use with OpenAPS, LoopKit or AndroidAPS in combination with an Omnipod!
+
 ## Communications
 
 * The protocol is described top-to-bottom at **[Protocol](Protocol)**.
