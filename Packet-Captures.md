@@ -29,6 +29,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 Basal
+* [[Change Time (Heltzel)]]
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
 * [[Temp Basal Packets 03 (Lytrix)]]
