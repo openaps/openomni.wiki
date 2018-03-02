@@ -1,74 +1,76 @@
-## Set Basal Preset schedule Body
+## Set Basal Preset Schedule Body
 ```
 U/h  time | U/h time
-1,0  00-24           = 1a 12 52fd9e12 00 0243 03 1548 0003 f00a f00a f00a 13 0e 4000 11
-1,5  00-24           = 1a 12 3728d58b 00 0322 05 2a18 000b f00f f00f f00f 13 0e 4000 19
-1,5  00-08|1,0 08-24 = 1a 12 bef5c42d 00 02e3 05 1890 0006 f00f f00a f00a 13 14 4000 06
-1,5  00-04|1,0 08-24 = 1a 14 37286f04 00 027b 05 0b60 0003 700f f00a f00a 70 0a 1314 40
-0,15 00-04|1,0 08-24 = 1a 14 b415a62e 00 0203 07 3728 0001 7801 f00a f00a 70 0a 1314 40
-0,90 00-01|1,0 01-24 = 1a 14 56b1962e 00 02ca 07 0bd8 0002 1009 f00a f00a d0 0a 1314 40 
-0,95 00-01|1,0 01-24 = 1a 14 410f857b 00 0227 09 2810 0007 1809 f00a f00a d0 0a 1314 40
-0,85 00-01|1,0 01-24 = 1a 14 2e9aa5ea 00 03d9 09 1de8 0008 1808 f00f f00f d0 0f 1314 40
-0,75 00-01|1,5 01-24 = 1a 14 d201e0ce 00 038a 07 02c0 0000 1807 f00f f00f d0 0f 1314 40
+1,0  00-24           = 1a 12 52fd9e12 00 0243 03 1548 0003 f00a f00a f00a
+1,5  00-24           = 1a 12 3728d58b 00 0322 05 2a18 000b f00f f00f f00f
+1,5  00-08|1,0 08-24 = 1a 12 bef5c42d 00 02e3 05 1890 0006 f00f f00a f00a
+1,5  00-04|1,0 04-24 = 1a 14 37286f04 00 027b 05 0b60 0003 700f f00a f00a 700a
+0,15 00-04|1,0 04-24 = 1a 14 b415a62e 00 0203 07 3728 0001 7801 f00a f00a 700a
+0,90 00-01|1,0 01-24 = 1a 14 56b1962e 00 02ca 07 0bd8 0002 1009 f00a f00a d00a 
+0,95 00-01|1,0 01-24 = 1a 14 410f857b 00 0227 09 2810 0007 1809 f00a f00a d00a
+0,85 00-01|1,0 01-24 = 1a 14 2e9aa5ea 00 03d9 09 1de8 0008 1808 f00f f00f d00f
+0,75 00-01|1,5 01-24 = 1a 14 d201e0ce 00 038a 07 02c0 0000 1807 f00f f00f d00f
 ```
 
-The basal preset consists of 3 elements like 'f00a f00a f00a' In above examples. You can clearly see this if you split it up in 3x8 hours it equals to 24 hours. 
+The basal schedules in the above examples end in either at least 3 elements such as 'f00a f00a f00a' or '1807 f00f f00f d00f'. The format of each 2-byte element is `TASS` where `T` + 1 is the time in 0.5 hour (so `0`=0.5 hour, `1`=1 hour, ..., `f`=8 hours), `A` is `8` if a 0,05U step is added to each alternating 0.5 hour or `0` if no alternating step is added, and `SS` is the number of 0,05U steps each 0.5 hour. There is a minimum of 3 elements for a 24-hour basal schedule as each element can only a describe an interval between 1/2 and 8 hours.
 
-`700f` is build up like this:
-* `7` Number of 0.5 hours + 1 = 8 (0 counts as 1, so adds to 7+1)
-* `0` Alternating values yes or no. When yes the value is `8`:
-     `0000` or `1000` binary. When 1000 then add an extra count on each alternating 0.5 hour.
-* `0f` = Step amount per 0.5 hour = 15 steps x 0,05 (=unit step size) = 0,75 Units per 0.5 hour 
+### `$700f` - 1,5 U/h for 4 Hours
+* `7`  Number of 1/2 hours + 1 = (7+1) * 1/2 hour = 4 hour interval
+* `0`  A value of `0` (binary `0000`) will NOT add an extra step (0,05U) each alternating 1/2 hour
+* `0f` 15 steps x 0,05U (unit step size) = 0,75U per 1/2 hour or 1,5 U/h 
 
-Example with alternating values:
-* `1`  = Number of 0.5 hours + 1 = 2x 0.5 hour
-* `8`  = add + 1 to next value so alternate step is 10 instead of 9
-* `09` = 9
-
-### `700f` 1.5U/h for 4.0 Hours
 ```
-1 15 x 0,05 = 0.75 for 0.5h
-2 15 x 0,05 = 0.75 for 0.5h
-3 15 x 0,05 = 0.75 for 0.5h
-4 15 x 0,05 = 0.75 for 0.5h
-5 15 x 0,05 = 0.75 for 0.5h
-6 15 x 0,05 = 0.75 for 0.5h
-7 15 x 0,05 = 0.75 for 0.5h
-8 15 x 0,05 = 0.75 for 0.5h
-              1.50 U/h for 4.0h
+1 15 x 0,05U for 0.5h      = 0,75U
+2 15 x 0,05U for 0.5h      = 0,75U
+3 15 x 0,05U for 0.5h      = 0,75U
+4 15 x 0,05U for 0.5h      = 0,75U
+5 15 x 0,05U for 0.5h      = 0,75U
+6 15 x 0,05U for 0.5h      = 0,75U
+7 15 x 0,05U for 0.5h      = 0,75U
+8 15 x 0,05U for 0.5h      = 0,75U
+                             6,0U total delivered or 1,50 U/h for 4 hours
 ```
 
-### `1807` 0,75 U/h for 1 hour
+### `$1807` - 0,75 U/h for 2 Hours using Alternate Values
+* `1`  Number of 1/2 hours + 1 = (1+1) x 1/2 hr = 1 hour interval
+* `8`  An `8` value (binary `1000`) WILL add an extra count (0,05U) each alternating 1/2 hour
+* `07` 7 steps * 0,05U (unit step size) = 0,35U per 1/2 hour or 0,7 U/h + 0,05U every other 1/2 hour = 0.75 U/h
+
 ```
-1 7 x 0.05 for 0.5 h     = 0,35
-2 8 x 0.05 for 0.5 h     = 0.40 (`1807` uses the 8 as a 1000 byte to add +1 to second half hour)
-                         0.75 U/h for 1.0h
+1 7 x 0.05U for 0.5 h       = 0,35U
+2 (7+1) x 0.05U for 0.5 h   = 0,40U
+                              0,75U total delivered or 0,75 U/h for 1 hour
 ```
 
-### `1809` 0,95 U/h for 1 hour
-```
-1 0.75U 0.5h    9 x 0.05 for 0.5 h     = 0,45
-2 0.75U 0.5h   10 x 0.05 for 0.5 h     = 0,50
-                                       0.95 U/h for 1.0h
-```
-
-
+### Analysis of First Example
 * `1a` Insulin schedule
-* `12` length
+* `12` Length
 * `52fd9e12` Nonce
 * `00` Basal Preset
 * `0243` Checksum
-* `03` Duration 3x30min
-* `1548` FieldA
-* `0003` number of Unitschedules
-* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
-* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
-* `f00a` 16(f) x 0.5 hrs x 0.5 dosage x 10(a) x 0.1 U/h
-* `70`
-* `0a`
-* '1314' 4884 equals 4 hours 8 hours 8 hours 4 hours?
+* `03` "Duration"? (**Has values of 3, 5, 7 & 9 in examples**)
+* `1548` FieldA (**How is this used?**)
+* `0003` "UnitRate"? (**Has values of 0, 1, 2, 3, 6, 7, 8 & b in examples**)
+* `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05U = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
+* `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05U = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
+* `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05u = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
 
-# Below are the entire made records
+### Analysis of Last Example
+* `1a` Insulin schedule
+* `14` Length
+* `d201e0ce` Nonce
+* `00` Basal Preset
+* `038a` Checksum
+* `07` "Duration"? (**Has values of 3, 5, 7 & 9 in examples**)
+* `02c0` FieldA (**How is this used?**)
+* `0000` "UnitRate"? (**Has values of 0, 1, 2, 3, 6, 7, 8 & b in examples**)
+* `1807`  2(`1`+1) x 0.5 hrs @  7(`7`) x 0,05U = 0,35U per 1/2 hour + 0,05 U/h or 0,75 U/h for 1 hour
+* `f00f` 16(`f`+1) x 0.5 hrs @ 15(`f`) x 0,05U = 0,75U per 1/2 hour or 1,5 U/h for 8 hours
+* `f00f` 16(`f`+1) x 0.5 hrs @ 15(`f`) x 0,05U = 0,75U per 1/2 hour or 1,5 U/h for 8 hours
+* `d00f` 14(`d`+1) x 0.5 hrs @ 15(`f`) x 0,05u = 0,75U per 1/2 hour or 1,5 U/h for 7 hours
+
+
+## Below are the entire records
 
 ### 1,0 U/h from 0:00-24:00
 
@@ -102,6 +104,7 @@ Example with alternating values:
 "2017-12-29T02:38:13.601530 ID1:1f05e709 PTYPE:POD SEQ:31 ID2:1f05e709 B9:20 BLEN:10 BODY:1d180097b800000583ff00f0 CRC:79", 
 "2017-12-29T02:38:13.606367 ID1:1f05e709 PTYPE:ACK SEQ:00 ID2:1f05e709 CRC:c2"
 ```
+
 ### 1,5 U/h from 0:00-08:00 and 1,0 U/h from 08:00-24:00
 ```
 "2017-12-29T02:47:10.806279 ID1:1f05e709 PTYPE:PDM SEQ:01 ID2:1f05e709 B9:24 BLEN:3 BODY:0e010002a3 CRC:74", 
@@ -151,6 +154,7 @@ Example with alternating values:
 "2017-12-29T03:31:15.758821 ID1:1f05e709 PTYPE:POD SEQ:05 ID2:1f05e709 B9:30 BLEN:10 BODY:1d1800c2d800000657ff0203 CRC:30", 
 "2017-12-29T03:31:15.759775 ID1:1f05e709 PTYPE:ACK SEQ:06 ID2:1f05e709 CRC:89"
 ```
+
 ### 0,90 U/h from 0:00-01:00 and 1,0 U/h from 01:00-24:00
 ```
 "2017-12-29T03:54:17.914197 ID1:1f05e709 PTYPE:PDM SEQ:26 ID2:1f05e709 B9:1c BLEN:3 BODY:0e01008117 CRC:aa", 
