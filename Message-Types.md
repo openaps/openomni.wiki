@@ -9,7 +9,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule) | Partial | Partial (Bolus/ Basal checksum error) | Partial(Bolus) |
 | `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal) |  Not Started | Partial | Not Started |
 | `0x1A` | `0x16` | [Temp Basal](Command-16-Temp-Basal) |  Not Started | Not started | Not Started |
-| `0x1A` | `0x17` | [Temp Bolus extra](Command-17-Bolus-extra) |  Not Started | Complete | Complete |
+| `0x1A` | `0x17` | [Bolus extra](Command-17-Bolus-extra) |  Not Started | Complete | Complete |
 | `0x1C` | | [Deactivate POD](Command-1C-Deactivate-POD) | Not Started | Complete | Not Started |
 | `0x1E` | | [Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Partial | Not Started |
 | `0x1F` | | [Cancel Bolus](Command-1F-Cancel-Request) | Framework Only | Complete | Not Started |
