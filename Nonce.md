@@ -22,11 +22,11 @@ The Lot and TID are in an earlier message:
 MTYPE:0115 BODY:0207000207000202<i>0000a377</i> <i>0003ab37</i>9f1f00ee87
 
 ## Commands
-The commands that require a nonce are apparently:
+The commands that are known to require a nonce are:
 * 0x8
 * 0x11
 * 0x19
-* 0x1A ([[insulin schedule|https://github.com/openaps/openomni/wiki/Insulin-Schedule-Command]]
+* 0x1A ([[insulin schedule|https://github.com/openaps/openomni/wiki/Insulin-Schedule-Command]])
 * 0x1C
 * 0x1F (cancel bolus)
 * 0x21
