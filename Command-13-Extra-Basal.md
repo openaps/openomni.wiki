@@ -1,5 +1,5 @@
 
-The 0x13 command is a subcommand of 0x1A for Temp Basal.
+The 0x13 command is a subcommand of 0x1A for Basal schedule.
 
 ## Examples
 
