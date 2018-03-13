@@ -8,11 +8,17 @@ U/h  time | U/h time
 0,15 00-04|1,0 04-24 = 1a 14 b415a62e 00 0203 07 3728 0001 7801 f00a f00a 700a
 0,90 00-01|1,0 01-24 = 1a 14 56b1962e 00 02ca 07 0bd8 0002 1009 f00a f00a d00a 
 0,95 00-01|1,0 01-24 = 1a 14 410f857b 00 0227 09 2810 0007 1809 f00a f00a d00a
-0,85 00-01|1,0 01-24 = 1a 14 2e9aa5ea 00 03d9 09 1de8 0008 1808 f00f f00f d00f
+0,85 00-01|1,5 01-24 = 1a 14 2e9aa5ea 00 03d9 09 1de8 0008 1808 f00f f00f d00f
 0,75 00-01|1,5 01-24 = 1a 14 d201e0ce 00 038a 07 02c0 0000 1807 f00f f00f d00f
 ```
 
-The basal schedules in the above examples end in either at least 3 elements such as 'f00a f00a f00a' or '1807 f00f f00f d00f'. The format of each 2-byte element is `TASS` where `T` + 1 is the time in 0.5 hour (so `0`=0.5 hour, `1`=1 hour, ..., `f`=8 hours), `A` is `8` if a 0,05U step is added to each alternating 0.5 hour or `0` if no alternating step is added, and `SS` is the number of 0,05U steps each 0.5 hour. There is a minimum of 3 elements for a 24-hour basal schedule as each element can only a describe an interval between 1/2 and 8 hours.
+The basal schedules in the above examples end in at least 3 InsulinScheduleElements
+such as 'f00a f00a f00a' or '1807 f00f f00f d00f'.
+The format of each 2-byte element is `NATT` where `N` + 1 is the time in 0.5 hour
+(so `0`=0.5 hour, `1`=1 hour, ..., `f`=8 hours),
+`A` is `8` if a 0,05U step is added to each alternating 0.5 hour or `0` if no alternating step is added,
+and `TT` is the number of 0,05U ticks each 0.5 hour.
+There is a minimum of 3 elements for a 24-hour basal schedule as each element can only a describe an interval between 1/2 and 8 hours.
 
 ### `$700f` - 1,5 U/h for 4 Hours
 * `7`  Number of 1/2 hours + 1 = (7+1) * 1/2 hour = 4 hour interval
@@ -47,10 +53,10 @@ The basal schedules in the above examples end in either at least 3 elements such
 * `12` Length
 * `52fd9e12` Nonce
 * `00` Basal Preset
-* `0243` Checksum
-* `03` "Duration"? (**Has values of 3, 5, 7 & 9 in examples**)
-* `1548` FieldA (**How is this used?**)
-* `0003` "UnitRate"? (**Has values of 0, 1, 2, 3, 6, 7, 8 & b in examples**)
+* `0243` Checksum, byte sum of 03 15 48 00 03 and the resulting insulin schedule table
+* `03` HalfHrOfDay, command started in the 3rd half hour of day, i.e., 01:30:00 to 01:59:59 
+* `1548` SecX8Left, $1548/8 sec left in this half hour which is 00:11:21 before 02:00:00
+* `0003` TicksRemaining? TBD
 * `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05U = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
 * `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05U = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
 * `f00a` 16(`f`+1) x 0.5 hrs @ 10(`a`) x 0,05u = 0,5U per 1/2 hour or 1,0 U/h for 8 hours
@@ -60,10 +66,10 @@ The basal schedules in the above examples end in either at least 3 elements such
 * `14` Length
 * `d201e0ce` Nonce
 * `00` Basal Preset
-* `038a` Checksum
-* `07` "Duration"? (**Has values of 3, 5, 7 & 9 in examples**)
-* `02c0` FieldA (**How is this used?**)
-* `0000` "UnitRate"? (**Has values of 0, 1, 2, 3, 6, 7, 8 & b in examples**)
+* `038a` Checksum, byte sum of the following 3 fields and the resulting insulin schedule table
+* `07` HalfHrOfDay, command started in the 7th half hour of day, i.e., 03:30:00 to 03:59:59 
+* `02c0` SecX8Left, $2c0/8 sec left in this half hour which is 00:01:28 before 04:00:00
+* `0000` TicksRemaining? TBD
 * `1807`  2(`1`+1) x 0.5 hrs @  7(`7`) x 0,05U = 0,35U per 1/2 hour + 0,05 U/h or 0,75 U/h for 1 hour
 * `f00f` 16(`f`+1) x 0.5 hrs @ 15(`f`) x 0,05U = 0,75U per 1/2 hour or 1,5 U/h for 8 hours
 * `f00f` 16(`f`+1) x 0.5 hrs @ 15(`f`) x 0,05U = 0,75U per 1/2 hour or 1,5 U/h for 8 hours
@@ -170,24 +176,7 @@ The basal schedules in the above examples end in either at least 3 elements such
 "2017-12-29T03:54:22.129533 ID1:1f05e709 PTYPE:ACK SEQ:16 ID2:1f05e709 CRC:f0"
 ```
 
-### 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
-```
-"2017-12-29T03:59:08.945049 ID1:1f05e709 PTYPE:PDM SEQ:17 ID2:1f05e709 B9:04 BLEN:3 BODY:0e01000131 CRC:d6", 
-"2017-12-29T03:59:08.945477 ID1:1f05e709 PTYPE:POD SEQ:18 ID2:1f05e709 B9:08 BLEN:10 BODY:1d1800c678000006c3ff801a CRC:03", 
-"2017-12-29T03:59:08.945882 ID1:1f05e709 PTYPE:ACK SEQ:19 ID2:1f05e709 CRC:56", 
-"2017-12-29T03:59:11.861864 ID1:1f05e709 PTYPE:PDM SEQ:00 ID2:1f05e709 B9:9c BLEN:44 BODY:1a14d201e0ce00038a0702c000001807f00ff00fd00f131440 CRC:47", 
-"2017-12-29T03:59:12.148433 ID1:1f05e709 PTYPE:PDM SEQ:00 ID2:1f05e709 B9:9c BLEN:44 BODY:1a14d201e0ce00038a0702c000001807f00ff00fd00f131440 CRC:47", 
-"2017-12-29T03:59:12.183679 ID1:1f05e709 PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:a0", 
-"2017-12-29T03:59:12.357887 ID1:1f05e709 PTYPE:CON SEQ:02 CON:011778003d09000096016e36001af400b71b0080bb CRC:ac", 
-"2017-12-29T03:59:12.482826 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:20 BLEN:10 BODY:1d1800c638000006c7ff0047 CRC:f9", 
-"2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62", 
-"2017-12-29T03:59:12.824009 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:20 BLEN:10 BODY:1d1800c638000006c7ff0047 CRC:f9", 
-"2017-12-29T03:59:12.949136 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62", 
-"2017-12-29T03:59:13.076131 ID1:1f05e709 PTYPE:POD SEQ:06 ID2:1f05e709 B9:28 BLEN:10 BODY:1d1800c648000006c7ff8103 CRC:be", 
-"2017-12-29T03:59:13.085158 ID1:1f05e709 PTYPE:ACK SEQ:07 ID2:1f05e709 CRC:eb"
-```
-
-### 0,95 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
+### 0,95 U/h from 0:00-01:00 and 1,0 U/h from 01:00-24:00
 ```
 "2017-12-29T04:38:48.080836 ID1:1f05e709 PTYPE:PDM SEQ:08 ID2:1f05e709 B9:2c BLEN:3 BODY:0e010001ad CRC:30", 
 "2017-12-29T04:38:48.081263 ID1:1f05e709 PTYPE:POD SEQ:09 ID2:1f05e709 B9:30 BLEN:10 BODY:1d1800cfc800000767ff00db CRC:48", 
@@ -215,4 +204,21 @@ The basal schedules in the above examples end in either at least 3 elements such
 "2017-12-29T04:44:43.190907 ID1:1f05e709 PTYPE:POD SEQ:26 ID2:1f05e709 B9:08 BLEN:10 BODY:1d1800d0880000077fff00b5 CRC:ef", 
 "2017-12-29T04:44:43.311683 ID1:1f05e709 PTYPE:POD SEQ:26 ID2:1f05e709 B9:08 BLEN:10 BODY:1d1800d0880000077fff00b5 CRC:ef", 
 "2017-12-29T04:44:43.320432 ID1:1f05e709 PTYPE:ACK SEQ:27 ID2:1f05e709 CRC:4f"
+```
+
+### 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
+```
+"2017-12-29T03:59:08.945049 ID1:1f05e709 PTYPE:PDM SEQ:17 ID2:1f05e709 B9:04 BLEN:3 BODY:0e01000131 CRC:d6", 
+"2017-12-29T03:59:08.945477 ID1:1f05e709 PTYPE:POD SEQ:18 ID2:1f05e709 B9:08 BLEN:10 BODY:1d1800c678000006c3ff801a CRC:03", 
+"2017-12-29T03:59:08.945882 ID1:1f05e709 PTYPE:ACK SEQ:19 ID2:1f05e709 CRC:56", 
+"2017-12-29T03:59:11.861864 ID1:1f05e709 PTYPE:PDM SEQ:00 ID2:1f05e709 B9:9c BLEN:44 BODY:1a14d201e0ce00038a0702c000001807f00ff00fd00f131440 CRC:47", 
+"2017-12-29T03:59:12.148433 ID1:1f05e709 PTYPE:PDM SEQ:00 ID2:1f05e709 B9:9c BLEN:44 BODY:1a14d201e0ce00038a0702c000001807f00ff00fd00f131440 CRC:47", 
+"2017-12-29T03:59:12.183679 ID1:1f05e709 PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:a0", 
+"2017-12-29T03:59:12.357887 ID1:1f05e709 PTYPE:CON SEQ:02 CON:011778003d09000096016e36001af400b71b0080bb CRC:ac", 
+"2017-12-29T03:59:12.482826 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:20 BLEN:10 BODY:1d1800c638000006c7ff0047 CRC:f9", 
+"2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62", 
+"2017-12-29T03:59:12.824009 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:20 BLEN:10 BODY:1d1800c638000006c7ff0047 CRC:f9", 
+"2017-12-29T03:59:12.949136 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62", 
+"2017-12-29T03:59:13.076131 ID1:1f05e709 PTYPE:POD SEQ:06 ID2:1f05e709 B9:28 BLEN:10 BODY:1d1800c648000006c7ff8103 CRC:be", 
+"2017-12-29T03:59:13.085158 ID1:1f05e709 PTYPE:ACK SEQ:07 ID2:1f05e709 CRC:eb"
 ```
