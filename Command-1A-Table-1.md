@@ -1,4 +1,4 @@
-# The 1A command for Table 1: temporary bolus command
+# The 1A Command for Table 1: temporary bolus
 
 When the 1A command is given a `TableNum` of 1,
 the command specifies a temporary basal rate to be delivered.
@@ -192,15 +192,15 @@ which might account for the need for more than one
 *InsulinScheduleElement* and the often bumped up *Duration* value.
 ```
 1a 10 b09f0eed 01 0118 02 23f0 0001 0002 0000 16...  +5% 0.5h
-Two *InsulinScheduleElements* of $0002 $0000 [2 0]
+Two InsulinScheduleElements of $0002 $0000 [2 0]
 1a 10 200ea080 01 00ef 02 22c8 0001 0002 0000 16...  +10% 0.5h
-Two *InsulinScheduleElements* of $0002 $0000 [2 0]
+Two InsulinScheduleElements of $0002 $0000 [2 0]
 1a 10 e37fe873 01 00ae 02 2188 0001 0002 0000 16...  +25% 0.5h
-Two *InsulinScheduleElements* of $0002 $0000 [2 0]
+Two InsulinScheduleElements of $0002 $0000 [2 0]
 1a 10 b76cd971 01 0087 02 2060 0001 00030001 16...   +50% 0.5h
-Two *InsulinScheduleElements* of $0003 $0001 [3 1]
+Two InsulinScheduleElements of $0003 $0001 [3 1]
 1a 0e 2c336837 01 007b 02 3840 0000 1800 16...       +5% 1.0h
-One *InsulinScheduleElements* of $1800 [0 1]
+One InsulinScheduleElement of $1800 [0 1]
 1a 10 0796a885 01 00a5 04 1688 0000 1000 1801 16...  +5% 1.5h
-Two *InsulinScheduleElements* of $1000 $1801 [0 0 1 2]
+Two InsulinScheduleElements of $1000 $1801 [0 0 1 2]
 ```
