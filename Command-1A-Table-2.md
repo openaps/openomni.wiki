@@ -1,4 +1,4 @@
-# The 1A command for Table 2: bolus command
+# The 1A Command for Table 2: bolus
 
 When the 1A command is given a `TableNum` of 2,
 the command specifies a bolus to be delivered.
