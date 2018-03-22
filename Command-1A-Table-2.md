@@ -1,67 +1,75 @@
-# The 1A Command for Table 2: bolus
+# The 1A command for Table 2: bolus command
 
 When the 1A command is given a `TableNum` of 2,
 the command specifies a bolus to be delivered.
+The 1A command for Table 2 command can be either a normal bolus or an extended bolus
+(which consists of an immediately portion and extended bolus portion).
 This page documents the details of the 1A command for this case.
 See the [Command 1A Insulin Schedule](Command-1A-Insulin-Schedule)
 page for general background on the 1A Insulin Schedule command.
 
 The $1A command format for a bolus command is as follows:
 ```
-1a 0e NNNNNNNN 02 CCCC 01 AAAA 0TTT 0TTT  17...
+1a 0e NNNNNNNN 02 CCCC 01 AAAA 0TTT 0TTT [NATT...] 17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
-* `0e` (1 byte): *Length* of following bytes, always $0e for a bolus command
+* `0e` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
-* `01` (1 byte): Always `01` for a bolus command (duration 1/2 hour)
-* `AAAA` (2 bytes): The *InsulinScheduleElement* value * $10 (`TTT0`) or * 8
-* `0TTT` (2 bytes): Same as the *InsulinScheduleElement* value
-* `0TTT` (2 bytes): An *InsulinScheduleElement* describing the insulin to be delivered in a single entry (i.e., which is just the # of 0.05U ticks)
+* `01` (1 byte): Number of resulting insulin table entries, 1 for normal bolus and >= 2 for extended bolus
+* `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`TTT0`) or * 8 (some special cases)
+* `0TTT` (2 bytes): The first *InsulinScheduleElement* value (# of ticks to deliver immediately)
+* `0TTT` (2 bytes): The first *InsulinScheduleElement* describes the insulin
+to be delivered immediately in a single entry (i.e., just the # of 0.05U ticks)
 with a maximum value of $0258 (a 30U max bolus / 0.05U per tick)
+* `NATT`(2 bytes per additional element): 1 or more *InsulinSchueduleElements* used to describe an extended bolus
 
-* `17`... The *Next Command* for a bolus is always $17 and is described here: [$17 Bolus Extra](Command-17-Bolus-extra)
+* `17`... The *Next Command* for a bolus is always $17
+as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
-For example, consider the following command for a 0.30U bolus:
+For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
-1a 0e fcc35735 02 006d 01 0060 0006 0006
+1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
-* `1a`: *mtype* of $1a specifies some insulin schedule command
-* `0e`: Fixed command length of $0e
+* `1a`: *Mtype* of $1a specifies some insulin schedule command
+* `0e`: Fixed command length of $0e for a normal bolus (i.e., only one *InsulinScheduleElement*)
 * `fcc35735`: The nonce value in this example
 * `02`: *TableNum* value of $02 specifies this is a bolus command
 * `006d`: *CheckSum*, byte sum of remaining 7 bytes
-* `01`: Always $01 for a bolus command
+* `01`: 1 entry in the resulting insulin schedule table
 * `0060`: The *InsulinScheduleElement* value of `0006` * $10
 * `0006`: Same as the *InsulinScheduleElement* value of `0006`
 * `0006`: *InsulinScheduleElement* for a single six 0.05U tick element
 
-## CheckSum
-For all cases of the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
+* `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
+
+### Checksum for Normal Bolus
+For the [1A Insulin Schedule](Command-1A-Insulin-Schedule) commands,
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
 along with the bytes in the generated insulin schedule table.
-However for a bolus command,
+However for a normal bolus command,
 this value will end up being the same as sum of the
 following 7 bytes the command due to the fixed nature of the
-bolus insulin schedule command format which always uses a single *InsulinScheduleElement* which is just the number of 0.05U ticks.
+normal bolus insulin schedule command format which always uses a single
+*InsulinScheduleElement* which is just the number of 0.05U ticks.
 
-The *CheckSum* value was $006d in the given example.
+The *CheckSum* value was $006d in the given example for a normal bolus.
 The field bytes from the 3 following fields
-in this example command are 01 00 60 00 06 which sum to $67.
+in this command are 01 00 60 00 06 which sum to $67.
 The insulin schedule table bytes for $0006 is just
 a single insulin schedule table entry of [6].
 $67 + 6 = $6d which matches the expected *CheckSum* value.
-Because the bolus command always has a single
+Because the normal bolus command always has a single
 *InsulinScheduleElement* of the form `0TTT`
 (where TTT is the number of 0.05U ticks up to a max of $258 or 30U max/0.05U),
 this generates a single entry insulin schedule table with the value of [TTT].
-Thus since for the bolus command the sum of the bytes for the single
+Thus since for the normal bolus command the sum of the bytes for the single
 *InsulinScheduleElement* `0TTT` is always the same as
 the sum of the bytes in the generated single entry insulin schedule table [TTT],
-the *CheckSum* for a bolus command turns out to just
+the *CheckSum* for a normal bolus command turns out to just
 be the sum of the remaining 7 bytes in the command.
 
 One can verify that all of these bytes sum to $6d (=109 decimal)
@@ -74,7 +82,7 @@ print(checksum)  # 109
 print(hex(checksum))  # 0x6d
 ```
 
-## Example Captured Bolus Commands
+## Example Normal Bolus Commands
 ```
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
 1a 0e 03117123 02 0025 01 0020 0002 0002 17...  0.10U
@@ -94,6 +102,110 @@ print(hex(checksum))  # 0x6d
 
 In all of these examples, the `AAAA` field is
 $10 times the *InsulinScheduleElement* value.
-Need to have some examples of the `AAAA` field
-with a value 8 * the *InsulinScheduleElement*
-and understand what this field is actually used for.
+For some specialized cases during pod startup,
+the `AAAA` field is just 8 times the *InsulinScheduleElement*
+value instead of $10 times.
+Need to better understand how this field is actually used.
+
+# Extended Bolus
+
+Extended bolus commands use a single 1A command
+with more than one *InsulinScheduleElement* to describe
+both the immediate and the extended bolus delivery.
+There can only be one active extended bolus in effect at one time.
+As illustrated in
+[Bolus with active extended bolus (Lytrix)](Bolus-with-active-extended-bolus-(Lytrix)),
+it appears that the PDM apparently also needs
+to send an remaining extended bolus insulin schedule when
+a normal bolus is done while an extended bolus is still active.
+It appears that the immediate and the extended portions
+of a bolus are tightly tied together.
+
+Consider the following example taken from
+[Bolus with extended delivery (Lytrix)](Bolus-with-extended-delivery-(Lytrix))
+of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
+```
+1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e  17...
+```
+This command is parsed as:
+* `1a`: *Mtype* of $1a specifies some insulin schedule command
+* `16`: *Length* which will be >= $10 for extended bolus, ($16-$C)/2 = Five *InsulinScheduleElements*
+* `01e475cb`: The nonce value in this example
+* `02`: *TableNum* value of $02 specifies this is a bolus command
+* `0129`: *CheckSum*, byte sum of remaining 7 bytes and of resulting insulin schedule table
+* `07`: 7 total entries in the resulting insulin schedule table
+* `0280`: First *InsulinScheduleElement* value of `0028` * $10
+* `0028`: First *InsulinScheduleElement* value of `0028` (# of ticks to deliver immediately?)
+* `0028`: 1 entry (immediate) of [40] * 0.05U = 2.0U immediate bolus
+* `100d`: `N=1`+1 = 2 entries (1 hour) of [13 13]
+* `000e`: `N=0`+1 = 1 entry (0.5 hour) of [14]
+* `100d`: `N=1`+1 = 2 entries (1 hour) of [13 13]
+* `000e`: `N=0`+1 = 1 entry (0.5 hour) of [14]
+
+* `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
+
+The five *InsulinScheduleElements* in this extended bolus command example
+expand to make the following 7 entry insulin schedule table which describes
+the immediate bolus and the 3 hour extended bolus:
+```
+1: 40 ticks x 0.05U/tick = 2.0U immediate
+2: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
+3: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
+4: 14 ticks x 0.05U/tick = 0.70U 1/2 hour
+5: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
+6: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
+7: 14 ticks x 0.05U/tick = 0.70U 1/2 hour
+                           4.00U total over 3 hours extended bolus
+```
+
+## Extended Bolus Checksum
+For the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
+the *CheckSum* is the byte sum of the bytes
+in 3 following fields in the command
+along with the bytes in the generated insulin schedule table.
+An extended bolus command can have more than one *InsulinScheduleElement*
+to create a non-trivial insulin schedule table that will
+need to be generated and summed to compute the command 1A *CheckSum* value.
+
+The *CheckSum* value was $129 in the given example for an extended bolus command.
+The field bytes from the 3 following fields
+in this example are 07 02 80 00 28 which sum to $b1.
+The insulin schedule table for
+the five *InsulinScheduleElement* values of $0028, $100d, $000e, $100d, $000e
+is [40 13 13 14 13 13 14] which sums to 120 or $78.
+$b1 + $78 = $129 which matches the expected *CheckSum* value.
+
+One can verify that all of these bytes sum to $129 (=297 decimal)
+as shown in python below:
+```
+hex_data = '0702800028280d0d0e0d0d0e'
+b = bytearray.fromhex(hex_data)
+checksum = sum((b))
+print(checksum)  # 297
+print(hex(checksum))  # 0x129
+```
+
+## Extended Bolus with No Immediate Bolus
+In this example lifted from
+[Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
+a 1.0U extended bolus is given over 1 hour with no immediate bolus:
+```
+1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
+```
+This example with 2 *InsulinScheduleElements*
+creates a 3 entry (as specified by the `03` *Duration* field)
+insulin schedule table of [0 10 10]
+to deliver the extended bolus with no immediate bolus as shown:
+```
+1:  0 ticks x 0.05U/tick = 0.0U immediate
+2: 10 ticks x 0.05U/tick = 0.50U 1/2 hour
+3: 10 ticks x 0.05U/tick = 0.50U 1/2 hour
+                           1.00U total over 1 hour extended bolus
+```
+Note that in this example with no immediate bolus,
+that the first *InsulinScheduleElement* value is 0000
+which also means that the FieldA and FieldC values are also both 0000.
+The *Checksum* in this case is the byte sum of of
+following 3 fields (03 0000 0000) = 3 plus the byte sum
+of the generated insulin schedule table [0 $a $a] = $14
+and so 3 + $14 = $17 which is the expected *Checksum* value.
