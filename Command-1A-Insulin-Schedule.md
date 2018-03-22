@@ -1,4 +1,4 @@
-# The 1A Command: providing insulin schedules for basal patterns, temp basals, and boluses
+# The 1A Command: providing insulin schedules for basal patterns, temp basals and boluses
 
 Several important messages include the "1A" command,
 which gives an insulin schedule based on the number of 0.05U ticks
@@ -24,7 +24,8 @@ The generic 1A insulin schedule command format is:
 * `DD` (1 byte): *TableNum* specific data, formerly called *Duration*
 * `AAAA` (2 bytes): *TableNum* specific data, formerly called *FieldA*
 * `RRRR` (2 bytes): *TableNum* specific data, formerly called *UnitRate*
-* `NATT...` (2 bytes): *InsulinScheduleElement*, one of more elements as described in detail below, formerly called *UnitRateSchedule*
+* `NATT [NATT...]` (2 bytes per element): *InsulinScheduleElement*,
+one of more elements as described below, formerly called *UnitRateSchedule*
 
 * `NC` (1 byte): *Next Command* (either $13, $16 or $17) followed by length and data
 
@@ -33,6 +34,15 @@ by the following *Next Commands*:
 * [$13 Basal Schedule](Command-13-Extra-Basal) for basal schedule (`TableNum` = 0)
 * [$16 Temp Basal](Command-16-Temp-Basal) for temp basal (`TableNum` = 1)
 * [$17 Bolus Extra](Command-17-Bolus-extra) for bolus (`TableNum` = 2)
+
+## Length
+The number of elements for any 1A command is the (*length* - 0xC) / 2.
+0xC is the fixed overhead of the fields before the first *InsulinScheduleElement*.
+Since the each 1A command consists of one or more *InsulinScheduleElements*,
+the minimum 1A command length value is $0e,
+a 1A command length value of $12 has ($12-$C)/2 = 3 elements
+(the minimum value for a 24-hour basal pattern),
+a 1A command length value of $16 has ($16-$C)/2 = 5 elements, etc.
 
 ## TableNum
 The `TableNum` field can have the value 0, 1 or 2 and
@@ -63,7 +73,8 @@ All of the various $1A commands use one or more `InsulinScheduleElements`
 to describe an insulin delivery over an interval based
 on the number of 0.05U ticks delivered every half hour.
 These elements are used to generate an internal
-insulin schedule table that is then used to drive the Omnipod's pump.
+insulin schedule table that is then used to drive the Omnipod's pump
+and is also used for the 1A command *CheckSum* calculation.
 
 The basic format for each of these elements is `NATT`:
 * `N`: there are `N`+1 half hour entries described by this element
