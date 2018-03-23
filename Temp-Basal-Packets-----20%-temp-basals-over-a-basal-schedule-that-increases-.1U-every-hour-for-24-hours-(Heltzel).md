@@ -2,6 +2,8 @@
 
 **TID: 0024078**
 
+**Note: Basal rate starts at 1.0 U/h at midnight and steps up to 3.2 U/h at 11 pm**
+
 **12:01 a.m.**
 **Temp basal: +20% for 1 hour:**
 
