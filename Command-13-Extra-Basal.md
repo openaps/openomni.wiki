@@ -3,7 +3,7 @@ The 0x13 command is a follow-on command of 0x1A for Basal schedule.
 
 The generic format of the 0x13 basal schedule follow-on command format is:
 
-13 LL 40 MM NNNN XXXXXXXX YYYYYYYYYYYY 
+13 LL 40 MM NNNN XXXXXXXX YYYYYYYYYYYY ...
 
 * LL = length of message
 * 40 = ?
