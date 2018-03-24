@@ -1,5 +1,13 @@
 
-The 0x13 command is a subcommand of 0x1A for Basal schedule.
+The 0x13 command is a follow-on command of 0x1A for Basal schedule.
+
+The generic format of the 0x13 basal schedule follow-on command format is:
+
+13 LL 40 NNNNNN ...
+
+* LL = length of message
+* 40 = ?
+* NNNNNN = For a basal schedule that is 3.0U/hr for 24 hours, this field is 10 * number of minutes left in the day. It is correlated with rate of delivery (3.0U/hr = 1 tick per minute). It gets smaller for smaller single rates per day, matching 10 * number of ticks left in the day. 
 
 ## Examples
 
