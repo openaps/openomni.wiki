@@ -12,6 +12,8 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * XXXXXXXX = almost nonce-like, but have seen repeating values
 * YYYYYYYYYYYY = some representation of the schedule; always the same with the same schedule.
 
+Extra YYYYYYYYYYYY fields are added with more entries in the schedule
+
 ## Examples
 
 ### 0.05 U/hr for 24 hours
