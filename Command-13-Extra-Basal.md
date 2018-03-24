@@ -7,8 +7,8 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 
 * LL = length of message
 * 40 = ?
-* MM = ? 0 with one schedule entry, 1 with two
-* NNNN = For a basal schedule that is 3.0U/hr for 24 hours, this field is 10 * number of minutes left in the day. It is correlated with rate of delivery (3.0U/hr = 1 tick per minute). It gets smaller for smaller single rates per day, matching 10 * number of ticks left in the day. 
+* MM = number of schedule entries - 1
+* NNNN = For a basal schedule that is 3.0U/hr for 24 hours, this field is 10 * number of minutes left in the day. It is correlated with rate of delivery (3.0U/hr = 1 tick per minute). It gets smaller for smaller single rates per day, matching 10 * number of ticks left in the day.
 
 ## Examples
 
