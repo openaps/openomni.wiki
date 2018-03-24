@@ -3,12 +3,14 @@ The 0x13 command is a follow-on command of 0x1A for Basal schedule.
 
 The generic format of the 0x13 basal schedule follow-on command format is:
 
-13 LL 40 MM NNNN ...
+13 LL 40 MM NNNN XXXXXXXX YYYYYYYYYYYY 
 
 * LL = length of message
 * 40 = ?
 * MM = ? often, but not always, increases with # of schedule entries
 * NNNN = Remaining insulin to deliver for current entry * 200.  i.e. if rate is 0.05U/hr, and there is 14.1 hours left at the current rate, then this field will be 0.05 * 14.1 * 200 = 141 (0x008d)
+* XXXXXXXX = almost nonce-like, but have seen repeating values
+* YYYYYYYYYYYY = some representation of the schedule; always the same with the same schedule.
 
 ## Examples
 
