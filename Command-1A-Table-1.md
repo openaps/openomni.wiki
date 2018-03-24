@@ -12,7 +12,7 @@ but typically with more than one *InsulinScheduleElements*
 because the PDM needs to calculate and provide a new temporary insulin schedule
 for the pod to use for the duration of the temp basal.
 Details and examples of temporary basal rates using percentages can be found in
-[Percent Temp Basal](Percent-Temp-Basal).
+[Percent Temp Basals](Percent-Temp-Basals).
 
 The generic $1A command format for any temporary basal command is as follows:
 ```
