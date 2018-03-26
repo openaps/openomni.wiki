@@ -62,9 +62,9 @@ However for some cases,
 Examples of the *Checksum* calculation
 are shown within the *TableNum* specific case pages.
 
-## DD, AAAA and RRRR
-The interpretation of the `DD`, `AAAA` and `RRRR` fields
-(formerly called *Duration*, *FieldA* and *UnitRate* respectively)
+## HH, AAAA and RRRR
+The interpretation of the `HH`, `AAAA` and `RRRR` fields
+(also called *Field9*/*Duration*, *FieldA* and *FieldC*/*UnitRate* respectively)
 vary based on the *TableNum* cases list above.
 
 ## InsulinScheduleElement
