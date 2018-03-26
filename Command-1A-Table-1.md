@@ -12,21 +12,21 @@ but typically with more than one *InsulinScheduleElements*
 because the PDM needs to calculate and provide a new temporary insulin schedule
 for the pod to use for the duration of the temp basal.
 Details and examples of temporary basal rates using percentages can be found in
-[Percent Temp Basals](Percent-Temp-Basals).
+[Percent Temp Basal](Percent-Temp-Basal).
 
 The generic $1A command format for any temporary basal command is as follows:
 ```
-1a LL NNNNNNNN 01 CCCC DD SSSS RRRR NATT [NATT...]  16...
+1a LL NNNNNNNN 01 CCCC DD SSSS RRRR natt [natt...]  16...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of following bytes, fixed rate basals will always be $0e
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
-* `DD` (1 byte): *Duration* of temp basal insulin schedule table in half hours
+* `HH` (1 byte): # of resulting Half Hour entries in resulting temp basal insulin schedule table
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 for fixed rates
-* `RRRR` (2 bytes): TBD, typically a small value
-* `NATT [NATT...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
+* `RRRR` (2 bytes): TBD, tick counter?, typically a small value
+* `natt [natt...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
 
 * `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
 
@@ -43,7 +43,7 @@ This command is parsed as:
 * `ea2d0a3b`: The nonce value in this example
 * `01`: A value of 1 for *TableNum* specifies this is a temp basal
 * `007d`: *CheckSum*, byte sum of the following 3 fields [$01 $38 $40 $00 $02] plus the bytes in the generated insulin schedule table which is [2]
-* `01`: *Duration* of the temp basal insulin schedule table in one half hour entry
+* `01`: *Duration* 1 half hour entry in the resulting temp basal insulin schedule table
 * `3840`: *SecsX8Left* secs for 30 min x 8 (30*60*8=14,400 (decimal))
 * `0002`: TBD
 * `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U ticks)
@@ -66,15 +66,15 @@ a single insulin schedule table entry of [2].
 $7b + 2 = $7d which matches the expected *CheckSum* value.
 
 Because the fixed rate temp basal command
-only seems to have an single *InsulinScheduleElement*
-of the form `NATT` that will only have a single table entry (N=0)
-with no alternating added ticks (a=0),
-the single entry insulin schedule for a typical fixed rate basal command
-will be of the form `00TT` and will generate a
-single entry insulin schedule table with the value of [TT].
+only have an single *InsulinScheduleElement*
+of the form `natt` that will only have a single table entry (`n`=0)
+with no alternating added ticks (`a`=0),
+the single entry insulin schedule for a fixed rate basal command
+will be of the form `00tt` and will generate a
+single entry insulin schedule table with the value of [tt].
 Since for this temp basal command the sum of the bytes for the
-single *InsulinScheduleElement* `00TT` will be the same as the
-sum of the bytes in the generated single entry insulin schedule table [TT],
+single *InsulinScheduleElement* `00tt` will be the same as the
+sum of the bytes in the generated single entry insulin schedule table [tt],
 the *CheckSum* for a fixed rate temp basal command will
 also just be the sum of the remaining bytes in the command body.
 
