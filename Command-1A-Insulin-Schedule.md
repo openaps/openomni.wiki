@@ -14,26 +14,26 @@ three different types of insulin delivery scheduling:
 
 The generic 1A insulin schedule command format is:
 ```
-1a LL NNNNNNNN TT CCCC DD AAAA RRRR NATT [NATT]... NC...
+1a LL NNNNNNNN TT CCCC DD AAAA RRRR natt [natt]... NC...
 ```
 * `1a` (1 byte): *Mtype* value of `1a` specifies a generic insulin schedule command
-* `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, at least `0e`)
+* `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, >= `$0e`)
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
-* `TT` (1 byte): *TableNum*, 0 = Basal Schedule, 1 = Temp Basal, 2 = Bolus
-* `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields along with the bytes in the generated insulin schedule table
-* `DD` (1 byte): *TableNum* specific data, formerly called *Duration*
-* `AAAA` (2 bytes): *TableNum* specific data, formerly called *FieldA*
-* `RRRR` (2 bytes): *TableNum* specific data, formerly called *UnitRate*
-* `NATT [NATT...]` (2 bytes per element): *InsulinScheduleElement*,
-one of more elements as described below, formerly called *UnitRateSchedule*
+* `TT` (1 byte): *TableNum*, 0 = Basal, 1 = Temp Basal, 2 = Bolus
+* `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields and the bytes in the generated insulin schedule table
+* `HH` (1 byte): *Field9* (was *Duration*), *TableNum* specific data, always a # of Half Hours?
+* `AAAA` (2 bytes): *FieldA*, *TableNum* specific data, max $3840 (=14,400 decimal = 30 * 60 * 8)
+* `RRRR` (2 bytes): *FieldC* (was *UnitRate*), *TableNum* specific data, max $384 (=900 decimal)
+* `natt [natt...]` (2 bytes per element): *InsulinScheduleElement*,
+one of more elements as described below (was *UnitRateSchedule*)
 
 * `NC` (1 byte): *Next Command* (either $13, $16 or $17) followed by length and data
 
 Command $1A is always followed in the same message
 by the following *Next Commands*:
-* [$13 Basal Schedule](Command-13-Extra-Basal) for basal schedule (`TableNum` = 0)
-* [$16 Temp Basal](Command-16-Temp-Basal) for temp basal (`TableNum` = 1)
-* [$17 Bolus Extra](Command-17-Bolus-extra) for bolus (`TableNum` = 2)
+* [$13 Basal Schedule](Command-13-Extra-Basal) for basal schedule (*TableNum* = 0)
+* [$16 Temp Basal](Command-16-Temp-Basal) for temp basal (*TableNum* = 1)
+* [$17 Bolus Extra](Command-17-Bolus-extra) for bolus (*TableNum* = 2)
 
 ## Length
 The number of elements for any 1A command is the (*length* - 0xC) / 2.
@@ -76,38 +76,41 @@ These elements are used to generate an internal
 insulin schedule table that is then used to drive the Omnipod's pump
 and is also used for the 1A command *CheckSum* calculation.
 
-The basic format for each of these elements is `NATT`:
-* `N`: there are `N`+1 half hour entries described by this element
-* `A`: typically 0 or 8,
-bitwise 'a0tt' with `a` being `0` or `1` to add an extra tick
-each alternate half hour and `tt` being the upper 2 bits of the 10-bit tick value
-* `TT`: lower 8 bits of the 10-bit number of 0.05U ticks
+The basic format for each of these elements is `natt`:
+* `n`: there are `n`+1 half hour entries described by this element
+* `a`: the top bit is set to add an extra tick each alternate half hour and
+the bottom 2 bits being the upper 2 bits of the 10-bit tick value
+* `tt`: lower 8 bits of the 10-bit number of 0.05U ticks
 per each half hour table entry
 
-Since `N` is a 4-bit nibble,
+Since `n` is a 4-bit nibble,
 each element can describe a time interval of between
-30 minutes (`N`=0) to 8 hours (`N`=f) maximum.
+30 minutes (`n`=0) to 8 hours (`n`=f) maximum.
 `A` is typically either 0 or 8 and
 effectively acts as a boolean to indicate if an
-extra 0.05U step is applied at alternate half hours to
+extra 0.05U tick is added to alternate half hours to
 give an hourly basal rate resolution of up to an additional 0.05 U/h
 (depending on the length of the interval as seen in examples below).
 For larger amounts that require more than 255 ticks to describe
 (255 * 0.05U = 12.75U),
-the 'A' nibble will get the top 2 bits of the 10-bit tick value.
-`TT` is the lower 8 bits of the 10-bit base number of
+the 'a' nibble will get the top 2 bits of the 10-bit tick value.
+`tt` is the lower 8 bits of the 10-bit base number of
 0.05U ticks for each of the `N`+1 entries
 in the specified insulin schedule table.
+The documented maximum bolus amount is 30U
+which indicates that the maximum supported value for this 10-bit
+value is a 30U / 0.05 = 600 decimal ($258).
+The pod's firmware actually supports values of up to $384 (=900 decimal).
 
 ### Example InsulinScheduleElement $3005
 
 The example InsulinScheduleElement value of $3005 has
-`N`=3 (the number of additional 1/2 hour entries),
-`A`=0 (no alternating extra ticks or high order tick bits), and
-`TT`=05 (the base number of ticks for each half hour entry).
+`n`=3 (the number of additional 1/2 hour entries),
+`a`=0 (no alternating extra ticks or high order tick bits), and
+`tt`=05 (the base number of ticks for each half hour entry).
 Thus the generated insulin schedule table for a
 $3005 element creates the following
-`N`+1 = 4 entry (2 hour) insulin schedule table:
+`n`+1 = 4 entry (2 hour) insulin schedule table:
 ```
 1: 5 x 0.05U = 0.25U
 2: 5 x 0.05U = 0.25U
@@ -121,10 +124,10 @@ or 0.50 U/h for the 2 hour interval.
 ### Example InsulinScheduleElement $0258
 
 The example InsulinScheduleElement value of $0258 has
-`N`=0 additional 1/2 hour entries,
-`A`=2 which is binary 0010 indicating no alternating extra tick (`a`=0)
+`n`=0 additional 1/2 hour entries,
+`a`=2 which is binary 0010 indicating no alternating extra tick (`a`=0)
 and a top nibble of the tick value of 2, and
-`TT`=$58 for the lower 8 bits for the number of ticks
+`tt`=$58 for the lower 8 bits for the number of ticks
 for each half hour entry.
 
 Thus the full 10-bit tick value is $258 (=600 decimal)
@@ -142,7 +145,7 @@ a two entry insulin schedule table of [300 300].
 ### Example InsulinScheduleElement $000a
 
 The example InsulinScheduleElement value of $000a has
-`N` of 0 for a one 1/2 0.5h entry and `TT` of $0a.
+`n` of 0 for a one 1/2 0.5h entry and `tt` of $0a.
 Thus the generated insulin schedule table for the
 $000a element creates the following
 single entry (half hour) insulin schedule table:
@@ -155,9 +158,9 @@ or can be used to deliver a 0.5 unit bolus.
 
 ### Example InsulinScheduleElement $7801
 
-`N`=7 is the number of additional half hour entries,
-`A`=8 indicates adding an extra tick for alternate half hours, and
-`TT`=01 is the base number of ticks for each half hour segment.
+`n`=7 is the number of additional half hour entries,
+`a`=8 indicates adding an extra tick for alternate half hours, and
+`tt`=01 is the base number of ticks for each half hour segment.
 Thus the generated insulin schedule table for a
 $7801 element creates the following 8 entry (4 hour) insulin schedule table:
 ```
@@ -177,9 +180,9 @@ or 0.15 U/h for the 4 hour interval.
 
 ### Example InsulinScheduleElement $4800
 
-'N'=4 (+1 for a 5 entry table), `A`=8
+`n`=4 (+1 for a 5 entry table), `a`=8
 (add an additional tick for alternate entries),
-`TT`=00 (the base number of ticks is zero)
+`tt`=00 (the base number of ticks is zero)
 will create the following 5 entry (2.5 hour) insulin schedule table:
 ```
 1: 0 x 0.05U = 0.00U
