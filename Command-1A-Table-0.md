@@ -8,17 +8,17 @@ page for general background on the 1A insulin schedule command.
 
 The $1A command format for a basal schedule is as follows:
 ```
-1a LL NNNNNNNN 00 CCCC HH SSSS RRRR NATT NATT NATT [NATT...]  13...
+1a LL NNNNNNNN 00 CCCC HH SSSS RRRR natt natt natt [natt...]  13...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* # of bytes following, an even value with a minimum value of $12
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `00` (1 byte): *TableNum* of $00 specifies this is a basal schedule
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields along with the bytes in the generated insulin schedule table
-* `HH` (1 byte): *HalfHrOfDay*, current 1/2 hour of day value (max $2f)
+* `HH` (1 byte): *HalfHrOfDay*, current 1/2 hour of day value? (0 => 00:00-00:29, $2f (47 dec) => 23:30-23:59)
 * `SSSS` (2 bytes): *SecX8Left*, 8 x seconds to end of this 1/2 hour (max $3840)
 * `RRRR` (2 bytes): *TicksRemaining*, details are TBD
-* `NATT NATT NATT [NATT...]` (2 bytes per element): 3 or more *InsulinSchueduleElements* used to describe 24 consecutive hours
+* `natt natt natt [natt...]` (2 bytes per element): 3 or more *InsulinSchueduleElements* used to describe 24 consecutive hours
 
 * `13`... *Next Command* is always $13 for basal schedule and is described here: [$13 Basal Schedule](Command-13-Extra-Basal)
 
@@ -35,7 +35,7 @@ This command is parsed as:
 * `2f`: *HalfHrOfDay* says the current time is within the last half hour of the day between 23:30:00 and 23:59:59
 * `3418`: *SecX8Left* says that the current time is $3418/8 or $683 seconds before midnight or 23:32:13.
 * `0009`: *TicksRemaining* details are TBD
-* `f00a` `f00a` `f00a`: three identical 8-hour elements each specifying 1 U/h for 8 hours
+* `f00a` `f00a` `f00a`: three identical 8-hour elements each specifying 10 0.05U ticks per half hour (=1 U/h) for 8 hours
 
 ## CheckSum
 The *CheckSum* is the byte sum of the bytes in
