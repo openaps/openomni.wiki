@@ -9,7 +9,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * 40 = Always this value
 * MM = Number of YYYYYYYYYYYY fields - 1
 * NNNN = Remaining insulin to deliver for current entry * 200.  i.e. if rate is 0.05U/hr, and there is 14.1 hours left at the current rate, then this field will be 0.05 * 14.1 * 200 = 141 (0x008d)
-* XXXXXXXX = almost nonce-like, but have seen repeating values
+* XXXXXXXX = Values vary with amount of insulin in schedule.  More insulin = lower values. 
 * YYYYYYYYYYYY = some representation of the schedule; always the same with the same schedule.
 
 Extra YYYYYYYYYYYY fields are added with more entries in the schedule
@@ -39,6 +39,13 @@ Extra YYYYYYYYYYYY fields are added with more entries in the schedule
 2018-03-24T17:44:23 130e40 00 0eae 001e8480 3840005b8d80 0126
 2018-03-24T17:48:23 130e40 00 0e86 001e8480 3840005b8d80 017d
 2018-03-24T17:54:38 130e40 00 0e47 004c4b40 3840005b8d80 037c
+```
+
+### 30U/hr for 24 hours
+```
+2018-03-24T17:38:27 131a40 01 4ec5 000927c0 f618000927c0 f618000927c0 4650000927c0 8025
+2018-03-24T17:46:38 131a40 01 4b95 00030d40 f618000927c0 f618000927c0 4650000927c0 035e
+2018-03-24T17:52:25 131a40 01 4954 00061a80 f618000927c0 f618000927c0 4650000927c0 81e5
 ```
 
 ### 3.0U/hr for 1 hour, 0.05U/hr for 23 hours
