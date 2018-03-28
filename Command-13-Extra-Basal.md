@@ -7,7 +7,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 
 * LL = length of command
 * 40 = Always this value
-* MM = Number of YYYYYYYYYYYY fields in the command
+* MM = Number of YYYYYYYYYYYY fields - 1
 * NNNN = Remaining insulin to deliver for current entry * 200.  i.e. if rate is 0.05U/hr, and there is 14.1 hours left at the current rate, then this field will be 0.05 * 14.1 * 200 = 141 (0x008d)
 * XXXXXXXX = almost nonce-like, but have seen repeating values
 * YYYYYYYYYYYY = some representation of the schedule; always the same with the same schedule.
