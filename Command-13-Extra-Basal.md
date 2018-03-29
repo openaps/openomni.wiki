@@ -92,6 +92,6 @@ Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the 
 ### 1 hour each: 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, then 0.05 from 2pm to 12am
 ```
                     13 LL 40 MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ CCCC
-                                     0.05          0.10          0.15          0.20          0.20          0.25          0.30          0.35          0.40          0.45          0.50          0.55          0.60          0.65          0.70          0.05              
+                                     0.05          0.10          0.15          0.20          0.25          0.30          0.35          0.40          0.45          0.50          0.55          0.60          0.65          0.70          0.05              
 2018-03-29T11:50:34 13 62 40 0b 0014 01406f40 000a 15752a00 0014 0aba9500 001e 07270e00 0028 055d4a80 0032 044aa200 003c 03938700 0046 0310bcdb 0050 02aea540 005a 02625a00 0064 02255100 006e 01f360e8 0078 01c9c380 0082 01a68d13 008c 01885e6d 0064 15752a00 8218
 ```
