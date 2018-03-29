@@ -62,7 +62,7 @@ Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the 
 ### 0.05U/hr for 1 hour, 3U/hr for 23 hours
 ```
                     13 LL 40 MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ CCCC
-2018-03-24T01:32:07 13 14 40 01 34a8 003d0900 000a 15752a00 35e80 05b8d80 027a
+2018-03-24T01:32:07 13 14 40 01 34a8 003d0900 000a 15752a00 35e8 005b8d80 027a
 ```
 
 ### 3.0U/hr for 1 hour, 0.1 for 1 hour, 0.05U/hr for 22 hours
