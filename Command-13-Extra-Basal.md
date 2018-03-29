@@ -9,7 +9,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * 40 = Always this value
 * MM = ? (Possibly schedule entry index. [0 .. number_of_schedule_entries - 1])
 * NNNN = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
-* XXXXXXXX = Values vary with amount of insulin in schedule. More insulin = lower values. (Possibly `x*100000/pulses_per_hour` where x is varying and unknown.)
+* XXXXXXXX = Delay until next puls, expressed in counts of 100kHz timer.
 * YYYY = Total insulin for this schedule entry, in terms of # of pulses * 10
 * ZZZZZZZZ = Delay between pulses, expressed in counts of a 100kHz timer. Example: `3.0U/hr = 60 pulses per hour =  60s between pulses = 6000000 counts = 0x5b8d80`
 * CCCC = Checksum
