@@ -7,11 +7,11 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 
 * LL = length of command
 * 40 = Always this value
-* MM = Schedule entry index? [0 .. number_of_schedule_entries - 1]
+* MM = ? (Possibly schedule entry index. [0 .. number_of_schedule_entries - 1])
 * NNNN = Remaining insulin to deliver for current entry, in terms of # of ticks * 10
-* XXXXXXXX = Values vary with amount of insulin in schedule.  More insulin = lower values. 
+* XXXXXXXX = Values vary with amount of insulin in schedule. More insulin = lower values. (Possibly `x*100000/ticks_per_hour` where x is varying and unknown.)
 * YYYY = Total insulin for this schedule entry, in terms of # of ticks * 10
-* ZZZZZZZZ = Rate expressed as `60*60*100000/ticks_per_hour`.  Example: `3.0U/hr = 60*60*100000/60 = 0x5b8d80`
+* ZZZZZZZZ = Rate expressed as `60*60*100000/ticks_per_hour`. Example: `3.0U/hr = 60*60*100000/60 = 0x5b8d80`
 
 Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule
 
