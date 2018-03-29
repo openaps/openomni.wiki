@@ -7,7 +7,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 
 * LL = length of command
 * 40 = Always this value
-* MM = ?  
+* MM = Schedule entry index? [0 .. number_of_schedule_entries - 1]
 * NNNN = Remaining insulin to deliver for current entry, in terms of # of ticks * 10
 * XXXXXXXX = Values vary with amount of insulin in schedule.  More insulin = lower values. 
 * YYYY = Total insulin for this schedule entry, in terms of # of ticks * 10
