@@ -11,8 +11,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * NNNN = Remaining insulin to deliver for current entry, in terms of # of ticks * 10
 * XXXXXXXX = Values vary with amount of insulin in schedule.  More insulin = lower values. 
 * YYYY = Total insulin for this schedule entry, in terms of # of ticks * 10
-* ZZZZZZZZ = -12000000 * schedule_entry_rate +360600000 (express in # of ticks also?)
-
+* ZZZZZZZZ = Rate expressed as 600/ticks_per_hour * 600000.  Example: 3.0U/hr = 600/60*600000 = 
 Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule
 
 ## Examples
