@@ -13,7 +13,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * YYYY = Number of motor ticks for this schedule entry
 * ZZZZZZZZ = -12000000 * schedule_entry_rate +360600000
 
-Another set of YYYY ZZZZZZZZ fields are added with each additional entries in the schedule
+Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule
 
 ## Examples
 
