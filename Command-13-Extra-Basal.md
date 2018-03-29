@@ -3,7 +3,7 @@ The 0x13 command is a follow-on command of 0x1A for Basal schedule.
 
 The generic format of the 0x13 basal schedule follow-on command format is:
 
-13 LL 40 MM NNNN XXXXXXXX YYYY ZZZZZZZZ ...
+13 LL 40 MM NNNN XXXXXXXX YYYY ZZZZZZZZ ... CCCC
 
 * LL = length of command
 * 40 = Always this value
@@ -12,6 +12,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * XXXXXXXX = Values vary with amount of insulin in schedule. More insulin = lower values. (Possibly `x*100000/ticks_per_hour` where x is varying and unknown.)
 * YYYY = Total insulin for this schedule entry, in terms of # of ticks * 10
 * ZZZZZZZZ = Rate expressed as `60*60*100000/ticks_per_hour`. Example: `3.0U/hr = 60*60*100000/60 = 0x5b8d80`
+* CCCC = Checksum
 
 Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule
 
