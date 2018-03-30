@@ -1,7 +1,7 @@
 # The 1A Command: providing insulin schedules for basal patterns, temp basals and boluses
 
 Several important messages include the "1A" command,
-which gives an insulin schedule based on the number of 0.05U ticks
+which gives an insulin schedule based on the number of 0.05U pulses
 over 30 minute periods for all the various insulin delivery related commands:
 basal patterns, temp basals and boluses.
 This particular page describes the generic information
@@ -71,16 +71,16 @@ vary based on the *TableNum* cases list above.
 
 All of the various $1A commands use one or more `InsulinScheduleElements`
 to describe an insulin delivery over an interval based
-on the number of 0.05U ticks delivered every half hour.
+on the number of 0.05U pulses delivered every half hour.
 These elements are used to generate an internal
 insulin schedule table that is then used to drive the Omnipod's pump
 and is also used for the 1A command *CheckSum* calculation.
 
 The basic format for each of these elements is `natt`:
 * `n`: there are `n`+1 half hour entries described by this element
-* `a`: the top bit is set to add an extra tick each alternate half hour and
-the bottom 2 bits being the upper 2 bits of the 10-bit tick value
-* `tt`: lower 8 bits of the 10-bit number of 0.05U ticks
+* `a`: the top bit is set to add an extra pulse each alternate half hour and
+the bottom 2 bits being the upper 2 bits of the 10-bit pulse value
+* `tt`: lower 8 bits of the 10-bit number of 0.05U pulses
 per each half hour table entry
 
 Since `n` is a 4-bit nibble,
@@ -88,14 +88,14 @@ each element can describe a time interval of between
 30 minutes (`n`=0) to 8 hours (`n`=f) maximum.
 `A` is typically either 0 or 8 and
 effectively acts as a boolean to indicate if an
-extra 0.05U tick is added to alternate half hours to
+extra 0.05U pulse is added to alternate half hours to
 give an hourly basal rate resolution of up to an additional 0.05 U/h
 (depending on the length of the interval as seen in examples below).
-For larger amounts that require more than 255 ticks to describe
+For larger amounts that require more than 255 pulses to describe
 (255 * 0.05U = 12.75U),
-the 'a' nibble will get the top 2 bits of the 10-bit tick value.
+the 'a' nibble will get the top 2 bits of the 10-bit pulse value.
 `tt` is the lower 8 bits of the 10-bit base number of
-0.05U ticks for each of the `N`+1 entries
+0.05U pulses for each of the `N`+1 entries
 in the specified insulin schedule table.
 The documented maximum bolus amount is 30U
 which indicates that the maximum supported value for this 10-bit
@@ -106,8 +106,8 @@ The pod's firmware actually supports values of up to $384 (=900 decimal).
 
 The example InsulinScheduleElement value of $3005 has
 `n`=3 (the number of additional 1/2 hour entries),
-`a`=0 (no alternating extra ticks or high order tick bits), and
-`tt`=05 (the base number of ticks for each half hour entry).
+`a`=0 (no alternating extra pulses or high order pulse bits), and
+`tt`=05 (the base number of pulses for each half hour entry).
 Thus the generated insulin schedule table for a
 $3005 element creates the following
 `n`+1 = 4 entry (2 hour) insulin schedule table:
@@ -125,19 +125,19 @@ or 0.50 U/h for the 2 hour interval.
 
 The example InsulinScheduleElement value of $0258 has
 `n`=0 additional 1/2 hour entries,
-`a`=2 which is binary 0010 indicating no alternating extra tick (`a`=0)
-and a top nibble of the tick value of 2, and
-`tt`=$58 for the lower 8 bits for the number of ticks
+`a`=2 which is binary 0010 indicating no alternating extra pulse (`a`=0)
+and a top nibble of the pulse value of 2, and
+`tt`=$58 for the lower 8 bits for the number of pulses
 for each half hour entry.
 
-Thus the full 10-bit tick value is $258 (=600 decimal)
+Thus the full 10-bit pulse value is $258 (=600 decimal)
 and the generated insulin schedule table for a
 $0258 *InsulinScheduleElement* creates a single entry insulin schedule table of
 [600] that can be used to deliver the documented maximum bolus of 30U.
 
 The Omnipod documentation also states that
 the maximum basal rate is 30 U/h(!)
-which 15U or 300 0.05U ticks per half hour.
+which 15U or 300 0.05U pulses per half hour.
 The *InsulinScheduleElement* to describe this maximum 30 U/h
 basal rate for 1 hour would be $112C which would create
 a two entry insulin schedule table of [300 300].
@@ -159,8 +159,8 @@ or can be used to deliver a 0.5 unit bolus.
 ### Example InsulinScheduleElement $7801
 
 `n`=7 is the number of additional half hour entries,
-`a`=8 indicates adding an extra tick for alternate half hours, and
-`tt`=01 is the base number of ticks for each half hour segment.
+`a`=8 indicates adding an extra pulse for alternate half hours, and
+`tt`=01 is the base number of pulses for each half hour segment.
 Thus the generated insulin schedule table for a
 $7801 element creates the following 8 entry (4 hour) insulin schedule table:
 ```
@@ -181,8 +181,8 @@ or 0.15 U/h for the 4 hour interval.
 ### Example InsulinScheduleElement $4800
 
 `n`=4 (+1 for a 5 entry table), `a`=8
-(add an additional tick for alternate entries),
-`tt`=00 (the base number of ticks is zero)
+(add an additional pulse for alternate entries),
+`tt`=00 (the base number of pulses is zero)
 will create the following 5 entry (2.5 hour) insulin schedule table:
 ```
 1: 0 x 0.05U = 0.00U
@@ -195,13 +195,13 @@ will create the following 5 entry (2.5 hour) insulin schedule table:
 This insulin schedule table of [0 1 0 1 0] delivers a total of 0.10U over 2.5 hours.
 This works out to be an average of 0.04 U/h for 2.5 hours.
 Note that because of the Omnipod can only deliver
-an integral number of 0.05U ticks each half hour,
+an integral number of 0.05U pulses each half hour,
 certain basal rates over various time intervals can only be approximated.
 Some more examples of what element values are generated for various
 bolus rates and times will help illustrate some of these boundary conditions.
 
 ### Basal Rate of 0 U/h for 0.5 hour
-The element value of $0000 (zero 0.05U ticks over one half hour)
+The element value of $0000 (zero 0.05U pulses over one half hour)
 gives the requested 0 U/h for 0.5h and
 generates a single entry insulin schedule table of [0].
 
@@ -211,9 +211,9 @@ which will deliver a total of 0.05U over 1 hour
 which is the requested 0.05 U/h for this 1 hour interval.
 
 ### Basal Rate of 0.05 U/h for 0.5 hour
-Since only an integral number of 0.05U ticks
+Since only an integral number of 0.05U pulses
 can be delivered for each half hour interval,
-there can only be either 0 ticks (0.0 U/h) or 1 tick
+there can only be either 0 pulses (0.0 U/h) or 1 pulse
 (0.05U total over 0.5h or 0.10 U/h) delivered in a half hour interval,
 the Omnipod will round down (for safety reasons)
 and generate 0.0 U/h using the element value of $0000.
@@ -226,10 +226,10 @@ which will deliver 5 * 0.05U = 0.25U total over one hour which is the
 requested 0.25 U/h for this 1 hour interval.
 
 ### Basal Rate of 0.25 U/h over 0.5 hour
-Since only an integral number of 0.05U ticks
+Since only an integral number of 0.05U pulses
 can be delivered for each half hour interval,
-there can either be 2 ticks (0.10 total over 0.5h or 0.20 U/h) or
-3 ticks (0.15U total over 0.5h or 0.30 U/h) delivered in a half hour interval,
+there can either be 2 pulses (0.10 total over 0.5h or 0.20 U/h) or
+3 pulses (0.15U total over 0.5h or 0.30 U/h) delivered in a half hour interval,
 the Omnipod will round down and generate an element value of $0002
 to generate a single entry insulin schedule of [2]
 which will deliver 2 * 0.05U = 0.10U total over 0.5h or 0.20 U/h for 1/2 hour.
@@ -238,5 +238,5 @@ which will deliver 2 * 0.05U = 0.10U total over 0.5h or 0.20 U/h for 1/2 hour.
 In this example, the larger time interval is specified which will allow for
 the Omnipod to more closely approximate the requested basal rate.
 An element value of $6802 generates a 7 entry insulin schedule table of
-[2 3 2 3 2 3 2] which will deliver a total of (7*2 + 1+1+1) ticks or
+[2 3 2 3 2 3 2] which will deliver a total of (7*2 + 1+1+1) pulses or
 17 * 0.05U = 0.85U total over 3.5h which is 0.243 U/h for 3.5 hour.
