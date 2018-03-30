@@ -25,7 +25,7 @@ The generic $1A command format for any temporary basal command is as follows:
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
 * `HH` (1 byte): # of resulting Half Hour entries in resulting temp basal insulin schedule table
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 for fixed rates
-* `RRRR` (2 bytes): TBD, tick counter?, typically a small value
+* `RRRR` (2 bytes): pulses remaining in the current half hour segment
 * `natt [natt...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
 
 * `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
@@ -46,7 +46,7 @@ This command is parsed as:
 * `01`: *Duration* 1 half hour entry in the resulting temp basal insulin schedule table
 * `3840`: *SecsX8Left* secs for 30 min x 8 (30*60*8=14,400 (decimal))
 * `0002`: TBD
-* `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U ticks)
+* `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
 
 ## CheckSum
 For all cases of the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
@@ -68,7 +68,7 @@ $7b + 2 = $7d which matches the expected *CheckSum* value.
 Because the fixed rate temp basal command
 only have an single *InsulinScheduleElement*
 of the form `natt` that will only have a single table entry (`n`=0)
-with no alternating added ticks (`a`=0),
+with no alternating added pulses (`a`=0),
 the single entry insulin schedule for a fixed rate basal command
 will be of the form `00tt` and will generate a
 single entry insulin schedule table with the value of [tt].
@@ -93,11 +93,11 @@ The *InsulinScheduleElement* value of $0002 results in two 0.05U steps in one ha
 The *InsulinScheduleElement* value of $0002 is the same as for the
 previous 0.20 U/h for 0.5 hour example above
 as this is the best that the Omnipod can do as the pod
-can only deliver an integral number of ticks each half hour.
+can only deliver an integral number of pulses each half hour.
 If this same 0.25 U/h rate is requested for 1 hour,
 this could exactly obtained with an *InsulinScheduleElement*
 value of $1802 that would create an insulin schedule table of [2 3]
-to deliver a total of five 0.05U ticks for a total of 2.5 U
+to deliver a total of five 0.05U pulses for a total of 2.5 U
 over an hour as requested.
 
 ##### 0.05 U/h for 2.5 hours
@@ -115,15 +115,15 @@ the requested 0.05 U/h rate.
 ```
 0.00 U/r for 0.5h Requested
 1a 0e 3fa53f55 01 0079 01 3840 0000 0000  16...
-$0000 -> zero 0.05U ticks = 0.00 U/h delivered for one half hour
+$0000 -> zero 0.05U pulses = 0.00 U/h delivered for one half hour
 
 0.30 U/h for 0.5h Requested
 1a 0e a248b610 01 007f 01 3840 0003 0003  16...
-$0003 -> three 0.05U ticks = 0.15U delivered over one half hour or 0.30 U/h for 0.5h
+$0003 -> three 0.05U pulses = 0.15U delivered over one half hour or 0.30 U/h for 0.5h
 
 0.40 U/h for 0.5h Requested
 1a 0e 1316396e 01 0081 01 3840 0004 0004  16...
-$0004 -> four 0.05U ticks = 0.20U delivered over one half hour or 0.40 U/h for 0.5h
+$0004 -> four 0.05U pulses = 0.20U delivered over one half hour or 0.40 U/h for 0.5h
 
 0.50 U/h for 0.5h Requested
 1a 0e 93fe524d 01 0083 01 3840 0005 0005  16...
@@ -131,11 +131,11 @@ $0005 -> five 0.05U steps = 0.25U delivered over one half hour or 0.50 U/h for 0
 
 1.00 U/h for 0.5h Requested
 1a 0e 8877e69d 01 008d 01 3840 000a 000a  16...
-$000a -> ten 0.05U ticks = 0.50U delivered over one half hour or 1.00 U/h for 0.5h
+$000a -> ten 0.05U pulses = 0.50U delivered over one half hour or 1.00 U/h for 0.5h
 
 2.00 U/h for 0.5h Requested
 1a 0e 9f727081 01 00a1 01 3840 0014 0014  16...
-$0014 -> twenty 0.05U ticks = 1.00U delivered over one half hour or 2.0 U/h for 0.5h
+$0014 -> twenty 0.05U pulses = 1.00U delivered over one half hour or 2.0 U/h for 0.5h
 
 1.00 U/h for 1.0h Requested
 1a 0e bb1a5b4e 01 0098 02 3840 000a 100a  16...
