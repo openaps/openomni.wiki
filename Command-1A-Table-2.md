@@ -19,10 +19,10 @@ The $1A command format for a bolus command is as follows:
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
 * `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`ttt0`) or * 8 (some special cases)
-* `0ttt` (2 bytes): The first *InsulinScheduleElement* value (# of ticks to deliver immediately?)
+* `0ttt` (2 bytes): The first *InsulinScheduleElement* value (# of pulses to deliver immediately?)
 * `0ttt` (2 bytes): The first *InsulinScheduleElement* describes the insulin
-to be delivered immediately in a single entry (i.e., just the # of 0.05U ticks)
-with a maximum documented value of $0258 (30U max bolus / 0.05U per tick),
+to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
+with a maximum documented value of $0258 (30U max bolus / 0.05U per pulse),
 the firmware shows this can be as actually high as $384 (x 0.05U = 45U!)
 * `natt`(2 bytes per additional element): 1 or more *InsulinSchueduleElements* used to describe any extended bolus
 
@@ -42,7 +42,7 @@ This command is parsed as:
 * `01`: 1 entry in the resulting insulin schedule table for a normal bolus
 * `0060`: The *InsulinScheduleElement* value of `0006` * $10
 * `0006`: Same as the *InsulinScheduleElement* value of `0006`
-* `0006`: *InsulinScheduleElement* for a single six 0.05U tick element
+* `0006`: *InsulinScheduleElement* for a single six 0.05U pulse element
 
 * `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
@@ -55,7 +55,7 @@ However for a normal bolus command,
 this value will end up being the same as sum of the
 following 7 bytes the command due to the fixed nature of the
 normal bolus insulin schedule command format which always uses a single
-*InsulinScheduleElement* which is just the number of 0.05U ticks.
+*InsulinScheduleElement* which is just the number of 0.05U pulses.
 
 The *CheckSum* value was $006d in the given example for a normal bolus.
 The field bytes from the 3 following fields
@@ -65,7 +65,7 @@ a single insulin schedule table entry of [6].
 $67 + 6 = $6d which matches the expected *CheckSum* value.
 Because the normal bolus command always has a single
 *InsulinScheduleElement* of the form `0ttt`
-(where TTT is the number of 0.05U ticks up to a max of $258 or 30U max/0.05U),
+(where TTT is the number of 0.05U pulses up to a max of $258 or 30U max/0.05U),
 this generates a single entry insulin schedule table with the value of [ttt].
 Thus since for the normal bolus command the sum of the bytes for the single
 *InsulinScheduleElement* `ttt` is always the same as
@@ -136,7 +136,7 @@ This command is parsed as:
 * `0129`: *CheckSum*, byte sum of remaining 7 bytes and of resulting insulin schedule table
 * `07`: 7 total entries in the resulting insulin schedule table
 * `0280`: First *InsulinScheduleElement* value of `0028` * $10
-* `0028`: First *InsulinScheduleElement* value of `0028` (# of ticks to deliver immediately?)
+* `0028`: First *InsulinScheduleElement* value of `0028` (# of pulses to deliver immediately?)
 * `0028`: 1 entry (immediate) of [40] * 0.05U = 2.0U immediate bolus
 * `100d`: `n=1`+1 = 2 entries (1 hour) of [13 13]
 * `000e`: `n=0`+1 = 1 entry (0.5 hour) of [14]
@@ -149,13 +149,13 @@ The five *InsulinScheduleElements* in this extended bolus command example
 expand to make the following 7 entry insulin schedule table which describes
 the immediate bolus and the 3 hour extended bolus:
 ```
-1: 40 ticks x 0.05U/tick = 2.0U immediate
-2: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
-3: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
-4: 14 ticks x 0.05U/tick = 0.70U 1/2 hour
-5: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
-6: 13 ticks x 0.05U/tick = 0.65U 1/2 hour
-7: 14 ticks x 0.05U/tick = 0.70U 1/2 hour
+1: 40 pulses x 0.05U/pulse = 2.0U immediate
+2: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
+3: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
+4: 14 pulses x 0.05U/pulse = 0.70U 1/2 hour
+5: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
+6: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
+7: 14 pulses x 0.05U/pulse = 0.70U 1/2 hour
                            4.00U total over 3 hours extended bolus
 ```
 
@@ -198,9 +198,9 @@ This example with 2 *InsulinScheduleElements* creates a 3 entry
 insulin schedule table of [0 10 10]
 to deliver the extended bolus with no immediate bolus as shown:
 ```
-1:  0 ticks x 0.05U/tick = 0.0U immediate
-2: 10 ticks x 0.05U/tick = 0.50U 1/2 hour
-3: 10 ticks x 0.05U/tick = 0.50U 1/2 hour
+1:  0 pulses x 0.05U/pulse = 0.0U immediate
+2: 10 pulses x 0.05U/pulse = 0.50U 1/2 hour
+3: 10 pulses x 0.05U/pulse = 0.50U 1/2 hour
                            1.00U total over 1 hour extended bolus
 ```
 Note that in this example with no immediate bolus,
