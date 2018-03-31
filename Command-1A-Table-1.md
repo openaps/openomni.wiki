@@ -20,12 +20,12 @@ The generic $1A command format for any temporary basal command is as follows:
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of following bytes, fixed rate basals will always be $0e
-* `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
+* `NNNNNNNN` (4 bytes): *Nonce* is the 32-bit validator (random looking numbers)
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
-* `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
-* `HH` (1 byte): # of resulting Half Hour entries in resulting temp basal insulin schedule table
+* `CCCC` (2 bytes): *CheckSum* is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
+* `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 (dec) = 8x30x60) for fixed rates
-* `RRRR` (2 bytes): pulses remaining in the current half hour segment
+* `RRRR` (2 bytes): *PulsesLeft*, # of pulses remaining in the current half hour segment
 * `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
 
 * `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
@@ -45,8 +45,8 @@ This command is parsed as:
 * `01`: A value of 1 for *TableNum* specifies this is a temp basal
 * `007d`: *CheckSum*, byte sum of the following 3 fields [$01 $38 $40 $00 $02] plus the bytes in the generated insulin schedule table which is [2]
 * `01`: *Duration* 1 half hour entry in the resulting temp basal insulin schedule table
-* `3840`: *SecsX8Left* secs for 30 min x 8 (30*60*8=14,400 (decimal))
-* `0002`: TBD
+* `3840`: *SecsX8Left*, secs for 30 min x 8 (30*60*8=14,400 (decimal))
+* `0002`: *PulsesLeft*, 2 pulses remaining in the current half hour segment
 * `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
 
 ## CheckSum
