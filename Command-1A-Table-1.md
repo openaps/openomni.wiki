@@ -216,6 +216,11 @@ The `PPPP` field gives the number of pulses remaining to be
 delivered in the first half hour segment which should account
 for the insulin already delivered in the
 first part of the current half hour segment.
+In the examples below
+'**x**' represents the # of pulses delivered before
+the start of the temp basal interval in the first half hour segment and
+'**y**' represents the # of pulses that would normally would have been
+delivered within the final half hour segment that the temp basal interval ends in.
 
 ### Example +20% temp basal for 1.0 hour run at 12:01 am
 ```
@@ -232,10 +237,10 @@ Since this command was run at 12:01 am,
                                   Original                +20%
 00: 00:01-00:29                 $a-x = 10-x              $a = 10
 01: 00:30-00:59                   $a = 10                $c = 12
-02: 01:00-01:00                      x                      2
-Total pulses in 1.0 hour            20                     24
+02: 01:00-01:00                      y                      2
+Total pulses in 1.0 hour          20-x+y                   24
 ```
-In this example,
+In this example if x == y,
 a total of 20 pulses would have been delivered without the temp basal
 and a total of 24 pulses would have been delivered during the
 1 hour temp basal interval starting at 12:01 am.
@@ -257,10 +262,10 @@ Since this command was run at 12:01 am,
                                   Original                -20%
 00: 00:01-00:29                 $a-x = 10-x                 7
 01: 00:30-00:59                   $a = 10                   8
-02: 01:00-01:00                      x                      1
-Total pulses in 1.0 hour:           20                     16
+02: 01:00-01:00                      y                      1
+Total pulses in 1.0 hour:         20-x+y                   16
 ```
-In this example,
+In this example if x == y,
 a total of 20 pulses and 16 pulses would have been delivered
 without and with this 1 hour temp basal period which is
 exactly a -20% change as requested.
@@ -286,10 +291,10 @@ Since this command was run at 8:02 am,
 18: 09:00-09:29                  $13 = 19               $16 = 22
 19: 09:30-09:59                  $13 = 19               $17 = 23
 20: 10:00-10:29                  $14 = 20               $18 = 24
-21: 10:30-10:31                      x                      2
-Total pulses in 2.5 hours:          94                     113
+21: 10:30-10:31                      y                      2
+Total pulses in 2.5 hours:        94-x+2                   113
 ```
-In this example,
+In this example if x == y,
 for the 2.5 hour temp basal interval starting at 8:02 am,
 a total of 94 pulses would have been delivered without the temp basal
 and a total of 113 pulses would have been delivered with the temp basal
@@ -315,10 +320,10 @@ Since this command was run at 8:05 am,
 18: 09:00-09:29                  $13 = 19               $0f = 15
 19: 09:30-09:59                  $13 = 19               $0f = 15
 20: 10:00-10:29                  $14 = 20               $10 = 16
-21: 10:30-10:34                      x                      3
+21: 10:30-10:34                      y                      3
 Total pulses in 2.5 hours:          94                     75
 ```
-In this example,
+In this example if x == y,
 a total of 75 pulses will be delivered during the
 2.5 hour temp basal interval starting at 8:05 am and
 94 pulses x 80% = 75.2 pulses.
@@ -362,10 +367,10 @@ it crosses 6 different basal rates and also crosses a 24-hour boundary.
 01: 00:30-00:59                  $0a = 10               $0c = 12
 02: 01:00-01:29                  $0b = 11               $0d = 13
 03: 01:30-01:59                  $0b = 11               $0d = 13
-04: 02:00-02:00                      x                      1
-Total pulses in 5.0 hours:          234                    279
+04: 02:00-02:00                      y                      1
+Total pulses in 5.0 hours:        234-x+y                  279
 ```
-In this example,
+In this example if x == y,
 the pulses totals are 234 and 279 delivered for an
 effective basal rate change of (279/234) - 1 = +19.2%
 
@@ -393,10 +398,10 @@ with the `PPPP` value of `0015`.
 01: 00:30-00:59                  $0a = 10                   8
 02: 01:00-01:29                  $0b = 11                   9
 03: 01:30-01:59                  $0b = 11                   9
-04: 02:00-02:02                      x                      1
-Total pulses in 5.0 hours:          234                    185
+04: 02:00-02:02                      y                      1
+Total pulses in 5.0 hours:        234-x+y                  185
 ```
-In this example for a +20% temp basal for 5 hours at 9:01 pm,
+In this example if x == y for a +20% temp basal for 5 hours at 9:01 pm,
 then the normal and temp basal pulse totals would be 234 and 185 respectively
 for an effective basal rate change of 185/234 - 1 = -20.9%.
 
