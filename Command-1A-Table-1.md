@@ -16,7 +16,7 @@ Details and examples of temporary basal rates using percentages can be found in
 
 The generic $1A command format for any temporary basal command is as follows:
 ```
-1a LL NNNNNNNN 01 CCCC DD SSSS RRRR natt [natt...]  16...
+1a LL NNNNNNNN 01 CCCC DD SSSS RRRR napp [napp...]  16...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of following bytes, fixed rate basals will always be $0e
@@ -24,9 +24,9 @@ The generic $1A command format for any temporary basal command is as follows:
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
 * `HH` (1 byte): # of resulting Half Hour entries in resulting temp basal insulin schedule table
-* `SSSS` (2 bytes): *SecsX8Left*, $3840 for fixed rates
+* `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 (dec) = 8x30x60) for fixed rates
 * `RRRR` (2 bytes): pulses remaining in the current half hour segment
-* `natt [natt...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
+* `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate basals only have one element
 
 * `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
 
@@ -67,14 +67,14 @@ $7b + 2 = $7d which matches the expected *CheckSum* value.
 
 Because the fixed rate temp basal command
 only have an single *InsulinScheduleElement*
-of the form `natt` that will only have a single table entry (`n`=0)
+of the form `napp` that will only have a single table entry (`n`=0)
 with no alternating added pulses (`a`=0),
 the single entry insulin schedule for a fixed rate basal command
-will be of the form `00tt` and will generate a
-single entry insulin schedule table with the value of [tt].
+will be of the form `00pp` and will generate a
+single entry insulin schedule table with the value of [pp].
 Since for this temp basal command the sum of the bytes for the
-single *InsulinScheduleElement* `00tt` will be the same as the
-sum of the bytes in the generated single entry insulin schedule table [tt],
+single *InsulinScheduleElement* `00pp` will be the same as the
+sum of the bytes in the generated single entry insulin schedule table [pp],
 the *CheckSum* for a fixed rate temp basal command will
 also just be the sum of the remaining bytes in the command body.
 
