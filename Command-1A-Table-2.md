@@ -10,7 +10,7 @@ page for general background on the 1A Insulin Schedule command.
 
 The $1A command format for a bolus command is as follows:
 ```
-1a 0e NNNNNNNN 02 CCCC HH AAAA 0ttt 0ttt [natt...] 17...
+1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp [napp...] 17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `0e` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
@@ -19,12 +19,12 @@ The $1A command format for a bolus command is as follows:
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
 * `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`ttt0`) or * 8 (some special cases)
-* `0ttt` (2 bytes): The first *InsulinScheduleElement* value (# of pulses to deliver immediately?)
-* `0ttt` (2 bytes): The first *InsulinScheduleElement* describes the insulin
+* `0ppp` (2 bytes): The first *InsulinScheduleElement* value (# of pulses to deliver immediately)
+* `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
 to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
 with a maximum documented value of $0258 (30U max bolus / 0.05U per pulse),
 the firmware shows this can be as actually high as $384 (x 0.05U = 45U!)
-* `natt`(2 bytes per additional element): 1 or more *InsulinSchueduleElements* used to describe any extended bolus
+* `napp`(2 bytes per additional element): 1 or more *InsulinSchueduleElements* used to describe any extended bolus
 
 * `17`... The *Next Command* for a bolus is always $17
 as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
@@ -64,12 +64,12 @@ The insulin schedule table bytes for $0006 is just
 a single insulin schedule table entry of [6].
 $67 + 6 = $6d which matches the expected *CheckSum* value.
 Because the normal bolus command always has a single
-*InsulinScheduleElement* of the form `0ttt`
-(where TTT is the number of 0.05U pulses up to a max of $258 or 30U max/0.05U),
-this generates a single entry insulin schedule table with the value of [ttt].
+*InsulinScheduleElement* of the form `0ppp`
+(where `ppp` is the number of 0.05U pulses up to a max of $258 or 30U max/0.05U),
+this generates a single entry insulin schedule table with the value of [ppp].
 Thus since for the normal bolus command the sum of the bytes for the single
-*InsulinScheduleElement* `ttt` is always the same as
-the sum of the bytes in the generated single entry insulin schedule table [ttt],
+*InsulinScheduleElement* `ppp` is always the same as
+the sum of the bytes in the generated single entry insulin schedule table [ppp],
 the *CheckSum* for a normal bolus command turns out to just
 be the sum of the remaining 7 bytes in the command.
 
@@ -106,7 +106,7 @@ $10 times the *InsulinScheduleElement* value.
 For some specialized cases during pod startup,
 the `AAAA` field is just 8 times the *InsulinScheduleElement*
 value instead of $10 times.
-Need to better understand how this field is actually used.
+Need to better understand how this field is actually used internally.
 
 # Extended Bolus
 
@@ -156,7 +156,7 @@ the immediate bolus and the 3 hour extended bolus:
 5: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 6: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 7: 14 pulses x 0.05U/pulse = 0.70U 1/2 hour
-                           4.00U total over 3 hours extended bolus
+                             4.00U total over 3 hours extended bolus
 ```
 
 ## Extended Bolus Checksum
@@ -201,7 +201,7 @@ to deliver the extended bolus with no immediate bolus as shown:
 1:  0 pulses x 0.05U/pulse = 0.0U immediate
 2: 10 pulses x 0.05U/pulse = 0.50U 1/2 hour
 3: 10 pulses x 0.05U/pulse = 0.50U 1/2 hour
-                           1.00U total over 1 hour extended bolus
+                             1.00U total over 1 hour extended bolus
 ```
 Note that in this example with no immediate bolus,
 that the first *InsulinScheduleElement* value is 0000
