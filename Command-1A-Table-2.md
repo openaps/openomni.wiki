@@ -31,6 +31,7 @@ as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
+1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp 17
 1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
@@ -85,6 +86,7 @@ print(hex(checksum))  # 0x6d
 
 ## Example Normal Bolus Commands
 ```
+1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp 17
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
 1a 0e 03117123 02 0025 01 0020 0002 0002 17...  0.10U
 1a 0e 464be60d 02 0037 01 0030 0003 0003 17...  0.15U
