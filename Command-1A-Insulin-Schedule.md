@@ -14,16 +14,16 @@ three different types of insulin delivery scheduling:
 
 The generic 1A insulin schedule command format is:
 ```
-1a LL NNNNNNNN TT CCCC DD AAAA RRRR napp [napp]... NC...
+1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp [napp]... NC...
 ```
 * `1a` (1 byte): *Mtype* value of `1a` specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, >= `$0e`)
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `TT` (1 byte): *TableNum*, 0 = Basal, 1 = Temp Basal, 2 = Bolus
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields and the bytes in the generated insulin schedule table
-* `HH` (1 byte): *Field9* (was *Duration*), *TableNum* specific data, always a # of Half Hours?
+* `HH` (1 byte): *Field9* (was *Duration*), *TableNum* specific data, # of Half Hours
 * `AAAA` (2 bytes): *FieldA*, *TableNum* specific data, max $3840 (=14,400 decimal = 30 * 60 * 8)
-* `RRRR` (2 bytes): *FieldC* (was *UnitRate*), *TableNum* specific data, max $384 (=900 decimal)
+* `PPPP` (2 bytes): *FieldC* (*Pulses*, was *UnitRate*), initial # pulses to deliver, max $384 (=900 decimal)
 * `napp [napp...]` (2 bytes per element): *InsulinScheduleElement*,
 one of more elements as described below (was *UnitRateSchedule*)
 
@@ -54,18 +54,13 @@ of the other various fields can be found here:
 * [Command 1A Table 2](Command-1A-Table-2) for bolus
 
 ## CheckSum
-The `CheckSum` is always the sum of the bytes in case specific
-*DD*, *AAAA*, *RRRR* fields
+The `CheckSum` is always the sum of the bytes in the case specific
+*HH*, *AAAA*, *PPPP* fields
 and the bytes of the generated insulin schedule table.
 However for some cases,
 *CheckSum* can also be a simple sum of the remaining bytes in the command.
-Examples of the *Checksum* calculation
+Various examples of the *Checksum* calculation
 are shown within the *TableNum* specific case pages.
-
-## HH, AAAA and RRRR
-The interpretation of the `HH`, `AAAA` and `RRRR` fields
-(also called *Field9*/*Duration*, *FieldA* and *FieldC*/*UnitRate* respectively)
-vary based on the *TableNum* cases list above.
 
 ## InsulinScheduleElement
 
