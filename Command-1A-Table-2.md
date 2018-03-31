@@ -18,7 +18,7 @@ The $1A command format for a bolus command is as follows:
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
-* `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`ttt0`) or * 8 (some special cases)
+* `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`ttt0`) or * $8 (some special cases)
 * `0ppp` (2 bytes): The first *InsulinScheduleElement* value (# of pulses to deliver immediately)
 * `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
 to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
