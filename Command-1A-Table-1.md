@@ -219,6 +219,7 @@ first part of the current half hour segment.
 
 ### Example +20% temp basal for 1.0 hour run at 12:01 am
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
 1a 10 01ec4830 01 00f1 03 3298 000a 100c 0002  16...
 ```
 In this example two *InsulinScheduleElements* of `100c` and `0002`
@@ -243,6 +244,7 @@ and a total of 24 pulses would have been delivered during the
 
 ### Example -20% temp basal for 1.0 hour run at 12:01 am
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
 1a 10 4bb101b6 01 0131 03 36e0 0007 1008 0001  16...
 ```
 In this example the two *InsulinScheduleElements* values of `1008` and `0001`
@@ -266,6 +268,7 @@ exactly a -20% change as requested.
 
 ### Example +20% temp basal for 2.5 hours run at 8:02 am
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp  16...
 1a 14 90ee6b15 01 00f1 06 3530 0014 1815 1816 0018 0002  16...
 ```
 In this example the four *InsulinScheduleElements* of
@@ -295,6 +298,7 @@ Thus the effective basal rate in this case was (113/94 - 1) * 100% = +20.2%
 
 ### Example -20% temp basal for 2.5 hours run at 8:05 am
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp  16...
 1a 14 fc929c7b 01 0155 06 2ec8 000c 100e 100f 0010 0003  16...
 ```
 In this example the four *InsulinScheduleElements* of
@@ -332,6 +336,7 @@ result in an effective basal rates of (74/94 - 1) = -21.3%.
 
 ### Example +20% temp basal for 5.0 hours run at 9:01 pm
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp napp napp  16...
 1a 18 a1259057 01 0233 0b 34b8 0022 1825 1026 1028 100c 100d 0001  16...
 ```
 In this example the six *InsulinScheduleElements* of
@@ -366,6 +371,7 @@ effective basal rate change of (279/234) - 1 = +19.2%
 
 ### Example -20% temp basal for 5.0 hours run at 9:03 pm
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp  16...
 1a 1c 9c7dbf58 01 019d 0b 3190 0015 1818 001a 0019 001b 001a 1008 1009 0001  16...
 ```
 In this example eight *InsulinScheduleElements* of
