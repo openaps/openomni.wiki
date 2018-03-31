@@ -35,7 +35,7 @@ The generic $1A command format for any temporary basal command is as follows:
 For example of a temporary basal using a fixed rate,
 consider the following command for a 0.20 U/h basal rate for 0.5h:
 ```
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e ea2d0a3b 01 007d 01 3840 0002 0002 16...
 ```
 This command is parsed as:
@@ -83,14 +83,14 @@ also just be the sum of the remaining bytes in the command body.
 
 ##### 0.20 U/h for 1/2 hour
 ```
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e ea2d0a3b 01 007d 01 3840 0002 0002 16...
 ```
 The *InsulinScheduleElement* value of $0002 results in two 0.05U steps in one half hour or 0.20 U/r for 0.5 hour.
 
 ##### 0.25 U/h for 1/2 hour
 ```
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 5947ac48 01 007d 01 3840 0002 0002 16...
 ```
 The *InsulinScheduleElement* value of $0002 is the same as for the
@@ -105,7 +105,7 @@ over an hour as requested.
 
 ##### 0.05 U/h for 2.5 hours
 ```
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 4e2c2717 01 007f 05 3840 0000 4800 16...
 ```
 The InsulinScheduleElement* value of $4800 generates an
@@ -118,68 +118,68 @@ the requested 0.05 U/h rate.
 ##### Various Fixed Rate Temporary Basal Examples
 ```
 0.00 U/r for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 3fa53f55 01 0079 01 3840 0000 0000 16...
 $0000 -> zero 0.05U pulses = 0.00 U/h delivered for one half hour
 
 0.30 U/h for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e a248b610 01 007f 01 3840 0003 0003 16...
 $0003 -> three 0.05U pulses = 0.15U delivered over one half hour or 0.30 U/h for 0.5h
 
 0.40 U/h for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 1316396e 01 0081 01 3840 0004 0004 16...
 $0004 -> four 0.05U pulses = 0.20U delivered over one half hour or 0.40 U/h for 0.5h
 
 0.50 U/h for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 93fe524d 01 0083 01 3840 0005 0005 16...
 $0005 -> five 0.05U steps = 0.25U delivered over one half hour or 0.50 U/h for 0.5h
 
 1.00 U/h for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 8877e69d 01 008d 01 3840 000a 000a 16...
 $000a -> ten 0.05U pulses = 0.50U delivered over one half hour or 1.00 U/h for 0.5h
 
 2.00 U/h for 0.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 9f727081 01 00a1 01 3840 0014 0014 16...
 $0014 -> twenty 0.05U pulses = 1.00U delivered over one half hour or 2.0 U/h for 0.5h
 
 1.00 U/h for 1.0h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e bb1a5b4e 01 0098 02 3840 000a 100a 16...
 $100a -> [10 10] = 20 * 0.05U = 1.0 U total over 2 half hours or 1.0 U/h for 1h
 
 2.00 U/h for 1.0h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 75958812 01 00b6 02 3840 0014 1014 16...
 $1014 -> [20 20] = 40 * 0.05U = 2.0 U total over 2 half hours or 2.0 U/h for 1h
 
 2.00 U/h for 1.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 87e8d03a 01 00cb 03 3840 0014 2014 16...
 $2014 -> [20 20 20] = 60 * 0.05U = 3.0U total over 3 half hours or 2.0 U/h for 1.5h
 
 0.05 U/h for 2.0h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 63cf4d8f 01 007e 04 3840 0000 3800 16...
 $3800 -> [0 1 0 1] (0 + 1 alternating) = 2 * 0.05U = 0.10U total over for 4 half hours or 0.05U/h for 2h
 
 0.05 U/h for 3.0h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e 9ab753c7 01 0081 06 3840 0000 5800 16...
 $5800 -> [0 1 0 1 0] (0 + 1 alternating) 2 * 0.05U = 0.10U total over 6 half hours or 0.03 U/h for 3h
 Note that 0.03 U/h is the closest approximation possible to the requested 0.05 U/h rate over 3h
 
 0.10 U/h for 3.5h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e eff8e4e0 01 0087 07 3840 0001 6001 16...
 $6001 -> [1 1 1 1 1 1 1] = 7 * 0.05U = 0.35U total over 7 half hours or 0.10 U/h for 3.5h
 
 0.15 U/h for 4.0h Requested
-1a LL NNNNNNNN 91 CCCC HH SSSS RRRR napp 16
+1a LL NNNNNNNN 01 CCCC HH SSSS RRRR napp 16
 1a 0e fc0fdf2b 01 008d 08 3840 0001 7801 16...
 $7801 -> [1 2 1 2 1 2 1 2] (1 + 1 alternating) = 12 * 0.05U = 0.60U total over 8 half hours or 0.15 U/h for 4h
 ```
