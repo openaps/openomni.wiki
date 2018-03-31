@@ -24,6 +24,7 @@ The $1A command format for a basal schedule is as follows:
 
 Consider the following example basal schedule command for a flat 1.0 U/h for 24 hours:
 ```
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp
 1a 12 969e3ce5 00 0264 2f 3418 0009 f00a f00a f00a
 ```
 This command is parsed as:
@@ -33,7 +34,7 @@ This command is parsed as:
 * `00`: A value of $00 for *TableNum* specifies that this is a basal schedule
 * `0264`: *CheckSum*, byte sum of $2f $34 $18 $00 $09 and the resulting insulin schedule table
 * `2f`: *HalfHrOfDay* says the current time is within the last half hour of the day between 23:30:00 and 23:59:59
-* `3418`: *SecX8Left* says that the current time is $3418/8 or $683 seconds before midnight or 23:32:13.
+* `3418`: *SecX8Left* says that the current time is $3418/8 (=$683) seconds before midnight (=23:32:13).
 * `0009`: *Pulses*, # of pulses remaining to be delivered in this half hour segment (i.e., 9 pulses remaining of the $a pulses per element)
 * `f00a` `f00a` `f00a`: three identical 8-hour elements each specifying 10 0.05U pulses per half hour (=1 U/h) for 8 hours
 
