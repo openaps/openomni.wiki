@@ -18,7 +18,7 @@ The $1A command format for a bolus command is as follows:
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
-* `SSSS` (2 bytes): Same as the first *InsulinScheduleElement* value x $10 (`ppp0`) or x 8 (for some specific cases)
+* `SSSS` (2 bytes): Same as the first *InsulinScheduleElement* value x $10 (`ppp0`) or x $8 (for some specific cases)
 * `0ppp` (2 bytes): *Pulses*,
 same as the first *InsulinScheduleElement* value which is # of pulses to deliver immediately
 * `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
@@ -32,6 +32,7 @@ as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
 1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
@@ -86,6 +87,7 @@ print(hex(checksum))  # 0x6d
 
 ## Example Normal Bolus Commands
 ```
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
 1a 0e 03117123 02 0025 01 0020 0002 0002 17...  0.10U
 1a 0e 464be60d 02 0037 01 0030 0003 0003 17...  0.15U
@@ -192,6 +194,7 @@ In this example lifted from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
 1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
 ```
 This example with 2 *InsulinScheduleElements* creates a 3 entry
