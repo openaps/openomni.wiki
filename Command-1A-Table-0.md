@@ -8,7 +8,7 @@ page for general background on the 1A insulin schedule command.
 
 The $1A command format for a basal schedule is as follows:
 ```
-1a LL NNNNNNNN 00 CCCC HH SSSS RRRR napp napp napp [napp...]  13...
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp [napp...]  13...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* # of bytes following, an even value with a minimum value of $12
@@ -17,7 +17,7 @@ The $1A command format for a basal schedule is as follows:
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields along with the bytes in the generated insulin schedule table
 * `HH` (1 byte): *HalfHrOfDay*, current 1/2 hour of day value (0 => 00:00-00:29, $2f (47 dec) => 23:30-23:59)
 * `SSSS` (2 bytes): *SecX8Left*, 8 x seconds to end of this 1/2 hour (max $3840 = 14,400 (dec) = 8x30x60)
-* `RRRR` (2 bytes): *PulsesRemaining*, number of pulses remaining in this half hour segment
+* `PPPP` (2 bytes): *Pulses*, number of remaining pulses in this half hour
 * `napp napp napp [napp...]` (2 bytes per element): 3 or more *InsulinSchueduleElements* used to describe 24 consecutive hours
 
 * `13`... *Next Command* is always $13 for basal schedule and is described here: [$13 Basal Schedule](Command-13-Extra-Basal)
@@ -33,17 +33,17 @@ This command is parsed as:
 * `00`: A value of $00 for *TableNum* specifies that this is a basal schedule
 * `0264`: *CheckSum*, byte sum of $2f $34 $18 $00 $09 and the resulting insulin schedule table
 * `2f`: *HalfHrOfDay* says the current time is within the last half hour of the day between 23:30:00 and 23:59:59
-* `3418`: *SecX8Left* says that the current time is $3418/8 (=$683) seconds before midnight (=23:32:13).
-* `0009`: *PulsesRemaining* is the number of pulses left to deliver in this half hour segment
+* `3418`: *SecX8Left* says that the current time is $3418/8 or $683 seconds before midnight or 23:32:13.
+* `0009`: *Pulses*, # of pulses remaining to be delivered in this half hour segment (i.e., 9 pulses remaining of the $a pulses per element)
 * `f00a` `f00a` `f00a`: three identical 8-hour elements each specifying 10 0.05U pulses per half hour (=1 U/h) for 8 hours
 
 ## CheckSum
 The *CheckSum* is the byte sum of the bytes in
-*HalfHrOfDay*, *SecX8Left*, *PulsesRemaining* fields in the command
+*HalfHrOfDay*, *SecX8Left*, *Pulses* fields in the command
 along with the bytes in the generated insulin schedule table.
 
 In the example given above the *CheckSum* value was $0264.
-The field bytes of the *HalfHrOfDay*, *SecX8Left*, and *PulsesRemaining* fields
+The field bytes of the *HalfHrOfDay*, *SecX8Left*, and *Pulses* fields
 in the example command are $2f $34 $18 $00 $09 which sum to $84.
 The insulin schedule table bytes for $f00a $f00a $f00a expands
 to 48 entries of 10 pulses each which has a byte sum of 480 decimal or $1E0.
@@ -73,8 +73,9 @@ This field should have a maximum value of 30 * 60 * 8 = 14,400 decimal or $3840 
 Between *HalfHrOfDay* and *SecX8Left* it is possible to derived the time
 that a command was issued according to the PDM's clock.
 
-## PulsesRemaining
-The `PulsesRemaining` field is the number of pulses left to deliver in this half hour segment.
+## Pulses
+The `Pulses` field is the number of pulses remaining to be delivered in the
+current half hour segment of the resulting insulin schedule table.
 
 ## Example Basal Schedules
 In the examples below
