@@ -10,7 +10,7 @@ page for general background on the 1A Insulin Schedule command.
 
 The $1A command format for a bolus command is as follows:
 ```
-1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp [napp...] 17...
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp [napp...] 17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `0e` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
@@ -18,20 +18,20 @@ The $1A command format for a bolus command is as follows:
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
-* `AAAA` (2 bytes): The first *InsulinScheduleElement* value * $10 (`ttt0`) or * $8 (some special cases)
-* `0ppp` (2 bytes): The first *InsulinScheduleElement* value (# of pulses to deliver immediately)
+* `SSSS` (2 bytes): Same as the first *InsulinScheduleElement* value x $10 (`ppp0`) or x 8 (for some specific cases)
+* `0ppp` (2 bytes): *Pulses*,
+same as the first *InsulinScheduleElement* value which is # of pulses to deliver immediately
 * `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
 to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
 with a maximum documented value of $0258 (30U max bolus / 0.05U per pulse),
 the firmware shows this can be as actually high as $384 (x 0.05U = 45U!)
-* `napp`(2 bytes per additional element): 1 or more *InsulinSchueduleElements* used to describe any extended bolus
+* [`napp`...] (2 bytes per additional element): 1 or more *InsulinScheduleElements* used to describe any extended bolus
 
 * `17`... The *Next Command* for a bolus is always $17
 as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
-1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp 17
 1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
@@ -41,7 +41,7 @@ This command is parsed as:
 * `02`: *TableNum* value of $02 specifies this is a bolus command
 * `006d`: *CheckSum*, byte sum of remaining 7 bytes
 * `01`: 1 entry in the resulting insulin schedule table for a normal bolus
-* `0060`: The *InsulinScheduleElement* value of `0006` * $10
+* `0060`: The *InsulinScheduleElement* value of `0006` x $10
 * `0006`: Same as the *InsulinScheduleElement* value of `0006`
 * `0006`: *InsulinScheduleElement* for a single six 0.05U pulse element
 
@@ -86,7 +86,6 @@ print(hex(checksum))  # 0x6d
 
 ## Example Normal Bolus Commands
 ```
-1a 0e NNNNNNNN 02 CCCC HH AAAA 0ppp 0ppp 17
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
 1a 0e 03117123 02 0025 01 0020 0002 0002 17...  0.10U
 1a 0e 464be60d 02 0037 01 0030 0003 0003 17...  0.15U
@@ -103,10 +102,10 @@ print(hex(checksum))  # 0x6d
 1a 0e c36ef335 02 0310 01 1ff0 01ff 01ff 17... 25.55U
 ```
 
-In all of these examples, the `AAAA` field is
+In all of these examples, the `SSSS` field is
 $10 times the *InsulinScheduleElement* value.
 For some specialized cases during pod startup,
-the `AAAA` field is just 8 times the *InsulinScheduleElement*
+the `SSSS` field is just 8 times the *InsulinScheduleElement*
 value instead of $10 times.
 Need to better understand how this field is actually used internally.
 
@@ -136,9 +135,9 @@ This command is parsed as:
 * `01e475cb`: The nonce value in this example
 * `02`: *TableNum* value of $02 specifies this is a bolus command
 * `0129`: *CheckSum*, byte sum of remaining 7 bytes and of resulting insulin schedule table
-* `07`: 7 total entries in the resulting insulin schedule table
-* `0280`: First *InsulinScheduleElement* value of `0028` * $10
-* `0028`: First *InsulinScheduleElement* value of `0028` (# of pulses to deliver immediately?)
+* `07`: *HH*, 7 total entries in the resulting insulin schedule table
+* `0280`: *SSSS*, the first *InsulinScheduleElement* value of `0028` * $10
+* `0028`: *Pulses*, the first *InsulinScheduleElement* value of `0028` (# of pulses to deliver immediately)
 * `0028`: 1 entry (immediate) of [40] * 0.05U = 2.0U immediate bolus
 * `100d`: `n=1`+1 = 2 entries (1 hour) of [13 13]
 * `000e`: `n=0`+1 = 1 entry (0.5 hour) of [14]
