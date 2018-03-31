@@ -1,7 +1,9 @@
 The 0x16 command is a follow-on command for the
 [Command 0x1A Table 1](Command-1A-Table-1) case to set a fixed or percentage temporary basal rate.
 
-`16 0e 3c 00 AAAA 00c4 2f`
+```
+16 0e 3c 00 AAAA 00c4 2f
+```
 
 Temp basal subcommand 0x16 looks quite consistent with a numbering, corresponding with for what is seems the hours and a specific following byte c, 18, a4, 30, 48
 
