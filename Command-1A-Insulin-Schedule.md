@@ -14,7 +14,7 @@ three different types of insulin delivery scheduling:
 
 The generic 1A insulin schedule command format is:
 ```
-1a LL NNNNNNNN TT CCCC DD AAAA RRRR natt [natt]... NC...
+1a LL NNNNNNNN TT CCCC DD AAAA RRRR napp [napp]... NC...
 ```
 * `1a` (1 byte): *Mtype* value of `1a` specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, >= `$0e`)
@@ -24,7 +24,7 @@ The generic 1A insulin schedule command format is:
 * `HH` (1 byte): *Field9* (was *Duration*), *TableNum* specific data, always a # of Half Hours?
 * `AAAA` (2 bytes): *FieldA*, *TableNum* specific data, max $3840 (=14,400 decimal = 30 * 60 * 8)
 * `RRRR` (2 bytes): *FieldC* (was *UnitRate*), *TableNum* specific data, max $384 (=900 decimal)
-* `natt [natt...]` (2 bytes per element): *InsulinScheduleElement*,
+* `napp [napp...]` (2 bytes per element): *InsulinScheduleElement*,
 one of more elements as described below (was *UnitRateSchedule*)
 
 * `NC` (1 byte): *Next Command* (either $13, $16 or $17) followed by length and data
@@ -80,7 +80,7 @@ The basic format for each of these elements is `natt`:
 * `n`: there are `n`+1 half hour entries described by this element
 * `a`: the top bit is set to add an extra pulse each alternate half hour and
 the bottom 2 bits being the upper 2 bits of the 10-bit pulse value
-* `tt`: lower 8 bits of the 10-bit number of 0.05U pulses
+* `pp`: lower 8 bits of the 10-bit number of 0.05U pulses
 per each half hour table entry
 
 Since `n` is a 4-bit nibble,
@@ -94,7 +94,7 @@ give an hourly basal rate resolution of up to an additional 0.05 U/h
 For larger amounts that require more than 255 pulses to describe
 (255 * 0.05U = 12.75U),
 the 'a' nibble will get the top 2 bits of the 10-bit pulse value.
-`tt` is the lower 8 bits of the 10-bit base number of
+`pp` is the lower 8 bits of the 10-bit base number of
 0.05U pulses for each of the `N`+1 entries
 in the specified insulin schedule table.
 The documented maximum bolus amount is 30U
@@ -107,7 +107,7 @@ The pod's firmware actually supports values of up to $384 (=900 decimal).
 The example InsulinScheduleElement value of $3005 has
 `n`=3 (the number of additional 1/2 hour entries),
 `a`=0 (no alternating extra pulses or high order pulse bits), and
-`tt`=05 (the base number of pulses for each half hour entry).
+`pp`=05 (the base number of pulses for each half hour entry).
 Thus the generated insulin schedule table for a
 $3005 element creates the following
 `n`+1 = 4 entry (2 hour) insulin schedule table:
@@ -127,7 +127,7 @@ The example InsulinScheduleElement value of $0258 has
 `n`=0 additional 1/2 hour entries,
 `a`=2 which is binary 0010 indicating no alternating extra pulse (`a`=0)
 and a top nibble of the pulse value of 2, and
-`tt`=$58 for the lower 8 bits for the number of pulses
+`pp`=$58 for the lower 8 bits for the number of pulses
 for each half hour entry.
 
 Thus the full 10-bit pulse value is $258 (=600 decimal)
@@ -145,7 +145,7 @@ a two entry insulin schedule table of [300 300].
 ### Example InsulinScheduleElement $000a
 
 The example InsulinScheduleElement value of $000a has
-`n` of 0 for a one 1/2 0.5h entry and `tt` of $0a.
+`n` of 0 for a one 1/2 0.5h entry and `pp` of $0a.
 Thus the generated insulin schedule table for the
 $000a element creates the following
 single entry (half hour) insulin schedule table:
@@ -160,7 +160,7 @@ or can be used to deliver a 0.5 unit bolus.
 
 `n`=7 is the number of additional half hour entries,
 `a`=8 indicates adding an extra pulse for alternate half hours, and
-`tt`=01 is the base number of pulses for each half hour segment.
+`pp`=01 is the base number of pulses for each half hour segment.
 Thus the generated insulin schedule table for a
 $7801 element creates the following 8 entry (4 hour) insulin schedule table:
 ```
@@ -182,7 +182,7 @@ or 0.15 U/h for the 4 hour interval.
 
 `n`=4 (+1 for a 5 entry table), `a`=8
 (add an additional pulse for alternate entries),
-`tt`=00 (the base number of pulses is zero)
+`pp`=00 (the base number of pulses is zero)
 will create the following 5 entry (2.5 hour) insulin schedule table:
 ```
 1: 0 x 0.05U = 0.00U
