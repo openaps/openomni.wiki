@@ -22,7 +22,7 @@ The generic $1A command format for any temporary basal command is as follows:
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
 * `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table
-* `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 (dec) = 8x30x60) for fixed rates
+* `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 dec = 30 x 60 x 8) for fixed rates
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver in the first half hour segment
 * `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate temp basals only have one element
 
@@ -43,7 +43,7 @@ This command is parsed as:
 * `01`: A value of 1 for *TableNum* specifies this is a temp basal
 * `007d`: *CheckSum*, byte sum of the following 3 fields [$01 $38 $40 $00 $02] plus the bytes in the generated insulin schedule table which is [2]
 * `01`: *Duration* 1 half hour entry in the resulting temp basal insulin schedule table
-* `3840`: *SecsX8Left* secs for 30 min x 8 (30*60*8=14,400 (decimal))
+* `3840`: *SecsX8Left* secs for 30 min x 8 (30 x 60 x 8 = 14,400 dec)
 * `0002`: *Pulses*, deliver 2 pulses in the first half hour segment,
 for a fixed rate this will always be *InsulinScheduleElement* & $3ff
 * `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
@@ -164,11 +164,8 @@ $7801 -> [1 2 1 2 1 2 1 2] (1 + 1 alternating) = 12 * 0.05U = 0.60U total over 8
 
 # Percent Temporary Basal Rates
 
-A percent temporary basal rate on a PDM is implemented as a
-$1A command with `TableNum` of 1 for temporary basal.
-Unlike with a fixed rate temporary basal,
-for a percent temporary basal rate the PDM
-calculates a new replacement temporary insulin schedule table based on:
+A percent temporary basal rate is implemented by the PDM
+calculating a new replacement temporary insulin schedule table based on:
 * The requested percentage decrease or increase
 * The requested duration of the temporary basal rate
 * The current basal pattern
@@ -176,7 +173,7 @@ calculates a new replacement temporary insulin schedule table based on:
 
 The PDM sends this new temporary replacement insulin schedule
 to override the default basal pattern in effect using
-the generic $1A command for a temporary basal rate.
+the generic $1A command with `TableNum` of 1 for temporary basal.
 
 ## Basal Programming
 The PDM insulin schedule delivered for a percentage temporary basal
