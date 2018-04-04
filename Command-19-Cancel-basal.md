@@ -26,3 +26,12 @@ Example messages, showing the mtype/mlen, the nonce, and the three words. Exampl
 190a b76fae1a 3800 10a4 0302
 ```
 
+## During pairing
+
+Command 19 also occurs during pairing, with $19 as the length byte.  A couple of examples:
+
+```
+19 16 4aa23e25 79a4 10df 0502 280012830602020f00000202 814e
+19 16 feb6268b 79a4 10de 0502 280012820602020f00000202 826d
+```
+
