@@ -214,3 +214,11 @@ The *Checksum* in this case is the byte sum of the
 following 5 bytes in the next 3 fields (03 0000 0000) = 3 plus the byte sum
 of the generated insulin schedule table [0 $a $a] = $14
 and so 3 + $14 = $17 which is the expected *Checksum* value.
+
+
+## Insert Cannula (during pairing)
+
+```
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 
+1a 0e 7e30bf16 02 0065 01 0050 000a 000a
+```
