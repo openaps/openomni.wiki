@@ -30,9 +30,25 @@ Example messages, showing the mtype/mlen, the nonce, and the three words. Exampl
 
 Command 19 also occurs during pairing, with $16 as the length byte.  A couple of examples:
 
+### After address assignment:
+```
+19 0a ae01a66c 4c00 0064 0102
+19 0a 305a108b 7837 0005 0802
+```
+
+### After prime:
+```
+19 0a 365deab7 3800 0ff0 0302
+```
+
+### After set basal schedule:
+```
+19 16 ba952b8b 79a4 10df 0502 280012830602020f00000202 82c9
+```
+
+### And a couple more from other pairing sessions after the set basal schedule:
 ```
 19 16 4aa23e25 79a4 10df 0502 280012830602020f00000202 814e
 19 16 feb6268b 79a4 10de 0502 280012820602020f00000202 826d
-19 16 ba952b8b 79a4 10df 0502 280012830602020f00000202 82c9
 ```
 
