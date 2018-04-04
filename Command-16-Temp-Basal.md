@@ -33,3 +33,76 @@ CRC16=01d4/01d4#2 PDM 1a(14)->Insulin Schedule:Nonce:154b8080(-1) Type:01 Temp B
 #3 POD 1d(10)->Resp Status:Temp Basal running PODState:Normal running Insulin(total):58.25u PODMsg#2 Insulin not delivered:0.00u Alert:Normal POD Active for 2 days 2 hours 54 minutes 
 
 ```
+
+## Examples
+30U/H for 0.5 hrs:
+```
+16 0e 7c 00 0bb8 0009 27 c00bb8000927c0001e 
+```
+
+0.05U/H for 0.5 hrs:
+```
+16 0e 7c 00 0005 1575 2a 00000515752a00000b 
+16 0e 7c 00 0005 1575 2a 00000515752a00819e 
+16 0e 7c 00 0005 1575 2a 00000515752a00828e 
+```
+
+1.10U/H for 1.5 hours:
+```
+16 0e 7c 00 014a 00f9 b0 74014a00f9b0740175 
+16 0e 7c 00 014a 00f9 b0 74014a00f9b0740096 (repeat)
+```
+
+1.0U/H for 0.5 hours:
+```
+16 0e 3c 0000 64 0112 a8 8000640112a88083e7
+16 0e 3c 0000 64 0112 a8 8000640112a88083e7 
+16 0e 3c 0000 64 0112 a8 8000640112a88083e7 
+16 0e 3c 0000 64 0112 a8 8000640112a88083e7 
+```
+
+0.5H examples:
+```
+16 0e 3c 00 008c 00c4 2f (1,40U/H) 008c = 140
+16 0e 3c 00 0046 0188 5e (0.7U/H)
+16 0e 3c 00 0046 0188 5e (0.7U/H new pod)
+16 0e 3c 00 0064 0112 a8 (1.0U/H)
+```
+
+1H examples:
+```
+16 0e 3c 00 0118 00c4 2f (1,40U/H)
+16 0e 3c 00 00c8 0112 a8 (1,00U/H)
+```
+
+1.5H examples:
+```
+16 0e 3c 00 01a4 00c4 2f (1,40U/H) 
+16 0e 3c 00 01c2 00b7 1b (1,50U/H)
+```
+
+2H example:
+```
+16 0e 3c 0002 30 00c4 2f (1,40U/H)
+```
+
+2.5H example:
+```
+16 0e 3c 0002 bc 00c4 2f (1,40U/H)
+```
+
+3H examples:
+```
+16 0e 3c 0003 48 00c4 2f (1,40U/H)
+16 0e 3c 0003 48 00c4 2f (1,40U/H) with new pod
+```
+
+3.5H example:
+```
+16 0e 3c 0003 d4 00c4 2f (1,40U/H)
+```
+
+4H example:
+```
+16 0e 3c 0004 60 00c4 2f (1,40U/H)
+```
