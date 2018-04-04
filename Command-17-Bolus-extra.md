@@ -17,7 +17,7 @@ Command format:
 * byte `17`: The mtype.
 * FF: `0D` or `10`. The length for the short form or long form.
 (Short form is used for immediate bolus, and long for combo bolus.)
-* SS: byte `3C` or `7C`: 3C looks like sync word, 7C is unknown
+* SS: byte `3C` or `7C`: 3C looks like sync word, 7C is unknown, 00 during cannula insertion
 * CCCC: Checksum? It Gives a 10x UnitRate x 0,05
 * DDDD: unknown, but this bitstream appears for all immediate boluses
 * EEEE: unknown
