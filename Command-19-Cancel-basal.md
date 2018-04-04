@@ -43,12 +43,12 @@ Command 19 also occurs during pairing, with $16 as the length byte.  A couple of
 
 ### After set basal schedule:
 ```
-19 16 ba952b8b 79a4 10df 0502 280012830602020f00000202 82c9
+19 16 ba952b8b 79a4 10df 0502 280012830602020f00000202
 ```
 
 ### And a couple more from other pairing sessions after the set basal schedule:
 ```
-19 16 4aa23e25 79a4 10df 0502 280012830602020f00000202 814e
-19 16 feb6268b 79a4 10de 0502 280012820602020f00000202 826d
+19 16 4aa23e25 79a4 10df 0502 280012830602020f00000202
+19 16 feb6268b 79a4 10de 0502 280012820602020f00000202
 ```
 
