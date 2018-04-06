@@ -404,8 +404,8 @@ for an effective basal rate change of 185/234 - 1 = -20.9%.
 
 ## Detailed Packet Information
 
-Packet information detail for percent temporary basal runs taken from @paul's
-postings on the Slack \#capture-packets channel on March 21, 2018.
+Packet information detail for percent temporary basal runs taken from
+[Percent Temp Basal Packets](Percent-Temp-Basal-Packets-(Heltzel)).
 
 ```
 12:01 a.m.  Temp basal: +20% for 1 hour:
