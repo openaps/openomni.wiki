@@ -1,4 +1,3 @@
-
 # The 0x16 Follow-on Command for Temporary Basal Rate
 
 The 0x16 command is a follow-on command for the
@@ -148,10 +147,11 @@ that reduces the first insulin schedule table entry from 12 to 10
 The `XXXXXXXX` value of $00d59f80 = 14,000,0000 (decimal) / 100,000
 means that the next pulse will be delivered in 140 seconds.
 ```
-              napp         YYYY                         ZZZZZZZZ                    interval verification
-00:00-00:29  $100c   $00f0->240/10 = 24    $00e4e1c0->15,000,000/100,000 = 150       24 x 150 = 3600 secs
+              napp           YYYY                       ZZZZZZZZ      
+            element  interval pulse count     interval pulse delay in secs      interval time verification     
+00:00-00:29  $100c    $00f0->240/10 = 24    $00e4e1c0->15,000,000/100,000 = 150       24 x 150 = 3600 secs
 00:30-00:59
-01:00-01:00  $0002   $000d-> 13/10 = 1.3   $00d47304->13,923,076/100,000 = 139.2  1.3 x 139.2 = 180.96 secs
+01:00-01:00  $0002    $000d-> 13/10 = 1.3   $00d47304->13,923,076/100,000 = 139.2  1.3 x 139.2 = 180.96 secs
 ```
 It seems like the YYYY value for the last interval is too small
 given that 2 pulses are to be delivered and there is 139 seconds between the pulses.
@@ -181,6 +181,7 @@ that reduces the first insulin schedule table entry from 14 to 12
 The `XXXXXXXX` value of $0090f560 = 9,500,000 (decimal) / 100,000
 means that the next pulse will be delivered in 95 seconds.
 ```
+              napp           YYYY                        ZZZZZZZZ  
             element  interval pulse count      interval pulse delay in secs      interval time verification
 08:00-08:20  $100e   $0120->288/10 = 28.8  $00bebc20->12,500,000/100,000 = 125    28.8 x 125   = 3600 secs
 08:30-08:59
