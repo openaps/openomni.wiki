@@ -1,4 +1,4 @@
-# The 1A command for Table 2: bolus command
+# The 1A Command for Table 2: Bolus
 
 When the 1A command is given a `TableNum` of 2,
 the command specifies a bolus to be delivered.
@@ -194,7 +194,7 @@ In this example lifted from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17...
 1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
 ```
 This example with 2 *InsulinScheduleElements* creates a 3 entry
