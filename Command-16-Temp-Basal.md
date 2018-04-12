@@ -11,7 +11,7 @@ The generic format of the 0x16 basal schedule follow-on command is:
 16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
 * `16` (1 byte): *Mtype* value of $16 specifies follow-on for a 1A command Table 1 (temp basal).
-* `LL` (1 byte): Length of the following bytes for this command.
+* `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
 For all fixed rate temp basals, `LL` will be `0e`
 (i.e., there is only one 6-byte `YYYY ZZZZZZZZ` chunk).
