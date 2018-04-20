@@ -53,6 +53,7 @@ Bolus
 * [[Bolus on top of bolus with temp delivery (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
+* [[Bolus extended with superimposed immediate bolus (csholmq)]]
 
 ### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
