@@ -88,25 +88,21 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 ## 1.0U Bolus with Only Extended Delivery for 1 Hour
 ```
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ      
-1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17 0d 3c 0000 00035c13 00c8 0112a880
+1a 10 0375a602 02 0017 03 0000 0000 0000 100a  17 0d 7c 0000 00030d40 00c8 0112a880
 ```
 This $1A bolus command (*TableNum* == 2) example has a length of $10 and
 thus has 2 *InsulinScheduleElements*.
 The first *InsulinScheduleElement* of `0000` specifies no immediate bolus amount to deliver
 (which also means that previous two fields are also going to be `0000`).
 The second *InsulinScheduleElement* of `100a` delivers
-10 * 0,50U = 0,5U for two half hours which is the extended bolus of 1,0U over 1 hour.
+10 * 0,05U = 0,5U for two half hours which is the extended bolus of 1,0U over 1 hour.
 The $17 command has an `NNNN` value of `0000`
 to indicate that no immediate bolus is to be delivered.
-The `XXXXXXXXX` value of `00035c13` indicates that the delay before
-the first insulin is delivered is $35c13 = 220,179/100,000 = 2.2 seconds.
+The `XXXXXXXXX` value of `00030d40` indicates that the delay before
+the first insulin is delivered is $30d40 = 200,000/100,000 = 2.0 seconds.
 The `YYYY` value of `00c8` = 200 indicates that 200/10 = 20 x 0.05U pulses
 1.0U total are to be delivered.
 The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 = 180 seconds or 3 minutes between pulses and 20 pulses x 3 min/pulse = 60 minutes.
-N.B. The `YYYY` and `ZZZZZZZZ` values were calculated as
-full packet capture data for this example was unavailable.
-This example should be rerun to properly capture full results
-to verify these calculated `YYYY` and `ZZZZZZZZ` values.
 
 # Raw Packet Data
 
