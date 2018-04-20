@@ -26,9 +26,9 @@ The commands that are known to require a nonce are:
 * 0x8
 * 0x11
 * 0x19 [Cancel Basal](Command-19-Cancel-basal)
-* 0x1A [Insulin Schedule](Insulin-Schedule-Command)
+* 0x1A [Insulin Schedule](Command-1A-Insulin-Schedule)
 * 0x1C [Deactivate Pod](Command-1C-Deactivate-POD)
-* 0x1F [Cancel Bolus](Command-1F-Cancel-Request])
+* 0x1F [Cancel Bolus](Command-1F-Cancel-Request)
 * 0x21
 * 0x31
 * 0x38
