@@ -95,13 +95,13 @@ thus has 2 *InsulinScheduleElements*.
 The first *InsulinScheduleElement* of `0000` specifies no immediate bolus amount to deliver
 (which also means that previous two fields are also going to be `0000`).
 The second *InsulinScheduleElement* of `100a` delivers
-10 * 0,05U = 0,5U for two half hours which is the extended bolus of 1,0U over 1 hour.
+10 * 0.05U = 0.5U for two half hours which is the requested extended bolus of 1.0U over 1 hour.
 The $17 command has an `NNNN` value of `0000`
 to indicate that no immediate bolus is to be delivered.
 The `XXXXXXXXX` value of `00030d40` indicates that the delay before
 the first insulin is delivered is $30d40 = 200,000/100,000 = 2.0 seconds.
 The `YYYY` value of `00c8` = 200 indicates that 200/10 = 20 x 0.05U pulses
-1.0U total are to be delivered.
+or 1.0U total to be delivered.
 The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 = 180 seconds or 3 minutes between pulses and 20 pulses x 3 min/pulse = 60 minutes.
 
 # Raw Packet Data
