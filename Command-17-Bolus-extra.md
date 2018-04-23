@@ -6,27 +6,24 @@ command with Table 2 (bolus case) in the same message.
 
 The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 bolus is:
 ```
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ]
+17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
 * `17` (1 byte): *Mtype* value of $17
-is the follow-on command for a 1A command Table 2 (bolus).
+is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
-minimum value of $0d.
-* `SS` (1 byte): Always observed to be either $3c or $7c.
-* `NNNN` (2 bytes): # of 0.05U pulses x 10.
-* `XXXXXXXX` (4 bytes): delay in 100 kHZ to start of delivery,
-minimum value of $30D40 = 200,000 = 2 seconds.
+always $0d?
+* `SS` (1 byte): Always observed to be either $00, $3c or $7c (meaning TBD)
+* `NNNN` (2 bytes): # of 0.05U pulses x 10
+* `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
+minimum value of $30D40 = 200,000 = 2 seconds
 * `YYYY` (2 bytes): # of 0.05U pulses x 10 to deliver for extended bolus interval
 * `ZZZZZZZZ` (4 bytes): delay interval in 100 kHz between pulses for extended bolus interval
 
 `NNNN` will be 0 if there is no immediate bolus.
-`YYYY` and `ZZZZZZZZ` will be 0 if there is no extended bolus.
-
-Potentially there could be multiple instances of `YYYY` and `ZZZZZZZZ` when using an extended bolus,
-but need a full packet capture for a $17 command having a *length* > $0d along with details to correctly document.
+`YYYY` and `ZZZZZZZZ` will both be 0 if there is no extended bolus.
 
 
-## Immediate Bolus of 0.05U Now
+## Immediate Bolus of 0.05U
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e bb947ef5 02 0013 01 0010 0001 0001
@@ -40,7 +37,7 @@ The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
-## Immediate Bolus of 0.10U Now
+## Immediate Bolus of 0.10U
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e d7525e1d 02 0025 01 0020 0002 0002
@@ -85,24 +82,111 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 * `00cdfe60`  Delay in 100 kHz between pulses (=13,500,000/100,000 = 135 secs/pulse) and
 135 sec/pulse * 80 pulses = 10,800 secs or 3.0 hours
 
+
 ## 1.0U Bolus with Only Extended Delivery for 1 Hour
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ      
-1a 10 0375a602 02 0017 03 0000 0000 0000 100a  17 0d 7c 0000 00030d40 00c8 0112a880
+1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp
+1a 10 0375a602 02 0017 03 0000 0000 0000 100a
+
+17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 0d 7c 0000 00030d40 00c8 0112a880
 ```
 This $1A bolus command (*TableNum* == 2) example has a length of $10 and
 thus has 2 *InsulinScheduleElements*.
 The first *InsulinScheduleElement* of `0000` specifies no immediate bolus amount to deliver
 (which also means that previous two fields are also going to be `0000`).
 The second *InsulinScheduleElement* of `100a` delivers
-10 * 0.05U = 0.5U for two half hours which is the requested extended bolus of 1.0U over 1 hour.
+10 x 0.05U = 0.5U for two half hours which is the requested extended bolus of 1.0U over 1 hour.
 The $17 command has an `NNNN` value of `0000`
 to indicate that no immediate bolus is to be delivered.
 The `XXXXXXXXX` value of `00030d40` indicates that the delay before
 the first insulin is delivered is $30d40 = 200,000/100,000 = 2.0 seconds.
 The `YYYY` value of `00c8` = 200 indicates that 200/10 = 20 x 0.05U pulses
-or 1.0U total to be delivered.
-The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 = 180 seconds or 3 minutes between pulses and 20 pulses x 3 min/pulse = 60 minutes.
+or 1.0U total is to be delivered.
+The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 =
+180 seconds or 3 minutes between pulses and
+20 pulses x 3 minutes/pulse = 60 minutes or 1.0 hour.
+
+
+## 1.0U Bolus with Only Extended Delivery for 4.5 Hour
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
+1a 16 b93c64f6 02 001e 0a 0000 0000 0000 3002 0003 2002 0003
+
+17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 0d 00 0000 00030d40 00c8 04d3f640
+```
+This $1A bolus command has 5 *InsulinScheduleElements*
+specify an 9 entry insulin schedule table of [0 2 2 2 2 3 2 2 2 3]
+which delivers 0 pulses immediately and a total
+of 20 pulses or 1.0U over 4.5 hours.
+The $17 command `YYYY` value of `00c8` = 200 also indicates
+that 200/10 = 20 pulses or 1.0U total is to be delivered while
+the `ZZZZZZZZ` value of `04d3f640` = 81,000,000/100,000 =
+810 seconds between pulses and
+20 pulses x 810 seconds/pulse = 16,200 seconds / 3600 = 4.5 hours.
+
+
+## 1.0U Bolus with Only Extended Delivery for 1.5 Hour
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
+1a 12 4b3ed63f 02 0018 04 0000 0000 0000 1806 0007
+
+17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ  
+17 0d 7c 0000 00030d40 00c8 019bfcc0
+```
+This $1A bolus command example creates a
+4 entry insulin delivery schedule of [0 6 7 7]
+which delivers 0 pulses immediately and a total
+of 20 pulses x 0.05 = 1.0U over 1.5 hours.
+The $17 command `YYYY` value of `00c8` = 200 indicates that
+200/10 = 20 x 0.05U pulses or 1.0U total is to be delivered.
+The `ZZZZZZZZ` value of `019bfcc0` = 27,000,000/100,000 =
+270 seconds or 4.5 minutes between pulses and
+20 pulses x 4.5 minutes/pulse is 90 minutes or 1.5 hours.
+
+
+## 1.0U Immediate Bolus with an Active Extended Delivery
+
+The Omnipod only supports one active extended bolus.
+The way the bolus commands are defined,
+when another immediate bolus command is given to a pod
+with an active extended bolus the PDM also needs to
+send information for the remaining extended bolus.
+An example will help demonstrate this.
+First a 1.0U bolus with only extended delivery
+1.5 hours (as shown in the previous example).
+Then after about 35 minutes,
+an immediate 1.0U bolus is performed as shown:
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
+1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006
+
+17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 0d 00 00c8 00030d40 0082 0187ae6e
+```
+Note that this 1.0U immediate bolus command differs from
+earlier bolus now examples since with an active extended bolus,
+the remainder of the extended bolus must also be specified.
+The *InsulinScheduleElements* in the $1A command
+generate an insulin schedule table of [20 7 6]
+which is 20 pulses x 0.05U = 1.0U immediately
+(for the requested 1.0U immediate bolus)
+and 7 + 6 = 13 pulses x 0.05U = 0.65U
+(for the remaining 55 minutes of active extended 1.0U bolus over 1.5 hours).
+This makes sense as 35/90 of the 1.0U (20 pulses) = 7.8 pulses
+(rounded down to 7) will have been delivered and the remaining
+13 pulses are still be delivered and 55/90 of 20 pulses
+is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
+The $17 command `NNNN` and `XXXXXXXXX` field values of
+`00c8` and `00030d40` will cause 0xc8 = 200/10 = 20 pulses or 1.0U to be
+delivered after the minimum 0x30d40 = 200,000/100,000 = 2 seconds.
+`YYYY` value of `0082` confirms that there is
+0x82 = 130/10 = 13 pulses or 0.65U remaining on the active extended bolus.
+The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
+256.7 seconds between pulses and 256.7 x 13 pulses =
+3337 seconds which is 55 minutes 37 seconds.
+
 
 # Raw Packet Data
 
@@ -167,6 +251,17 @@ The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 = 180 seconds or 3 minut
 2018-04-20T15:02:35.921 ID1:1f0ddcd8 PTYPE:ACK SEQ:28 ID2:1f0ddcd8 CRC:2b
 ```
 
+## 1.0U Bolus with Only Extended Delivery for 4.5 Hours
+```
+2018-04-20T16:42:37.475 ID1:1f0ddcd8 PTYPE:PDM SEQ:25 ID2:1f0ddcd8 B9:38 BLEN:39 BODY:1a16b93c64f602001e0a000000000000300200032002000317 CRC:fa
+2018-04-20T16:42:37.778 ID1:1f0ddcd8 PTYPE:PDM SEQ:25 ID2:1f0ddcd8 B9:38 BLEN:39 BODY:1a16b93c64f602001e0a000000000000300200032002000317 CRC:fa
+2018-04-20T16:42:37.874 ID1:1f0ddcd8 PTYPE:ACK SEQ:26 ID2:1f0ddcd8 CRC:60
+2018-04-20T16:42:37.982 ID1:1f0ddcd8 PTYPE:CON SEQ:27 CON:0d00000000030d4000c804d3f640021d CRC:84
+2018-04-20T16:42:38.082 ID1:1f0ddcd8 PTYPE:POD SEQ:28 ID2:1f0ddcd8 B9:3c BLEN:10 BODY:1d980058f0140002fbff0307 CRC:e3
+2018-04-20T16:42:38.186 ID1:1f0ddcd8 PTYPE:POD SEQ:28 ID2:1f0ddcd8 B9:3c BLEN:10 BODY:1d980058f0140002fbff0307 CRC:e3
+2018-04-20T16:42:38.277 ID1:1f0ddcd8 PTYPE:ACK SEQ:29 ID2:1f0ddcd8 CRC:49
+```
+
 ## 1.0U Bolus with Only Extended Delivery for 1.5 Hours
 ```
 2018-04-20T15:46:35.861 ID1:1f0ddcd8 PTYPE:PDM SEQ:13 ID2:1f0ddcd8 B9:34 BLEN:35 BODY:1a124b3ed63f0200180400000000000018060007170d7c0000 CRC:bc
@@ -176,4 +271,19 @@ The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 = 180 seconds or 3 minut
 2018-04-20T15:46:36.557 ID1:1f0ddcd8 PTYPE:POD SEQ:16 ID2:1f0ddcd8 B9:38 BLEN:10 BODY:1d980048681400021bff00c4 CRC:04
 2018-04-20T15:46:36.661 ID1:1f0ddcd8 PTYPE:POD SEQ:16 ID2:1f0ddcd8 B9:38 BLEN:10 BODY:1d980048681400021bff00c4 CRC:04
 2018-04-20T15:46:36.663 ID1:1f0ddcd8 PTYPE:ACK SEQ:17 ID2:1f0ddcd8 CRC:df
+```
+
+## 1.0U Immediate Bolus 35 Minutes into an Active 1.0U Extended Bolus for 1.5 hours
+```
+2018-04-20T16:20:57.542 ID1:1f0ddcd8 PTYPE:PDM SEQ:31 ID2:1f0ddcd8 B9:b8 BLEN:7 BODY:1f05e6ca712e040094 CRC:4b
+2018-04-20T16:20:57.845 ID1:1f0ddcd8 PTYPE:PDM SEQ:31 ID2:1f0ddcd8 B9:b8 BLEN:7 BODY:1f05e6ca712e040094 CRC:4b
+2018-04-20T16:20:57.855 ID1:1f0ddcd8 PTYPE:POD SEQ:00 ID2:1f0ddcd8 B9:3c BLEN:10 BODY:1d18004cf00d0002a3ff81cf CRC:d8
+2018-04-20T16:20:57.946 ID1:1f0ddcd8 PTYPE:ACK SEQ:01 ID2:1f0ddcd8 CRC:ed
+2018-04-20T16:20:58.255 ID1:1f0ddcd8 PTYPE:PDM SEQ:02 ID2:1f0ddcd8 B9:00 BLEN:35 BODY:1a1231f9bb6b0200790301400014001400070006170d0000c8 CRC:f5
+2018-04-20T16:20:58.558 ID1:1f0ddcd8 PTYPE:PDM SEQ:02 ID2:1f0ddcd8 B9:00 BLEN:35 BODY:1a1231f9bb6b0200790301400014001400070006170d0000c8 CRC:f5
+2018-04-20T16:20:58.654 ID1:1f0ddcd8 PTYPE:ACK SEQ:03 ID2:1f0ddcd8 CRC:29
+2018-04-20T16:20:58.762 ID1:1f0ddcd8 PTYPE:CON SEQ:04 CON:00030d4000820187ae6e8115 CRC:f7
+2018-04-20T16:20:58.862 ID1:1f0ddcd8 PTYPE:POD SEQ:05 ID2:1f0ddcd8 B9:04 BLEN:10 BODY:1d58004c80210002a3ff81cf CRC:82
+2018-04-20T16:20:58.967 ID1:1f0ddcd8 PTYPE:POD SEQ:05 ID2:1f0ddcd8 B9:04 BLEN:10 BODY:1d58004c80210002a3ff81cf CRC:82
+2018-04-20T16:20:59.056 ID1:1f0ddcd8 PTYPE:ACK SEQ:06 ID2:1f0ddcd8 CRC:c4
 ```
