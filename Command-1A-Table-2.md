@@ -48,6 +48,7 @@ This command is parsed as:
 
 * `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
+
 ### Checksum for Normal Bolus
 For the [1A Insulin Schedule](Command-1A-Insulin-Schedule) commands,
 the *CheckSum* is the byte sum of the bytes
@@ -111,6 +112,7 @@ the `SSSS` field is just 8 times the *InsulinScheduleElement*
 value instead of $10 times.
 Need to better understand how this field is actually used internally.
 
+
 # Extended Bolus
 
 Extended bolus commands use a single 1A command
@@ -162,6 +164,7 @@ the immediate bolus and the 3 hour extended bolus:
                              4.00U total over 3 hours extended bolus
 ```
 
+
 ## Extended Bolus Checksum
 For the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
 the *CheckSum* is the byte sum of the bytes
@@ -189,8 +192,9 @@ print(checksum)  # 297
 print(hex(checksum))  # 0x129
 ```
 
+
 ## Extended Bolus with No Immediate Bolus
-In this example lifted from
+In this example taken from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
@@ -216,9 +220,41 @@ of the generated insulin schedule table [0 $a $a] = $14
 and so 3 + $14 = $17 which is the expected *Checksum* value.
 
 
-## Insert Cannula (during pairing)
+## Immediate Bolus with an Active Extended Delivery
 
+The Omnipod only supports one active extended bolus.
+The way the bolus commands are defined,
+when another immediate bolus command is given to a pod with an active extended bolus,
+the PDM also needs to send information for the remaining extended bolus.
+In this example taken from
+[Bolus extended with superimposed immediate bolus (csholmq)](Bolus-extended-with-superimposed-immediate-bolus-(csholmq)),
+an immediate bolus of 1.0U is requested
+35 minutes into a 1.0U extended bolus over 1.5 hours.
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 
+1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp  17...
+1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17...
+```
+This example has 3 *InsulinScheduleElements* creates a 3 entry
+insulin schedule table of [20 7 6]
+to deliver the requested immediate 1.0U bolus
+along with the remaining extended bolus as shown:
+```
+1: 20 pulses x 0.05U/pulse = 1.0U immediate
+2:  7 pulses x 0.05U/pulse = 0.35U 1/2 hour
+3:  6 pulses x 0.05U/pulse = 0.30U 1/2 hour (probably actually 25 minutes)
+                             0.65U total over 55 minute remaining extended bolus
+```
+The remaining extended bolus calculations values make sense
+as 35m/90m of the 1.0U (20 pulses) = 7.8 pulses
+(rounded down to 7) will have been delivered and the remaining
+13 pulses are still be delivered and 55m/90m of 20 pulses
+is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
+
+
+## Insert Cannula (during pairing)
+```
+1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a
 ```
+For this special case bolus, the `SSSS` value is 8
+(instead of the typical 16 = $10) times the `0ppp` value.
