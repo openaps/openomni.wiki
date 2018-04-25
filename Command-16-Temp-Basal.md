@@ -8,14 +8,14 @@ command with Table 1 (temp basal case) in the same message.
 
 The generic format of the 0x16 basal schedule follow-on command is:
 ```
-16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
 * `16` (1 byte): *Mtype* value of $16 specifies follow-on for a 1A command Table 1 (temp basal).
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
 For all fixed rate temp basals, `LL` will be `0e`
 (i.e., there is only one 6-byte `YYYY ZZZZZZZZ` chunk).
-* `SS` (1 byte): Always observed to be either $3c or $7c (meaning TBD).
+* `RR` (1 byte): Reminders flags - $40 bit set for Confidence Reminder, $3C bits set for Program Reminder
 * `MM` (1 byte): Always observed to be `00`.
 * `NNNN` (2 bytes): Remaining insulin to deliver for first element,
 in terms of # of 0.05U pulses x 10.
@@ -32,11 +32,11 @@ expressed in counts of 100kHz timer (i.e, # of microseconds x 10).
 
 Consider the following fixed temp basal rate example of 1.10 U/h for 1.5 hours:
 ```
-16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 014a 00f9b074 014a 00f9b074
 ```
 * `0e` *Length* of command is $0e bytes (constant for fixed rate temp basal)
-* `7c` *SS* either $3c or $7c
+* `7c` *RR* both Confidence and Program Reminders enabled
 * `00` *MM* always 00
 * `014a` *NNNN* $014a = 330 (decimal) / 10 = 33 pulses remaining
 * `00f9b074` *XXXXXXXX* = 16,363,636 / 100,000 = 163 seconds to next pulse
@@ -57,7 +57,7 @@ as it does for all fixed rate temporary basal 0x16 commands.
 
 #### 30 U/h for 0.5 hours
 ```
-16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 0bb8 000927c0 0bb8 000927c0
     $0bb8 = 3000 (decimal) / 10 = 300 pulses x 0.05U/pulses = 15U total
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
@@ -70,7 +70,7 @@ The pulses will be delivered every 6 seconds and
 
 #### 0.05 U/h for 0.5 hours
 ```
-16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 0005 15752a00 0005 15752a00
     $0005 = 5 / 10 = one half pulse!
     $15752a00 = 360,000,000 (decimal) / 100,000 = 3600 secs = 1 hour between pulses
@@ -89,7 +89,7 @@ this can be delivered with a single pulse over the 1 hour temp basal period.
 
 #### 1.0 U/h for 0.5 hours
 ```
-16 LL SS MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 3c 00 0064 0112a800 0064 112a8808
     $0064 = 100 / 10 = 10 pulses x 0.05U/pulse = 0.5U total
     $0112a880 = 18,000,000 / 100,000 = 180 seconds between pulses
@@ -130,7 +130,7 @@ immediately followed by subcommand 0x16 in the same message:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp
 1a 10 01ec4830 01 00f1 03 3298 000a 100c 0002
 
-16 LL TT MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 14 7c 00 00e4 00d59f80 00f0 00e4e1c0 000d 00d47304
 ```
 The two *InsulinScheduleElements* of `100c` and `0002`
@@ -164,7 +164,7 @@ immediately followed by subcommand 0x16 in the same message:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp
 1a 14 fc929c7b 01 0155 06 2ec8 000c 100e 100f 0010 0003
 
-16 LL TT MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 20 7c 00 0108 0090f560 0120 00bebc20 0130 00b4b239 00a0 00aba950 001a 00b1d2d6
 ```
 The four *InsulinScheduleElements* of `100e`, `100f`, `0010` and `0003`
