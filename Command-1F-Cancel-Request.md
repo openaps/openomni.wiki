@@ -1,21 +1,38 @@
-Command 1F is the "cancel" command. It has the following format:
+Command `$1F` is the "cancel" command. It has the following format:
 
- * byte 1F: mtype
- * byte 05: length
+ * byte `1F`: mtype
+ * byte `05`: fixed length
  * dword: nonce
- * byte with bits AAAA0BCD: Bits B, C, and D select the case (probably what gets canceled). Bits AAAA are a 4-bit value.
+ * byte with bits `AAAA0BCD`: `AAAA` is a 4-bit value while bits `B`, `C`, and `D` select the case.
 
-The Pod responds with a 1D status message.
+The `B` bit being set will turn off the `RR` reminders variables set
+from the [$13 Basal Schedule](Command-13-Extra-Basal) command
+and some other variables presumably related to the basal rate.
+The `C` bit being set will turn off the `RR` reminder variables set
+from the [$16 Temp Basal](Command-16-Temp-Basal) command
+and some other variables presumably related to a temporary basal rate.
+The `D` bit being set will turn off the `RR` reminder variables set
+from the [$17 Bolus Extra](Command-17-Bolus-extra) command
+and some other variables presumably related to a bolus.
+
+
+The Pod responds to the `$1F` command with a `$1D` status message.
 
 An example from [[Temp Basal Packets]]:
 ```1f05 d88df895 62```
 
-A cancel is also done as part of [[Deactivate POD]], apparently canceling all three cases:
+A cancel is also done as part of
+[Deactivate Pod](Deactivate-POD-Normally-(Lytrix)),
+apparently canceling all three cases:
 ```1f05 e1f78752 07```
 
 ## Suspend
 
-1F is also used for "suspend". Currently omni_listen_rfcat is not outputting the suspend command from the PDM, just the response from the POD. Used `rtlomni` to capture the transaction though: `1f108958a11f10895800030e010000220e`, which looks like another variation of the cancel command.
+The `$1F` command is also used for "suspend".
+Currently omni_listen_rfcat is not outputting the suspend
+command from the PDM, just the response from the POD.
+Used `rtlomni` to capture the transaction though: `1f108958a11f10895800030e010000220e`,
+which looks like another variation of the cancel command.
 
 **Resume**:
 ```
@@ -23,7 +40,7 @@ A cancel is also done as part of [[Deactivate POD]], apparently canceling all th
 ```
 
 ## Cancel Temp Basal
-Another variation of the `1f` command is the cancel temp basal command.
+Another variation of the `$1F` command is the cancel temp basal command.
 
 ```
 2017-10-04T14:37:13.979405 ID1:1f0b3555 PTYPE:PDM SEQ:23 ID2:1f0b3555 B9:08 BLEN:7 BODY:1f05156b93e8620028 CRC:35
@@ -33,7 +50,11 @@ Another variation of the `1f` command is the cancel temp basal command.
 ```
 
 ## Cancel Insulin Delivery
-Yet, anothet `1f` variation is to bolus certain amount and then cancel half way through. There is a lot of back and forth to probably determine how much insulin has actually been delivered from original command. The PDM reports the partially delivered amount.
+Yet, another `$1F` command variation is to bolus certain amount
+and then cancel half way through.
+There is a lot of back and forth to probably determine how much
+insulin has actually been delivered from original command.
+The PDM reports the partially delivered amount.
 ```
 2017-11-17T15:07:13.802278 ID1:1f068f54 PTYPE:PDM SEQ:17 ID2:1f068f54 B9:08 BLEN:7 BODY:1f053b9a70286401c0 CRC:2c
 2017-11-17T15:07:14.092022 ID1:1f068f54 PTYPE:PDM SEQ:17 ID2:1f068f54 B9:08 BLEN:7 BODY:1f053b9a70286401c0 CRC:2c
