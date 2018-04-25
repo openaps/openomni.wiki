@@ -4,11 +4,11 @@ The 0x13 command is a follow-on command for the
 The generic format of the 0x13 basal schedule follow-on command format is:
 
 ```
-13 LL 40 MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
 ```
 
 * `LL` = length of command
-* `40` = Always this value
+* `RR` (1 byte): Reminders flags - $40 bit set for Confidence Reminder, $3C bits set for Program Reminder
 * `MM` = Schedule entry index. [0 .. number_of_schedule_entries - 1]
 * `NNNN` = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
 * `XXXXXXXX` = Delay until next pulse, expressed in counts of 100kHz timer.
