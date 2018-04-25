@@ -6,13 +6,13 @@ command with Table 2 (bolus case) in the same message.
 
 The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 bolus is:
 ```
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
 * `17` (1 byte): *Mtype* value of $17
 is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
-always $0d?
-* `SS` (1 byte): Always observed to be either $00, $3c or $7c (meaning TBD)
+always $0d
+* `RR` (1 byte): Reminders flags - $40 bit set for Confidence Reminder, $3C bits set for Program Reminder
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
 minimum value of $30D40 = 200,000 = 2 seconds
@@ -28,7 +28,7 @@ minimum value of $30D40 = 200,000 = 2 seconds
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e bb947ef5 02 0013 01 0010 0001 0001
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 7c 000a 00030d40 0000 00000000
 ```
 The `NNNN` value of `000a` says that 10/10 = a single 0.05U pulse is to be delivered.
@@ -42,7 +42,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e d7525e1d 02 0025 01 0020 0002 0002
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 7c 0014 00030d40 0000 00000000
 ```
 The `NNNN` value of `00014` indicates that 20/10 = two 0.05U pulses are to be delivered.
@@ -56,7 +56,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 3c 0190 00030d40 0320 00cdfe60
 ```
 * `1a`        *Mtype* value of 1A is for Insulin Schedule Command
@@ -88,7 +88,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp
 1a 10 0375a602 02 0017 03 0000 0000 0000 100a
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 7c 0000 00030d40 00c8 0112a880
 ```
 This $1A bolus command (*TableNum* == 2) example has a length of $10 and
@@ -113,7 +113,7 @@ The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 =
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
 1a 16 b93c64f6 02 001e 0a 0000 0000 0000 3002 0003 2002 0003
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 00 0000 00030d40 00c8 04d3f640
 ```
 This $1A bolus command has 5 *InsulinScheduleElements*
@@ -132,7 +132,7 @@ the `ZZZZZZZZ` value of `04d3f640` = 81,000,000/100,000 =
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
 1a 12 4b3ed63f 02 0018 04 0000 0000 0000 1806 0007
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ  
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ  
 17 0d 7c 0000 00030d40 00c8 019bfcc0
 ```
 This $1A bolus command example creates a
@@ -162,7 +162,7 @@ an immediate 1.0U bolus is performed as shown:
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
 1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006
 
-17 LL SS NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 17 0d 00 00c8 00030d40 0082 0187ae6e
 ```
 Note that this 1.0U immediate bolus command differs from
