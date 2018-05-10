@@ -11,7 +11,7 @@
 #### RF HARDWARE used to RECEIVE transmissions from PDM or Pod
 
 For SDR capture, you can use one of the following devices, or any SDR capable of capturing 2048000 samples per second at the 433.90MHz rf range. You'll need software to demodulate this data (see below):
-  * [rtl-sdr usb dongle](http://saw.amazon.com/gp/product/B00P2UOU72) 
+  * [rtl-sdr usb dongle](https://www.amazon.com/gp/product/B00P2UOU72) 
   * [HackRF One](https://greatscottgadgets.com/hackrf/)
 
 For hardware based demodulation, you can use a cc111x based device like one of these:
