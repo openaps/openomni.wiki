@@ -35,7 +35,7 @@ Basal
 * [[Temp Basal Packets 03 (Lytrix)]]
 * [[Temp Basal Packets 04 (Lytrix)]]
 * [[Temp-basal-1.10U-h-1-hour-(Lytrix)---bolus-1-U]]
-* [[Temp Basal Packets-+/- 20% temp basals over a basal schedule that increases .1U every hour for 24 hours (Heltzel)]]
+* [[Percent Temp Basal Packets (Heltzel)]]
 
 * [[Cancel Temp Basal packets]]
 
