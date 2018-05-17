@@ -48,7 +48,7 @@ Basal
 Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
-* [[Bolus with temp delivery (Lytrix)]]
+* [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
 * [[Bolus-with-only-temp-delivery-(Lytrix)]]
 * [[Bolus on top of bolus with temp delivery (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
