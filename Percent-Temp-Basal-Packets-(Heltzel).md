@@ -1,3 +1,5 @@
+Previously named: Temp Basal Packets-+/- 20% temp basals over a basal schedule that increases .1U every hour for 24 hours (Heltzel)
+
 **Lot: 42865**
 
 **TID: 0024078**
