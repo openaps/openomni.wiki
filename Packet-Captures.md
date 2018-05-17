@@ -50,7 +50,7 @@ Bolus
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
 * [[Bolus with extended delivery (Lytrix)]]
-* [[Bolus on top of bolus with temp delivery (Lytrix)]]
+* [[Bolus with active extended bolus (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
 * [[Bolus extended with superimposed immediate bolus (csholmq)]]
