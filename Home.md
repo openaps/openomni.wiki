@@ -25,7 +25,7 @@ We currently focus on the [1D status response](Command-1D-Status-response). So i
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [AndroidAPS](https://github.com/MilosKozak/AndroidAPS) Android device driver
-3. [Rileylink](https://github.com/ps2/rileylink_ios) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
+3. [Rileylink](https://github.com/ps2/rileylink_ios/tree/omnikit) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
 
 ## Installation of a radio frequency usb reader
 You can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). If you're using a windows machine, you can also try this install guide: [[Alternate installation instructions for using RFcat]]
