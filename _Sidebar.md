@@ -14,7 +14,7 @@ Message decoding
 * [C++ RTLSDR dongle sniffer](https://github.com/F5OEO/rtlomni)
 
 Device driver development
-* [omniforloop](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_forloop)
+* [omnikit](https://github.com/ps2/rileylink_ios/tree/omnikit)
 
 Hardware
 
