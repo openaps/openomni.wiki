@@ -36,7 +36,10 @@ Basal
 * [[Temp Basal Packets 04 (Lytrix)]]
 * [[Temp-basal-1.10U-h-1-hour-(Lytrix)---bolus-1-U]]
 * [[Percent Temp Basal Packets (Heltzel)]]
+
+* [[Cancel Temp Basal packets]]
 * [[Suspend insulin delivery packets]]
+
 * [[Resume insulin delivery packets]]
 
 * [[Enable Different Preset Basal packets]]
