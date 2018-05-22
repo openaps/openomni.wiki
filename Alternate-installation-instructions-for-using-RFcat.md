@@ -1,4 +1,4 @@
-*NOTE* - There have been no reported successful installations on Windows 10. It appears to be a system level prevention of USB access because of the lack of a trusted driver. VirtualBox running an Ubuntu VM on Windows 10 did not work. Also Windows Subsystem for Linux did not work.
+On windows you need to install the [libusb](https://github.com/libusb/libusb/wiki/Windows) driver for your USB capture device. Easiest way to do this is by running the [Zadig](https://zadig.akeo.ie/) application. Please note in the Zadig installer, you have to choose "libusb-win32" for your device and pay attention to choose the correct hardware from the drop-down list first. Otherwise other USB hardware will stop working.
 
 I copied and edited <https://github.com/openaps/openomni/blob/master/README.md> to reflect my successful experience doing an installation of a python distribution and dependencies for running `omni_listen_rfcat` on a MacOS machine with an RFcat dongle: <http://int3.cc/products/rfcat>
 
