@@ -4,6 +4,13 @@ Here we describe how the Omnipod and PDM communicate with each other.
 
 Because of the pod's safety mechanism of erring out when it gets direction from two devices, we have to completely replicate the PDM. Sending a single basal will not be enough. It's the initialization, setting the programs, etc. And we have to have the ability to set up at least some of the basic profiles in whatever application we choose to program the pod so that it can have the normal basals in addition to all the temporary changes. Read further if you want to help decode the messages to be able to write device drivers for use with OpenAPS, LoopKit or AndroidAPS in combination with an Omnipod!
 
+## How to read PDM/POD messages
+We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat), but when we needed extra data from the sub messages which were being send, we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
+
+Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlmm
+
+For the previously used openomni setup you can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). or for a windows machine this install guide: [[Alternate installation instructions for using RFcat]]
+
 ## Communications
 
 * The protocol is described top-to-bottom at **[Protocol](Protocol)**.
@@ -26,10 +33,3 @@ We also need help in development of 3 types of device drivers to integrate in th
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [AndroidAPS](https://github.com/MilosKozak/AndroidAPS) Android device driver
 3. [Rileylink](https://github.com/ps2/rileylink_ios/tree/omnikit) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
-
-## How to read PDM/POD messages
-We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat), but when we needed extra data from the sub messages which were being send, we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
-
-Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlmm
-
-For the previously used openomni setup you can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). or for a windows machine this install guide: [[Alternate installation instructions for using RFcat]]
