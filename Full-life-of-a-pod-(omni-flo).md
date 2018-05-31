@@ -1,13 +1,4 @@
-### Captured may status responses, from the start and especially when <50 units and near replacement time
-
-### 1. First status after ok insert
-* ```1d 18 001b f0 0000 000b ff 0 3 9a```  
-* ```1d 18 0024 f0 0000 0103 ff 8 1 da``` 
-### 2. 44U left
-* ```1d 19 0556 20 0000 3a1b 7a 0 1 bb``` 44u 2018-01-06T14:44:09.12  
-* ```1d 19 0556 20 0000 3a1f 7a 8 2 38``` 44u 2018-01-06T14:46:21.59 
-* ```1d 19 0556 a0 0000 3a23 79 0 0 22``` 44u 2018-01-06T14:46:24.44 
-Omnipod Testing
+Captured the whole life of the pod, from activation to deactivation.
 
 ### Configuration
 Bolus increment: 0.05u
