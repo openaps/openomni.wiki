@@ -10,11 +10,13 @@ The 1D response has the following form:
      * 1 : Running basal
      * 2 : Temp basal running
      * 4: Purging 
+     * 5: Delivering Bolus
    * 4-bit value EEEE is the General POD Status
      * 3:Pairing success
      * 4:Purging"
      * 5:Ready for injection
      * 6:Injection done
+     * 7:Priming canula
      * 8:Normal running
      * 9:Running with low insulin
      * 15:Inactive (after a cancel POD) 
@@ -24,7 +26,14 @@ The 1D response has the following form:
    * 11 bits Insulin not delivered if cancelled by user(in 0.05U)
  * dword: 
    * 1 bit (indicates event 0x14 was logged): never seen yet
-   * 8 bits (Alarm to PDM : peremption)
+   * 8 bits (Alarm to PDM : peremption): ABCDEFGH
+      * A: Pod expired
+      * B: Insulin Suspend Period Ended
+      * C: Insulin Suspended
+      * D: <50u left
+      * E: Pod expires in 1 hour
+      * F: Pod deactivated
+      * G&H: 0, may be part of active time
    * 13 bits Pod time active (Tab1[1]) 
    * 10 bits Reservoir level (Tab1[0]) if less than 50U
 
@@ -47,6 +56,7 @@ Example 1D responses:
 1d 18 001c7000 000017ff 
 1d 18 001c7000 000017ff 
 ```
+CAN THE FOLLOWING BE DELETED, ASSUMING IT'S COVERED ABOVE?
 
 On closer inspection of [[Status Response 1D long run (Lytrix)]] some state and other values were discovered:
 
