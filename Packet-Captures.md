@@ -18,6 +18,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Pod Status Request (Wedding)]]
 * [[Status packets. Reservoir level 40U]]
 * [[Status-Response-1D-long-run-(Lytrix)]]
+* [[Status Response with bit for event 0x14 (omni-flo)]]
 
 ### [07 Pairing](Command-07-Pairing-new-POD) / [03 Verifing](Command-03-Verify-POD)
 
