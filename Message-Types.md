@@ -36,7 +36,6 @@ Many message types have currently unknown meanings. Some speculative notes:
 | `0x09` | used in 1d message to state <50 units |
 | `0x11` | Using Nonce : appears after a "Pod soon be stopped"|
 | `0x18` | |
-| `0x19` | |
 | `0x1B` | |
 | `0x21` | |
 | `0x30` | 8-byte request. Returns data from info log? |
