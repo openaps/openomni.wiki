@@ -7,8 +7,8 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
 | `0x19` | | [Cancel Basal](Command-19-Cancel-basal) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/CancelBasalCommand.swift) | Not Started | Partial | Not Started |
 | `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule)| -See Below- | -See Below- | -See Below- | -See Below- |
-| `0x1A` | | [Table 0: Basal](Command-1A-Table-0) | Not Started |  Partial | Partial | Not Started |
-| `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal)|  Not Started |  Partial | Partial | Not Started |
+| `0x1A` | | [Table 0: Basal](Command-1A-Table-0) | Complete |  Partial | Partial | Not Started |
+| `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal)|  Complete |  Partial | Partial | Not Started |
 | `0x1A` | | [Table 1: Temp Basal](Command-1A-Table-1) |  Complete |  Not Started | Not Started | Not Started |
 | `0x1A` | `0x16` | [Temp Basal Extra](Command-16-Temp-Basal) |  [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/BasalScheduleExtraCommand.swift)|  Not Started | Not Started | Not Started |
 | `0x1A` | | [Table 2: Bolus](Command-1A-Table-2) |  Complete | Not Started | Complete | Complete |
