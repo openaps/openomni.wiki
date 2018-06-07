@@ -49,6 +49,8 @@ Basal
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
 
+*[[Temp Basal 30U with cancel (csholmq)]]
+
 Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
