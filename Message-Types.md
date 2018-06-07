@@ -15,7 +15,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x1A` | `0x17` | [Bolus Extra](Command-17-Bolus-extra) |  [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/BolusExtraCommand.swift) |  Not Started | Complete | Complete |
 | `0x1C` | | [Deactivate POD](Command-1C-Deactivate-POD) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
 | `0x1E` | | [Diagnose POD](Command-1E-Diagnose-POD) | Not Started | Not Started | Partial | Not Started |
-| `0x1F` | | [Cancel Bolus](Command-1F-Cancel-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/CancelBolusCommand.swift) | Partial | Complete | Not Started |
+| `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/CancelBolusCommand.swift) | Partial | Complete | Not Started |
 
 
 | Ans- wer |  Description | [Rileylink](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit) Swift| [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | Comment |
