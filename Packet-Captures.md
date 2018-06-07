@@ -60,6 +60,7 @@ Bolus
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
 * [[Bolus extended with superimposed immediate bolus (csholmq)]]
+* [[Bolus with cancel (csholmq)]]
 
 ### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
