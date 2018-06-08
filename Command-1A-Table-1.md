@@ -17,14 +17,14 @@ The generic $1A command format for any temporary basal command is as follows:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp [napp...]  16...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
-* `LL` (1 byte): *Length* of following bytes, fixed rate basals will always be $0e
+* `LL` (1 byte): *Length* of following bytes
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
 * `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 dec = 30 x 60 x 8) for fixed rates
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver in the first half hour segment
-* `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate, fixed rate temp basals only have one element
+* `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate
 
 * `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
 
@@ -38,7 +38,7 @@ consider the following command for a 0.20 U/h basal rate for 0.5h:
 ```
 This command is parsed as:
 * `1a`: *mtype* of $1a specifies some insulin schedule command
-* `0e`: command *length* is always $0e for a fixed rate temp basal
+* `0e`: command *length*, for fixed rate either $0e (duration <= 8 hours) or $10 (duration > 8 hours)
 * `ea2d0a3b`: The nonce value in this example
 * `01`: A value of 1 for *TableNum* specifies this is a temp basal
 * `007d`: *CheckSum*, byte sum of the following 3 fields [$01 $38 $40 $00 $02] plus the bytes in the generated insulin schedule table which is [2]
@@ -65,7 +65,7 @@ bolus insulin schedule commands and the *InsulinScheduleElement* format.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
 1a 0e ea2d0a3b 01 007d 01 3840 0002 0002  16...
 ```
-The *InsulinScheduleElement* value of $0002 results in two 0.05U steps in one half hour or 0.20 U/r for 0.5 hour.
+The *InsulinScheduleElement* value of $0002 results in two 0.05U steps in one half hour or 0.20 U/h for 0.5 hour.
 
 ##### 0.25 U/h for 1/2 hour
 ```
@@ -79,19 +79,38 @@ can only deliver an integral number of pulses each half hour.
 If this same 0.25 U/h rate is requested for 1 hour,
 this could exactly obtained with an *InsulinScheduleElement*
 value of $1802 that would create an insulin schedule table of [2 3]
-to deliver a total of five 0.05U pulses for a total of 2.5 U
+to deliver a total of five 0.05U pulses for a total of 0.25 U
 over an hour as requested.
 
 ##### 0.05 U/h for 2.5 hours
 ```
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
-1a 0e 4e2c2717 01 007f 05 3840 0000 4800 16...
+1a 0e 4e2c2717 01 007f 05 3840 0000 4800  16...
 ```
 The InsulinScheduleElement* value of $4800 generates an
 insulin schedule table of [0 1 0 1 0] which will deliver
 a total of 0.10 U over 2.5 hours which is 0.04 U/h for 2.5h.
 This resulting 0.04 U/h rate is close, but different than,
 the requested 0.05 U/h rate.
+
+###### 30 U/h for 12 hours
+```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
+1a 10 a958c5ad 01 04f5 18 3840 012c f12c 712c  16...
+```
+This example uses the maximum basal rate of 30 U/h and as well
+as the maximum temporary basal rate duration of 12 hours.
+The duration length of greater than 8 hours requires two
+*InsulinScheduleElements* to describe and thus
+has a command length *LL* value of $10.
+The two *InsulinScheduleElement* values of $f12c and $712c
+generates an insulin schedule table of 16 + 8 entries of $12c (=300 decimal)
+for a total of 24 x 300 = 7,200 pulses x 0.05U/pulse = 360U
+which is the requested 30 U/h basal rate for 12 hours.
+Of course 360U is a lot more than the 200U capacity of an Omnipod,
+so this example temporary basal rate request
+could never actually be run until its completion.
+
 
 ##### Various Fixed Rate Temporary Basal Examples
 ```
@@ -117,7 +136,7 @@ $0005 -> five 0.05U steps = 0.25U delivered over one half hour or 0.50 U/h for 0
 
 1.00 U/h for 0.5h Requested
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
-1a 0e 8877e69d 01 008d 01 3840 000a 000a  16...?
+1a 0e 8877e69d 01 008d 01 3840 000a 000a  16...
 $000a -> ten 0.05U pulses = 0.50U delivered over one half hour or 1.00 U/h for 0.5h
 
 2.00 U/h for 0.5h Requested
@@ -160,6 +179,20 @@ $6001 -> [1 1 1 1 1 1 1] = 7 * 0.05U = 0.35U total over 7 half hours or 0.10 U/h
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
 1a 0e fc0fdf2b 01 008d 08 3840 0001 7801  16...
 $7801 -> [1 2 1 2 1 2 1 2] (1 + 1 alternating) = 12 * 0.05U = 0.60U total over 8 half hours or 0.15 U/h for 4h
+
+30.0 U/h for 9.0 h Requested
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
+1a 10 9e0aae83 01 03e1 12 3840 012c f12c 112c  16...
+$f12c -> 16 entries of 300 pulses each = 4800 pulses * 0.05U = 240U
+$112c ->  2 entries of 300 pulses each =  600 pulses * 0.05U =  30U
+Total 270U over 18 half hours or 30.0 U/h for 9 hours
+
+30.0 U/h for 11.0 h Requested
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
+1a 10 266d015f 01 0499 16 3840 012c f12c 512c  16...
+$f12c -> 16 entries of 300 pulses each = 4800 pulses * 0.05U = 240U
+$512c ->  6 entries of 300 pulses each = 1800 pulses * 0.05U =  90U
+Total 330U over 22 half hours or 30.0 U/h for 11 hours
 ```
 
 # Percent Temporary Basal Rates
@@ -310,7 +343,8 @@ insulin schedule table of [$e $e $f $f $10 $3],
 which effectively becomes [$c $e $f $f $10 $3] with the `PPPP` value of `000c`.
 Since this command was run at 8:05 am,
 *HH* = 8 and the base 16th entry value will be $0a + 8 = $12 or 18 decimal.
-``` Number of 0.05U pulses
+```
+Number of 0.05U pulses
                                   Original                -20%
 16: 08:05-08:29                  $12 = 18-x             $0c = 12
 17: 08:30-08:59                  $12 = 18               $0e = 14
@@ -510,4 +544,46 @@ Packet information detail for percent temporary basal runs taken from
 2018-03-21T20:51:54.849847 ID1:1f152a2e PTYPE:POD SEQ:13 ID2:1f152a2e B9:1c BLEN:10 BODY:1d28002530000000ebff80af CRC:64
 1f152a2e4e1f152a2e9f358b42044038b5e1e12981a5d475660254f22a52d098cf2dc4c0218aa68e08835f2b420c78971e
 2018-03-21T20:51:54.851779 ID1:1f152a2e PTYPE:ACK SEQ:14 ID2:1f152a2e CRC:9f
+```
+
+
+Packet information detail for max temporary basal taken from
+[Temp Basal Max setting 30 U/H 12 hours](https://github.com/openaps/openomni/wiki/Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)).
+
+```
+30 U/h for 12 hours
+2018-06-06T15:24:16.249313 ID1:1f05e708 PTYPE:PDM SEQ:17 ID2:1f05e708 B9:04 BLEN:40 BODY:1a10a958c5ad0104f5183840012cf12c712c16143c00f61800 CRC:98
+2018-06-06T15:24:16.377745 ID1:1f05e708 PTYPE:ACK SEQ:18 ID2:1f05e708 CRC:1a
+2018-06-06T15:24:16.655127 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:04 BLEN:40 BODY:1a10a958c5ad0104f5183840012cf12c712c16143c00f61800 CRC:90
+2018-06-06T15:24:16.727171 ID1:1f05e708 PTYPE:ACK SEQ:20 ID2:1f05e708 CRC:51
+2018-06-06T15:24:16.907332 ID1:1f05e708 PTYPE:CON SEQ:21 CON:0927c0f618000927c02328000927c003b1 CRC:2f
+2018-06-06T15:24:16.984344 ID1:1f05e708 PTYPE:POD SEQ:22 ID2:1f05e708 B9:08 BLEN:10 BODY:1d280044080000017fff014a CRC:db
+2018-06-06T15:24:17.106017 ID1:1f05e708 PTYPE:POD SEQ:22 ID2:1f05e708 B9:08 BLEN:10 BODY:1d280044080000017fff014a CRC:db
+2018-06-06T15:24:17.125084 ID1:1f05e708 PTYPE:ACK SEQ:23 ID2:1f05e708 CRC:f7
+2018-06-06T15:25:02.971023 ID1:1f05e708 PTYPE:PDM SEQ:24 ID2:1f05e708 B9:0c BLEN:7 BODY:1f05b3e51b30628276 CRC:56
+2018-06-06T15:25:03.093073 ID1:1f05e708 PTYPE:POD SEQ:25 ID2:1f05e708 B9:10 BLEN:10 BODY:1d1800479800000183ff0237 CRC:af
+2018-06-06T15:25:03.095549 ID1:1f05e708 PTYPE:ACK SEQ:26 ID2:1f05e708 CRC:03
+```
+
+
+Packet information detail for 30 U/h temporary basal of various long durations taken from
+[Temp Basal 30U with cancel](https://github.com/openaps/openomni/wiki/Temp-Basal-30U-with-cancel-(csholmq)).
+
+```
+30 U/h for 11 hours
+2018-06-07T20:36:11.357 ID1:1f0ddcda PTYPE:PDM SEQ:30 ID2:1f0ddcda B9:38 BLEN:40 BODY:1a10266d015f010499163840012cf12c512c16140000f61800 CRC:7e
+2018-06-07T20:36:11.659 ID1:1f0ddcda PTYPE:PDM SEQ:30 ID2:1f0ddcda B9:38 BLEN:40 BODY:1a10266d015f010499163840012cf12c512c16140000f61800 CRC:7e
+2018-06-07T20:36:11.666 ID1:1f0ddcda PTYPE:ACK SEQ:31 ID2:1f0ddcda CRC:d1
+2018-06-07T20:36:11.862 ID1:1f0ddcda PTYPE:CON SEQ:00 CON:0927c0f618000927c00bb8000927c0020a CRC:10
+2018-06-07T20:36:11.962 ID1:1f0ddcda PTYPE:POD SEQ:01 ID2:1f0ddcda B9:3c BLEN:10 BODY:1d280022700000004bff82a4 CRC:24
+2018-06-07T20:36:12.066 ID1:1f0ddcda PTYPE:POD SEQ:01 ID2:1f0ddcda B9:3c BLEN:10 BODY:1d280022700000004bff82a4 CRC:24
+2018-06-07T20:36:12.069 ID1:1f0ddcda PTYPE:ACK SEQ:02 ID2:1f0ddcda CRC:17
+
+30 U/h for 9 hours
+2018-06-07T20:32:20.865 ID1:1f0ddcda PTYPE:PDM SEQ:08 ID2:1f0ddcda B9:08 BLEN:34 BODY:1a109e0aae830103e1123840012cf12c112c160e0000d2f000 CRC:79
+2018-06-07T20:32:20.964 ID1:1f0ddcda PTYPE:ACK SEQ:09 ID2:1f0ddcda CRC:a8
+2018-06-07T20:32:21.160 ID1:1f0ddcda PTYPE:CON SEQ:10 CON:0927c0d2f0000927c003e1 CRC:08
+2018-06-07T20:32:21.261 ID1:1f0ddcda PTYPE:POD SEQ:11 ID2:1f0ddcda B9:0c BLEN:10 BODY:1d28001f100000003fff81bd CRC:d8
+2018-06-07T20:32:21.365 ID1:1f0ddcda PTYPE:POD SEQ:11 ID2:1f0ddcda B9:0c BLEN:10 BODY:1d28001f100000003fff81bd CRC:d8
+2018-06-07T20:32:21.368 ID1:1f0ddcda PTYPE:ACK SEQ:12 ID2:1f0ddcda CRC:45
 ```
