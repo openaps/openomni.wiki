@@ -8,14 +8,14 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 ```
 
 * `LL` = length of command
-* `RR` (1 byte): Reminders flags - $40 bit set for Confidence Reminder, $3C bits set for Program Reminder
+* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps, rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps; typical values of $00, $3c, $40 and $7c
 * `MM` = Schedule entry index. [0 .. number_of_schedule_entries - 1]
 * `NNNN` = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
 * `XXXXXXXX` = Delay until next pulse, expressed in counts of 100kHz timer.
 * `YYYY` = Total insulin for this schedule entry, in terms of # of pulses * 10
 * `ZZZZZZZZ` = Delay between pulses, expressed in counts of a 100kHz timer. Example: `3.0U/hr = 60 pulses per hour =  60s between pulses = 6000000 counts = 0x5b8d80`
 
-Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule
+Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule.
 
 ## Examples
 
