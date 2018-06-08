@@ -52,6 +52,7 @@ Basal
 * [[Temp Basal 30U with cancel (csholmq)]]
 * [[Temp basal with suspend/cancel (csholmq)]]
 * [[Temp basal (pc) with suspend/cancel (csholmq)]]
+* [[Temp basal 1U with cancel (csholmq)]]
 
 Bolus
 * [[Bolus]] packets
