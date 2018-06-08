@@ -16,7 +16,7 @@ The generic 1A insulin schedule command format is:
 ```
 1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp [napp]... NC...
 ```
-* `1a` (1 byte): *Mtype* value of `1a` specifies a generic insulin schedule command
+* `1a` (1 byte): *Mtype* value of `$1a` specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, >= `$0e`)
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `TT` (1 byte): *TableNum*, 0 = Basal, 1 = Temp Basal, 2 = Bolus
@@ -71,7 +71,7 @@ These elements are used to generate an internal
 insulin schedule table that is then used to drive the Omnipod's pump
 and is also used for the 1A command *CheckSum* calculation.
 
-The basic format for each of these elements is `natt`:
+The basic format for each of these elements is `napp`:
 * `n`: there are `n`+1 half hour entries described by this element
 * `a`: the top bit is set to add an extra pulse each alternate half hour and
 the bottom 2 bits being the upper 2 bits of the 10-bit pulse value
