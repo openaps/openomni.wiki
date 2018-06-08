@@ -5,7 +5,7 @@ Command `$1F` is the "cancel" command. It has the following format:
  * dword: nonce
  * byte with bits `AAAA0BCD`: `AAAA` is a 4-bit value while bits `B`, `C`, and `D` select the case.
 
-The `B` bit being set will turn off the `RR` reminders variables set
+The `B` bit being set will turn off the `RR` reminder variables set
 from the [$13 Basal Schedule](Command-13-Extra-Basal) command
 and some other variables presumably related to the basal rate.
 The `C` bit being set will turn off the `RR` reminder variables set
