@@ -12,7 +12,7 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
 always $0d
-* `RR` (1 byte): Reminders flags - $40 bit set for Confidence Reminder, $3C bits set for Program Reminder
+* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps, rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps; typical values of $00, $3c, $40 and $7c
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
 minimum value of $30D40 = 200,000 = 2 seconds
@@ -75,7 +75,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 *  
 * `17`        *Mtype* value of $17 is the follow-on command for a bolus
 * `0d`        Length of the following bytes for this $17 subcommand, minimum length
-* `3c`        Always $3c or $7c
+* `3c`        No Confidence Reminder, Program Reminder beeps every $3c = 60 minutes
 * `190`       Number of 0.05U pulses to deliver now x 10 ($190 = 400x0.05 = 20/10 = 2.0U)
 * `00030d40`  Delay in 100 kHZ to next pulse (=200,000 or 2 seconds), minimum value
 * `0320`      Number of 0.05U pulses to deliver x 10 ($320 = 800/10 = 80x0.05 = 4.0U)
