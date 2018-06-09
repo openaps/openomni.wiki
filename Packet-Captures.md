@@ -73,6 +73,7 @@ Bolus
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
 * [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Change settings when to beep for replacement by Hours (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
