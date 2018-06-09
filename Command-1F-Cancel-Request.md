@@ -6,14 +6,14 @@ Command `$1F` is the "cancel" command. It has the following format:
  * byte with bits `AAAA0BCD`: `AAAA` is a 4-bit value while bits `B`, `C`, and `D` select the case.
 
 The `B` bit being set will turn off the `RR` reminder variables set
-from the [$13 Basal Schedule](Command-13-Extra-Basal) command
-and some other variables presumably related to the basal rate.
+from the [$17 Bolus Extra](Command-17-Bolus-extra) command
+and some other variables presumably related to a bolus.
 The `C` bit being set will turn off the `RR` reminder variables set
 from the [$16 Temp Basal](Command-16-Temp-Basal) command
 and some other variables presumably related to a temporary basal rate.
 The `D` bit being set will turn off the `RR` reminder variables set
-from the [$17 Bolus Extra](Command-17-Bolus-extra) command
-and some other variables presumably related to a bolus.
+from the [$13 Basal Schedule](Command-13-Extra-Basal) command
+and some other variables presumably related to the basal rate.
 
 
 The Pod responds to the `$1F` command with a `$1D` status message.
