@@ -1,4 +1,4 @@
-Command 19 is sent from the PDM during initial setup, it should stops basal.
+Command 19 is sent from the PDM during initial setup, it stops normally scheduled basal.
 This command also following a [[Command-1F-Cancel-Request]] basal.  
 
 The message starts with a 4-byte nonce.
