@@ -1,5 +1,8 @@
+Going to menu settings: signal/reSet beeps:
 
-Set beeps:
+10 U ```19 0a 9bc35f8c 4c 0000 6401 0281 e4```
+50 U ```19 0a 6b6cae37 40 0000 0000 0000 6c```
+
 ## 10 U and 1hour to replace (with 45e left)
 ```
 1f05e708aa1f05e708340c190a9bc35f8c4c000064010281e4930d22ac0b9e35ff938fd91af9523aea6d266605ca13590d 
