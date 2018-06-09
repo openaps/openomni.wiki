@@ -2,6 +2,14 @@ Going to menu settings: signal/reset beeps:
 
 New pod: Lot 43503 ID 0021797 10U to end time
 ## PDM (written '02H' hours before response)
+Found same message during priming pod for 10U 1hr:
+```
+190a 6ec053f4 380010a 4030281b5
+```
+Same setting setup later:
+```
+190a 997f9642 380010a 0030280ac
+```
 ```
 01H 2018-06-09T22:37:16.612022 ID1:1f05e709 PTYPE:PDM SEQ:29 ID2:1f05e709 B9:08 BLEN:12 BODY:190a997f9642380010a0030280ac CRC:58 
 02H 2018-06-09T22:36:15.542886 ID1:1f05e709 PTYPE:PDM SEQ:24 ID2:1f05e709 B9:10 BLEN:12 BODY:190a9d18848d38001065030280de CRC:89 
