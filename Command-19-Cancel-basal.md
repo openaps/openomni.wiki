@@ -1,5 +1,5 @@
 Command 19 is sent from the PDM during initial setup, it stops normally scheduled basal.
-This command also following a [[Command-1F-Cancel-Request]] basal.  
+This command can also follow a [[Command-1F-Cancel-Request]], when the user issues a suspend.
 
 The message starts with a 4-byte nonce.
 
