@@ -73,7 +73,7 @@ Bolus
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
 * [[Change settings when to beep for replacement by Units (Lytrix)]]
-* [[Flatline Beeeeeep POD 45U left (Lytrix)]]
+* [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
