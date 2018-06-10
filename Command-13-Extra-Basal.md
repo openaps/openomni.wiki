@@ -1,5 +1,7 @@
-The 0x13 command is a follow-on command for the
+The 0x13 command is the follow-on command for the
 [Command 0x1A Table 0](Command-1A-Table-0) case to set the basal schedule.
+This command always immediately follows the 0x1A
+command with Table 0 (basal schedule) in the same message.
 
 The generic format of the 0x13 basal schedule follow-on command format is:
 
@@ -13,9 +15,15 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `NNNN` = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
 * `XXXXXXXX` = Delay until next pulse, expressed in counts of 100kHz timer.
 * `YYYY` = Total insulin for this schedule entry, in terms of # of pulses * 10
-* `ZZZZZZZZ` = Delay between pulses, expressed in counts of a 100kHz timer. Example: `3.0U/hr = 60 pulses per hour =  60s between pulses = 6000000 counts = 0x5b8d80`
+* `ZZZZZZZZ` = Delay between pulses, expressed in counts of a 100kHz timer. Example: `3.0 U/hr = 60 pulses per hour = 60s between pulses = 6000000 counts = 0x5b8d80`
 
-Another set of YYYY ZZZZZZZZ fields are added with each additional entry in the schedule.
+The *XXXXXXXX* and *ZZZZZZZZ* values have
+a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
+a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
+
+Another set of *YYYY ZZZZZZZZ* fields are
+added for each additional entry in the schedule.
+
 
 ## Examples
 
