@@ -1,4 +1,4 @@
-The 0x17 command is a follow-on command for the
+The 0x17 command is the follow-on command for the
 [Command 0x1A Table 2](Command-1A-Table-2)
 case to deliver either a normal and/or an extended bolus.
 This command always immediately follows the 0x1A
@@ -21,6 +21,10 @@ minimum value of $30D40 = 200,000 = 2 seconds
 
 `NNNN` will be 0 if there is no immediate bolus.
 `YYYY` and `ZZZZZZZZ` will both be 0 if there is no extended bolus.
+For an extended bolus,
+*XXXXXXXX* and *ZZZZZZZZ* values have
+a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
+a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
 
 ## Immediate Bolus of 0.05U
