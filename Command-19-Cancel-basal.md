@@ -52,47 +52,52 @@ Command 19 also occurs during pairing, with $16 as the length byte.  A couple of
 19 16 feb6268b 79a4 10de 0502 280012820602020f00000202
 ```
 
-## Send setting when to make sound to Replace Pod right after starting new pod
+## Update time/units setting when to make sound to Replace Pod right after starting new pod
 
-### By units
-Looking at the captured data 
+`4c00` Setting by Unit
+`3800` Setting by Hour
+
+Using the captured data:
+* [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Change settings when to beep for replacement by Hours (Lytrix)]]
+
+### By units (1HR standard)
 ```
-10U 4c00 0064 01 02 8 1 44
-15U 4c00 0096 01 02 0 3 d5
-20U 4c00 00c8 01 02 0 0 9f
-25U 4c00 00fa 01 02 0 2 16
-30U 4c00 012c 01 02 0 1 d7
-35U 4c00 015e 01 02 0 3 07
-40U 4c00 0190 01 02 0 2 53
-45U 4c00 01c2 01 02 0 2 a3
-50U 4c00 01f4 01 02 8 1 f9
+10U 19 0a 76305e3b 4c00 0064 01 02 8 1 44
+15U 19 0a 84e4ce3d 4c00 0096 01 02 0 3 d5
+20U 19 0a 25ceba2b 4c00 00c8 01 02 0 0 9f
+25U 19 0a 260744b0 4c00 00fa 01 02 0 2 16
+30U 19 0a 483d195a 4c00 012c 01 02 0 1 d7
+35U 19 0a 701a7f18 4c00 015e 01 02 0 3 07
+40U 19 0a c70532a2 4c00 0190 01 02 0 2 53
+45U 19 0a 29363c0a 4c00 01c2 01 02 0 2 a3
+50U 19 0a df72f66d 4c00 01f4 01 02 8 1 f9
 ```
 
-### By Hour
+### By Hour ((10 Units standard)
 ```
-01H 3800 10 a0 0302 8 0 ac
-02H 3800 10 65 0302 8 0 de
-03H 3800 10 29 0302 8 1 22
-04H 3800 0f ed 0302 0 0 cc
-05H 3800 0f b1 0302 0 2 ce
-06H 3800 0f 75 0302 8 0 ca
-07H 3800 0f 39 0302 0 3 4b
-08H 3800 0e fd 0302 8 3 f9
-09H 3800 0e c1 0302 8 3 28
-10H 3800 0e 85 0302 8 2 c3
-11H 3800 0e 49 0302 8 0 cb
-12H 3800 0e 0d 0302 8 0 d4
-13H 3800 0d d1 0302 8 0 4b
-14H 3800 0d 95 0302 0 3 df
-15H 3800 0d 59 0302 0 2 83
-16H 3800 0d 1d 0302 8 3 66
-17H 3800 0c e1 0302 8 1 e5
-18H 3800 0c a5 0302 0 2 72
-19H 3800 0c 69 0302 8 3 4e
-20H 3800 0c 2d 0302 0 0 65
-21H 3800 0b f0 0302 0 2 c6
-22H 3800 0b b4 0302 0 3 7c
-23H 3800 0b 78 0302 0 2 0a
-24H 3800 0b 3c 0302 0 3 a4
-
+01H 19 0a 997f9642 3800 10 a0 0302 8 0 ac
+02H 19 0a 9d18848d 3800 10 65 0302 8 0 de
+03H 19 0a 681a38bc 3800 10 29 0302 8 1 22
+04H 19 0a cd665f5c 3800 0f ed 0302 0 0 cc
+05H 19 0a 13ae006c 3800 0f b1 0302 0 2 ce
+06H 19 0a 71fcc666 3800 0f 75 0302 8 0 ca
+07H 19 0a f3a41f97 3800 0f 39 0302 0 3 4b
+08H 19 0a 0cde7b40 3800 0e fd 0302 8 3 f9
+09H 19 0a 9d827ce7 3800 0e c1 0302 8 3 28
+10H 19 0a 5c67daba 3800 0e 85 0302 8 2 c3
+11H 19 0a 48843a93 3800 0e 49 0302 8 0 cb
+12H 19 0a a767d583 3800 0e 0d 0302 8 0 d4
+13H 19 0a ea764dd7 3800 0d d1 0302 8 0 4b
+14H 19 0a 15bad026 3800 0d 95 0302 0 3 df
+15H 19 0a 476eaddb 3800 0d 59 0302 0 2 83
+16H 19 0a a7318e50 3800 0d 1d 0302 8 3 66
+17H 19 0a 2935cbc0 3800 0c e1 0302 8 1 e5
+18H 19 0a 6500694d 3800 0c a5 0302 0 2 72
+19H 19 0a 6012d12a 3800 0c 69 0302 8 3 4e
+20H 19 0a ca334fac 3800 0c 2d 0302 0 0 65
+21H 19 0a 3372c7fb 3800 0b f0 0302 0 2 c6
+22H 19 0a 5239fe3f 3800 0b b4 0302 0 3 7c
+23H 19 0a bf4723b3 3800 0b 78 0302 0 2 0a
+24H 19 0a 8f266624 3800 0b 3c 0302 0 3 a4
 ```
