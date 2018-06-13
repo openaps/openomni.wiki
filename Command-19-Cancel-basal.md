@@ -5,7 +5,7 @@ This command can also follow a [[Command-1F-Cancel-Request]], when the user issu
 
 * `LL` = Length of command
 * `NNNNNNNN` (4 bytes) = Nonce
-* `IXXX` (2 bytes) = `iiiiabcx xxxxxxxx`  where `iiii` is the table index (0..7) and the `a`, ´b´ and ´c´ bit control certain aspects. `x xxxxxxxx` is a 9 bit value that gets multiplied by 60 and then stored. Possibly a countdown timer.
+* `IXXX` (2 bytes) = `iiiiabcx xxxxxxxx`  where `iiii` is the table index (0..7) and the `a`, ´b´ and ´c´ are control bits. `x xxxxxxxx` is a 9 bit value that gets multiplied by 60 and then stored. Possibly a countdown timer.
 * `YYYY` (2 bytes) = 14 bit value. If bit `b` is set this value is doubled and must not exceed 1000 (dec) (after doubling). If `b` is not set, this value must not exceed 4800 (dec).
 * `ZZZZ` (2 bytes) = 12 bit value. Usage unclear. Buzzer duration?
 
