@@ -1,15 +1,13 @@
 Command 19 is sent from the PDM during initial setup, it stops normally scheduled basal (aka Suspend).
 This command can also follow a [[Command-1F-Cancel-Request]], when the user issues a suspend.
 
-The message starts with a 4-byte nonce.
+`19 LL NNNNNNNN IXXX YYYY ZZZZ [IXXX YYYY ZZZZ]...`
 
-The remainder of the message is structured as three words.
- * Word 1: IIIIAB?N|NNNNNNNN: The top 4 bits (IIII) are an index selecting one of 8 tables. Bits A and B control something. The bottom 9 bits (N) form a number (e.g. 0, 55, 110) that is multiplied by 60, so it could be hours or minutes. 
-
-Cancel duration in minutes = N(9bits)+15
-
- * Word 2: ??NNNNNN|NNNNNNNN: The N bits form a 14-bit number (e.g. 5, 10, 100, 200). If bit B is set in word 1, this value is doubled and must not exceed 1000 (after doubling). If bit B is clear, this value must not exceed 4800.
-* Word 3:  Two separate bytes, generally small (1 to 8).
+* `LL` = Length of command
+* `NNNNNNNN` (4 bytes) = Nonce
+* `IXXX` (2 bytes) = *iiiiabcx xxxxxxxx*  where `iiii` is the table index (0..7) and the `a`, ´b´ and ´c´ bit control certain aspects. `x xxxxxxxx` is a 9 bit value that gets multiplied by 60 and then stored. Possibly a countdown timer.
+* `YYYY` (2 bytes) = 14 bit value. If bit `b` is set this value is doubled and must not exceed 1000 (dec) (after doubling). If `b` is not set, this value must not exceed 4800 (dec).
+* `ZZZZ` (2 bytes) = 12 bit value. Usage unclear. Buzzer duration?
 
 The three-word entries can be repeated an arbitrary number of times (to set different tables), but typically there is just one entry.
 
