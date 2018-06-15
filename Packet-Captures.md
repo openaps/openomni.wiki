@@ -33,6 +33,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 Basal
 * [[Alarms off: Temp basal set for .9U/hr for .5 hour (Includes command to cancel) (Heltzel)]]
+* [[Alarms off: Temp basal with cancel (Heltzel)]]
 * [[Change Time (Heltzel)]]
 * [[Temp Basal Packets]]
 * [[Temp Basal Packets 02]]
