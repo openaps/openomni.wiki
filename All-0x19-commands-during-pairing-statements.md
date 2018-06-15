@@ -1,18 +1,25 @@
 Taken from:
 * [[Full-life-of-a-pod-%28omni-flo%29]]
-
+* [[Pairing]]
+* [[Pairing-03]]
 # Before inserting
 ## First: 4c00
 ```
 2018-05-25T13:03:53.163417 ID1:1f16b11e PTYPE:PDM SEQ:08 ID2:1f16b11e B9:08 BLEN:12 BODY:190ae9c8880b4c0000960102003f CRC:7c
+                               1f0218c3                b61f0218c3080c                    190a0a711c2c4c000190010200a9     80
+2017-09-04T14:11:44.643159 ID1:1f08ced0 PTYPE:PDM SEQ: 8 ID2:1f08ced0 B9:08 BLEN:12 BODY:190a8c61ee594c0000c801028352 CRC:5e
 ```
 ## Second: 7837
 ```
 2018-05-25T13:03:53.899806 ID1:1f16b11e PTYPE:PDM SEQ:11 ID2:1f16b11e B9:10 BLEN:12 BODY:190ac200973978370005080280c0 CRC:3d
+                               1f0218c3                b91f0218c3100c                    190adaca31d278370005080201dd     20
+2017-09-04T14:11:45.402320 ID1:1f08ced0 PTYPE:PDM SEQ:11 ID2:1f08ced0 B9:10 BLEN:12 BODY:190a c02566207837000508028226 CRC:f4
 ```
-## Third: 3800
+## Third after finishing priming: 3800
 ```
 2018-05-25T13:04:49.756953 ID1:1f16b11e PTYPE:PDM SEQ:19 ID2:1f16b11e B9:20 BLEN:12 BODY:190a434a078c380010a403020017 CRC:92
+                               1f0218c3                a11f0218c3200c                    190a991cff6b38000ff003028364     10
+2017-09-04T14:12:41.238861 ID1:1f08ced0 PTYPE:PDM SEQ:19 ID2:1f08ced0 B9:20 BLEN:12 BODY:190aacf076ca380010a4030201dd CRC:d3
 ```
 
 # After inserting
