@@ -77,6 +77,10 @@ Bolus
 * [[Change settings when to beep for replacement by Hours (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
+
+### [19 Set alerts](Command-19-Cancel-basal)
+* [[All 0x19 commands during pairing statements]]
+
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
 * [[Insulin-Delivery-Error-during-priming]]
