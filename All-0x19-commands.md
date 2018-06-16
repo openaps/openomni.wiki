@@ -2,8 +2,8 @@
 
 This command is seen on the following actions:
 1. Set pairing new pod
-2. Set Basal preset
-3. Set Suspended off
+2. Set Suspended off
+3. Set Basal preset
 4. Set Low Reservoir Alert 
 5. Set Pod Expiration Alert
 6. Status reservoir low
@@ -25,8 +25,8 @@ Taken from (and returning in the same order below):
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
 
-# Pairing a new pod
-## First: 4c00
+# 1. Pairing a new pod
+## Set Low Reservoir alert `4c00`
 ```
 2018-05-25T13:03:53.163417 ID1:1f16b11e PTYPE:PDM SEQ:08 ID2:1f16b11e B9:08 BLEN:12 BODY:190ae9c8880b4c0000960102003f CRC:7c
                                1f0218c3                b61f0218c3080c                    190a0a711c2c4c000190010200a9     80
@@ -40,7 +40,7 @@ Taken from (and returning in the same order below):
 2018-01-21T17:38:31.388881 ID1:1f13ce81 PTYPE:PDM SEQ:08 ID2:1f13ce81 B9:08 BLEN:12 BODY:190a4eace2784c00006401020089 CRC:5c
 2017-09-10T22:15:56.036534 ID1:1f00ee86 PTYPE:PDM SEQ:10 ID2:1f00ee86 B9:08 BLEN:12 BODY:190a8fd392644c00006401028260 CRC:65
 ```
-## Second: 7837
+## Set ?? 7837
 ```
 2018-05-25T13:03:53.899806 ID1:1f16b11e PTYPE:PDM SEQ:11 ID2:1f16b11e B9:10 BLEN:12 BODY:190ac200973978370005080280c0 CRC:3d
                                1f0218c3                b91f0218c3100c                    190adaca31d278370005080201dd     20
@@ -54,7 +54,7 @@ Taken from (and returning in the same order below):
 2018-01-21T17:38:32.104855 ID1:1f13ce81 PTYPE:PDM SEQ:11 ID2:1f13ce81 B9:10 BLEN:12 BODY:190ae1111cab7837000508028032 CRC:41
 2017-09-10T22:15:56.742727 ID1:1f00ee86 PTYPE:PDM SEQ:13 ID2:1f00ee86 B9:10 BLEN:12 BODY:190a62ae7107783700050802804a CRC:4c
 ```
-## Third after finishing priming: 3800
+## Set expiration alert `3800`
 ```
 2018-05-25T13:04:49.756953 ID1:1f16b11e PTYPE:PDM SEQ:19 ID2:1f16b11e B9:20 BLEN:12 BODY:190a434a078c380010a403020017 CRC:92
                                1f0218c3                a11f0218c3200c                    190a991cff6b38000ff003028364     10
@@ -68,8 +68,7 @@ Taken from (and returning in the same order below):
 2017-09-10T22:16:58.038239 ID1:1f00ee86 PTYPE:PDM SEQ:21 ID2:1f00ee86 B9:20 BLEN:12 BODY:190a7e93025138000fef030281d9 CRC:c4 // with delivery error
 ```
 
-# After inserting
-## Resume after suspend 0,5h
+## 2. Resume after suspend 0,5h
 ```
 2018-05-26T10:10:10 ID1:1f16b11e PTYPE:PDM SEQ:28 ID2:1f16b11e B9:0c BLEN:18 BODY:1910285948fb5000000000006000000000008262 CRC:92
 2018-06-07T20:45:16 ID1:1f0ddcda PTYPE:PDM SEQ:24 ID2:1f0ddcda B9:28 BLEN:18 BODY:1957575756783e1bb9b5ec3e1bb9b448143a300046800000 CRC:00 // New 19 statement or a malformed one
@@ -77,7 +76,7 @@ Taken from (and returning in the same order below):
 2017-10-09T13:00:54 ID1:1f0b3556 PTYPE:PDM SEQ:10 ID2:1f0b3556 B9:18 BLEN:18 BODY:19109ab7da0150000000000060000000000000cf CRC:e1
 ```
 
-## Set Basal preset
+## 3. Set Basal preset
 ```
 2017-12-29T01:49:19.135198 ID1:1f05e709 PTYPE:PDM SEQ:11 ID2:1f05e709 B9:34 BLEN:18 BODY:191052066601500000000000600000000000006c CRC:1d // 1,0 U/h from 0:00-24:00
 2017-12-29T02:38:13.478257 ID1:1f05e709 PTYPE:PDM SEQ:30 ID2:1f05e709 B9:1c BLEN:18 BODY:1910ff560a4e50000000000060000000000003ac CRC:cd // 1,5 U/h from 0:00-24:00
@@ -87,7 +86,7 @@ Taken from (and returning in the same order below):
 2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62 // 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
 ```
 
-### Set Low Reservoir Alert (1HR standard) 
+## 4. Set Low Reservoir Alert (1HR standard) 
 [[Set Low Reservoir Alert (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
@@ -102,7 +101,7 @@ Taken from (and returning in the same order below):
 19 0a df72f66d 4c00 01f4 0102 // 50U
 ```
 
-### Set Pod Expiration Alert ((10 Units standard)
+## 5. Set Pod Expiration Alert ((10 Units standard)
 [[Change settings when to beep for replacement by Hours (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
@@ -132,14 +131,16 @@ Taken from (and returning in the same order below):
 19 0a 8f266624 3800 0b3c 0302 // 24H
 ```
 
-## Change POD soon warnings
+## 6. Status reservoir low
 ```
-2018-01-04T00:42:33.905509 ID1:1f05e70a PTYPE:PDM SEQ:12 ID2:1f05e70a B9:0c BLEN:12 BODY:190a5f1bbf167964003c050201a5 CRC:97 // 33 left
 2018-06-09T21:37:56.419139 ID1:1f05e708 PTYPE:PDM SEQ:10 ID2:1f05e708 B9:34 BLEN:12 BODY:190a9bc35f8c4c000064010281e4 CRC:93 10e left
 2018-06-09T21:43:33.720959 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:04 BLEN:12 BODY:190a6b6cae37400000000000006c CRC:75 
 // minute before flatline
 ```
-## Acknowledge change pod now:
+
+## 7. Status expiration soon
 ```
-2017-09-28T15:11:20.015965 ID1:1f0b3556 PTYPE:PDM SEQ:24 ID2:1f0b3556 B9:04 BLEN:12 BODY:190aac34131c700000000000816c CRC:65
+2017-09-28T15:11:20.015965 ID1:1f0b3556 PTYPE:PDM SEQ:24 ID2:1f0b3556 B9:04 BLEN:12 BODY:190aac34131c700000000000816c CRC:65 // yearm change and activate new pod
+2018-01-04T00:42:33.905509 ID1:1f05e70a PTYPE:PDM SEQ:12 ID2:1f05e70a B9:0c BLEN:12 BODY:190a5f1bbf167964003c050201a5 CRC:97 // 33 left
+
 ```
