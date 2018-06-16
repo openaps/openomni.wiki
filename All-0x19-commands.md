@@ -1,7 +1,7 @@
 # 0x19 Command
 
 This command is seen on the following actions:
-1. Set pairing new pod
+1. Set low reservoir and expiration during pairing new pod
 2. Set Suspended off
 3. Set Basal preset
 4. Set Low Reservoir Alert 
