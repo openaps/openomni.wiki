@@ -55,16 +55,8 @@ Command 19 also occurs during pairing, with $16 as the length byte.  A couple of
 19 16 feb6268b 79a4 10de 0502 2800 1282 0602 020f 0000 0202
 ```
 
-## Update time/units setting when to make sound to Replace Pod right after starting new pod
-
-`4c00` Setting by Unit
-`3800` Setting by Hour
-
-Using the captured data:
-* [[Change settings when to beep for replacement by Units (Lytrix)]]
-* [[Change settings when to beep for replacement by Hours (Lytrix)]]
-
-### By units (1HR standard)
+### Set Low Reservoir Alert (Lytrix) (1HR standard)
+[[Set Low Reservoir Alert (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 76305e3b 4c00 0064 0102 // 10U 
@@ -78,7 +70,8 @@ Using the captured data:
 19 0a df72f66d 4c00 01f4 0102 // 50U
 ```
 
-### By Hour ((10 Units standard)
+### Set Expiration Alert ((10 Units standard)
+[[Set Expiration Alert (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 997f9642 3800 10a0 0302 // 01H
