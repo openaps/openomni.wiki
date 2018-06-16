@@ -20,7 +20,7 @@ Taken from:
 * [[Change-and-activate-new-Pod-packets-(yeagerm)]]
 * [[Change-and-activate-new-pod-2-(yeagerm)]]
 * [[Change settings when to beep for replacement by Units (Lytrix)]]
-* [[Change settings when to beep for replacement by Hours (Lytrix)]]
+* [[Set Pod Expiration Alert (Lytrix)]]
 
 # Before inserting
 ## First: 4c00
