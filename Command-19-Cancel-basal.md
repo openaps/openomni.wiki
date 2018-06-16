@@ -70,8 +70,8 @@ Command 19 also occurs during pairing, with $16 as the length byte.  A couple of
 19 0a df72f66d 4c00 01f4 0102 // 50U
 ```
 
-### Set Expiration Alert ((10 Units standard)
-[[Set Expiration Alert (Lytrix)]]
+### Set Pod Expiration Alert ((10 Units standard)
+[[Set-Pod-Expiration-Alert-(Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 997f9642 3800 10a0 0302 // 01H
