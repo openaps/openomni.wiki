@@ -4,7 +4,9 @@ It seems 0x19 is used on 4 occasions:
 1. Pairing a new pod
 2. Basal preset change
 3. Resume Suspended mode
-4. Confirm change Pod
+4. Set Low Reservoir Alert 
+5. Set Pod Expiration Alert
+6. Confirm change Pod
 
 Taken from (and returning in the same order below):
 * [[Full-life-of-a-pod-(omni-flo)]]
