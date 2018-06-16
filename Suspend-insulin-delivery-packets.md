@@ -1,5 +1,10 @@
 ### Suspend command seems to be mixed up as an ACK signal, this is the first RAW command:
+
+Looking at the Package type (B9):
+5 = 101 in bits, which would be a PDM command, not an ACK.
+4 = 100 is a CON Package type
 ```
+ID1      B9 ID2
 1f05e70a 4c 1f05e70a 26 0a // 78191e5a6d10430058ff0aac022f7afe0ab15f4ba41c49521487c090d4940cd95711d00c1e29
 1f05e70a 5b 1f05e70a 3d 13 // 81fc44b700a96916a34cd968a9a75890953d24d84e29a4271b2ac89189eddf65a3a352483a22
 1f05e70a 54 1f05e70a 0d 02 // be40210c88007228ac0458731f5636e58745fe1901cda46aa443e19dc82a048bd3310414d144
@@ -17,8 +22,6 @@
 1f05e70a 58 1f05e70a 9b 00 // 4deb94a8e9e74d645a0eaae10524f628148b6fa715e624b70bb72daa41201ae831d7648b06bf
 ```
 
-44 with 3f
-54 with 0d02
 ### Suspending starts now with an ack statement:
 ```
 2018-06-17T00:07:05.359068 ID1:1f05e70a PTYPE:ACK SEQ:27 ID2:1f05e70a CRC:3d
