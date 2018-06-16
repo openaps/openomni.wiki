@@ -1,10 +1,10 @@
 Taken from:
-* [[Full-life-of-a-pod-%28omni-flo%29]]
+* [[Full-life-of-a-pod-(omni-flo)]]
 * [[Pairing]]
 * [[Pairing-02]]
 * [[Pairing-03]]
 * [[Pod-setup-with-known-Lot-and-TID]]
-* [[Priming-and-Deploying-New-Pod-%28Lytrix%29]]
+* [[Priming-and-Deploying-New-Pod-(Lytrix)]]
 
 # Before inserting
 ## First: 4c00
