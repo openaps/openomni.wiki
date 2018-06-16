@@ -6,7 +6,7 @@ It seems 0x19 is used on 4 occasions:
 3. Resume Suspended mode
 4. Confirm change Pod
 
-Taken from:
+Taken from (and returning in the same order below):
 * [[Full-life-of-a-pod-(omni-flo)]]
 * [[Pairing]]
 * [[Pairing-02]]
@@ -85,7 +85,7 @@ Taken from:
 ```
 
 ### Set Low Reservoir Alert (1HR standard) 
-[[Change settings when to beep for replacement by Units (Lytrix)]]
+[[Set Low Reservoir Alert (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 76305e3b 4c00 0064 0102 // 10U 
