@@ -1,12 +1,13 @@
 # 0x19 Command
 
-It seems 0x19 is used on 4 occasions:
+This command is seen on the following actions:
 1. Pairing a new pod
 2. Basal preset change
 3. Resume Suspended mode
 4. Set Low Reservoir Alert 
 5. Set Pod Expiration Alert
-6. Confirm change Pod
+6. Status reservoir low
+7. Status expiration soon
 
 Taken from (and returning in the same order below):
 * [[Full-life-of-a-pod-(omni-flo)]]
