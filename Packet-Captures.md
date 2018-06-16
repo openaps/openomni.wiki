@@ -72,7 +72,7 @@ Bolus
 * [[Deactivate-POD-Normally-(Lytrix)]]
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
-* [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
