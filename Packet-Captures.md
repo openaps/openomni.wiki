@@ -78,7 +78,8 @@ Bolus
 * [[Set Pod Expiration Alert (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
-
+### Settings
+* [[Program reminder on/off (Lytrix)]]
 ### [19 Set alerts](Command-19-Cancel-basal)
 * [[All-0x19-commands]]
 
