@@ -19,6 +19,8 @@ Taken from:
 * [[Change-Pod-now-packets]]
 * [[Change-and-activate-new-Pod-packets-(yeagerm)]]
 * [[Change-and-activate-new-pod-2-(yeagerm)]]
+* [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Change settings when to beep for replacement by Hours (Lytrix)]]
 
 # Before inserting
 ## First: 4c00
@@ -82,7 +84,65 @@ Taken from:
 2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62 // 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
 ```
 
+## Set time or units left when to make sound to Replace Pod right after starting new pod
+
+`4c00` Setting by Unit
+`3800` Setting by Hour
+
+Using the captured data:
+* [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Change settings when to beep for replacement by Hours (Lytrix)]]
+
+### By units (1HR standard)
+```
+19 LL NNNNNNNN IXXX YYYY ZZZZ
+19 0a 76305e3b 4c00 0064 0102 // 10U 
+19 0a 84e4ce3d 4c00 0096 0102 // 15U
+19 0a 25ceba2b 4c00 00c8 0102 // 20U
+19 0a 260744b0 4c00 00fa 0102 // 25U
+19 0a 483d195a 4c00 012c 0102 // 30U
+19 0a 701a7f18 4c00 015e 0102 // 35U
+19 0a c70532a2 4c00 0190 0102 // 40U
+19 0a 29363c0a 4c00 01c2 0102 // 45U
+19 0a df72f66d 4c00 01f4 0102 // 50U
+```
+
+### By Hour ((10 Units standard)
+```
+19 LL NNNNNNNN IXXX YYYY ZZZZ
+19 0a 997f9642 3800 10a0 0302 // 01H
+19 0a 9d18848d 3800 1065 0302 // 02H
+19 0a 681a38bc 3800 1029 0302 // 03H
+19 0a cd665f5c 3800 0fed 0302 // 04H
+19 0a 13ae006c 3800 0fb1 0302 // 05H
+19 0a 71fcc666 3800 0f75 0302 // 06H
+19 0a f3a41f97 3800 0f39 0302 // 07H
+19 0a 0cde7b40 3800 0efd 0302 // 08H
+19 0a 9d827ce7 3800 0ec1 0302 // 09H
+19 0a 5c67daba 3800 0e85 0302 // 10H
+19 0a 48843a93 3800 0e49 0302 // 11H
+19 0a a767d583 3800 0e0d 0302 // 12H
+19 0a ea764dd7 3800 0dd1 0302 // 13H
+19 0a 15bad026 3800 0d95 0302 // 14H
+19 0a 476eaddb 3800 0d59 0302 // 15H
+19 0a a7318e50 3800 0d1d 0302 // 16H
+19 0a 2935cbc0 3800 0ce1 0302 // 17H
+19 0a 6500694d 3800 0ca5 0302 // 18H
+19 0a 6012d12a 3800 0c69 0302 // 19H
+19 0a ca334fac 3800 0c2d 0302 // 20H
+19 0a 3372c7fb 3800 0bf0 0302 // 21H
+19 0a 5239fe3f 3800 0bb4 0302 // 22H
+19 0a bf4723b3 3800 0b78 0302 // 23H
+19 0a 8f266624 3800 0b3c 0302 // 24H
+```
+
 ## Change POD now
+```
+2018-06-09T21:37:56.419139 ID1:1f05e708 PTYPE:PDM SEQ:10 ID2:1f05e708 B9:34 BLEN:12 BODY:190a9bc35f8c4c000064010281e4 CRC:93 10e left
+2018-06-09T21:43:33.720959 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:04 BLEN:12 BODY:190a6b6cae37400000000000006c CRC:75 
+// minute before flatline
+```
+## Acknowledge change pod:
 ```
 2017-09-28T15:11:20.015965 ID1:1f0b3556 PTYPE:PDM SEQ:24 ID2:1f0b3556 B9:04 BLEN:12 BODY:190aac34131c700000000000816c CRC:65
 ```
