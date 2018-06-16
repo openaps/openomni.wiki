@@ -1,9 +1,10 @@
 # 0x19 Command
 
-It seems 0x19 is used on 3 places:
-1. Pairing new pod
+It seems 0x19 is used on 4 occasions:
+1. Pairing a new pod
 2. Basal preset change
 3. Resume Suspended mode
+4. Confirm change Pod
 
 Taken from:
 * [[Full-life-of-a-pod-(omni-flo)]]
