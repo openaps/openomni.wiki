@@ -1,9 +1,9 @@
 # 0x19 Command
 
 This command is seen on the following actions:
-1. Pairing a new pod
-2. Basal preset change
-3. Resume Suspended mode
+1. Set pairing new pod
+2. Set Basal preset
+3. Set Suspended off
 4. Set Low Reservoir Alert 
 5. Set Pod Expiration Alert
 6. Status reservoir low
@@ -25,7 +25,7 @@ Taken from (and returning in the same order below):
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
 
-# Before inserting
+# Pairing a new pod
 ## First: 4c00
 ```
 2018-05-25T13:03:53.163417 ID1:1f16b11e PTYPE:PDM SEQ:08 ID2:1f16b11e B9:08 BLEN:12 BODY:190ae9c8880b4c0000960102003f CRC:7c
