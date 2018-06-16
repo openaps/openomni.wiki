@@ -84,16 +84,8 @@ Taken from:
 2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62 // 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
 ```
 
-## Set time or units left when to make sound to Replace Pod right after starting new pod
-
-`4c00` Setting by Unit
-`3800` Setting by Hour
-
-Using the captured data:
-* [[Change settings when to beep for replacement by Units (Lytrix)]]
-* [[Change settings when to beep for replacement by Hours (Lytrix)]]
-
-### By units (1HR standard)
+### Set Low Reservoir Alert (1HR standard) 
+[[Change settings when to beep for replacement by Units (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 76305e3b 4c00 0064 0102 // 10U 
@@ -107,7 +99,8 @@ Using the captured data:
 19 0a df72f66d 4c00 01f4 0102 // 50U
 ```
 
-### By Hour ((10 Units standard)
+### Set Pod Expiration Alert ((10 Units standard)
+[[Change settings when to beep for replacement by Hours (Lytrix)]]
 ```
 19 LL NNNNNNNN IXXX YYYY ZZZZ
 19 0a 997f9642 3800 10a0 0302 // 01H
