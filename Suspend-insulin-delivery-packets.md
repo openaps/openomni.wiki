@@ -1,4 +1,4 @@
-### Suspend signal seems to be mixed up as an ACK signal:
+### Suspend command seems to be mixed up as an ACK signal, this is the first RAW command:
 ```
 1f05e70a 4c 1f05e70a 26 0a // 78191e5a6d10430058ff0aac022f7afe0ab15f4ba41c49521487c090d4940cd95711d00c1e29
 1f05e70a 5b 1f05e70a 3d 13 // 81fc44b700a96916a34cd968a9a75890953d24d84e29a4271b2ac89189eddf65a3a352483a22
