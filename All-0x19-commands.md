@@ -19,7 +19,7 @@ Taken from (and returning in the same order below):
 * [[Change-Pod-now-packets]]
 * [[Change-and-activate-new-Pod-packets-(yeagerm)]]
 * [[Change-and-activate-new-pod-2-(yeagerm)]]
-* [[Change settings when to beep for replacement by Units (Lytrix)]]
+* [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
 
 # Before inserting
