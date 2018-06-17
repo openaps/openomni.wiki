@@ -43,7 +43,6 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Percent Temp Basal Packets (Heltzel)]]
 * [[Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)]]
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
-* [[Cancel Temp Basal packets]]
 * [[Suspend insulin delivery packets]]
 
 * [[Resume insulin delivery packets]]
@@ -74,16 +73,19 @@ Bolus
 * [[Deactivate-POD-Normally-(Lytrix)]]
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
-* [[Set Low Reservoir Alert (Lytrix)]]
-* [[Set Pod Expiration Alert (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
 ### Settings
 * [[Program reminder on/off (Lytrix)]]
 * [[Check alarms (Lytrix)]]
+* [[Change Time (Heltzel)]]
+* [[Set Low Reservoir Alert (Lytrix)]]
+* [[Set Pod Expiration Alert (Lytrix)]]
 
-### [19 Set alerts](Command-19-Configure-Alerts)
+### [19 Configure Alerts](Command-19-Configure-Alerts)
 * [[All-0x19-commands]]
+* [[Set Low Reservoir Alert (Lytrix)]]
+* [[Set Pod Expiration Alert (Lytrix)]]
 
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
