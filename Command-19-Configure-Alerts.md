@@ -42,8 +42,8 @@ and for a triple alert $19 command is $16.
 A number of $19 commands have been collected in [[All-0x19-commands]] for easy reference.
 Here are some of the observed $19 command alert uses for different values of I:
 ```
-0: 020f 0000 0202    Turn auto warning off
-0: 0a0f 05a0 0202    Turn auto warning on if no POD status is available within `05a0` = 24 hr
+0: 020f 0000 0202    Turn 'auto' POD status warning off
+0: 0a0f 05a0 0202    Turn 'auto' POD status warning on if no POD status is available within `05a0` = 24 hr
 1:                   Alert #1 hasn't been found
 2: 2800 1283 0602    2nd alert of triple, 78.98 hour Pod End-Of-Service alert?
                        Repeats every 15 minutes during the last hour of Pod's life
