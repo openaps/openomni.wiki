@@ -1,7 +1,7 @@
 Command 1E is an reminder configuration and also tests the alarms from the POD. 
 
 On the PDM you issue this command by going to:
- * settings->system settings->signals/reminders->confirmation reminder
+ * settings->system settings->signals/reminders->confirmation reminder on PDM
  * settings->system settings->signals/reminders->program reminder
  * settings->diagnostic->check alarms
 
