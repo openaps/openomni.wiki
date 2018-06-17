@@ -20,14 +20,15 @@ It has the following format:
 * `1e 04 0e40 7c7c`
 * `1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
 * `1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
-* `1e 04 0f40 4040` Confirmation reminder on
-* `1e 04 0f40 0000` Confirmation reminder off
+* `1e 04 0f40 4040` Confirmation reminder on PDM on
+* `1e 04 0f40 0000` Confirmation reminder on PDM off
 * `1e 04 0f40 3c3c` Program reminder on
 * `1e 04 0f40 0000` Program reminder off
 
 The last 4 bits of `AA` seems to be type of alarm:
- * 2 : Beeeeep Beep Beeeeep Beep
- * E : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
+ * `02` : Beeeeep Beep Beeeeep Beep
+ * `0e` : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
+ * `0f` : Beep Beep (on PDM)
 
 
 The `BB` byte corresponds to `RR` Reminder byte in the [$13 Basal Schedule](Command-13-Extra-Basal) command.
