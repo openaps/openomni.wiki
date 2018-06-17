@@ -1,7 +1,8 @@
-Command 1E is an alarm/reminder configuration and tests the alarm from the POD. 
+Command 1E is an reminder configuration and also tests the alarms from the POD. 
 
 On the PDM you issue this command by going to:
- * settings->system settings->signals/reminders
+ * settings->system settings->signals/reminders->confirmation reminder
+ * settings->system settings->signals/reminders->program reminder
  * settings->diagnostic->check alarms
 
 It has the following format:
@@ -19,6 +20,8 @@ It has the following format:
 * `1e 04 0e40 7c7c`
 * `1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
 * `1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
+* `1e 04 0f40 4040` Confirmation reminder on
+* `1e 04 0f40 0000` Confirmation reminder off
 * `1e 04 0f40 3c3c` Program reminder on
 * `1e 04 0f40 0000` Program reminder off
 
@@ -39,16 +42,31 @@ The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command
 1e 04 0f40 3c3c  // on
 ```
 
-## Program reminder off
+## Confirmation reminder 
+Off
+```
+2018-06-18T01:09:32.643711 ID1:1f05e70a PTYPE:PDM SEQ:04 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040f40000003e2 CRC:e2
+2018-06-18T01:09:32.763665 ID1:1f05e70a PTYPE:POD SEQ:05 ID2:1f05e70a B9:24 BLEN:10 BODY:1d18002d40000018abff8303 CRC:c9
+2018-06-18T01:09:32.764450 ID1:1f05e70a PTYPE:ACK SEQ:06 ID2:00000000 CRC:90
+```
+On
+```
+2018-06-18T01:09:58.385109 ID1:1f05e70a PTYPE:PDM SEQ:07 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040f404040803a CRC:e1
+2018-06-18T01:09:58.659311 ID1:1f05e70a PTYPE:PDM SEQ:07 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040f404040803a CRC:e1
+2018-06-18T01:09:58.775562 ID1:1f05e70a PTYPE:POD SEQ:08 ID2:1f05e70a B9:2c BLEN:10 BODY:1d18002d50000018afff00f3 CRC:e9
+2018-06-18T01:09:58.775901 ID1:1f05e70a PTYPE:ACK SEQ:09 ID2:00000000 CRC:a0
+```
+
+
+## Program reminder 
+Off
 ```
 2018-06-16T23:01:35.550877 ID1:1f05e70a PTYPE:PDM SEQ:17 ID2:1f05e70a B9:10 BLEN:6 BODY:1e040f40000081ed CRC:ec
 2018-06-16T23:05:43.660183 ID1:1f05e70a PTYPE:PDM SEQ:23 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040f40000003e2 CRC:5b
-
 2018-06-16T23:01:35.620822 ID1:1f05e70a PTYPE:POD SEQ:18 ID2:1f05e70a B9:14 BLEN:10 BODY:1d1800212000000027ff8315 CRC:28
 2018-06-16T23:05:43.726745 ID1:1f05e70a PTYPE:POD SEQ:24 ID2:1f05e70a B9:24 BLEN:10 BODY:1d1800214000000037ff03ba CRC:88
 ```
-
-## Program reminder on
+On
 ```
 2018-06-16T23:03:58.197667 ID1:1f05e70a PTYPE:PDM SEQ:20 ID2:1f05e70a B9:18 BLEN:6 BODY:1e040f403c3c0386 CRC:1a
 2018-06-16T23:06:29.653897 ID1:1f05e70a PTYPE:PDM SEQ:26 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040f403c3c8189 CRC:1e
