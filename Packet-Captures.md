@@ -82,7 +82,7 @@ Bolus
 * [[Program reminder on/off (Lytrix)]]
 * [[Check alarms (Lytrix)]]
 
-### [19 Set alerts](Command-19-Cancel-basal)
+### [19 Set alerts](Command-19-Configure-Alerts)
 * [[All-0x19-commands]]
 
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
