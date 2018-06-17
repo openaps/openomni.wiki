@@ -77,6 +77,7 @@ Bolus
 
 ### Settings
 * [[Program reminder on/off (Lytrix)]]
+* [[Warning if no POD status is available within X hour (Lytrix)]]
 * [[Check alarms (Lytrix)]]
 * [[Change Time (Heltzel)]]
 * [[Set Low Reservoir Alert (Lytrix)]]
