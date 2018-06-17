@@ -1,9 +1,10 @@
 Following [[Command-19-Configure-Alerts]]:
 ```
 19 LL NNNNNNNN IVXX YYYY 0ZZZ [IVXX YYYY 0ZZZ]
-19 0a e4e418da 0a0f 003c 0202 8043 // 1 HR
-19 0a f08922b7 0a0f 0078 0202 83ed // 2 HR
-19 0a ae644678 0a0f 05a0 0202 03e3 // 24 HR
+19 0a 840d3d7d 020f 0000 0202 // Off
+19 0a e4e418da 0a0f 003c 0202 // 1 HR
+19 0a f08922b7 0a0f 0078 0202 // 2 HR
+19 0a ae644678 0a0f 05a0 0202 // 24 HR
 ```
 
 ## 1 HR
