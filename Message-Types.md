@@ -1,11 +1,11 @@
 Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command, followed by a byte indicating the length of the command. Below are the main commands and subcommands within 1 message.
 
-| Com- mand | Sub- msg | Description | [Rileylink](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit) Swift|
+| Command | Sub-msg | Description | [Rileylink](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit) Swift|
 [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | 
 | ----------------- |---- | ----------- |----------- | ------------- | ----------- | ---------- | 
 | `0x07` | | [Pairing](Command-07-Pairing-new-POD) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
-| `0x19` | | [Cancel Basal](Command-19-Cancel-basal) | [Partial](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
+| `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [Partial](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
 | `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule)| -See Below- | -See Below- | -See Below- | -See Below- |
 | `0x1A` | | [Table 0: Basal](Command-1A-Table-0) | Complete |  Partial | Partial | Not Started |
 | `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal)|  Complete |  Partial | Partial | Not Started |
