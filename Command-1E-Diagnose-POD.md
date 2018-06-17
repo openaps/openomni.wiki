@@ -1,11 +1,20 @@
-Command 1E is a diagnose command: check alarm from the POD. It has the following format:
+Command 1E is an alarm/reminder configuration and tests the alarm from the POD. 
+
+It has the following format:
 
 ```
 1e 04 AABBCCDD
 ```
  * `1e` (1 byte): mtype
  * `04` (1 byte): length (fixed)
- * `AABBCCDD` (4 bytes), some observed value are $02407c7c or $0e407c7c
+ * `AABBCCDD` (4 bytes), some observed value are:
+```
+`0240 7c7c`
+`0e40 7c7c`
+`0240 4040` Test replace pod sound (beep beep beep beep)
+`0e40 4040` Test faulty pod (beeeeeeeep)
+`0f40 3c3c` Program reminder on
+`0f40 0000` Program reminder off
 
 The last 4 bits of `AA` seems to be type of alarm:
  * 2 : Beeeeep Beep Beeeeep Beep
@@ -17,6 +26,36 @@ The `BB` byte corresponds to `RR` Reminder byte in the [$13 Basal Schedule](Comm
 The `CC` byte corresponds to `RR` Reminder byte in the [$16 Temp Basal](Command-16-Temp-Basal) command.
 
 The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command-17-Bolus-extra) command.
+
+# Program reminder on/off with new pod
+```
+1e 04 0f40 0000  // off
+1e 04 0f40 3c3c  // on
+```
+
+## Program reminder off
+```
+2018-06-16T23:01:35.550877 ID1:1f05e70a PTYPE:PDM SEQ:17 ID2:1f05e70a B9:10 BLEN:6 BODY:1e040f40000081ed CRC:ec
+2018-06-16T23:05:43.660183 ID1:1f05e70a PTYPE:PDM SEQ:23 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040f40000003e2 CRC:5b
+
+2018-06-16T23:01:35.620822 ID1:1f05e70a PTYPE:POD SEQ:18 ID2:1f05e70a B9:14 BLEN:10 BODY:1d1800212000000027ff8315 CRC:28
+2018-06-16T23:05:43.726745 ID1:1f05e70a PTYPE:POD SEQ:24 ID2:1f05e70a B9:24 BLEN:10 BODY:1d1800214000000037ff03ba CRC:88
+```
+
+## Program reminder on
+```
+2018-06-16T23:03:58.197667 ID1:1f05e70a PTYPE:PDM SEQ:20 ID2:1f05e70a B9:18 BLEN:6 BODY:1e040f403c3c0386 CRC:1a
+2018-06-16T23:06:29.653897 ID1:1f05e70a PTYPE:PDM SEQ:26 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040f403c3c8189 CRC:1e
+2018-06-16T23:03:58.267884 ID1:1f05e70a PTYPE:POD SEQ:21 ID2:1f05e70a B9:1c BLEN:10 BODY:1d1800213000000033ff012f CRC:0b
+2018-06-16T23:06:29.773413 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d180021500000003bff8060 CRC:96
+```
+
+## Confirmation reminder off
+```
+2018-06-16T23:09:39.238951 ID1:1f05e70a PTYPE:PDM SEQ:10 ID2:1f05e70a B9:08 BLEN:6 BODY:1e040f4040408241 CRC:52
+2018-06-16T23:09:39.308667 ID1:1f05e70a PTYPE:POD SEQ:11 ID2:1f05e70a B9:0c BLEN:10 BODY:1d1800211000000047ff0306 CRC:9b
+```
+
 
 # Test alarms
 ## Replace sound
@@ -41,3 +80,4 @@ The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command
 2018-06-16T23:13:50.138448 ID1:1f05e70a PTYPE:PDM SEQ:29 ID2:1f05e70a B9:30 BLEN:6 BODY:1e040e404040808c CRC:a7
 2018-06-16T23:13:50.204532 ID1:1f05e70a PTYPE:POD SEQ:30 ID2:1f05e70a B9:34 BLEN:10 BODY:1d080021600000005bff01cb CRC:56
 ```
+
