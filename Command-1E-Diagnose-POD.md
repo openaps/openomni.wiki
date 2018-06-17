@@ -8,13 +8,13 @@ It has the following format:
  * `1e` (1 byte): mtype
  * `04` (1 byte): length (fixed)
  * `AABBCCDD` (4 bytes), some observed value are:
-```
-`0240 7c7c`
-`0e40 7c7c`
-`0240 4040` Test replace pod sound (beep beep beep beep)
-`0e40 4040` Test faulty pod (beeeeeeeep)
-`0f40 3c3c` Program reminder on
-`0f40 0000` Program reminder off
+
+`1e 04 0240 7c7c`
+`1e 04 0e40 7c7c`
+`1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
+`1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
+`1e 04 0f40 3c3c` Program reminder on
+`1e 04 0f40 0000` Program reminder off
 
 The last 4 bits of `AA` seems to be type of alarm:
  * 2 : Beeeeep Beep Beeeeep Beep
@@ -80,4 +80,3 @@ The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command
 2018-06-16T23:13:50.138448 ID1:1f05e70a PTYPE:PDM SEQ:29 ID2:1f05e70a B9:30 BLEN:6 BODY:1e040e404040808c CRC:a7
 2018-06-16T23:13:50.204532 ID1:1f05e70a PTYPE:POD SEQ:30 ID2:1f05e70a B9:34 BLEN:10 BODY:1d080021600000005bff01cb CRC:56
 ```
-
