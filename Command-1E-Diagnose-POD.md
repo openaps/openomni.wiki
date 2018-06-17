@@ -7,14 +7,16 @@ It has the following format:
 ```
  * `1e` (1 byte): mtype
  * `04` (1 byte): length (fixed)
- * `AABBCCDD` (4 bytes), some observed value are:
+ * `AABBCCDD` (4 bytes)
 
-`1e 04 0240 7c7c`
-`1e 04 0e40 7c7c`
-`1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
-`1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
-`1e 04 0f40 3c3c` Program reminder on
-`1e 04 0f40 0000` Program reminder off
+## Some observed value are:
+
+* `1e 04 0240 7c7c`
+* `1e 04 0e40 7c7c`
+* `1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
+* `1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
+* `1e 04 0f40 3c3c` Program reminder on
+* `1e 04 0f40 0000` Program reminder off
 
 The last 4 bits of `AA` seems to be type of alarm:
  * 2 : Beeeeep Beep Beeeeep Beep
