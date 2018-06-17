@@ -1,5 +1,5 @@
 Following [[Command-19-Configure-Alerts]]:
-``
+```
 19 LL NNNNNNNN IVXX YYYY 0ZZZ [IVXX YYYY 0ZZZ]
 19 0a e4e418da 0a0f 003c 0202 8043 // 1 HR
 19 0a f08922b7 0a0f 0078 0202 83ed // 2 HR
