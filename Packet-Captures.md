@@ -82,6 +82,7 @@ Bolus
 * [[Change Time (Heltzel)]]
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
+* [[Confirmation reminder on/off (Lytrix]]
 
 ### [19 Configure Alerts](Command-19-Configure-Alerts)
 * [[All-0x19-commands]]
