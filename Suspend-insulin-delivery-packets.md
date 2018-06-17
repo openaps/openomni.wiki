@@ -5,7 +5,9 @@ Looking at the Package type (B9):
 - `5` = 101 in bits, which would be a PDM command, not an ACK.
 - `4` = 100 is a CON Package type
 ```
-ID1      B9 ID2
+PT=Package type and Sequence 
+
+ID1      PT ID2      B9? BLEN?
 1f05e70a 4c 1f05e70a 26 0a // 78191e5a6d10430058ff0aac022f7afe0ab15f4ba41c49521487c090d4940cd95711d00c1e29
 1f05e70a 5b 1f05e70a 3d 13 // 81fc44b700a96916a34cd968a9a75890953d24d84e29a4271b2ac89189eddf65a3a352483a22
 1f05e70a 54 1f05e70a 0d 02 // be40210c88007228ac0458731f5636e58745fe1901cda46aa443e19dc82a048bd3310414d144
