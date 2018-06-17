@@ -24,6 +24,7 @@ Taken from (and returning in the same order below):
 * [[Change-and-activate-new-pod-2-(yeagerm)]]
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
+* [[Warning-if-no-POD-status-is-available-within-X-hour-(Lytrix)]]
 
 # 1. Pairing a new pod
 ## Set Low Reservoir alert `4c00`
