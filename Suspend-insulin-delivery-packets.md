@@ -1,4 +1,5 @@
-### Suspend command seems to be mixed up as an ACK signal, this is the first RAW command:
+### Suspend command seems to be mixed up as an ACK signal:
+Below are the first RAW commands who are now translating in ACK's, see further down:
 
 Looking at the Package type (B9):
 - `5` = 101 in bits, which would be a PDM command, not an ACK.
