@@ -4,7 +4,7 @@ Command $19 can used to configure a number of different alerts.
 This command is used multiple times during initial setup
 and for various other configuration situations like changing
 the low reservoir or Pod expiration alerts and
-for Confidence Reminders,
+for Confidence Reminders.
 The $19 command can also follow a [[Command 1F Cancel-Request]],
 when the user issues a suspend.
 
@@ -42,8 +42,8 @@ and for a triple alert $19 command is $16.
 A number of $19 commands have been collected in [[All-0x19-commands]] for easy reference.
 Here are some of the observed $19 command alert uses for different values of I:
 ```
-0: 020f 0000 0202    Turn 'auto' POD status warning off
-0: 0a0f 05a0 0202    Turn 'auto' POD status warning on if no POD status is available within `05a0` = 24 hr
+0: 020f 0000 0202    Turn 'auto' POD status warning off & 3rd alert of triple
+   0a0f 05a0 0202    Turn 'auto' POD status warning on if no POD status is available within `05a0` = 24 hr
 1:                   Alert #1 hasn't been found
 2: 2800 1283 0602    2nd alert of triple, 78.98 hour Pod End-Of-Service alert?
                        Repeats every 15 minutes during the last hour of Pod's life
@@ -127,7 +127,7 @@ The Pod expiration alert type is $302.
 19 0a b76fae1a 3800 10a4 0302
 ```
 
-### Three Examples of Triple Alerts Being Set During Pairing
+### Three Examples of Triple Alerts Being Set Post Pairing
 
 Examples taken from [[Pairing]], [[Pairing 4]] and [[Pairing 5]] respectively.
 ```
@@ -137,10 +137,9 @@ Examples taken from [[Pairing]], [[Pairing 4]] and [[Pairing 5]] respectively.
 19 16 ba952b8b 79a4 10df 0502 2800 1283 0602 020f 0000 0202
 ```
 These three different examples all have the nearly the same format
-and set 3 alerts (`LL` = $16) at the same time.
-It is unknown why these triple alarms settings for
-alerts #7, #4, and #0 are configured
-in some example pairings and not others.
+and set 3 alerts (`LL` = $16) in the same command.
+The exact circumstances for these triple alert commands
+setting alerts #7, #4, and #0 are unclear.
 
 * Alert #7 is set for $10df=4319/60=71.98 hours
 with alarm type $502 with an `x xxxxxxxx` value
@@ -149,11 +148,11 @@ of $1a4=420 minutes=7 hours.
 (hard Pod End-of-Life at 72 hours + 8 hours grace) with alarm type $602.
 * Alert #0 has the 'c' bit set and an `XX` value of $f=15 minutes
 (repeat every 15 minutes?) for alarm type $0202.
-[What is this alert used for???]
-It appears to be the only example without the 'a' bit set
+The `020f 0000 0202` alert setting is the
+same one generated when turning the 'auto' POD status warning off.
+This alert setting appears to be the only example
+without the 'a' bit set
 and is also the only example with the 'c' bit set.
-Also, it is the only example for alert #0
-which has some special case handling in the Pod firmware.
 
 
 ### Double alerts for #5 and #6
