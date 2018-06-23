@@ -1,4 +1,4 @@
-# 0x19 Command
+# Various 0x19 Configure Alerts Command Captures
 
 This command is seen on the following actions:
 1. Set low reservoir and expiration during pairing new pod
@@ -27,7 +27,7 @@ Taken from (and returning in the same order below):
 * [[Warning-if-no-POD-status-is-available-within-X-hour-(Lytrix)]]
 
 # 1. Pairing a new pod
-## Set Low Reservoir alert `4c00`
+## Set Low Reservoir advisory alert `4c00`
 ```
 2018-05-25T13:03:53.163417 ID1:1f16b11e PTYPE:PDM SEQ:08 ID2:1f16b11e B9:08 BLEN:12 BODY:190ae9c8880b4c0000960102003f CRC:7c
                                1f0218c3                b61f0218c3080c                    190a0a711c2c4c000190010200a9     80
@@ -41,7 +41,7 @@ Taken from (and returning in the same order below):
 2018-01-21T17:38:31.388881 ID1:1f13ce81 PTYPE:PDM SEQ:08 ID2:1f13ce81 B9:08 BLEN:12 BODY:190a4eace2784c00006401020089 CRC:5c
 2017-09-10T22:15:56.036534 ID1:1f00ee86 PTYPE:PDM SEQ:10 ID2:1f00ee86 B9:08 BLEN:12 BODY:190a8fd392644c00006401028260 CRC:65
 ```
-## Set ?? 7837
+## Set Pairing timer `7837`
 ```
 2018-05-25T13:03:53.899806 ID1:1f16b11e PTYPE:PDM SEQ:11 ID2:1f16b11e B9:10 BLEN:12 BODY:190ac200973978370005080280c0 CRC:3d
                                1f0218c3                b91f0218c3100c                    190adaca31d278370005080201dd     20
@@ -55,7 +55,7 @@ Taken from (and returning in the same order below):
 2018-01-21T17:38:32.104855 ID1:1f13ce81 PTYPE:PDM SEQ:11 ID2:1f13ce81 B9:10 BLEN:12 BODY:190ae1111cab7837000508028032 CRC:41
 2017-09-10T22:15:56.742727 ID1:1f00ee86 PTYPE:PDM SEQ:13 ID2:1f00ee86 B9:10 BLEN:12 BODY:190a62ae7107783700050802804a CRC:4c
 ```
-## Set expiration alert `3800`
+## Set Pod expiration advisory alert `3800`
 ```
 2018-05-25T13:04:49.756953 ID1:1f16b11e PTYPE:PDM SEQ:19 ID2:1f16b11e B9:20 BLEN:12 BODY:190a434a078c380010a403020017 CRC:92
                                1f0218c3                a11f0218c3200c                    190a991cff6b38000ff003028364     10
@@ -87,10 +87,10 @@ Taken from (and returning in the same order below):
 2017-12-29T03:59:12.703221 ID1:1f05e709 PTYPE:PDM SEQ:05 ID2:1f05e709 B9:24 BLEN:18 BODY:1910e38f72125000000000006000000000000376 CRC:62 // 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
 ```
 
-## 4. Set Low Reservoir Alert (1HR standard) 
+## 4. Set Low Reservoir Advisory Alert (10U default) 
 [[Set Low Reservoir Alert (Lytrix)]]
 ```
-19 LL NNNNNNNN IXXX YYYY ZZZZ
+19 LL NNNNNNNN IXXX YYYY 0J0K
 19 0a 76305e3b 4c00 0064 0102 // 10U 
 19 0a 84e4ce3d 4c00 0096 0102 // 15U
 19 0a 25ceba2b 4c00 00c8 0102 // 20U
@@ -102,10 +102,10 @@ Taken from (and returning in the same order below):
 19 0a df72f66d 4c00 01f4 0102 // 50U
 ```
 
-## 5. Set Pod Expiration Alert ((10 Units standard)
+## 5. Set Pod Expiration Alert (4 hour default)
 [[Change settings when to beep for replacement by Hours (Lytrix)]]
 ```
-19 LL NNNNNNNN IXXX YYYY ZZZZ
+19 LL NNNNNNNN IXXX YYYY 0J0K
 19 0a 997f9642 3800 10a0 0302 // 01H
 19 0a 9d18848d 3800 1065 0302 // 02H
 19 0a 681a38bc 3800 1029 0302 // 03H
@@ -134,7 +134,7 @@ Taken from (and returning in the same order below):
 
 ## 6. Status reservoir low
 ```
-2018-06-09T21:37:56.419139 ID1:1f05e708 PTYPE:PDM SEQ:10 ID2:1f05e708 B9:34 BLEN:12 BODY:190a9bc35f8c4c000064010281e4 CRC:93 10e left
+2018-06-09T21:37:56.419139 ID1:1f05e708 PTYPE:PDM SEQ:10 ID2:1f05e708 B9:34 BLEN:12 BODY:190a9bc35f8c4c000064010281e4 CRC:93   Set 10U low reservoir limit
 2018-06-09T21:43:33.720959 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:04 BLEN:12 BODY:190a6b6cae37400000000000006c CRC:75 
 // minute before flatline
 ```
@@ -148,7 +148,7 @@ Taken from (and returning in the same order below):
 ## Turn POD status warning within X hr on/off
 Following [[Command-19-Configure-Alerts]]:
 ```
-19 LL NNNNNNNN IVXX YYYY 0ZZZ [IVXX YYYY 0ZZZ]
+19 LL NNNNNNNN IVXX YYYY 0J0K
 19 0a 840d3d7d 020f 0000 0202 // Off
 19 0a e4e418da 0a0f 003c 0202 // 1 HR
 19 0a f08922b7 0a0f 0078 0202 // 2 HR
