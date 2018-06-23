@@ -7,13 +7,14 @@ Command `$1F` is the Cancel command. It has the following format:
  * `05` (1 byte): The cancel command always has a fixed length of `05`
  * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
  * `AX` (1 byte): Command byte of the form `aaaa0bcd`:
-   * The `aaaa` (`A`) nibble is the type of the Pod alarm/beep type to sound.
+   * The `aaaa` (`A`) nibble in the range of (0..8)
+   and is the type of the Pod alarm/beep type to sound.
    An `aaaa` value of 0 is no alarm,
-   while other values create different types of beeps.
+   while other values create different types of beeps,
+   2 is used for generate two quick beeps, and
    6 is used by the PDM when cancelling a temporary basal or
    a bolus and generates one longer beep.
-   The value might only be in the range of 0..8 are known to be OK to use,
-   a value of $F has been seen to lock up a Pod with a constant beep mode.
+   Values of `A` larger than 8 are out of range and can lock up a Pod with a constant beep.
    * The `b` ($04) bit being set will cancel any ongoing bolus
    and will turn off the `RR` reminder variables set
    from the [$17 Bolus Extra](Command-17-Bolus-extra) command.
@@ -66,8 +67,8 @@ in conjunction with a `$19` command.
 Consider this example Suspend for 0.5 hours taken from
 [[Temp basal with suspend cancel (csholmq)]].
 ```
-1f 05 NNNNNNNN AX 19 LL NNNNNNNN IVXX YYYY 0ZZZ IVXX YYYY 0ZZZ
-1f 05 b15898b0 03 19 10 b15898b0 580f 000f 0604 6800 001e 0302
+1f 05 NNNNNNNN AX  19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K
+1f 05 b15898b0 03  19 10 b15898b0 580f 000f 0604 6800 001e 0302
 ```
 In this example,
 the Cancel Command `AX` value of `$03` won't sound a beep with an
@@ -75,7 +76,7 @@ the Cancel Command `AX` value of `$03` won't sound a beep with an
 while the `c` ($02) and `d` ($01) bits being set will cancel
 the current temporary basal and basal programs
 and clears any associated Confidence and Program Reminders.
-The subsequent `$19` Configure Alerts command then sets the Suspend related beeps.
+The subsequent [[Command 19 Configure Alerts]] then sets the Suspend related beeps.
 
 
 ## Cancel Insulin Delivery
