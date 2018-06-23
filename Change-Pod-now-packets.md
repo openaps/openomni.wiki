@@ -10,3 +10,7 @@ PDM beeps. Confirm. PDM displays "Pod Expiration Advisory:  Change Pod now". Con
 2017-09-28T15:11:20.380501 ID1:1f0b3556 PTYPE:POD SEQ:25 ID2:1f0b3556 B9:08 BLEN:10 BODY:1d1905a50800004397cd0258 CRC:2e
 2017-09-28T15:11:20.415843 ID1:1f0b3556 PTYPE:ACK SEQ:26 ID2:00000000 CRC:60
 ```
+0x19 Confirm / Acknowledge from PDM without taking any action:
+```
+19 0a ac34131c 7000 0000 0000 816c
+```
