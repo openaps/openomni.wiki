@@ -75,6 +75,14 @@ Bolus
 * [[Beeps change POD (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 
+### POD ending setups
+* [End date (using 1 hour before end)](Beeps-change-POD-%28Lytrix%29)
+* [[End date (using 24 hours before end)]]
+* [[Reservoir almost empty (10U)]]
+* [[Reservoir almost empty (50U)]]
+* [[Auto on (1H)]]
+* [[Auto on (24H)]]
+
 ### Settings
 * [[Program reminder on/off (Lytrix)]]
 * [[Warning if no POD status is available within X hour (Lytrix)]]
