@@ -79,9 +79,8 @@ Bolus
 * [End date (using 1 hour before end) (Lytrix)](Beeps-change-POD-%28Lytrix%29)
 * [[End date (using 24 hours before end)]]
 * [[Reservoir almost empty (10U)]]
-* [[Reservoir almost empty (50U)]]
 * [[Auto on (1H)]]
-* [[Auto on (24H)]]
+* [[Auto on (1H) + Low reservoir]]
 
 ### Settings
 * [[Program reminder on/off (Lytrix)]]
