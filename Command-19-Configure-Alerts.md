@@ -10,28 +10,30 @@ when the user issues a suspend.
 
 `19 LL NNNNNNNN IVXX YYYY 0J0K [IVXX YYYY 0J0K]...`
 
-* `LL` = Length of command
-* `NNNNNNNN` (4 bytes) = Nonce
-* `IVXX` (2 bytes) of the bit format `0iiiabcx xxxxxxxx`
+* `19` (1 byte): *Mtype* of $19 specifies a Configure Alerts Command
+* `LL` (1 byte): *Length* of command (typically $0a, $10 or $16)
+* `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
+* `IVXX` (2 bytes): bit format `0iiiabcx xxxxxxxx` as follows:
   * `0iii` is the 3-bit alert number (0..7).
-  * The `a` ($08) bit being set indicates that an audio alert is to be sounded when the limit is reached.
-  * The `b` ($04) bit being set indicates that this command is for setting a reservoir level alert and not time based alert.
-  * The `c` ($02) bit appears to modifier for auto off and/or hazard control.
-  * `x xxxxxxxx` is a 9-bit value in minutes
-* `YYYY` (2 bytes): 14-bit value for the alert
+  * The `a` ($0800) bit being set indicates that an audio alert is to be sounded when the limit is reached.
+  * The `b` ($0400) bit being set indicates that this alert is for setting a low reservoir alert and a not time based alert.
+  * The `c` ($0200) bit being set indicates that this alert is for the Auto-Off function.
+  * `x xxxxxxxx` is a 9-bit value for the alert duration in minutes
+* `YYYY` (2 bytes): 14-bit alert value
   * If `b` bit is 0,
-  `YYYY` is the number of minutes before alerting,
+  `YYYY` is the number of minutes from now before alerting,
   maximum value 4,800 (i.e., 80 hours).
   * If `b` bit is 1,
-  `YYYY` is the number of units for low reservoir alert x 10 (i.e., the # of 0.05U pulses / 2),
+  `YYYY` is the number of units for low reservoir alert x 10
+  (i.e., the # of 0.05U pulses / 2),
   maximum value 500 (i.e., 50U x 10).
-* `0J0K` (2 bytes): 12-bit alert/beep type consisting of two bytes: `0J` and `0K`.
+* `0J0K` (2 bytes): 12-bit beep type consisting of two bytes with only a bottom nibble of each byte being of significance: `0J` and `0K`.
 The bottom `0K` byte is a beep type value from 0 (silent) to 8.
 Beep type `02` is very common and will cause two short beeps.
 The top `0J` byte appears to act as a bit mask modifier for the `0K` byte if set.
 
 The three-word entries can be repeated an arbitrary number of times
-for setting multiple alerts with the same command.
+for setting multiple alerts with the same $19 command.
 The command length `LL`
 for a single alert $19 command is $0a,
 for a double alert $19 command is $10,
@@ -41,13 +43,13 @@ Some observed values for different values of `I`:
 ```
 0 - Auto-off advisory alert
 020f 0000 0202    Auto-off disabled (the 'a' bit off disables Auto-off)
-0a0f 003c 0202    Auto-off enabled 1 hour, $003c=60 = 1 hr, $0f=15 min warnings
-0a0f 05a0 0202    Auto-off enabled 24 hours, $05a0=1440 = 24 hrs, $0f=15 min warnings
+0a0f 003c 0202    Auto-off enabled 1 hour, $003c=60=1 hr, $0f=15 min limit
+0a0f 05a0 0202    Auto-off enabled 24 hours, $05a0=1440=24 hrs, $0f=15 min
 
-1 - Unknown
+1 - Never Observed
 
-2 - Pod End-of-Service alert?
-2800 1283 0602    2nd alert of triple, $1283=4739 min=78.98 hrs Pod End-Of-Service warning alert
+2 - Pod End-of-Service alert
+2800 1283 0602    2nd alert in startup triple, $1283=4739 min=78.98 hrs Pod End-Of-Service warning alert
 
 3 - Pod Expiration advisory alert
 3800 0ff0 0302    Pod startup #3 & Pod expiration configure, $0ff0=4080 min=68 hrs (default) Pod expiration advisory alert
@@ -55,18 +57,18 @@ Some observed values for different values of `I`:
 4 - Low Reservoir advisory alert
 4c00 00c8 0102    Pod startup #1 & low reservoir configure, $00c8=200=10U ('b' bit set) Low Reservoir advisory alert
 
-5 - Suspend in Progress advisory alert? (always seen paired with #6)
+5 - Suspend in Progress advisory alert (always observed paired with #6)
 5000 0000 0000    After a Resume Insulin delivery with a Confidence Reminder ('a' bit off clears Suspend alert #5)
-580f 000f 0604    As part of a Suspend, after silent $1F Cancel command ($0f=15 min)
+580f 000f 0604    As part of a Suspend, after silent $1F Cancel command ($0f = 15 min)
 
-6 - Suspend Time Ended advisory alert? (always seen paired with #5)
+6 - Suspend Time Ended advisory alert (always observed paired with #5)
 6000 0000 0000    After a Resume Insulin delivery with a Confidence Reminder ('a' bit off clears Suspend alert #6)
 6800 001e 0302    As part of a Suspend, after silent $1F Cancel command ($1e = 30 min)
 
-7 - Timer Limit alert?
+7 - Timer Limit alert
 7837 0005 0802    Pod startup #2: 5 minute alert for priming ($37=55, 5+55=60 min total)
 786e 000a 0802    Fake internal call uses this constructed command for a 10 min alert ($6e=110, 10+110=120 min total)
-79a4 10df 0502    1st alert of triple: $10df=4319 min=71.98 hrs, $1a4=420 min=7 hrs (71.98+7=78.98 hrs total)
+79a4 10df 0502    1st alert of startup triple: $10df=4319 min=71.98 hrs, $1a4=420 min=7 hrs (71.98+7=78.98 hrs total)
 7964 003c 0502    $3c=60 min alert in [[Status packets 33U left in reservoir]] ($164=356, 60+356=416 min total)
 ```
 
@@ -95,8 +97,8 @@ The low reservoir beep type is $102.
 
 
 ### Second Pairing $19 Command
-The following $19 Configure Alerts Command is used before the priming
-sequence is started:
+The following $19 Configure Alerts Command is used
+before the priming sequence is started:
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K
 19 0a 305a108b 7837 0005 0802
@@ -110,10 +112,13 @@ every 5 minutes to indicate that time is passing. If you
 do not set up the Pod within 60 seconds, you must
 deactivate and discard it.
 ```
-The $19 Configure Alerts command for alert #7 implements this particular policy.
-The `YYYY` value of 5 denotes the beep every 5 minutes using beep type `$0802`
-while the `XX` value of `$37` = 55 means that this alert will repeat until
-an additional 55 minutes have passed if this condition is not cleared?
+The $19 Configure Alerts command for alert #7
+implements this particular policy.
+The `YYYY` value of 5 denotes the beep after
+5 minutes using beep type `$0802`
+while the `XX` value of `$37` = 55
+means that this alert will repeat until
+an additional 55 minutes have passed if this condition is not cleared.
 
 
 ### Third Pairing $19 Command
@@ -129,32 +134,12 @@ the `YYYY` value will vary.
 The Pod expiration beep type is $302.
 
 
-### Other Pairing Examples Showing $19 Sequences
-```
-19 LL NNNNNNNN IVXX YYYY 0J0K
-19 0a ae01a66c 4c00 0064 0102
-19 0a 305a108b 7837 0005 0802
-19 0a 365deab7 3800 0ff0 0302
+### Fourth Pairing $19 Command Triple Alert
 
-19 LL NNNNNNNN IVXX YYYY 0J0K
-19 0a 8c61ee59 4c00 00c8 0102
-19 0a c0256620 7837 0005 0802
-19 0a acf076ca 3800 10a4 0302
-
-19 LL NNNNNNNN IVXX YYYY 0J0K
-19 0a b83db892 4c00 0064 0102
-19 0a d14d9c49 7837 0005 0802
-19 0a fddb8e55 3800 0ff0 0302
-
-19 LL NNNNNNNN IVXX YYYY 0J0K
-19 0a c8a1e987 4c00 00c8 0102
-19 0a e3955e60 7837 0005 0802
-19 0a b76fae1a 3800 10a4 0302
-```
-
-### Three Examples of Triple Alerts Being Set Post Pairing
-
-Examples taken from [[Pairing]], [[Pairing 4]] and [[Pairing 5]] respectively.
+The fourth and final pairing $19 Command sets a triple alert
+and is used during the Cannula insert.
+Examples are taken from [[Pairing]], [[Pairing 4]],
+and [[Pairing 5]] respectively:
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K IVXX YYYY 0J0K
 19 16 feb6268b 79a4 10de 0502 2800 1282 0602 020f 0000 0202
@@ -162,22 +147,39 @@ Examples taken from [[Pairing]], [[Pairing 4]] and [[Pairing 5]] respectively.
 19 16 ba952b8b 79a4 10df 0502 2800 1283 0602 020f 0000 0202
 ```
 These three different examples all have the nearly the same format
-and set 3 alerts (`LL` = $16) in the same command.
-The exact circumstances for these triple alert commands
-setting alerts #7, #4, and #0 are unclear.
+and set 3 alerts (`LL` = $16) in the same command
+to set the #7, #2 and #0 alerts.
+The only difference is the exact `YYYY` values used
+for the first two alerts which can vary depending on how long
+it took to get to this part of the pairing sequence
+(e.g., in the first example the non-zero `YYYY` values are 1
+less than in the other two examples which indicates that this pairing sequence took a minute longer than with the other 2 examples).
+Now let's examine the last triple alert example in more detail.
 
 * Alert #7 is set for $10df=4319/60=71.98 hours
-with alarm type $502 with an `x xxxxxxxx` value
+with beep type $502 with an `x xxxxxxxx` value
 of $1a4=420 minutes=7 hours.
-* Alert #2 is set for $1283=4739/60=78.98 hours
-(hard Pod End-of-Life at 72 hours + 8 hours grace) with beep type $602.
-* Alert #0 has the 'c' bit set and an `XX` value of $f=15 minutes
-(repeat for 15 minutes) for beep type $0202.
-The `020f 0000 0202` alert setting is the
-same one generated when turning the 'auto' POD status warning off.
+This alert presumably sets up the beeping that
+occurs at 72 hours in the life of the Pod which
+will continue for the next 7 hours.
+* Alert #2 is set for $1283=4739/60=78.98 hours with beep type $602.
+This alert presumably sets up the beeping that occurs at 79 hours,
+which is the last hour of the Pod's absolute maximum 80 hour life.
+* Alert #0 has the 'c' ($0200) bit set which indicates
+that is an Auto-off alert.
+Since the 'a' ($0800) bit is not set,
+this alert is disabling the Auto-off alert
+and the `XX` value of $0f
+and the beep type of $0202 are actually not used.
+Presumably if an Auto-off time had previously been set in the PDM,
+the 'a' bit would have been set for this alert and the `YYYY` value
+would be the number of minutes for the Auto-off function
+with an `XX` value of $0f = 15 minutes
+and a beep type of $0202
+(e.g., for a 2 hour Auto-off: `0a0f 0078 0202`).
 
 
-### Suspend Double Alerts
+## Suspend Double Alerts
 
 As noted in the Suspend section of the [[Command 1F Cancel Request]],
 a double alert for #5 and #6 is used
@@ -188,7 +190,7 @@ as shown this example for a 30 minute Suspend:
 1f 05 b15898b0 03  19 10 b15898b0 580f 000f 0604 6800 001e 0302
 ```
 For the #5 alert
-both `XX` and `YYYY` values are `$f` or 15 minutes
+both `XX` and `YYYY` values are `$0f` or 15 minutes
 using beep type `0J0K` of `$0604` while
 for the #6 alert `XX` is 0 while `YYYY` is `$1e` or 30 minutes
 using beep type `0J0K` of `$0302`.
@@ -199,13 +201,13 @@ a Pod advisory alarm will occur.
 Presumably these two alerts will implement this policy.
 
 
-### Resume Double Alerts
+## Resume Double Alerts
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K
 19 10 d4106aba 5000 0000 0000 6000 0000 0000
 ```
 Double alerts for #5 and #6 can be found with all zeroes
-in multiple locations to basically clear the both alerts
+in multiple locations to clear both alerts set
 as part of a resume like operation:
 
 * [[Resume insulin delivery packets]]
@@ -219,7 +221,7 @@ existing alerts for #5 and #6 using all zero values for
 `VXX`, `YYYY` and `0J0K` values.
 
 
-### Set Low Reservoir Advisory Alert
+## Set Low Reservoir Advisory Alert
 
 Consider the following example of setting the maximum 50U low reservoir alert.
 ```
@@ -236,7 +238,7 @@ the `0J0K` value of `$0102` is beep type $102.
 The default low reservoir alert is for 10U
 which has a `YYYY` value of 10U x 10 = 100 = `$0064`.
 
-Examples from [[Set Low Reservoir Alert (Lytrix)]]
+Examples from [[Set Low Reservoir Alert (Lytrix)]]:
 
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K
@@ -252,9 +254,10 @@ Examples from [[Set Low Reservoir Alert (Lytrix)]]
 ```
 
 
-### Set Pod Expiration Advisory Alert
+## Set Pod Expiration Advisory Alert
 
-Consider the following example of setting the Pod expiration alert to 2 hours.
+Consider the following example of setting the
+Pod expiration alert to 2 hours.
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K
 19 0a cd665f5c 3800 1065 0302
@@ -264,15 +267,16 @@ the PDM uses an `IVXX` value of `$3800`.
 In this case,
 alert #3 is for the Pod expiration advisory alert with `YYYY`
 specifying the number of minutes from now until the beeps using beep type $302.
-In this example, `YYYY` was `$1065` = 4197/60 = 69.95 hours from now.
+In this example,
+`YYYY` was `$1065` = 4197/60 = 69.95 hours from now.
 Since the Pod is considered expired at 72 hours and 2 hours earlier would be 70,
-the 69.95 value indicates that 0.05 hours = 3 minutes have passed since Pod pairing
-until this $19 Configure Alerts command was run.
+the 69.95 value indicates that 0.05 hours = 3 minutes have passed since Pod the pairing
+until this $19 command was run.
 The default Pod expiration alert is 4 hours before the
 72-hour Pod expiration immediately upon Pod startup
-and has a `YYYY` value of 68x60 = 4080 = `$0ff0`.
+which has a `YYYY` value of 68 x 60 = 4080 = `$0ff0`.
 
-Examples from [[Set Pod Expiration Alert (Lytrix)]]
+Examples from [[Set Pod Expiration Alert (Lytrix)]]:
 
 ```
 19 LL NNNNNNNN IVXX YYYY 0J0K
@@ -304,5 +308,54 @@ Examples from [[Set Pod Expiration Alert (Lytrix)]]
 
 The `YYYY` values of `0b3c` to `10a0` (2877 to 4256)
 means that beep type $302 will be delivered between
-47.95 and 70.93 hours from now
-which is about 24 to 1 hour before the 72-hour nominal Pod expiration.
+47.95 and 70.93 hours from now which is about
+24 to 1 hour before the 72-hour nominal Pod expiration.
+
+
+## Set Auto-off Alert
+
+Examples from [[Warning if no POD status is available within X hour (Lytrix)]]:
+
+```
+19 LL NNNNNNNN IVXX YYYY 0ZZZ
+19 0a 840d3d7d 020f 0000 0202     // Off (Auto-off disabled)
+19 0a e4e418da 0a0f 003c 0202     // 1H ($003c = 60 minutes)
+19 0a f08922b7 0a0f 0078 0202     // 2H ($0078 = 120 minutes)
+19 0a ae644678 0a0f 05a0 0202     // 24H ($05a0 = 1440 minutes)
+```
+In all of these Auto-off examples,
+the 'c' bit is set indicating that these
+alerts are for the Auto-offfunction.
+For the Off (Auto-off disabled) case,
+the 'a' bit is clear which disables the Auto-off alarm.
+For the other examples,
+the 'a' bit is set which enables the Auto-off function.
+When Auto-off is enabled ('a' == 1, 'b' == 0, 'c' == 1),
+then `YYYY` specifies the number of minutes for the Auto-off timer.
+The `XX` value of `$0f` = 15 indicates
+that this advisory alarm will escalate to an Auto-off
+hazard alarm if not acknowledged within 15 minutes.
+
+
+## Other Pairing Examples Showing the First Three $19 Commands
+```
+19 LL NNNNNNNN IVXX YYYY 0J0K
+19 0a ae01a66c 4c00 0064 0102
+19 0a 305a108b 7837 0005 0802
+19 0a 365deab7 3800 0ff0 0302
+
+19 LL NNNNNNNN IVXX YYYY 0J0K
+19 0a 8c61ee59 4c00 00c8 0102
+19 0a c0256620 7837 0005 0802
+19 0a acf076ca 3800 10a4 0302
+
+19 LL NNNNNNNN IVXX YYYY 0J0K
+19 0a b83db892 4c00 0064 0102
+19 0a d14d9c49 7837 0005 0802
+19 0a fddb8e55 3800 0ff0 0302
+
+19 LL NNNNNNNN IVXX YYYY 0J0K
+19 0a c8a1e987 4c00 00c8 0102
+19 0a e3955e60 7837 0005 0802
+19 0a b76fae1a 3800 10a4 0302
+```
