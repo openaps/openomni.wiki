@@ -1,8 +1,8 @@
--Low reservoir setting set for 50U. 
+-Low reservoir alarm set for 50U 
 
--Get Status. Set bolus for 20.25U. 
+-Get Status. Set bolus for 20.25U 
 
--Low reservoir alarm sounds.
+-Low reservoir alarm sounds
 
 -Wake/confirm. Alarm shows: Low reservoir: 48U. Click OK to cancel alarm.  
 
