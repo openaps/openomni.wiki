@@ -81,6 +81,7 @@ Bolus
 * [[Reservoir almost empty (50U) (Heltzel)]]
 * [[Auto on (1H)]]
 * [[Auto on (1H) + Low reservoir]]
+* [[All possible cancel Beeps recordings of 1f commands (Lytrix)]]
 
 ### Settings
 * [[Program reminder on/off (Lytrix)]]
