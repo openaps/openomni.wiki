@@ -5,13 +5,7 @@ Following the https://github.com/openaps/openomni/wiki/Command-1F-Cancel-Request
 These are all possible audio nibbles:
 
 * `0`  Not recorded
-* `1` `1f050505f9ab120304`   
-<audio
-        id="t-rex-roar"
-        controls
-        src="https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-1.wav">
-        Your browser does not support the <code>audio</code> element.
-    </audio>
+* `1` `1f050505f9ab120304` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-1.wav
 * `2` `1f05bb6cc6ef220295` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-2.wav
 * `3` `1f05330ca9ec320341` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-3.wav
 * `4` `1f057ac3649f420387` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-4.wav
@@ -26,7 +20,6 @@ These are all possible audio nibbles:
 * `D` `1f05893bbd15d28090` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-D.wav
 * `E` `1f05b78edb08e28116` No sound
 * `F` `1f0599c87d3d07004f` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-F.wav
-
 
 
 
