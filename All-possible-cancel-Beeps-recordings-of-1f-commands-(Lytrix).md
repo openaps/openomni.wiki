@@ -5,11 +5,13 @@ Following the https://github.com/openaps/openomni/wiki/Command-1F-Cancel-Request
 These are all possible audio nibbles:
 https://soundcloud.com/eelke-jager/sets/omnipod-1f-cancel-beeps
 
-* `0`  Not recorded
+* `0`  No sound
 * `1` `1f050505f9ab120304` [Play Sound](https://soundcloud.com/eelke-jager/1f-nibble-1?in=eelke-jager/sets/omnipod-1f-cancel-beeps)
 * `2` `1f05bb6cc6ef220295` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-2.wav
-* `3` `1f05330ca9ec320341` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-3.wav
-* `4` `1f057ac3649f420387` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-4.wav
+* `3` BipBip 
+`1f05330ca9ec320341` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-3.wav
+* `4` Beep
+`1f057ac3649f420387` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-4.wav
 * `5` BeepBeepBeep
 `1f05f6eef53c52804b` https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-5.wav
 * `6` Beeeeeep 
