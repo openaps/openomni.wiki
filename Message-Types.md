@@ -5,8 +5,9 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | ----------------- |---- | ----------- |----------- | ------------- | ----------- | ---------- | 
 | `0x07` | | [Pairing](Command-07-Pairing-new-POD) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
+| `0x11` | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | Not Started | Not Started | Not Started | Not Started
 | `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [Partial](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
-| `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule)| -See Below- | -See Below- | -See Below- | -See Below- |
+| `0x1A` | | [Insulin Schedule](Command-1A-Insulin-Schedule)| --See Below-- | --See Below-- | --See Below-- | --See Below-- |
 | `0x1A` | | [Table 0: Basal](Command-1A-Table-0) | Complete |  Partial | Partial | Not Started |
 | `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal)|  Complete |  Partial | Partial | Not Started |
 | `0x1A` | | [Table 1: Temp Basal](Command-1A-Table-1) |  Complete |  Not Started | Not Started | Not Started |
@@ -34,7 +35,6 @@ Many message types have currently unknown meanings. Some speculative notes:
 | ----------------- | ----------- |
 | `0x08` | 8-byte request, used in 1d message to state >50 units |
 | `0x09` | used in 1d message to state <50 units |
-| `0x11` | Using Nonce : appears after a "Pod soon be stopped"|
 | `0x18` | |
 | `0x1B` | |
 | `0x21` | |
