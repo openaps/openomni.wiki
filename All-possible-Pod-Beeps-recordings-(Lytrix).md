@@ -3,7 +3,7 @@
 Following the https://github.com/openaps/openomni/wiki/Command-1F-Cancel-Request command:
 
 These are all possible audio nibbles:
-https://soundcloud.com/eelke-jager/sets/omnipod-1f-cancel-beeps
+https://soundcloud.com/eelke-jager/sets/omnipod-beeps
 
 * `0`  No sound
 * `1` _BeepBeepBeepBeep_
