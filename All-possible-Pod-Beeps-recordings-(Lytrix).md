@@ -1,5 +1,9 @@
 # All possible beep types
 
+Regarding alarms:
+Many alarms (such as Auto-off) will escalate and result in deactivation of the active Pod if ignored. Be sure to respond to all alarms when they occur.
+
+
 Following the https://github.com/openaps/openomni/wiki/Command-1F-Cancel-Request command:
 
 These are all possible audio nibbles:
