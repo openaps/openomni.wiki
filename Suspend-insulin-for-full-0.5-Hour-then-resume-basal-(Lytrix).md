@@ -21,7 +21,14 @@
 
 At exactly half an hour _bipbeepbipbeep bipbeepbipbeep_ by Pod, without any communication.
 
-### PDM states Suspended, issues a Resume basal
+### PDM Status check
+```
+2018-06-28T00:14:41.175821 ID1:1f05e70b PTYPE:PDM SEQ:17 ID2:1f05e70b B9:0c BLEN:3 BODY:0e010080a4 CRC:74 
+2018-06-28T00:14:41.195403 ID1:1f05e70b PTYPE:POD SEQ:18 ID2:1f05e70b B9:10 BLEN:10 BODY:1d08001ce800200213ff00bd CRC:25 
+2018-06-28T00:14:41.229747 ID1:1f05e70b PTYPE:ACK SEQ:19 ID2:1f05e70b CRC:0a 
+```
+
+### Issue a Resume basal schedule
 ```
 2018-06-28T00:14:46.817119 ID1:1f05e70b PTYPE:PDM SEQ:20 ID2:1f05e70b B9:14 BLEN:3 BODY:0e01018087 CRC:e1 
 2018-06-28T00:14:47.218850 ID1:1f05e70b PTYPE:ACK SEQ:22 ID2:1f05e70b CRC:e7 
@@ -33,4 +40,3 @@ At exactly half an hour _bipbeepbipbeep bipbeepbipbeep_ by Pod, without any comm
 2018-06-28T00:14:48.730602 ID1:1f05e70b PTYPE:POD SEQ:29 ID2:1f05e70b B9:20 BLEN:10 BODY:1d18001cb800000213ff83f8 CRC:57 
 2018-06-28T00:14:48.731265 ID1:1f05e70b PTYPE:ACK SEQ:30 ID2:1f05e70b CRC:fe
 ```
-
