@@ -21,7 +21,7 @@
 
 At exactly half an hour _bipbeepbipbeep bipbeepbipbeep_ by Pod, without any communication.
 
-### PDM Status check
+### PDM Status check after Suspension time of 0.5H has past
 ```
 2018-06-28T00:14:41.175821 ID1:1f05e70b PTYPE:PDM SEQ:17 ID2:1f05e70b B9:0c BLEN:3 BODY:0e010080a4 CRC:74 
 2018-06-28T00:14:41.195403 ID1:1f05e70b PTYPE:POD SEQ:18 ID2:1f05e70b B9:10 BLEN:10 BODY:1d08001ce800200213ff00bd CRC:25 
