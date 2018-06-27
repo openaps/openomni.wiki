@@ -1,6 +1,6 @@
 # The $11 Acknowledge Alerts Command
 
-Command `$11` is the Acknowledge Alert command. It has the following format:
+Command `$11` is the Acknowledge Alerts command. It has the following format:
 ```
 11 05 NNNNNNNN MM
 ```
