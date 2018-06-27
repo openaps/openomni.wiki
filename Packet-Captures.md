@@ -79,7 +79,7 @@ Bolus
 * [End date (using 1 hour before end) (Lytrix)](Beeps-change-POD-%28Lytrix%29)
 * [[End date (using 24 hours before end)]]
 * [[Reservoir almost empty (50U) (Heltzel)]]
-* [[Auto off (1H)]]
+* [[Auto off (1H) (Lytrix)]]
 * [[Auto off (1H) + Low reservoir]]
 * [[All possible Pod Beeps recordings (Lytrix)]]
 
