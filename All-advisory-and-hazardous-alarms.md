@@ -12,7 +12,7 @@
 | - | `4` |_Beep_ | | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-4.wav |
 | - | `5` |_BeepBeepBeep_ | **Suspend in progress** | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-5.wav |
 | - | `6` | _Beeeeeep_ |  | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-6.wav
-| Alarm | `7` |_BipBipBip BipBipBip_ | **Timer limit** | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-7.wav |
+| - | `7` |_BipBipBip BipBipBip_ | **Timer limit** | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-7.wav |
 | - | `8`| _BeeepBeeep_ | | | https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-8.wav |
 | Hazardous | | _Beeeee...eeep_ | **Replace pod** | Continuous tone |  https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-F.wav|
 | Hazardous | | _Beeeee...eeep_ | **Empty reservoir. Insulin delivery stopped.** | Continuous tone |  https://github.com/openaps/openomni/blob/master/audio_recordings/1f-nibble-F.wav|
