@@ -96,6 +96,7 @@ Bolus
 * [[All-0x19-commands]]
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
+* [[All advisory and hazardous alarms]]
 
 ### [02 Status Error/Failures](Command-02-Status-Error-response)
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
