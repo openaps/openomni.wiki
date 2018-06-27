@@ -44,7 +44,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)]]
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
 * [[Suspend insulin delivery packets]]
-
+* [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
 * [[Resume insulin delivery packets]]
 
 * [[Enable Different Preset Basal packets]]
