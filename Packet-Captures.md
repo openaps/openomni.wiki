@@ -45,6 +45,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
 * [[Suspend insulin delivery packets]]
 * [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
+* [[Suspend Resume Capture 0.5h (Lytrix)]]
 * [[Suspend Resume Captures (ps2)]]
 * [[Resume insulin delivery packets]]
 
