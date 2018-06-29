@@ -42,7 +42,9 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp-basal-1.10U-h-1-hour-(Lytrix)---bolus-1-U]]
 * [[Percent Temp Basal Packets (Heltzel)]]
 * [[Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)]]
+
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
+
 * [[Suspend insulin delivery packets]]
 * [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
 * [[Suspend Resume Capture 0.5h (Lytrix)]]
@@ -51,6 +53,8 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
+
+* [[Set Basal schedule with 24 time slots (Lytrix)]]
 
 * [[Temp Basal 30U with cancel (csholmq)]]
 * [[Temp basal with suspend/cancel (csholmq)]]
