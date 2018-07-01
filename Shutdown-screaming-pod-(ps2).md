@@ -1,3 +1,5 @@
+Normal shutdown of a pod by PDM.  The pod and pdm were alarming because of expiration of 8 hour window expiration.
+
 ```
 2018-07-01T04:13:03.3d ID1:1f00ee87 PTYPE:PDM SEQ:29 ID2:1f00ee87 B9:3c BLEN:3 BODY:0e010103af CRC:f8
 2018-07-01T04:13:03.3d ID1:1f00ee87 PTYPE:POD SEQ:30 ID2:1f00ee87 B9:00 BLEN:21 BODY:021301000000000000128407 CRC:ff
