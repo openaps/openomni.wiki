@@ -80,6 +80,7 @@ Bolus
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
+* [[Shutdown-screaming-pod-(ps2)]]
 
 ### POD beep statuses with different ending setups
 * [End date (using 1 hour before end) (Lytrix)](Beeps-change-POD-%28Lytrix%29)
