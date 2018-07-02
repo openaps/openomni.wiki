@@ -1,7 +1,7 @@
 Differences 24 entries basal schedule PDM vs RL
 
 Suspend and then chosen basal schedule
-* 00:00 -00:30  `0,05`
+* 00:00 -00:30  `0,50`
 * 00:30 -01:00 `10,00`
 * 01:00 -01:30  `1,00`
 * 01:30 -02:00 `11,50`
