@@ -55,7 +55,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Enable Different Preset Basal (Lytrix)]]
 
 * [[Set Basal schedule with 24 time slots (Lytrix)]]
-
+* [[Differences between PDM and RL with 24 entries basal schedule (Lytrix)]]
 * [[Temp Basal 30U with cancel (csholmq)]]
 * [[Temp basal with suspend/cancel (csholmq)]]
 * [[Temp basal (pc) with suspend/cancel (csholmq)]]
