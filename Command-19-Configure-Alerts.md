@@ -28,12 +28,12 @@ when the user issues a suspend.
   (i.e., the # of 0.05U pulses / 2),
   maximum value 500 (i.e., 50U x 10).
 * `0J0K` (2 bytes): 12-bit beep word consisting of two bytes `0J` and `0K`.
-  * The `J` nibble is a beep repeat type value. The following patterns have been identified in limited testing (undoubtably there are differences between apparent repeated actions that are yet to be identified):
+  * The `J` nibble is a beep repeat pattern value:
     * 0 - Beep once
     * 1 - Beep every minute for 3 minutes and repeat every 60 minutes
-    * 2 - Beep every minute
+    * 2 - Beep every minute for 15 minutes
     * 3 - Beep every minute for 3 minutes and repeat every 15 minutes
-    * 4 - Beep every 2 or 3 minutes
+    * 4 - Beep at 2, 5, 8, 11, ... 53, 56, 59 minutes
     * 5 - Beep every 60 minutes
     * 6 - Beep every 15 minutes
     * 7 - Beep at 14, 29, 44 and 59 minutes
@@ -42,7 +42,7 @@ when the user issues a suspend.
 [Beep types](All-possible-Pod-Beeps-recordings-(Lytrix)):
     * 0 - No Sound
     * 1 - _BeepBeepBeepBeep_
-    * 2 - _BipBeep BipBeep BipBeep BipBeep_
+    * 2 - _BipBeep BipBeep  BipBeep BipBeep_
     * 3 - _BipBip_
     * 4 - _Beep_
     * 5 - _BeepBeepBeep_
