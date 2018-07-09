@@ -81,7 +81,7 @@ Auto-off alert (beep every minute for 15 minutes, beep type 2 - BipBeep BipBeep 
 2018-07-08T17:53:13.650285 ID1:1f051708 PTYPE:PDM SEQ:23 ID2:1f051708 B9:2c BLEN:12 BODY:190a053d30ba0a0f003c02020279 CRC:60
 ```
 
-Pod alert: Insulin stopped, Running with low insulin. End of cancel insulin.
+Pod alert: Interrupt basal Running with low insulin.  
 
 ```
 2018-07-08T17:53:13.722859 ID1:1f051708 PTYPE:POD SEQ:24 ID2:1f051708 B9:30 BLEN:10 BODY:1d09014a580020017bbd0184 CRC:37
