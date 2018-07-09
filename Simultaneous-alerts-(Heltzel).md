@@ -55,7 +55,7 @@ Pod status response. Basal running, running with low insulin.
 2018-07-08T16:50:28.383403 ID1:1f051708 PTYPE:ACK SEQ:16 ID2:1f051708 CRC:77
 ```
 
-Alert: Auto off. Pod sends status - Interrupt basal/insulin stopped, running with low insulin. 
+Pod sends status - Interrupt basal/insulin stopped, running with low insulin. 
 
 ```
 2018-07-08T16:50:28.710835 ID1:1f051708 PTYPE:POD SEQ:18 ID2:1f051708 B9:28 BLEN:10 BODY:1d09014a480000007fbd8063 CRC:57
