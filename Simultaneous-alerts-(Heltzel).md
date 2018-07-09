@@ -1,5 +1,5 @@
-1. Set suspend delivery for 1 hour.  
-2. Set auto off to 1 hour, so it will alert soon after.
+### 1. Set suspend delivery for 1 hour.  
+### 2. Set auto off to 1 hour, so it will alert soon after.
 
 
 ### Raw capture:
