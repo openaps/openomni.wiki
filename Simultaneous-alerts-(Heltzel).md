@@ -104,26 +104,23 @@ Status error:
 2018-07-08T17:55:06.655186 ID1:1f051708 PTYPE:CON SEQ:31 CON:02044e0121eac002d001312d00096000b71b00087001312d008380 CRC:95
 ```
 
-### Pod responds running basal (01), running with low insulin (09). End of cancel insulin.
+Pod responds running basal (01), running with low insulin (09). End of cancel insulin.
 
 ```
 2018-07-08T17:55:06.725730 ID1:1f051708 PTYPE:POD SEQ:00 ID2:1f051708 B9:38 BLEN:10 BODY:1d19014a6800200183bd8091 CRC:3e
 ```
 
-### Alert from PDM (reservoir alert is set for 50U): 
-
+ Alert from PDM (reservoir alert is set for 50U): 
 ```
 2018-07-08T17:55:07.367103 ID1:1f051708 PTYPE:PDM SEQ:02 ID2:1f051708 B9:3c BLEN:18 BODY:191031701b92500000000000600000000000836c CRC:fe
 ```
 
 Pod sends status (running basal, running with low insulin.) 
-
 ```2018-07-08T17:55:07.490656 ID1:1f051708 PTYPE:POD SEQ:03 ID2:1f051708 B9:00 BLEN:10 BODY:1d 19 014a 78 0000 0183 bd 0037 CRC:31
 2018-07-08T17:55:07.491017 ID1:1f051708 PTYPE:ACK SEQ:04 ID2:1f051708 CRC:ca
 ```
 
 Status request from PDM:
-
 ```
 2018-07-08T17:55:56.805619 ID1:1f051708 PTYPE:PDM SEQ:05 ID2:1f051708 B9:04 BLEN:3 BODY:0e 01 00 03c8 CRC:3c
 ```
@@ -132,6 +129,5 @@ Pod responds to status request with status response 1D.
 
 ```
 2018-07-08T17:55:56.931674 ID1:1f051708 PTYPE:POD SEQ:06 ID2:1f051708 B9:08 BLEN:10 BODY:1d19014a7800000187bd83b4 CRC:da
-
 2018-07-08T17:55:56.967640 ID1:1f051708 PTYPE:ACK SEQ:07 ID2:1f051708 CRC:6c
 ```
