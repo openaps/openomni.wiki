@@ -107,7 +107,8 @@ Pod responds running basal (01), running with low insulin (09). End of cancel in
 2018-07-08T17:55:06.725730 ID1:1f051708 PTYPE:POD SEQ:00 ID2:1f051708 B9:38 BLEN:10 BODY:1d19014a6800200183bd8091 CRC:3e
 ```
 
- Alert from PDM (reservoir alert is set for 50U): 
+Alert from PDM. Click OK to End of insulin suspend message.
+ 
 ```
 2018-07-08T17:55:07.367103 ID1:1f051708 PTYPE:PDM SEQ:02 ID2:1f051708 B9:3c BLEN:18 BODY:191031701b92500000000000600000000000836c CRC:fe
 ```
