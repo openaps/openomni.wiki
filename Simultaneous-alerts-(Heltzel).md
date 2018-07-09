@@ -41,7 +41,9 @@
 
 ### Alert: Suspend delivery period is over/canceled:
 
-```2018-07-08T16:48:07.021493 ID1:1f051708 PTYPE:PDM SEQ:09 ID2:1f051708 B9:14 BLEN:12 BODY:19 0a 8a57736b 4c0001c2010203bb CRC:6c```
+```
+2018-07-08T16:48:07.021493 ID1:1f051708 PTYPE:PDM SEQ:09 ID2:1f051708 B9:14 BLEN:12 BODY:19 0a 8a57736b 4c0001c2010203bb CRC:6c
+```
 
 ### Pod status response. Basal running, running with low insulin.  
 
