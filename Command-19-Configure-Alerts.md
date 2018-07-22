@@ -104,7 +104,7 @@ Some observed values for different values of `I` (`0iii`):
 
 Except for a small difference for alert \#0 case and
 some special case code for potentially shutting down
-for a triggered alert \#7,
+for an expired alert \#7 during Pod initialization,
 there is no special code to handle
 any of the other values of `I`
 any differently from any other cases and
