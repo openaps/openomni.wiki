@@ -1,35 +1,49 @@
-Command 0E requests status from the Pod.
+# The 0xE Command: request status from the Pod
 
-For example a get status POD request:
+The PDM uses a $E Command to request status from the Pod.
+The only parameter is this command is a single byte
+that contains the type of status to be returned.
+The command format is as follows:
 ```
-0e 01 00 8336
+Oe 01 TT
+0e 01 00
+```
+ * byte `0e`: *mtype* of `0e`
+ * byte `01`: *length*, fixed 1-byte command length
+ * byte `TT`: request type
+   * `$00` [Command 1D Status](Command-1D-Status-response) Request standard status
+   * `$01` [Command 02 Status](Command-02-Status-Error-response) Request type 1 - expired alert status
+   * `$02` [Command 02 Status](Command-02-Status-Error-response) Request type 2 - fault event information
+   * `$03` [Command 02 Status](Command-02-Status-Error-response) Request type 3 - contents of data log
+   * `$05` [Command 02 Status](Command-02-Status-Error-response) Request type 5 - fault information with Pod initialization time
+   * `$06` [Command 02 Status](Command-02-Status-Error-response) Request type 6 - hardcoded values
+   * `$46` [Command 02 Status](Command-02-Status-Error-response) Request type $46 - flash variables including state, initialization time, any faults
+   * `$50` [Command 02 Status](Command-02-Status-Error-response) Request type $50 - dumps up to $50 entries data from the flash log
+   * `$51` [Command 02 Status](Command-02-Status-Error-response) Request type $51 - like type $50, but dumps entries before the last 50
+
+The usual PDM status request for type 0 yields a [[Command-1D-Status-response]] response from the Pod.
+All of the other $0e command type requests will generate a [[Command-02-Status-Error-response]]
+from the Pod of varying different formats depending on the request type.
+
+Request type 0 example:
+```
+Oe 01 TT
+0e 01 00                                                PDM request type 0
+
+1d SS 0PPPSNNN SSTTTTRR
+1d 19 061f6800 044295e8                                 Pod responds with $1D status
 ```
 
-Command format:
- * byte 0E: mtype
- * byte 01: length
- * byte: request type. 
-   * `00` standard request status 
-   * `01` Receive replace POD status `0004` from response POD. Request resetting POD back to `0000`
-   * `02`
-   * `03`
-   * `05`
-   * `06`
-   * `0x46`
-   * `0x50`
-   * `0x51`
- * 4 bytes: [CRC16]([[Message-Body-Checksum]])
+Request type 1 example:
+```
+Oe 01 TT
+0e 01 01                                                PDM request type 1
 
-A request of type 0 (the usual PDM status request) yields a [[Status response 1D]]. Other requests yield a [[Command-02-Status-Error-response]], returning different data depending on the request type.
+02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
+02 13 01 0000 0000 0000 0000 0000 0000 0000 0000 0000   Pod responds with $02 status type 1
+```
 
-Reponse 01 example:
-* ```0e 01 00 01af``` regular request status from PDM
-* ```1d 19 061f 68 0004 4295 e803 11``` POD response with new 0004 statement
-* `0e 01 01 018c` PDM response back to POD: switched 00>01 to reset statement 
-* ```1d 19 0621 20 0000 42b9 e401 ae``` POD response back to 0000
-
-
-More Examples can be found here: 
+More Examples can be found here:
 * [[Status-Packets]]
-* [[Status-packets.-Reservoir-level-40U]]
+* [Status-packets-Reservoir-level-40U](Status-packets.-Reservoir-level-40U)
 * [[Status-packets--40U-in-reservoir]]
