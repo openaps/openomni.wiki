@@ -18,7 +18,7 @@ Oe 01 TT
    * `$05` [Command 02 Status](Command-02-Status-Error-response) Request type 5 - fault information with Pod initialization time
    * `$06` [Command 02 Status](Command-02-Status-Error-response) Request type 6 - hardcoded values
    * `$46` [Command 02 Status](Command-02-Status-Error-response) Request type $46 - flash variables including state, initialization time, any faults
-   * `$50` [Command 02 Status](Command-02-Status-Error-response) Request type $50 - dumps up to $50 entries data from the flash log
+   * `$50` [Command 02 Status](Command-02-Status-Error-response) Request type $50 - dumps up to 50 entries data from the flash log
    * `$51` [Command 02 Status](Command-02-Status-Error-response) Request type $51 - like type $50, but dumps entries before the last 50
 
 The usual PDM status request for type 0 yields a [[Command-1D-Status-response]] response from the Pod.
