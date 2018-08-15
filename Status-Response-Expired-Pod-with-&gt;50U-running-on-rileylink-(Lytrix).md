@@ -1,4 +1,6 @@
-Was running a test with another Pod on rileylink. Got these status responses:
+Was running a test with another Pod on rileylink. Got these status response, and is not seen by 1D examples yet:
+
+`1d 18 0079 8000 4446 e3ff 81d2`
 
 ```
 2018-08-15T21:36:22.270165 ID1:1f088b07 PTYPE:PDM SEQ:00 ID2:1f088b07 B9:00 BLEN:3 BODY:0e01000079 CRC:34 
