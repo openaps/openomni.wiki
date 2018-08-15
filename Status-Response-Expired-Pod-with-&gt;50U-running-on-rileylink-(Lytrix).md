@@ -11,3 +11,10 @@ Was running a test with another Pod on rileylink. Got these status response, and
 2018-08-15T21:36:22.920722 ID1:1f088b07 PTYPE:POD SEQ:01 ID2:1f088b07 B9:04 BLEN:10 BODY:1d18007980004446e3ff81d2 CRC:7f 
 2018-08-15T21:36:23.038857 ID1:1f088b07 PTYPE:POD SEQ:01 ID2:1f088b07 B9:04 BLEN:10 BODY:1d18007980004446e3ff81d2 CRC:7f 
 ```
+
+
+Status response after giving bolus via test rileylink:
+
+```
+1d 58 006f 8014 4446 dfff 02fb
+```
