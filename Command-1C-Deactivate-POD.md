@@ -3,9 +3,9 @@ This command deactivates the POD completely.
 
 `1c041793f587`
 
-`1c` Deactive pump command
-`04` body 4 bytes length of message
-`1793f587` nonce
+* `1c` Deactive pump command
+* `04` body 4 bytes length of message
+* `1793f587` nonce
 
 Example of last messages before deactivate:
 * #11 PDM 0e(1)->Get Status type 01
