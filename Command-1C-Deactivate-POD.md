@@ -12,7 +12,9 @@ Example of last messages before deactivate:
 * #11 PDM 1c(4)->0x1C:Deactivate POD Nonce:a1dc7c8a(0) 
 
 Some examples:
-* `1c 04 ee6c fd72 8352` [[https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-%28omni-flo%29]]
-* `1c 04 96cd dee7 81e4` [[https://github.com/openaps/openomni/wiki/Change-and-activate-new-Pod-packets-%28yeagerm%29]]
-* `1c 04 0f7d c405 8344` [[Deactivate-POD-Normally-(Lytrix)]]
-* `1c 04 5615 71ca 8061` [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
+* `1c 04 ee6c fd72 8352` [[normal deactivation|https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-%28omni-flo%29]]
+* `1c 04 96cd dee7 81e4` [[normal deactivation|https://github.com/openaps/openomni/wiki/Change-and-activate-new-Pod-packets-%28yeagerm%29]]
+* `1c 04 0f7d c405 8344` [[normal deactivation|Deactivate-POD-Normally-(Lytrix)]]
+* `1c 04 5615 71ca 8061` [[running out of insulin|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
+* `1c 04 9171 dd42 0280` [[deactivate after 8 hours|capture from ps2|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
+* `1c 04 9df6 1349 8049` [[deactivate after 8 hours|capture from ps2|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
