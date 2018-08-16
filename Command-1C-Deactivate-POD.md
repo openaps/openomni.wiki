@@ -18,3 +18,4 @@ Some examples:
 * `1c 04 5615 71ca 8061` [[running out of insulin|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * `1c 04 9171 dd42 0280` [[deactivate after 8 hours|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
 * `1c 04 9df6 1349 8049` [[deactivate after 8 hours|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
+* `1c 04 1793 f587 82e8` [[deactivate when flatline pump|https://github.com/openaps/openomni/wiki/Flatline-Beeeeeep-POD-%28Lytrix%29]]
