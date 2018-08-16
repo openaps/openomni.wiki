@@ -16,5 +16,5 @@ Some examples:
 * `1c 04 96cd dee7 81e4` [[normal deactivation|https://github.com/openaps/openomni/wiki/Change-and-activate-new-Pod-packets-%28yeagerm%29]]
 * `1c 04 0f7d c405 8344` [[normal deactivation|Deactivate-POD-Normally-(Lytrix)]]
 * `1c 04 5615 71ca 8061` [[running out of insulin|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
-* `1c 04 9171 dd42 0280` [[deactivate after 8 hours|capture from ps2|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
-* `1c 04 9df6 1349 8049` [[deactivate after 8 hours|capture from ps2|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
+* `1c 04 9171 dd42 0280` [[deactivate after 8 hours|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
+* `1c 04 9df6 1349 8049` [[deactivate after 8 hours|https://github.com/openaps/openomni/wiki/Shutdown-screaming-pod-%28ps2%29]]
