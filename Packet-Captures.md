@@ -32,6 +32,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Pod-setup-with-known-Lot-and-TID]]
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
+* [[Raw capture pairing with RFcat (Lytrix)]]
 
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 * [[Alarms off: Temp basal set for .9U/hr for .5 hour (Includes command to cancel) (Heltzel)]]
