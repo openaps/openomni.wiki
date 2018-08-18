@@ -82,6 +82,7 @@ Bolus
 * [[Beeps change POD (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 * [[Shutdown-screaming-pod-(ps2)]]
+* [[Flatline triggered by Auto-off 1 hour (Lytrix)]]
 
 ### POD beep statuses with different ending setups
 * [End date (using 1 hour before end) (Lytrix)](Beeps-change-POD-%28Lytrix%29)
