@@ -1,3 +1,17 @@
+Suspend 0,5 hr only basal program (AX = 01) with 24 basal settings
+```
+1f 05 NNNNNNNN AX  19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K
+1f 05 f2e61c94 01  19 10 f2e61c94 580f 000f 0604 6800 001e 0302
+```
+
+* `5 8 0f` (alert 5 BeepBeepBeep) (8 set active) (0f is duration in minutes = 15 minutes)
+* `0 0 0f` (end time 15 minutes)
+* `0 6 04` (6 = Beep every 15 minutes) (4 type is Beep)
+* `6 8 00` (alert 6 Beeeeep) (8 set active)
+* `0 0 1e` (end time 30 minutes)
+* `0 3 02` (3 = Beep every minute for 3 minutes and repeat every 15 minutes) (BipBeep BipBeep BipBeep BipBeep)
+
+                                 
 ```
 2018-08-24T00:10:01.405 ID1:1f05e708 PTYPE:PDM SEQ:07 ID2:1f05e708 B9:08 BLEN:3 BODY:0e01000265 CRC:58
 2018-08-24T00:10:01.509 ID1:1f05e708 PTYPE:POD SEQ:08 ID2:1f05e708 B9:0c BLEN:10 BODY:1d1800378000000053ff8136 CRC:fc
