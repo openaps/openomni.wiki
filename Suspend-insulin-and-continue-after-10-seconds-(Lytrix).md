@@ -1,4 +1,5 @@
-Suspend 0,5 hr only basal program (AX = 01) with 24 basal settings
+### Suspend 0,5 hr 
+only basal program (AX = 01)
 ```
 1f 05 NNNNNNNN AX  19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K
 1f 05 f2e61c94 01  19 10 f2e61c94 580f 000f 0604 6800 001e 0302
@@ -11,23 +12,31 @@ Suspend 0,5 hr only basal program (AX = 01) with 24 basal settings
 * `0 0 1e` (end time 30 minutes)
 * `0 3 02` (3 = Beep every minute for 3 minutes and repeat every 15 minutes) (BipBeep BipBeep BipBeep BipBeep)
 
-Resume basal
+### Resume basal
 ```
-1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp
-1a 12 ac91a4c7 00 00f9 00 29b8 0000 f800 f800 f800```
+1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp napp napp
+1a 12 ac91a4c7 00 00f9 00 29b8 0000 f800 f800 f800
+```
 
-`00`   Basal
-`00f9` CheckSum
-`00`   Number of half hours`
-`29b8` time till new day: 29b8/8 = 1335 seconds = 00:22:15
-`0000` Pulses to deliver
-`f800` 16 1x0,05 00x0,05 per 8 half hours on/off. 
-`f800`
-`f800`
+* `00`   Basal
+* `00f9` CheckSum
+* `00`   Number of half hours`
+* `29b8` time till new day: 29b8/8 = 1335 seconds = 00:22:15
+* `0000` Pulses to deliver
+* `f800` 16 1x0,05 00x0,05 per 8 half hours on/off. 
+* `f800`
+* `f800`
 
 ```
-13 0e 4000 00ef 0f32 fdc0 00f0 1575 2a00 80cb
+13 0e 40 00 00ef 0f32fdc0 00f0 15752a00
 ```
+
+* `40`   Confidence reminder beeps
+* `00`   Number of schedule entries
+* `00ef` Remaining insulin to deliver in pulses * 10 = 239/10 * 0,05 = 1,195
+* `0f32fdc0` Delay till next pulse in counts of 100kHz: 255 000 000 = 255 seconds 4 minutes 15 seconds
+* `00f0` Total insulin per day: 240 = 0,05 *24 = 1,2 U
+* `15752a00` Delay between pulses 360 000 000 = 360 seconds = 60 minutes
 
 ```
 2018-08-24T00:10:01.405 ID1:1f05e708 PTYPE:PDM SEQ:07 ID2:1f05e708 B9:08 BLEN:3 BODY:0e01000265 CRC:58
