@@ -6,12 +6,12 @@
 16 0e 3c 00 0bb8 000927c0 0bb8 000927c0
 ```
 
-`3c`       Confidence reminder after 60 minutes
-`00`       Always 00 with a 16 extra command
-`0bb8`     3000 Units remaining for first element 3000/10 * 0,05 = 15 U
-`000927c0` Delay till next pulse 600 000 = 0,6 seconds
-`0bb8`     Total insulin voor this schedule
-`000927c0` Delay between pulses
+* `3c`       Confidence reminder after 60 minutes
+* `00`       Always 00 with a 16 extra command
+* `0bb8`     3000 Units remaining for first element 3000/10 * 0,05 = 15 U
+* `000927c0` Delay till next pulse 600 000 = 0,6 seconds
+* `0bb8`     Total insulin voor this schedule
+* `000927c0` Delay between pulses
 
 ```
 2018-08-24T01:16:42.811 ID1:1f05e708 PTYPE:PDM SEQ:26 ID2:1f05e708 B9:30 BLEN:3 BODY:0e010081d1 CRC:4f
