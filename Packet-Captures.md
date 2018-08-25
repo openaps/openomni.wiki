@@ -47,14 +47,6 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp Basal 30U 0.5H (Lytrix)]]
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
 
-* [[Suspend insulin delivery packets]]
-* [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
-* [[Suspend insulin and continue after 10 seconds (Lytrix)]]
-* [[Suspend Resume Capture 0.5h (Lytrix)]]
-* [[Suspend Resume Capture all 0.5-2hrs (Lytrix)]]
-* [[Suspend Resume Captures (ps2)]]
-* [[Resume insulin delivery packets]]
-
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
 
@@ -75,6 +67,16 @@ Bolus
 * [[Bolus Commands (Wedding)]]
 * [[Bolus extended with superimposed immediate bolus (csholmq)]]
 * [[Bolus with cancel (csholmq)]]
+
+
+### [1F Cancel Request](Command-1F-Cancel-Request)
+* [[Suspend insulin delivery packets]]
+* [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
+* [[Suspend insulin and continue after 10 seconds (Lytrix)]]
+* [[Suspend Resume Capture 0.5h (Lytrix)]]
+* [[Suspend Resume Capture all 0.5-2hrs (Lytrix)]]
+* [[Suspend Resume Captures (ps2)]]
+* [[Resume insulin delivery packets]]
 
 ### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
