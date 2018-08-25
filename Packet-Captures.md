@@ -51,6 +51,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
 * [[Suspend insulin and continue after 10 seconds (Lytrix)]]
 * [[Suspend Resume Capture 0.5h (Lytrix)]]
+* [[Suspend Resume Capture all 0.5-2hrs (Lytrix)]]
 * [[Suspend Resume Captures (ps2)]]
 * [[Resume insulin delivery packets]]
 
