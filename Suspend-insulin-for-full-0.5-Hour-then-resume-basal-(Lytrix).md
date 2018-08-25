@@ -1,3 +1,5 @@
+This capture is missing data because it was recorded with the earlier omni_listen_rfcat which does miss the 1f package to issue a suspend. Only the status check is useful.
+
 ### Suspend insulin for 0.5 hour
 ```
 2018-06-27T23:44:36.207342 ID1:1f05e70b PTYPE:ACK SEQ:07 ID2:1f05e70b CRC:b7 
