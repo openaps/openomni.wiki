@@ -44,6 +44,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp-basal-1.10U-h-1-hour-(Lytrix)---bolus-1-U]]
 * [[Percent Temp Basal Packets (Heltzel)]]
 * [[Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)]]
+* [[Temp Basal 2U 2H (Lytrix)]]
 * [[Temp Basal 30U 0.5H (Lytrix)]]
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
 
