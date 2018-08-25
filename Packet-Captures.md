@@ -62,6 +62,7 @@ Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
+* [[Bolus 4,0 U with Temp Basal 2,0 running (Lytrix)]]
 * [[Bolus with extended delivery (Lytrix)]]
 * [[Bolus with active extended bolus (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
