@@ -73,6 +73,7 @@ Bolus
 
 ### [1F Cancel Request](Command-1F-Cancel-Request)
 * [[Cancel Bolus with Temp Basal active (Lytrix)]]
+* [[Cancel Temp Basal (Lytrix)]]
 * [[Suspend insulin delivery packets]]
 * [[Suspend insulin for full 0.5 Hour then resume basal (Lytrix)]]
 * [[Suspend insulin and continue after 10 seconds (Lytrix)]]
