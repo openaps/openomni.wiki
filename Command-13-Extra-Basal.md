@@ -1,3 +1,5 @@
+# 0x13 Set Basal Schedule Follow-on Command
+
 The 0x13 command is the follow-on command for the
 [Command 0x1A Table 0](Command-1A-Table-0) case to set the basal schedule.
 This command always immediately follows the 0x1A
