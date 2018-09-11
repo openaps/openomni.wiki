@@ -1,4 +1,4 @@
-# $1D Status Response
+# 0x1D Status Response
 
 The $1D status response is sent from the Pod to provide information on its internal state, including pod active time, and reservoir level (when reservoir level is <= 50U), etc.
 This page explains how the different values are packed into the $1D status response.
