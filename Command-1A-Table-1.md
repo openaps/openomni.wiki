@@ -1,4 +1,4 @@
-# The 1A command for Table 1: temporary basal command
+# 0x1A Command for Table 1: Temporary Basal Command
 
 When the 1A command is given a `TableNum` of 1,
 the command specifies a temporary basal rate to be delivered.
@@ -195,7 +195,7 @@ $512c ->  6 entries of 300 pulses each = 1800 pulses * 0.05U =  90U
 Total 330U over 22 half hours or 30.0 U/h for 11 hours
 ```
 
-# Percent Temporary Basal Rates
+## Percent Temporary Basal Rates
 
 A percent temporary basal rate is implemented by the PDM
 calculating a new replacement temporary insulin schedule table based on:
