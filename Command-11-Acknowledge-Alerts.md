@@ -1,4 +1,4 @@
-# The $11 Acknowledge Alerts Command
+# 0x11 Acknowledge Alerts Command
 
 Command `$11` is the Acknowledge Alerts command. It has the following format:
 ```
