@@ -1,4 +1,4 @@
-# The 1A Command for Table 0: basal schedule
+# 0x1A Command for Table 0: Basal Schedule
 
 When the 1A command is given a `TableNum` of 0,
 the command specifies a 24 hour basal schedule.
