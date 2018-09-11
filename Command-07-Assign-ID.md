@@ -1,4 +1,4 @@
-# 0x07 Assign ID Command
+# 07 Assign ID Command
 
 Command 07 is used by the PDM during the Pod pairing process
 to assign a 32-bit connection ID (aka Pod address) to the Pod.
