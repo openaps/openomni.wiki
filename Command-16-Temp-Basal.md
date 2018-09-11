@@ -1,4 +1,4 @@
-# The 0x16 Follow-on Command for Temporary Basal Rate
+# 0x16 Temporary Basal Rate Follow-on Command
 
 The 0x16 command is the follow-on command for the
 [Command 0x1A Table 1](Command-1A-Table-1) case
