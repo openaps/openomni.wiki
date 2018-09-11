@@ -1,3 +1,5 @@
+# 0x17 Bolus Follow-on Command
+
 The 0x17 command is the follow-on command for the
 [Command 0x1A Table 2](Command-1A-Table-2)
 case to deliver either a normal and/or an extended bolus.
@@ -27,7 +29,7 @@ a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) an
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
 
-## Immediate Bolus of 0.05U
+### Immediate Bolus of 0.05U
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e bb947ef5 02 0013 01 0010 0001 0001
@@ -41,7 +43,7 @@ The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
-## Immediate Bolus of 0.10U
+### Immediate Bolus of 0.10U
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e d7525e1d 02 0025 01 0020 0002 0002
@@ -55,7 +57,7 @@ The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
-## 6.0U Combination Bolus with 2.0 Units Now and 4.0 Units Extended Over 3 Hours
+### 6.0U Combination Bolus with 2.0 Units Now and 4.0 Units Extended Over 3 Hours
 ```
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e
@@ -87,7 +89,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 135 sec/pulse * 80 pulses = 10,800 secs or 3.0 hours
 
 
-## 1.0U Bolus with Only Extended Delivery for 1 Hour
+### 1.0U Bolus with Only Extended Delivery for 1 Hour
 ```
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp
 1a 10 0375a602 02 0017 03 0000 0000 0000 100a
@@ -112,7 +114,7 @@ The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 =
 20 pulses x 3 minutes/pulse = 60 minutes or 1.0 hour.
 
 
-## 1.0U Bolus with Only Extended Delivery for 4.5 Hour
+### 1.0U Bolus with Only Extended Delivery for 4.5 Hour
 ```
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
 1a 16 b93c64f6 02 001e 0a 0000 0000 0000 3002 0003 2002 0003
@@ -131,7 +133,7 @@ the `ZZZZZZZZ` value of `04d3f640` = 81,000,000/100,000 =
 20 pulses x 810 seconds/pulse = 16,200 seconds / 3600 = 4.5 hours.
 
 
-## 1.0U Bolus with Only Extended Delivery for 1.5 Hour
+### 1.0U Bolus with Only Extended Delivery for 1.5 Hour
 ```
 1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
 1a 12 4b3ed63f 02 0018 04 0000 0000 0000 1806 0007
@@ -150,7 +152,7 @@ The `ZZZZZZZZ` value of `019bfcc0` = 27,000,000/100,000 =
 20 pulses x 4.5 minutes/pulse is 90 minutes or 1.5 hours.
 
 
-## 1.0U Immediate Bolus with an Active Extended Delivery
+### 1.0U Immediate Bolus with an Active Extended Delivery
 
 The Omnipod only supports one active extended bolus.
 The way the bolus commands are defined,
@@ -192,9 +194,9 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 3337 seconds which is 55 minutes 37 seconds.
 
 
-# Raw Packet Data
+## Raw Packet Data
 
-## 0.05U Normal Bolus
+### 0.05U Normal Bolus
 ```
 `2017-09-17T16:29:46.495888 ID1:1f0d3143 PTYPE:PDM SEQ:21 ID2:1f0d3143 B9:34 BLEN:3 BODY:0e0100816d CRC:a4`
 `2017-09-17T16:29:46.565920 ID1:1f0d3143 PTYPE:POD SEQ:22 ID2:1f0d3143 B9:38 BLEN:10 BODY:1d18001bc800000047ff00c6 CRC:1e`
@@ -211,7 +213,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 `2017-09-17T16:29:52.846188 ID1:1f0d3143 PTYPE:ACK SEQ:31 ID2:1f0d3143 CRC:87`
 ```
 
-## 0.10U Normal Bolus
+### 0.10U Normal Bolus
 ```
 `2017-09-17T16:32:18.997700 ID1:1f0d3143 PTYPE:PDM SEQ:11 ID2:1f0d3143 B9:24 BLEN:3 BODY:0e01000245 CRC:c2`
 `2017-09-17T16:32:19.175943 ID1:1f0d3143 PTYPE:POD SEQ:12 ID2:1f0d3143 B9:28 BLEN:10 BODY:1d18001ca80000004fff02fa CRC:da`
@@ -233,7 +235,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 `2017-09-17T16:32:47.151125 ID1:1f0d3143 PTYPE:ACK SEQ:24 ID2:1f0d3143 CRC:ae`
 ```
 
-## 6.0U Combination Bolus: 2.0U Now and 4.0U Extended Over 3 Hours
+### 6.0U Combination Bolus: 2.0U Now and 4.0U Extended Over 3 Hours
 ```
 "2017-12-27T22:50:48.279311 ID1:1f05e708 PTYPE:PDM SEQ:19 ID2:1f05e708 B9:18 BLEN:3 BODY:0e0100814d CRC:62",
 "2017-12-27T22:50:48.405218 ID1:1f05e708 PTYPE:POD SEQ:20 ID2:1f05e708 B9:1c BLEN:10 BODY:1d18040b1075003053ff80fc CRC:15",
@@ -244,7 +246,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 "2017-12-27T22:50:49.781228 ID1:1f05e708 PTYPE:ACK SEQ:26 ID2:00000000 CRC:66"
 ```
 
-## 1.0U Bolus with Only Extended Delivery for 1 Hour
+### 1.0U Bolus with Only Extended Delivery for 1 Hour
 ```
 2018-04-20T15:02:35.209 ID1:1f0ddcd8 PTYPE:PDM SEQ:24 ID2:1f0ddcd8 B9:2c BLEN:33 BODY:1a100375a60202001703000000000000100a170d7c00000003 CRC:b0
 2018-04-20T15:02:35.512 ID1:1f0ddcd8 PTYPE:PDM SEQ:24 ID2:1f0ddcd8 B9:2c BLEN:33 BODY:1a100375a60202001703000000000000100a170d7c00000003 CRC:b0
@@ -255,7 +257,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 2018-04-20T15:02:35.921 ID1:1f0ddcd8 PTYPE:ACK SEQ:28 ID2:1f0ddcd8 CRC:2b
 ```
 
-## 1.0U Bolus with Only Extended Delivery for 4.5 Hours
+### 1.0U Bolus with Only Extended Delivery for 4.5 Hours
 ```
 2018-04-20T16:42:37.475 ID1:1f0ddcd8 PTYPE:PDM SEQ:25 ID2:1f0ddcd8 B9:38 BLEN:39 BODY:1a16b93c64f602001e0a000000000000300200032002000317 CRC:fa
 2018-04-20T16:42:37.778 ID1:1f0ddcd8 PTYPE:PDM SEQ:25 ID2:1f0ddcd8 B9:38 BLEN:39 BODY:1a16b93c64f602001e0a000000000000300200032002000317 CRC:fa
@@ -266,7 +268,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 2018-04-20T16:42:38.277 ID1:1f0ddcd8 PTYPE:ACK SEQ:29 ID2:1f0ddcd8 CRC:49
 ```
 
-## 1.0U Bolus with Only Extended Delivery for 1.5 Hours
+### 1.0U Bolus with Only Extended Delivery for 1.5 Hours
 ```
 2018-04-20T15:46:35.861 ID1:1f0ddcd8 PTYPE:PDM SEQ:13 ID2:1f0ddcd8 B9:34 BLEN:35 BODY:1a124b3ed63f0200180400000000000018060007170d7c0000 CRC:bc
 2018-04-20T15:46:36.253 ID1:1f0ddcd8 PTYPE:PDM SEQ:13 ID2:1f0ddcd8 B9:34 BLEN:35 BODY:1a124b3ed63f0200180400000000000018060007170d7c0000 CRC:bc
@@ -277,7 +279,7 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 2018-04-20T15:46:36.663 ID1:1f0ddcd8 PTYPE:ACK SEQ:17 ID2:1f0ddcd8 CRC:df
 ```
 
-## 1.0U Immediate Bolus 35 Minutes into an Active 1.0U Extended Bolus for 1.5 hours
+### 1.0U Immediate Bolus 35 Minutes into an Active 1.0U Extended Bolus for 1.5 hours
 ```
 2018-04-20T16:20:57.542 ID1:1f0ddcd8 PTYPE:PDM SEQ:31 ID2:1f0ddcd8 B9:b8 BLEN:7 BODY:1f05e6ca712e040094 CRC:4b
 2018-04-20T16:20:57.845 ID1:1f0ddcd8 PTYPE:PDM SEQ:31 ID2:1f0ddcd8 B9:b8 BLEN:7 BODY:1f05e6ca712e040094 CRC:4b
