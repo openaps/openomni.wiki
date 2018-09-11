@@ -1,4 +1,4 @@
-# The 0xE Command: request status from the Pod
+# 0xE Status Request Command
 
 The PDM uses a $E Command to request status from the Pod.
 The only parameter is this command is a single byte
