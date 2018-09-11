@@ -1,3 +1,5 @@
+# 0x1F Cancel Command
+
 Command `$1F` is the Cancel command. It has the following format:
 
 ```
