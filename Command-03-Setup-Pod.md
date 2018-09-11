@@ -1,4 +1,4 @@
-# 0x03 Setup Pod Command
+# 03 Setup Pod Command
 
 Command 03 is used to complete the Pod Setup process.
 It completes the setup of the Pod's connection ID (aka Pod address),
