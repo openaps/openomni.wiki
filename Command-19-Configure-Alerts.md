@@ -1,4 +1,4 @@
-# The $19 Configure Alerts Command
+# 0x19 Configure Alerts Command
 
 Command $19 can used to configure a number of different alerts.
 This command is used multiple times during initial setup
