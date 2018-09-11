@@ -1,4 +1,4 @@
-# The 1A Command for Table 2: Bolus
+# 0x1A Command for Table 2: Bolus
 
 When the 1A command is given a `TableNum` of 2,
 the command specifies a bolus to be delivered.
@@ -86,7 +86,7 @@ print(checksum)  # 109
 print(hex(checksum))  # 0x6d
 ```
 
-## Example Normal Bolus Commands
+### Example Normal Bolus Commands
 ```
 1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
@@ -113,7 +113,7 @@ value instead of $10 times.
 Need to better understand how this field is actually used internally.
 
 
-# Extended Bolus
+## Extended Bolus
 
 Extended bolus commands use a single 1A command
 with more than one *InsulinScheduleElement* to describe
@@ -165,7 +165,7 @@ the immediate bolus and the 3 hour extended bolus:
 ```
 
 
-## Extended Bolus Checksum
+### Extended Bolus Checksum
 For the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
@@ -193,7 +193,7 @@ print(hex(checksum))  # 0x129
 ```
 
 
-## Extended Bolus with No Immediate Bolus
+### Extended Bolus with No Immediate Bolus
 In this example taken from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
@@ -220,7 +220,7 @@ of the generated insulin schedule table [0 $a $a] = $14
 and so 3 + $14 = $17 which is the expected *Checksum* value.
 
 
-## Immediate Bolus with an Active Extended Delivery
+### Immediate Bolus with an Active Extended Delivery
 
 The Omnipod only supports one active extended bolus.
 The way the bolus commands are defined,
@@ -251,7 +251,7 @@ as 35m/90m of the 1.0U (20 pulses) = 7.8 pulses
 is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 
-## Insert Cannula (during pairing)
+### Insert Cannula (during pairing)
 ```
 1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a
