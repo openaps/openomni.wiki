@@ -1,4 +1,4 @@
-# 0x01 Version Response
+# 01 Version Response
 
 This command is sent by the Pod as a response to certain
 PDM commands using during startup and has different formats
