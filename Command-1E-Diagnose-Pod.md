@@ -1,4 +1,6 @@
-Command 1E is an reminder configuration and also tests the alarms from the POD. 
+# 0x1E Diagnose Pod Command
+
+Command 1E is an reminder configuration and also tests the alarms from the POD.
 
 On the PDM you issue this command by going to:
  * settings->system settings->signals/reminders->confirmation reminder on PDM
@@ -10,11 +12,11 @@ It has the following format:
 ```
 1e 04 AABBCCDD
 ```
- * `1e` (1 byte): mtype
+ * `1e` (1 byte): mtype of this command is $1e
  * `04` (1 byte): length (fixed)
  * `AABBCCDD` (4 bytes)
 
-## Some observed value are:
+### Some observed value are:
 
 * `1e 04 0240 7c7c`
 * `1e 04 0e40 7c7c`
@@ -37,13 +39,13 @@ The `CC` byte corresponds to `RR` Reminder byte in the [$16 Temp Basal](Command-
 
 The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command-17-Bolus-extra) command.
 
-# Program reminder on/off with new pod
+## Program reminder on/off with new pod
 ```
 1e 04 0f40 0000  // off
 1e 04 0f40 3c3c  // on
 ```
 
-## Confirmation reminder 
+### Confirmation reminder
 Off
 ```
 2018-06-18T01:09:32.643711 ID1:1f05e70a PTYPE:PDM SEQ:04 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040f40000003e2 CRC:e2
@@ -59,7 +61,7 @@ On
 ```
 
 
-## Program reminder 
+### Program reminder
 Off
 ```
 2018-06-16T23:01:35.550877 ID1:1f05e70a PTYPE:PDM SEQ:17 ID2:1f05e70a B9:10 BLEN:6 BODY:1e040f40000081ed CRC:ec
@@ -75,15 +77,15 @@ On
 2018-06-16T23:06:29.773413 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d180021500000003bff8060 CRC:96
 ```
 
-## Confirmation reminder off
+### Confirmation reminder off
 ```
 2018-06-16T23:09:39.238951 ID1:1f05e70a PTYPE:PDM SEQ:10 ID2:1f05e70a B9:08 BLEN:6 BODY:1e040f4040408241 CRC:52
 2018-06-16T23:09:39.308667 ID1:1f05e70a PTYPE:POD SEQ:11 ID2:1f05e70a B9:0c BLEN:10 BODY:1d1800211000000047ff0306 CRC:9b
 ```
 
 
-# Test alarms
-## Replace sound
+## Test alarms
+### Replace sound
 ```
 2018-06-16T23:13:47.371034 ID1:1f05e70a PTYPE:PDM SEQ:26 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040240404001ea CRC:03
 2018-06-16T23:13:47.492896 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d0800215000000057ff00aa CRC:12
@@ -94,7 +96,7 @@ On
 2018-06-16T23:13:47.492896 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d0800215000000057ff00aa CRC:12
 2018-06-16T23:13:47.493569 ID1:1f05e70a PTYPE:ACK SEQ:28 ID2:1f05e70a CRC:14
 ```
-## Flatline sound
+### Flatline sound
 ```
 2018-06-16T23:12:03.155785 ID1:1f05e70a PTYPE:PDM SEQ:23 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040e40404000f8 CRC:16
 2018-06-16T23:12:03.190095 ID1:1f05e70a PTYPE:POD SEQ:24 ID2:1f05e70a B9:24 BLEN:10 BODY:1d0800214000000053ff835a CRC:6a
