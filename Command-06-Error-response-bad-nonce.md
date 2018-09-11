@@ -1,4 +1,4 @@
-# 0x06 Bad Nonce Error Response
+# 06 Bad Nonce Error Response
 
 A Pod 06 response typically indicates the PDM sent a bad nonce
 (PDM intentionally sends a fake nonce at each time it awakes).
