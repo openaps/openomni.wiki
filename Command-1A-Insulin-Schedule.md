@@ -1,4 +1,4 @@
-# The 1A Command: providing insulin schedules for basal patterns, temp basals and boluses
+# 0x1A Command: Insulin Schedules for Basal Patterns, Temp Basals and Boluses
 
 Several important messages include the "1A" command,
 which gives an insulin schedule based on the number of 0.05U pulses
