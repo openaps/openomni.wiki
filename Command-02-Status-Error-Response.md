@@ -1,4 +1,4 @@
-# 0x02 Status Error Response
+# 02 Status Error Response
 
 The 02 response provides status of error information,
 typically responding to a [[Command-0E-Status-Request]].
