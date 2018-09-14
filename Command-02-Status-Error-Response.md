@@ -41,7 +41,7 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
    * 0 - `VVVV` is the elapsed minutes from Pod start
    * 1 - `VVVV` is the \# of 0.05U pulses left
 
-[[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
+[[Example 1|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
 ```
 02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
 02 13 01 0000 0000 0000 0000 0000 0000 0000 0000 0000
@@ -49,6 +49,12 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
 In this example during Pod deactivation,
 none of alerts 0 through 7 are active.
 
+[[Example 2|https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-%28omni-flo%29]]:
+```
+02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
+02 13 01 0000 0000 0000 0000 0000 0000 0bd7 0c40 0000 
+```
+In this example a 2 hour suspend is being deactivated after 2:30 hours
 
 ## Type 2
 
