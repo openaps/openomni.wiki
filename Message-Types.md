@@ -3,7 +3,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | Command | Sub Cmd | Description | [Rileylink](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit) Swift|
 [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | 
 | ----------------- |---- | ----------- |----------- | ------------- | ----------- | ---------- | 
-| `0x03` ||[Setup Pod](Command-03-Setup-Pod) | Complete | Partial | Complete | Not Started |  |
+| `0x03` | | [Setup Pod](Command-03-Setup-Pod) | Complete | Partial | Complete | Not Started |  |
 | `0x07` | | [Assign ID](Command-07-Assign-ID) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
 | `0x11` | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | Not Started | Not Started | Not Started | Not Started
