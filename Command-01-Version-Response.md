@@ -5,7 +5,7 @@ PDM commands using during startup and has different formats
 of varying lengths depending on the PDM command.
 The 01 Command can occur in response to request mtype
 [07 Assign ID Command](Command-07-Assign-ID) and
-[03 Initialize Pod Command](Command-03-Initialize-Pod)
+[03 Setup Pod Command](Command-03-Setup-Pod)
 in addition to various internal debug commands
 ($32, $35, $36, $39 & $3A) with varying sizes.
 
@@ -82,13 +82,13 @@ should typically be `02` (Tank fill completed).
 ## Command 03 response (*mlen* $1b)
 
 Response Command 01 with an length of $1b is returned from the
-Pod for a [03 Command](Command-03-Initialize-Pod) from the PDM.
+Pod for a [03 Command](Command-03-Setup-Pod) from the PDM.
 ```
 OFF 1  2 3 4 5 6 7 8  91011 121314 15 16 17181920 21222324 25262728
 01 1b 13881008340A50 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT IIIIIIII
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies version response command
-* `1b` (1 byte) [1]: *mlen* of $1b is this format ([03 Command](Command-03-Initialize-Pod) response)
+* `1b` (1 byte) [1]: *mlen* of $1b is this format ([03 Command](Command-03-Setup-Pod) response)
 * `13881008340A50` (7 bytes) [2:8]: fixed byte sequence of unknown meaning
 * `MXMYMZ` (3 bytes) [9:$B]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [$C:$E]: PI IX.IY.IZ
@@ -131,17 +131,17 @@ Taken from [[Pod setup with known Lot and TID]]:
 
 There is actually no additional information contained
 in this format 01 Command with mlen $1b
-for a [03 Command](Command-03-Initialize-Pod) response
+for a [03 Command](Command-03-Setup-Pod) response
 than there is for the 01 Command format with mlen $15
 for a ([07 Command](Command-07-Assign-ID) response
 since the unknown byte sequence of `13881008340a50`
 is fixed value (at least for PM == PI == 2.7.0).
-Since [03 Command](Command-03-Initialize-Pod) is used by the PDM
+Since [03 Command](Command-03-Setup-Pod) is used by the PDM
 to complete the Pod pairing & activation operation,
 the Pod progress byte `0J` should typically be `03` (Pairing success).
 
 
-## Other 0x01 Version Response Lengths for Debug Commands
+## Other 01 Version Response Lengths for Debug Commands
 
 * *mlen* $02 for Commands $39 and $3A
 * *mlen* $04 for Command $35
