@@ -23,7 +23,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Status Response Expired Pod with >50U running on rileylink (Lytrix)]]
 
 
-### [07 Pairing](Command-07-Pairing-new-POD) / [03 Verifing](Command-03-Verify-POD)
+### [Assign ID](Command-07-Assign-ID) / [Setup Pod](Command-03-Setup-Pod)
 
 
 * [[Pairing]]
