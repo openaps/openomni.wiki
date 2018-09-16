@@ -14,27 +14,28 @@
 "2017-12-28T20:46:37.368877 ID1:ffffffff PTYPE:ACK SEQ:28 ID2:1f05e709 CRC:31",
 ```
 
-### Pairing ([[Command-07]])
+### Assign ID [07 Command](Command-07-Assign-ID)
 ```07 04 1f05e709 0343```
-* `07` Pairing command
+* `07` Assign ID command
 * `04` length of message
 * `1f05e709` new serialised ID
 * `0343` Unknown
-### POD RESPONSE ([[Response-01]]) 
+
+### Pod [01 Response](Command-01-Version-response) with mlen $15
 ```01 15 020700 020700 02 02 0000a922 0005f99a 9a 1f05e709 0348```
 * `01` Response command
 * `15` message length
 * `020700` PM version 2.7.0
 * `020700` PI version 2.7.0
-* `02` POD Status old
-* `02` POD Status new (03 to be active, 02 for current state) 
+* `02` always 3
+* `02` Pod progress (2 = tank fill succeeded)
 * `0000a922` 43298 (LOT)
 * `0005f99a` 0391578 (TID)
-* `9a` Unknown 
+* `9a` (ggssssss=10011010) 2-bit gain = 2, 6-bit rss = $1a
 * `1f05e709` new serialised ID
-* `0348` Unknown
+* `0348` 16-bit message checksum
 
-# 2. Activate POD
+# 2. Setup Pod
 ``` 
 "2017-12-28T20:46:38.145216 ID1:ffffffff PTYPE:PDM SEQ:29 ID2:ffffffff B9:00 BLEN:21 BODY:03131f05e70914040c1c11142d0000a9220005f99a83f0 CRC:22", 
 "2017-12-28T20:46:38.215429 ID1:ffffffff PTYPE:POD SEQ:30 ID2:ffffffff B9:04 BLEN:29 BODY:011b13881008340a5002070002070002030000a9220005f99a CRC:7b", 
@@ -43,12 +44,12 @@
 "2017-12-28T20:46:38.358137 ID1:ffffffff PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:f7", 
 ```
 
-### Activate POD ([[Command-03]])
+### Setup Pod [03 Command](Command-03-Initialize-Pod)
 PDM SEND NEW ID + LOT+TID
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
 ```
-* `03` Activate POD command
+* `03` Setup Pod command
 * `13` Length of message
 * `1f05e709` Newly created ID
 * `14` unknown, B9 or byte to indicate datetime format?
@@ -56,9 +57,9 @@ PDM SEND NEW ID + LOT+TID
 * `0c 1c 11 14 2d`      : 12-28-17 20:45 (month-day-year hour:minute)
 * `0000a922` : 43298 (LOT)
 * `0005f99a` : 0391578 (TID)
-* `83f0` as a Checksum?
+* `83f0` 16-bit message Checksum
 
-### POD RESPONSE ([[Response-01]])            : 
+### Pod [01 Response](Command-01-Version-response) with mlen $1b: 
 ```
 01 1b 13881008340a50 020700 020700 02 03 0000a922 0005f99a
 ```
@@ -67,12 +68,12 @@ PDM SEND NEW ID + LOT+TID
 * `13881008340a50 ` Fixed bytes
 * `020700` PM version 2.7.0
 * `020700` PI version 2.7.0
-* `02` Status old
-* `03` Status new
+* `02` always 2
+* `03` Pod Progress (3 = Pairing success)
 * `0000a922` 43298 (LOT)
 * `0005f99a` 0391578 (TID)
 
-# 3. Set Basal schedule
+# 3. Priming
 ```
 "2017-12-28T20:46:38.744120 ID1:1f05e709 PTYPE:PDM SEQ:02 ID2:1f05e709 B9:08 BLEN:12 BODY:190ae3b052654c00009601028056 CRC:24", 
 "2017-12-28T20:46:39.085393 ID1:1f05e709 PTYPE:POD SEQ:03 ID2:1f05e709 B9:0c BLEN:10 BODY:1d0300001000000003ff83a2 CRC:cf", 
@@ -92,13 +93,13 @@ PDM SEND NEW ID + LOT+TID
 * `1a` Insulin schedule
 * `0e` length
 * `244f342d` Nonce
-* `02` Bolus? weird for basal preset
+* `02` Bolus
 * `010a` Checksum
 * `01` Duration 1x30min
 * `01a0` FieldA
 * `0034` UnitRate (34=52) 
-* '0034` UnitRateSchedule (00=1x)(34=52) 52x0,05 = 2,6 (daily should be 25 units)
-* `17` Bolus? weird for basal preset
+* '0034` UnitRateSchedule (00=1x)(34=52) 52x0,05 = 2,6 U
+* `17` Bolus
 * `0d` length
 * `0002` unknown
 * `0800` unknown
@@ -112,7 +113,7 @@ PDM SEND NEW ID + LOT+TID
 "2017-12-28T20:47:35.615085 ID1:1f05e709 PTYPE:ACK SEQ:15 ID2:1f05e709 CRC:f2"
 ```
 
-# 5. Inserting needle
+# 5. Setting basal schedule
 ```
 "2017-12-28T20:48:26.077526 ID1:1f05e709 PTYPE:PDM SEQ:16 ID2:1f05e709 B9:a8 BLEN:50 BODY:1a1436e07d2b00031f2916e800047009f00bb00bb00a131a40 CRC:b6", 
 "2017-12-28T20:48:26.355714 ID1:1f05e709 PTYPE:PDM SEQ:16 ID2:1f05e709 B9:a8 BLEN:50 BODY:1a1436e07d2b00031f2916e800047009f00bb00bb00a131a40 CRC:b6", 
@@ -123,7 +124,11 @@ PDM SEND NEW ID + LOT+TID
 "2017-12-28T20:48:27.471412 ID1:1f05e709 PTYPE:POD SEQ:21 ID2:1f05e709 B9:2c BLEN:10 BODY:1d160017500000000bff82f6 CRC:29", 
 "2017-12-28T20:48:27.718834 ID1:1f05e709 PTYPE:ACK SEQ:24 ID2:1f05e709 CRC:e9", 
 "2017-12-28T20:48:27.961784 ID1:1f05e709 PTYPE:POD SEQ:26 ID2:1f05e709 B9:34 BLEN:10 BODY:1d160017600000000bff8367 CRC:52", 
-"2017-12-28T20:48:28.083371 ID1:1f05e709 PTYPE:POD SEQ:26 ID2:1f05e709 B9:34 BLEN:10 BODY:1d160017600000000bff8367 CRC:52", 
+"2017-12-28T20:48:28.083371 ID1:1f05e709 PTYPE:POD SEQ:26 ID2:1f05e709 B9:34 BLEN:10 BODY:1d160017600000000bff8367 CRC:52",
+```
+
+# 6. Insert needle
+```
 "2017-12-28T20:48:28.204086 ID1:1f05e709 PTYPE:PDM SEQ:28 ID2:1f05e709 B9:38 BLEN:31 BODY:1a0ebe8be6c4020065010050000a000a170d000064000186a0 CRC:f4", 
 "2017-12-28T20:48:28.325382 ID1:1f05e709 PTYPE:ACK SEQ:29 ID2:1f05e709 CRC:04", 
 "2017-12-28T20:48:28.495954 ID1:1f05e709 PTYPE:CON SEQ:30 CON:0000000000000236 CRC:2c", 
@@ -132,7 +137,7 @@ PDM SEND NEW ID + LOT+TID
 "2017-12-28T20:48:28.706578 ID1:1f05e709 PTYPE:ACK SEQ:00 ID2:1f05e709 CRC:c2"
 ```
 
-# 6. Acknowledge correct insertion
+# 7. Acknowledge correct insertion
 ```
 "2017-12-28T20:48:52.059873 ID1:1f05e709 PTYPE:PDM SEQ:01 ID2:1f05e709 B9:00 BLEN:3 BODY:0e0100803a CRC:fa", 
 "2017-12-28T20:48:52.389836 ID1:1f05e709 PTYPE:PDM SEQ:01 ID2:1f05e709 B9:00 BLEN:3 BODY:0e0100803a CRC:fa", 
