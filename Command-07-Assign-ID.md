@@ -16,7 +16,7 @@ for each packet send between the Pod and the PDM during normal communication.
 The two-step pairing process is completed and both the
 Pod and PDM will be using this Pod address (Connection ID)
 in their SC9S08ER radios only after the
-[03 Command](Command-03-Initialize-Pod)
+[03 Command](Command-03-Setup-Pod)
 has been successfully executed.
 
 The 07 Assign ID Command has the following format:
