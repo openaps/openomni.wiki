@@ -44,7 +44,7 @@
 "2017-12-28T20:46:38.358137 ID1:ffffffff PTYPE:ACK SEQ:01 ID2:1f05e709 CRC:f7", 
 ```
 
-### Setup Pod [03 Command](Command-03-Initialize-Pod)
+### Setup Pod [03 Command](Command-03-Setup-Pod)
 PDM SEND NEW ID + LOT+TID
 ```
 03 13 1f05e709 14 04 0c1c11142d 0000a922 0005f99a 83f0
