@@ -14,7 +14,7 @@ Message decoding
 * [RTLSDR dongle sniffer](https://github.com/ps2/rtlmm)
 
 Device driver development
-* [rileylink_ios/loop](https://github.com/ps2/rileylink_ios/tree/omnikit)
+* [rileylink_ios/Loop](https://github.com/ps2/rileylink_ios/tree/dev)
 * [rileylink_android/AAPS](https://github.com/ktomy/RileyLinkAAPS)
 * [rtlomni](https://github.com/F5OEO/rtlomni)
 
