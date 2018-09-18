@@ -18,7 +18,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x1A` | `0x16` | [Temp Basal Extra](Command-16-Temp-Basal) |  [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/BasalScheduleExtraCommand.swift)|  Not Started | Not Started | Not Started |
 | `0x1A` | | [Table 2: Bolus](Command-1A-Table-2) |  Complete | Not Started | Complete | Complete |
 | `0x1A` | `0x17` | [Bolus Extra](Command-17-Bolus-extra) |  [Complete](https://github.com/ps2/rileylink_iosblob/dev/OmniKit/MessageBlocks/BolusExtraCommand.swift) |  Not Started | Complete | Complete |
-| `0x1C` | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
+| `0x1C` | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
 | `0x1D` | |[Pod Status Response](Command-1D-Status-response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/PodState.swift) | Partial | Complete | Not Started |  Command 0x0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x1E` | | [Diagnose Pod](Command-1E-Diagnose-Pod) | Not Started | Not Started | Partial | Not Started |
 | `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift) | Partial | Complete | Not Started |
