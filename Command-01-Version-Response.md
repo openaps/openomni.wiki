@@ -3,7 +3,7 @@
 This command is sent by the Pod as a response to certain
 PDM commands using during startup and has different formats
 of varying lengths depending on the PDM command.
-The 01 Command can occur in response to request mtype
+The 01 Response can occur in response to request mtype
 [07 Assign ID Command](Command-07-Assign-ID) and
 [03 Setup Pod Command](Command-03-Setup-Pod)
 in addition to various internal debug commands
