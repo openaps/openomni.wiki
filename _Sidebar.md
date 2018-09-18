@@ -11,7 +11,7 @@ Communications
 
 Message decoding
 * [Packet-Captures](Packet-Captures)
-* [RTLSDR dongle sniffer](https://github.com/ps2/rtlmm)
+* [RTLSDR dongle sniffer](https://github.com/openaps/openomni/tree/master/rtlomni)
 
 Device driver development
 * [rileylink_ios/Loop](https://github.com/ps2/rileylink_ios/tree/dev)
