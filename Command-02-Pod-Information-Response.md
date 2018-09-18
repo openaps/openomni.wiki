@@ -1,6 +1,6 @@
-# 02 Status Error Response
+# 02 Pod Information Response
 
-The 02 response provides status of error information,
+The 02 response provides pod information,
 typically responding to a [[Command-0E-Status-Request]].
 There are multiple types of 02 responses,
 selected by the third byte (the first data byte)
@@ -11,7 +11,7 @@ This type is echoed in the third byte
 
 ## Type 0
 
-The most common status response to a $0E status request command is type 0.
+The most common Pod information response to a $0E status request command is type 0.
 This request returns a [[Command-1D-Status-response]],
 unless there is an fault event.
 For fault events a 02 response type 2 (below) is returned.
@@ -19,7 +19,7 @@ For fault events a 02 response type 2 (below) is returned.
 
 ## Type 1
 
-Status response type 1 response provides
+Pod information response type 1 response provides
 values for all the alert types as described in
 [[Command 19 Configure Alerts]].
 The format for this response type is as follows:
@@ -140,7 +140,7 @@ OFF 1  2  3  4 5  6 7  8  9 10
 
 ## Type 5
 
-Status response type 5 returns information on a fault along with the Pod's initialization time.
+Pod information type 5 returns information on a fault along with the Pod's initialization time.
 
 ```
 OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
@@ -156,7 +156,7 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 
 
 ## Type 6
-Status response type 6 returns a fixed hardcoded set
+Pod information response type 6 returns a fixed hardcoded set
 of bytes built up by OR'ing in each bit.
 Perhaps this type was used for testing purposes.
 The fixed response for type 6 request is as follows:
@@ -168,7 +168,7 @@ OFF 1  2  3  4  5  6
 
 ## Type $46
 
-Status response type $46 dumps low flash variables starting at $4000
+Pod information type $46 dumps low flash variables starting at $4000
 which includes Pod state, initialization time, faults, etc.
 ```
 OFF 1  2  3  4  5
@@ -196,7 +196,7 @@ and thus `LL` will always be $7c.
 
 ## Type $50
 
-Status response type $50 dumps data from the flash log at $4200.
+Pod information response type $50 dumps data from the flash log at $4200.
 It's unclear what this logs;
 some sort of analog data.
 Type $50 dumps the last 50 entries from the log
@@ -220,7 +220,7 @@ OFF 1  2  3 4  5 6 7 8
 
 ## Type $51
 
-Status response type $51 is similar to type $50,
+Pod information response type $51 is similar to type $50,
 except it dumps the (up to) 50 entries
 before the last 50 (decimal) dumped by type $50.
 ```
