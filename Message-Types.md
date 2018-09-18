@@ -4,24 +4,24 @@ Messages can have multiple commands in them.  Each command starts with a single 
 [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | 
 | ----------------- |---- | ----------- |----------- | ------------- | ----------- | ---------- | 
 | `0x01` | |[Version Response](Command-01-Version-response)| Complete | Partial | Complete | Not Started | Commands 03, 07, 0x32, 0x35, 0x36, 0x39, 0x3A produce this |
-| `0x02` | |[Pod Information Response](Command-02-Pod-Information-Response) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/StatusError.swift) | Not Started | Partial |  Not Started | Command 0x0E with a type other than 0 produces this |
+| `0x02` | |[Pod Information Response](Command-02-Pod-Information-Response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/StatusError.swift) | Not Started | Partial |  Not Started | Command 0x0E with a type other than 0 produces this |
 | `0x03` | | [Setup Pod](Command-03-Setup-Pod) | Complete | Partial | Complete | Not Started |  |
 | `0x06` | |[Bad Nonce Error Response](Command-06-Error-response-bad-nonce) | Not Started | Not Started | Complete (nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
-| `0x07` | | [Assign ID](Command-07-Assign-ID) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
-| `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
+| `0x07` | | [Assign ID](Command-07-Assign-ID) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
+| `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
 | `0x11` | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | Not Started | Not Started | Not Started | Not Started
-| `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [Partial](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
+| `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
 | `0x1A` | `Common` | [Insulin Schedule](Command-1A-Insulin-Schedule)| --See Below-- | --See Below-- | --See Below-- | --See Below-- |
 | `0x1A` | | [Table 0: Basal](Command-1A-Table-0) | Complete |  Partial | Partial | Not Started |
 | `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal)|  Complete |  Partial | Partial | Not Started |
 | `0x1A` | | [Table 1: Temp Basal](Command-1A-Table-1) |  Complete |  Not Started | Not Started | Not Started |
-| `0x1A` | `0x16` | [Temp Basal Extra](Command-16-Temp-Basal) |  [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/BasalScheduleExtraCommand.swift)|  Not Started | Not Started | Not Started |
+| `0x1A` | `0x16` | [Temp Basal Extra](Command-16-Temp-Basal) |  [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/BasalScheduleExtraCommand.swift)|  Not Started | Not Started | Not Started |
 | `0x1A` | | [Table 2: Bolus](Command-1A-Table-2) |  Complete | Not Started | Complete | Complete |
-| `0x1A` | `0x17` | [Bolus Extra](Command-17-Bolus-extra) |  [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/BolusExtraCommand.swift) |  Not Started | Complete | Complete |
-| `0x1C` | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
-| `0x1D` | |[Pod Status Response](Command-1D-Status-response) | [Complete](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/PodState.swift) | Partial | Complete | Not Started |  Command 0x0E with a type = 0 and other commands produce this as an acknowledgement |
+| `0x1A` | `0x17` | [Bolus Extra](Command-17-Bolus-extra) |  [Complete](https://github.com/ps2/rileylink_iosblob/dev/OmniKit/MessageBlocks/BolusExtraCommand.swift) |  Not Started | Complete | Complete |
+| `0x1C` | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
+| `0x1D` | |[Pod Status Response](Command-1D-Status-response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/PodState.swift) | Partial | Complete | Not Started |  Command 0x0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x1E` | | [Diagnose Pod](Command-1E-Diagnose-Pod) | Not Started | Not Started | Partial | Not Started |
-| `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit/MessageBlocks/CancelBolusCommand.swift) | Partial | Complete | Not Started |
+| `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/CancelBolusCommand.swift) | Partial | Complete | Not Started |
 
 Many message types have currently unknown meanings. Some speculative notes:
 
