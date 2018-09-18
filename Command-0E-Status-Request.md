@@ -15,7 +15,7 @@ Oe 01 TT
    * `$01` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type 1 - expired alert status
    * `$02` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type 2 - fault event information
    * `$03` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type 3 - contents of data log
-   * `$05` [Command 02 Pod Information Response](Command-02-Pod-Information-Response Request type 5 - fault information with Pod initialization time
+   * `$05` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type 5 - fault information with Pod initialization time
    * `$06` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type 6 - hardcoded values
    * `$46` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type $46 - flash variables including state, initialization time, any faults
    * `$50` [Command 02 Pod Information Response](Command-02-Pod-Information-Response) Request type $50 - dumps up to 50 entries data from the flash log
