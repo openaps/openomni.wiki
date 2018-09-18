@@ -120,12 +120,12 @@ the reservoir has dropped to the requested level),
 the limit value reached is saved and a flag is
 set marking this alert \# as unacknowledged.
 The Pod can use a type 1
-[$02 Status Response](Command-02-Stutus-Error-response)
+[$02 Pod information Response](Command-02-Pod-Information-Response)
 to return the limit values (time or reservoir) reached
 so that the PDM can then use to notify
 the user for the reason of each triggered alert.
 The type 1
-[$02 Status Response](Command-02-Stutus-Error-response)
+[$02 Pod information Response](Command-02-Pod-Information-Response)
 has a fixed length `$13`, followed by a `01` byte,
 followed by an word, followed by 8 words
 for the alert values 0..7 that have been reached or
