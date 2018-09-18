@@ -21,7 +21,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x1C` | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/DeactivatePodCommand.swift) | Not Started | Complete | Not Started |
 | `0x1D` | |[Pod Status Response](Command-1D-Status-response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/PodState.swift) | Partial | Complete | Not Started |  Command 0x0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x1E` | | [Diagnose Pod](Command-1E-Diagnose-Pod) | Not Started | Not Started | Partial | Not Started |
-| `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/CancelBolusCommand.swift) | Partial | Complete | Not Started |
+| `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift) | Partial | Complete | Not Started |
 
 Many message types have currently unknown meanings. Some speculative notes:
 
