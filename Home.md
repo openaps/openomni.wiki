@@ -32,4 +32,4 @@ We currently focus on the first Basal schedule which is set immediately after pa
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [RileyLink for AndroidAPS](https://github.com/andyrozman/RileyLinkAAPS) Android device driver
-3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/omnikit) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
+3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/dev) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
