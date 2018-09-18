@@ -3,7 +3,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | Command | Sub Cmd | Description | [Rileylink](https://github.com/ps2/rileylink_ios/blob/omnikit/OmniKit) Swift|
 [commands.py](https://github.com/openaps/openomni/blob/master/openomni/commands.py) Status | [rtlomni](https://github.com/F5OEO/rtlomni) Parsing | [rtlomni](https://github.com/F5OEO/rtlomni) Transmit | 
 | ----------------- |---- | ----------- |----------- | ------------- | ----------- | ---------- | 
-| `0x01` | |[Version Response](Command-01-Version-response)| Complete | Partial | Complete | Not Started | Commands 03, 07, 0x32, 0x35, 0x36, 0x39, 0x3A produce this |
+| `0x01` | |[Version Response](Command-01-Version-response)| [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/VersionResponse.swift) | Partial | Complete | Not Started | Commands 03, 07, 0x32, 0x35, 0x36, 0x39, 0x3A produce this |
 | `0x02` | |[Pod Information Response](Command-02-Pod-Information-Response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/StatusError.swift) | Not Started | Partial |  Not Started | Command 0x0E with a type other than 0 produces this |
 | `0x03` | | [Setup Pod](Command-03-Setup-Pod) | Complete | Partial | Complete | Not Started |  |
 | `0x06` | |[Bad Nonce Error Response](Command-06-Error-response-bad-nonce) | Not Started | Not Started | Complete (nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
