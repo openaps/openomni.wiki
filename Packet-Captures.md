@@ -116,7 +116,7 @@ Bolus
 * [[Simultaneous alerts (Heltzel)]]
 
 
-### [02 Status Error/Failures](Command-02-Status-Error-response)
+### [02 Pod information response](Command-02-Pod-Information-Response)
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
 * [[Insulin-Delivery-Error-during-priming]]
 * [[Occlusion During Insulin Delivery (Heltzel)]]
