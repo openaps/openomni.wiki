@@ -3,7 +3,7 @@
 Communications
 * [[Protocol]]
 * [Radio Frequencies](RF-Modulation)
-* [Packet Exchange](https://github.com/openaps/openomni/tree/master/packets)
+* [Packet Exchange](https://github.com/openaps/openomni/tree/master/analysis/packets)
 * [Message Structure](Message-Structure)
 * [Message Types](Message-Types)
 * [Message Checksum](Message-Body-Checksum)
