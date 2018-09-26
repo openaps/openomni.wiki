@@ -120,3 +120,4 @@ Bolus
 * [[Failure packets: Pod covered with aluminum foil. Activate PDM. "Pod status not available"]]
 * [[Insulin-Delivery-Error-during-priming]]
 * [[Occlusion During Insulin Delivery (Heltzel)]]
+* [[FlashLogs Words 0x50 from deactivation (Lytrix)]]
