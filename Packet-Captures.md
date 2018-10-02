@@ -58,6 +58,8 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp basal (pc) with suspend/cancel (csholmq)]]
 * [[Temp basal 1U with cancel (csholmq)]]
 
+* [[Pairing Temp Basal + 2x bolus (Lytrix)]]
+
 Bolus
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
