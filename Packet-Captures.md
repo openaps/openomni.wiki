@@ -61,6 +61,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
+* [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
 
 Bolus
 * [[Bolus]] packets
