@@ -1,5 +1,7 @@
-Setting Temp Basal, then running multiple bolus of 1.2 then 0.05
+Setting Temp Basal, then running multiple boluses of 1.2 then multiples of 0.05 U.
+
 1x temp basal just after basal switch at 22:00
+
 Then switching Temp Basal of 2.0 multiple times (sometimes accidentally switched to 2.05 because of the speed button tapping)
 
 ```
