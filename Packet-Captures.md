@@ -63,7 +63,7 @@ Type 93 error tests
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
 * [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
 * [[Status updates while Bolusing (Lytrix)]]
-
+* [[All bolus commands from 0.05-1.65 (Lytrix)]]
 
 Bolus
 * [[Bolus]] packets
