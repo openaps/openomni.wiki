@@ -7,7 +7,7 @@ Because of the pod's safety mechanism of erring out when it gets direction from 
 ## How to read PDM/POD messages
 We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat), but when we needed extra data from the sub messages which were being send, we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
 
-Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlmm
+Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlomni
 
 For the previously used openomni setup you can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). or for a windows machine this install guide: [[Alternate installation instructions for using RFcat]]
 
