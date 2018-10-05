@@ -94,6 +94,7 @@ Bolus
 * [[Change and activate new Pod packets (yeagerm)]]
 * [[Change and activate new pod 2 (yeagerm)]]
 * [[Deactivate-POD-Normally-(Lytrix)]]
+* [[Deactivate-Pod-Normally-46U-left(Lytrix)]]
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
