@@ -1,5 +1,7 @@
 Different examples of really small basals to solve $6a and $69 event faults.
 
+Basal rate is set to 0.1U/h
+
 Issued a 0.05U/h bolus for 0.5h at 20:32:35 and canceled after 1 minute (which will deliver effectively 0U)
 ```
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
