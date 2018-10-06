@@ -72,13 +72,16 @@ Bolus
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
 * [[Bolus 4,0 U with Temp Basal 2,0 running (Lytrix)]]
-* [[Bolus with extended delivery (Lytrix)]]
-* [[Bolus with active extended bolus (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
-* [[Bolus extended with superimposed immediate bolus (csholmq)]]
+
 * [[Bolus with cancel (csholmq)]]
 
+Extended Bolus
+* [[Extended Bolus examples (Lytrix)]]
+* [[Bolus extended with superimposed immediate bolus (csholmq)]]
+* [[Bolus with extended delivery (Lytrix)]]
+* [[Bolus with active extended bolus (Lytrix)]]
 
 ### [1F Cancel Request](Command-1F-Cancel-Request)
 * [[Cancel Bolus with Temp Basal active (Lytrix)]]
