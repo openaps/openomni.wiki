@@ -10,10 +10,10 @@ page for general background on the 1A Insulin Schedule command.
 
 The $1A command format for a bolus command is as follows:
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp [napp...] 17...
+1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp [napp...] 17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
-* `0e` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
+* `LL` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
@@ -32,7 +32,7 @@ as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
+1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
 1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
@@ -131,6 +131,7 @@ Consider the following example taken from
 [Bolus with extended delivery (Lytrix)](Bolus-with-extended-delivery-(Lytrix))
 of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
 ```
+1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp  17...
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e  17...
 ```
 This command is parsed as:
@@ -198,7 +199,7 @@ In this example taken from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17...
+1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17...
 1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
 ```
 This example with 2 *InsulinScheduleElements* creates a 3 entry
@@ -253,7 +254,7 @@ is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 ### Insert Cannula (during pairing)
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
+1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a
 ```
 For this special case bolus, the `SSSS` value is 8
