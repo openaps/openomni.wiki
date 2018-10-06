@@ -20,3 +20,8 @@ Immediately canceled the temp basal and issued another 0.1U/h basal for 0.5h:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e fbc856a6 01 007b 01 3840 0001 0001 16 0e 3c 00 000a 0aba9500 000a 0aba9500
 ```
+
+Canceled the temp basal 1 minute before delivering, got this status command back:
+```
+1d28001a080000010bff003c0f82f3857d0f82f3850e050e94000d0400000085ff801e
+```
