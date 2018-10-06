@@ -59,6 +59,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp basal 1U with cancel (csholmq)]]
 
 * [[Temp basal 0.05 1.0 per hour (Lytrix)]]
+* [[Temp basal 2.05 0.5H (Lytrix)]]
 
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
