@@ -61,6 +61,8 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp basal 0.05 1.0 per hour (Lytrix)]]
 * [[Temp basal 2.05 0.5H (Lytrix)]]
 
+* [[All Temp basal units for 0.5h]]
+
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
