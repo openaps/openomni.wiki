@@ -22,6 +22,8 @@ Immediately canceled the temp basal and issued another 0.1U/h basal for 0.5h:
 ```
 
 Canceled the temp basal 1 minute before delivering, got this status command back:
+Canceled the temp basal 1 minute before delivering, got this status command back:
 ```
-1d28001a080000010bff003c0f82f3857d0f82f3850e050e94000d0400000085ff801e
+1d SS 0PPPSNNN SSTTTTRR
+1d 28 001a0800 00010bff 003c0f82f3857d0f82f3850e050e94000d0400000085ff801e
 ```
