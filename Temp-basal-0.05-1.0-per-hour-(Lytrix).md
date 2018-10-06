@@ -27,8 +27,14 @@ Canceled the temp basal 1 minute before delivering, got this status command back
 1d 28 001a0800 00010bff 003c0f82f3857d0f82f3850e050e94000d0400000085ff801e
 ```
 
-Immediately issued a 0,20 temp basal for 0.5h:
+Immediately issued a 0.20U/h temp basal for 0.5h :
 ```
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e 0002163a 01 007d 01 3840 0002 0002 16 0e 3c 00 0014 055d4a80 0014 055d4a80
+```
+
+Canceled after delivering the first pulse and immediately issued the same 0.20U/h temp basal for 0.5h:
+```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a 0e b68cf7a9 01 007d 01 3840 0002 0002 16 0e 3c 00 0014 055d4a80 0014 055d4a80
 ```
