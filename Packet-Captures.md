@@ -137,3 +137,4 @@ Extended Bolus
 * [[Insulin-Delivery-Error-during-priming]]
 * [[Occlusion During Insulin Delivery (Heltzel)]]
 * [[FlashLogs Words 0x50 from deactivation (Lytrix)]]
+* [[0.05 Insulin not delivered with deactivation (Lytrix)]]
