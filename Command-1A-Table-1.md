@@ -60,6 +60,9 @@ bolus insulin schedule commands and the *InsulinScheduleElement* format.
 
 ### Example Temp Basals for Fixed Rates
 
+Many 0.5 hour and extreme 12h temp basal examples can be found here:
+https://github.com/openaps/openomni/wiki/All-Temp-basal-units-for-0.5h
+
 ##### 0.20 U/h for 1/2 hour
 ```
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
