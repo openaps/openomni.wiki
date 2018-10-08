@@ -26,7 +26,7 @@ Please add pages using [this convention](How-to-add-a-new-packet-Page) containin
  
 **[Packet-Captures](Packet-Captures)**
 
-We currently focus on the first Basal schedule which is set immediately after pairing a first Pod. So if you can help record this first, that would be great! We need the times and all the time slots/Units to see what's happening.
+We currently focus on failures with the Pod. So if you can help record these types that would be great! We need the times and all the time slots/Units to see what's happening.
 
 ## Roadmap
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
