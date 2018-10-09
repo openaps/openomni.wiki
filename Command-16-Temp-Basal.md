@@ -1,10 +1,7 @@
 # 0x16 Temporary Basal Rate Follow-on Command
 
-The 0x16 command is the follow-on command for the
-[Command 0x1A Table 1](Command-1A-Table-1) case
-to set a fixed or percentage temporary basal rate.
-This command always immediately follows the 0x1A
-command with Table 1 (temp basal case) in the same message.
+The 0x16 command is the follow-on command for the [Command 0x1A Table 1](Command-1A-Table-1) case to set a fixed or percentage temporary basal rate.
+This command always immediately follows the 0x1A command with Table 1 (temp basal case) in the same message.
 
 The generic format of the 0x16 basal schedule follow-on command is:
 ```
@@ -67,8 +64,11 @@ and that the *XXXXXXXX* value of `014a` matches the *ZZZZZZZZ* value.
 
 #### 30 U/h for 0.5 hours
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
+1a 0e c43f85a9 01 00d3 01 3840 012c 012c
+
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
-16 0e 7c 00 0bb8 000927c0 0bb8 000927c0
+16 0e 3c 00 0bb8 000927c0 0bb8 000927c0
     $0bb8 = 3000 (decimal) / 10 = 300 pulses x 0.05U/pulses = 15U total
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
 ```
@@ -80,8 +80,11 @@ The pulses will be delivered every 6 seconds and
 
 #### 0.05 U/h for 0.5 hours
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
+1a 0e b238ca0b 01 0079 01 3840 0000 0000
+
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
-16 0e 7c 00 0005 15752a00 0005 15752a00
+16 0e 3c 00 0005 15752a00 0005 15752a00
     $0005 = 5 / 10 = one half pulse!
     $15752a00 = 360,000,000 (decimal) / 100,000 = 3600 secs = 1 hour between pulses
 ```
@@ -100,8 +103,11 @@ this can be delivered with a single pulse over the 1 hour temp basal period.
 
 #### 1.0 U/h for 0.5 hours
 ```
+1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
+1a 0e 1a4b342d 01 008d 01 3840 000a 000a
+
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
-16 0e 3c 00 0064 0112a800 0064 112a8808
+16 0e 3c 00 0064 0112a880 0064 0112a880
     $0064 = 100 / 10 = 10 pulses x 0.05U/pulse = 0.5U total
     $0112a880 = 18,000,000 / 100,000 = 180 seconds between pulses
 ```
@@ -392,4 +398,6 @@ which would be just less than 5 minutes past the hour.
 ## Detailed Packet Information
 
 Packet information detail for temporary basal runs can be found in
-[Command 1A Table 1](Command-1A-Table-1)
+[Command 1A Table 1](Command-1A-Table-1).
+Many fixed rate temporary basal for 1/2 hour examples can found
+[here](All-Temp-basal-units-for-0.5h).
