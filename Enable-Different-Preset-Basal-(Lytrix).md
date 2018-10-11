@@ -128,7 +128,8 @@ NNNN has 443.8 pulses, the .8 difference due to time between Pulse 3 at 01:57:48
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 12 3728d58b 00 0322 05 2a18 000b f00f f00f f00f 13 0e 40 00 190d 002dc6c0 1c20 00b71b00
-NNNN = $190d = 6413/10 = 641.3 pulses
+NNNN = $190d = 6413/10 = 641.3 pulses remaining in current entry
+XXXXXXXX = $002dc6c0 = 3,000,000/100,000 = 30 sec before next pulse
 ```
 
 ### 1,5 U/h from 0:00-08:00 and 1,0 U/h from 08:00-24:00
@@ -150,7 +151,8 @@ NNNN = $190d = 6413/10 = 641.3 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 12 bef5c42d 00 02e3 05 1890 0006 f00f f00a f00a 13 14 40 00 061e 005b8d80 0960 00b71b00 0c80 0112a880 80b1 2e012dcc 49cc 107b5a47
-NNNN = $061e = 1566/10 = 156.6 pulses
+NNNN = $061e = 1566/10 = 156.6 pulses remaining in current entry
+XXXXXXXX = $005b8d80 = 6,000,000/100,000 = 60 sec before next pulse
 ```
 
 ### 1,5 U/h from 0:00-04:00 and 1,0 U/h from 04:00-24:00
@@ -170,7 +172,8 @@ NNNN = $061e = 1566/10 = 156.6 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 14 37286f04 00 027b 05 0b60 0003 700f f00a f00a 700a 13 14 40 00 014b 003d0900 04b0 00b71b00 0fa0 0112a880
-NNNN = $014b = 331/10 = 33.1 pulses
+NNNN = $014b = 331/10 = 33.1 pulses remaining in current entry
+XXXXXXXX = $003d0900 = 4,000,000/100,000 = 40 sec before next pulse
 ```
 
 ### 0,15 U/h from 0:00-04:00 and 1,0 U/h from 04:00-24:00
@@ -190,7 +193,8 @@ NNNN = $014b = 331/10 = 33.1 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY
 1a 14 b415a62e 00 0203 07 3728 0001 7801 f00a f00a 700a 13 14 40 00 000f 0510ff40 0078 07270e00 0fa0 0112a880 008b14
-NNNN = $000f = 15/10 = 1.5 pulses
+NNNN = $000f = 15/10 = 1.5 pulses remaining in current entry
+XXXXXXXX = $003d0900 = 4,000,000/100,000 = 40 sec before next pulse
 ```
 
 ### 0,90 U/h from 0:00-01:00 and 1,0 U/h from 01:00-24:00
@@ -209,7 +213,8 @@ NNNN = $000f = 15/10 = 1.5 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 14 56b1962e 00 02ca 07 0bd8 0002 1009 f00a f00a d00a 13 14 40 01 0fb6 000f4240 00b4 01312d00 11f8 0112a880
-NNNN = $0fd6 = 4054/10 = 405.4 pulses
+NNNN = $0fd6 = 4054/10 = 405.4 pulses remaining in current entry
+XXXXXXXX = $000f4240 = 1,000,000/100,000 = 10 sec before next pulse
 ```
 
 ### 0,95 U/h from 0:00-01:00 and 1,0 U/h from 01:00-24:00
@@ -228,7 +233,8 @@ NNNN = $0fd6 = 4054/10 = 405.4 pulses
 
 a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 14 410f857b 00 0227 09 2810 0007 1809 f00a f00a d00a 13 14 40 01 0f20 003d0900 00be 01211d28 11f8 0112a880
-NNNN = $0f20 = 3872/10 = 387.2 pulses
+NNNN = $0f20 = 3872/10 = 387.2 pulses remaining in current entry
+XXXXXXXX = $003d0900 = 4,000,000/100,000 = 40 sec before next pulse
 ```
 
 ### 0,85 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
@@ -247,7 +253,8 @@ NNNN = $0f20 = 3872/10 = 387.2 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 14 2e9aa5ea 00 03d9 09 1de8 0008 1808 f00f f00f d00f 13 14 40 01 1694 00895440 00aa 01432096 1af4 00b71b00
-NNNN = $1694 = 5780/10 = 578 pulses
+NNNN = $1694 = 5780/10 = 578 pulses remaining in current entry
+XXXXXXXX = $00895440 = 9,000,000/100,000 = 90 sec before next pulse
 ```
 
 ### 0,75 U/h from 0:00-01:00 and 1,5 U/h from 01:00-24:00
@@ -268,5 +275,6 @@ NNNN = $1694 = 5780/10 = 578 pulses
 
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 1a 14 d201e0ce 00 038a 07 02c0 0000 1807 f00f f00f d00f 13 14 40 01 1778 003d0900 0096 016e3600 1af4 00b71b00
-NNNN = $1778 = 6008/10 = 600.8 pulses
+NNNN = $1778 = 6008/10 = 600.8 pulses remaining in current entry
+XXXXXXXX = $003d0900 = 4,000,000/100,000 = 40 sec before next pulse
 ```
