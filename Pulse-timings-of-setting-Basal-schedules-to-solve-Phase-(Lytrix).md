@@ -35,8 +35,10 @@ Basal schedule for resume command @ 13:20
 
 ```13 20 40 01 0034 0084f826 0082 15752a00 0069 01059449```
 
-`0084f826` = 8714278 / 100.000 Hz = 87 vs 39.822 seconds between command issued and pulse.
+XXXXXX = `0084f826` = 8714278 / 100.000 Hz = 87 vs 39.822 seconds between command issued and pulse.
+
 1.05U/h needs 21 pulses of 0.05 in 3600 seconds = 171,428 seconds between pulses.
+ZZZZZZ = `01059449` = 17142857 / 100.000 Hz = 174.428
 
 Full capture:
 ```
