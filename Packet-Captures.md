@@ -35,6 +35,18 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Raw capture pairing with RFcat (Lytrix)]]
 
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
+
+Basal schedules
+* [[Basal-Schedule-captures]]
+* [[Set Basal schedule with 24 time slots (Lytrix)]]
+* [[Differences between PDM and RL with 24 entries basal schedule (Lytrix)]]
+* [[Pulse timings of setting Basal schedules to solve Phase (Lytrix)]]
+* [[Enable Different Preset Basal packets]]
+* [[Enable Different Preset Basal (Lytrix)]]
+
+Temp Basal
+* [[All Temp basal units for 0.5h]]
+
 * [[Alarms off: Temp basal set for .9U/hr for .5 hour (Includes command to cancel) (Heltzel)]]
 * [[Change Time (Heltzel)]]
 * [[Temp Basal Packets]]
@@ -47,37 +59,24 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Temp Basal 2U 2H (Lytrix)]]
 * [[Temp Basal 30U 0.5H (Lytrix)]]
 * [[Temp Basal Off unit for 0,5H (Lytrix)]]
-
-* [[Enable Different Preset Basal packets]]
-* [[Enable Different Preset Basal (Lytrix)]]
-
-* [[Set Basal schedule with 24 time slots (Lytrix)]]
-* [[Differences between PDM and RL with 24 entries basal schedule (Lytrix)]]
 * [[Temp Basal 30U with cancel (csholmq)]]
 * [[Temp basal with suspend/cancel (csholmq)]]
 * [[Temp basal (pc) with suspend/cancel (csholmq)]]
 * [[Temp basal 1U with cancel (csholmq)]]
-
 * [[Temp basal 0.05 1.0 per hour (Lytrix)]]
 * [[Temp basal 2.05 0.5H (Lytrix)]]
-
-* [[All Temp basal units for 0.5h]]
-
-Type 93 error tests
-* [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
-* [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
-* [[Status updates while Bolusing (Lytrix)]]
-* [[All bolus commands from 0.05-1.65 (Lytrix)]]
 
 Bolus
+* [[All bolus commands from 0.05-1.65 (Lytrix)]]
+
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
 * [[Bolus 4,0 U with Temp Basal 2,0 running (Lytrix)]]
 * [[Bolus and Cancel Bolus packets]]
 * [[Bolus Commands (Wedding)]]
-
+* [[Status updates while Bolusing (Lytrix)]]
 * [[Bolus with cancel (csholmq)]]
 
 Extended Bolus
@@ -85,6 +84,11 @@ Extended Bolus
 * [[Bolus extended with superimposed immediate bolus (csholmq)]]
 * [[Bolus with extended delivery (Lytrix)]]
 * [[Bolus with active extended bolus (Lytrix)]]
+
+Type 93 error tests
+* [[Pairing Temp Basal + 2x bolus (Lytrix)]]
+* [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
+
 
 ### [1F Cancel Request](Command-1F-Cancel-Request)
 * [[Cancel Bolus with Temp Basal active (Lytrix)]]
