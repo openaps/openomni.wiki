@@ -26,7 +26,7 @@ Set basal schedule @ 12:56:01:01
 | 3 | 00:27:38.350 | 1658.350 | 223.472 |  |
 | end segment | 00:30:00.000 | 1800.0 |  |
 
-Basal schedule for resume command @ 13:24:45	
+Basal schedule for resume command @ 13:20	
 * 0.05 00:00 - 13:00 
 * 1.05 13:00 - 13:30 (5 pulses remaining)
 * 2.10 13:30 - 24:00 
