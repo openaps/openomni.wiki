@@ -10,7 +10,6 @@ Set basal schedule @ 12:56:01:01
 * 1.05 13:00 - 24:00 (presumed 10 pulses for the first segment)
 
 ```1a 14 4f600fdc 0001 ec19 07d8 0000 f800 9800 f80a 580a```
-
 ```13 14 40 00 0001 0ef5f4c0 0082 15752a00```
 
 | pulse | time |seconds | diff | phase |
@@ -34,7 +33,10 @@ Basal schedule for resume command @ 13:20
 
 ```1a 1a 4a561211 0001 d01a 1b98 0005 f800 9800 000a 0015 000b f80a 280a```
 
-```13 20 40 01 0034 0084f826 0082 15752a00 0069 01 059449```
+```13 20 40 01 0034 0084f826 0082 15752a00 0069 01059449```
+
+`0084f826` = 8714278 / 100.000 Hz = 87 vs 39.822 seconds between command issued and pulse.
+1.05U/h needs 21 pulses of 0.05 in 3600 seconds = 171,428 seconds between pulses.
 
 Full capture:
 ```
