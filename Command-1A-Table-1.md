@@ -14,6 +14,7 @@ for the pod to use for the duration of the temp basal.
 
 The generic $1A command format for any temporary basal command is as follows:
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp [napp...]  16...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
