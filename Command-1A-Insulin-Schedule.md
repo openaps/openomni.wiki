@@ -14,7 +14,8 @@ three different types of insulin delivery scheduling:
 
 The generic 1A insulin schedule command format is:
 ```
-1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp [napp]... NC...
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp [napp]... NC...
 ```
 * `1a` (1 byte): *Mtype* value of `$1a` specifies a generic insulin schedule command
 * `LL` (1 byte): *Length* of the command (i.e. # of bytes following `LL`, >= `$0e`)
@@ -22,7 +23,7 @@ The generic 1A insulin schedule command format is:
 * `TT` (1 byte): *TableNum*, 0 = Basal, 1 = Temp Basal, 2 = Bolus
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields and the bytes in the generated insulin schedule table
 * `HH` (1 byte): *Field9* (was *Duration*), *TableNum* specific data, # of Half Hours
-* `AAAA` (2 bytes): *FieldA*, *TableNum* specific data, max $3840 (=14,400 decimal = 30 * 60 * 8)
+* `SSSS` (2 bytes): *FieldA*, *TableNum* specific data, max $3840 (=14,400 decimal = 30 * 60 * 8)
 * `PPPP` (2 bytes): *FieldC* (*Pulses*, was *UnitRate*), initial # pulses to deliver, max $384 (=900 decimal)
 * `napp [napp...]` (2 bytes per element): *InsulinScheduleElement*,
 one of more elements as described below (was *UnitRateSchedule*)
