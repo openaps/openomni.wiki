@@ -8,6 +8,7 @@ page for general background on the 1A insulin schedule command.
 
 The $1A command format for a basal schedule is as follows:
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp [napp...]  13...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
