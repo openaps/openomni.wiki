@@ -11,7 +11,7 @@ page for general background on the 1A Insulin Schedule command.
 The $1A command format for a bolus command is as follows:
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp [napp...] 17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp [napp...] 17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
@@ -19,9 +19,8 @@ The $1A command format for a bolus command is as follows:
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
-* `SSSS` (2 bytes): Same as the first *InsulinScheduleElement* value x $10 (`ppp0`) or x $8 (for some specific cases)
-* `0ppp` (2 bytes): *Pulses*,
-same as the first *InsulinScheduleElement* value which is # of pulses to deliver immediately
+* `SSSS` (2 bytes): Secs/8 to deliver immediate portion. To deliver a pulse every 2 seconds will be first *InsulinScheduleElement* (`ppp0`) value x 16 (default) or x 8 (to deliver a pulse every second for cannula insert)
+* `PPPP` (2 bytes): *Pulses* to deliver immediately, same as the first `0ppp` value
 * `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
 to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
 with a maximum documented value of $0258 (30U max bolus / 0.05U per pulse),
@@ -33,7 +32,7 @@ as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp 17...
 1a 0e fcc35735 02 006d 01 0060 0006 0006 17...
 ```
 This command is parsed as:
@@ -43,8 +42,8 @@ This command is parsed as:
 * `02`: *TableNum* value of $02 specifies this is a bolus command
 * `006d`: *CheckSum*, byte sum of remaining 7 bytes
 * `01`: 1 entry in the resulting insulin schedule table for a normal bolus
-* `0060`: The *InsulinScheduleElement* value of `0006` x $10
-* `0006`: Same as the *InsulinScheduleElement* value of `0006`
+* `0060`: The *InsulinScheduleElement* value of `0006` x $10, deliver pulses every ($60/$6)/8 = 2 seconds
+* `0006`: *Pulses* in this entry, same as the *InsulinScheduleElement* value of `0006`
 * `0006`: *InsulinScheduleElement* for a single six 0.05U pulse element
 
 * `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
@@ -89,7 +88,7 @@ print(hex(checksum))  # 0x6d
 
 ### Example Normal Bolus Commands
 ```
-1a 0e NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp 17...
+1a 0e NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp 17...
 1a 0e 92142003 02 0013 01 0010 0001 0001 17...  0.05U
 1a 0e 03117123 02 0025 01 0020 0002 0002 17...  0.10U
 1a 0e 464be60d 02 0037 01 0030 0003 0003 17...  0.15U
@@ -106,12 +105,10 @@ print(hex(checksum))  # 0x6d
 1a 0e c36ef335 02 0310 01 1ff0 01ff 01ff 17... 25.55U
 ```
 
-In all of these examples, the `SSSS` field is
-$10 times the *InsulinScheduleElement* value.
-For some specialized cases during pod startup,
-the `SSSS` field is just 8 times the *InsulinScheduleElement*
-value instead of $10 times.
-Need to better understand how this field is actually used internally.
+In all of these examples, the `SSSS` field is 16 times the *InsulinScheduleElement* value
+which means that pulses are delivered every 2 seconds.
+During the cannula insert, the `SSSS` field is 8 times the *InsulinScheduleElement* value
+which means that pulses are delivered every second.
 
 
 ## Extended Bolus
@@ -132,7 +129,7 @@ Consider the following example taken from
 [Bolus with extended delivery (Lytrix)](Bolus-with-extended-delivery-(Lytrix))
 of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp  17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp  17...
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e  17...
 ```
 This command is parsed as:
@@ -200,7 +197,7 @@ In this example taken from
 [Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp  17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp  17...
 1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
 ```
 This example with 2 *InsulinScheduleElements* creates a 3 entry
@@ -215,7 +212,7 @@ to deliver the extended bolus with no immediate bolus as shown:
 ```
 Note that in this example with no immediate bolus,
 that the first *InsulinScheduleElement* value is 0000
-which also means that the FieldA and FieldC values are also both 0000.
+which also means that the SSSS and PPPP values are also both 0000.
 The *Checksum* in this case is the byte sum of the
 following 5 bytes in the next 3 fields (03 0000 0000) = 3 plus the byte sum
 of the generated insulin schedule table [0 $a $a] = $14
@@ -233,7 +230,7 @@ In this example taken from
 an immediate bolus of 1.0U is requested
 35 minutes into a 1.0U extended bolus over 1.5 hours.
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp  17...
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp  17...
 1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17...
 ```
 This example has 3 *InsulinScheduleElements* creates a 3 entry
@@ -255,8 +252,9 @@ is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 ### Insert Cannula (during pairing)
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a
 ```
 For this special case bolus, the `SSSS` value is 8
 (instead of the typical 16 = $10) times the `0ppp` value.
+When `SSSS`is 8, a pulse is delivered every 1 second instead of every 2 seconds when `SSSS` is 16.
