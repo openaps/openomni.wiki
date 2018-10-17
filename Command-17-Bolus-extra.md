@@ -14,10 +14,13 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
 always $0d
-* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps, rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps; typical values of $00, $3c, $40 and $7c
+* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps,
+rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps;
+typical values of $00, $3c, $40 and $7c
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
-minimum value of $30D40 = 200,000 = 2 seconds
+minimum value of $30D40 = 200,000 (2 seconds) during normal Pod use and
+minimum value of $186A0 = 100,000 (1 second) during Pod startup.
 * `YYYY` (2 bytes): # of 0.05U pulses x 10 to deliver for extended bolus interval
 * `ZZZZZZZZ` (4 bytes): delay interval in 100 kHz between pulses for extended bolus interval
 
@@ -31,7 +34,7 @@ a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pul
 
 ### Immediate Bolus of 0.05U
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp
 1a 0e bb947ef5 02 0013 01 0010 0001 0001
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -45,7 +48,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 ### Immediate Bolus of 0.10U
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp
 1a 0e d7525e1d 02 0025 01 0020 0002 0002
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -57,9 +60,24 @@ The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
+### 0.5U Bolus During Insert Cannula
+```
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp
+1a 0e 7e30bf16 02 0065 01 0050 000a 000a
+
+17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
+17 0d 00 0064 000186a0 0000 00000000
+```
+For this special case 0.5U bolus during Pod startup,
+the `NNNN` value of `0064` means that 100/10 = ten 0.05U pulses are to be delivered.
+The `XXXXXXXX` value of `000186a0` indicates that there is a 100,000/100,000 = 1
+second delay before the ten 0.05U pulses are delivered
+which is the minimum value allowed during Pod startup.
+
+
 ### 6.0U Combination Bolus with 2.0 Units Now and 4.0 Units Extended Over 3 Hours
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -83,7 +101,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 * `0d`        Length of the following bytes for this $17 subcommand, minimum length
 * `3c`        No Confidence Reminder, Program Reminder beeps every $3c = 60 minutes
 * `190`       Number of 0.05U pulses to deliver now x 10 ($190 = 400x0.05 = 20/10 = 2.0U)
-* `00030d40`  Delay in 100 kHZ to next pulse (=200,000 or 2 seconds), minimum value
+* `00030d40`  Delay in 100 kHZ to next pulse (=200,000 or 2 seconds), minimum normal use value
 * `0320`      Number of 0.05U pulses to deliver x 10 ($320 = 800/10 = 80x0.05 = 4.0U)
 * `00cdfe60`  Delay in 100 kHz between pulses (=13,500,000/100,000 = 135 secs/pulse) and
 135 sec/pulse * 80 pulses = 10,800 secs or 3.0 hours
@@ -91,7 +109,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 ### 1.0U Bolus with Only Extended Delivery for 1 Hour
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp
 1a 10 0375a602 02 0017 03 0000 0000 0000 100a
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -116,7 +134,7 @@ The `ZZZZZZZZ` value of `0112a880` = 18,000,000/100,000 =
 
 ### 1.0U Bolus with Only Extended Delivery for 4.5 Hour
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp napp napp
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp
 1a 16 b93c64f6 02 001e 0a 0000 0000 0000 3002 0003 2002 0003
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -135,7 +153,7 @@ the `ZZZZZZZZ` value of `04d3f640` = 81,000,000/100,000 =
 
 ### 1.0U Bolus with Only Extended Delivery for 1.5 Hour
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp
 1a 12 4b3ed63f 02 0018 04 0000 0000 0000 1806 0007
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ  
@@ -165,7 +183,7 @@ First a 1.0U bolus with only extended delivery
 Then after about 35 minutes,
 an immediate 1.0U bolus is performed as shown:
 ```
-1A LL NNNNNNNN 02 CCCC HH SSSS 0ppp 0ppp napp napp
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp
 1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006
 
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
