@@ -1,4 +1,4 @@
-Message Pod expired, deactivate pod, prime, insert, insert ok 
+Message Pod expired, deactivate pod, prime, insert, insert new pod ok. LOT L43745, TID 481040
 
 2018-10-19T00:51:37.487 ID1:1f0b2b6e PTYPE:PDM SEQ:00 ID2:1f0b2b6e B9:0c BLEN:3 BODY:0e010080eb CRC:8a
 2018-10-19T00:51:37.588 ID1:1f0b2b6e PTYPE:POD SEQ:01 ID2:1f0b2b6e B9:10 BLEN:10 BODY:1d1903a0f8004045ea84821a CRC:b3
