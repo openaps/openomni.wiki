@@ -43,7 +43,7 @@ Basal schedules
 * [[Pulse timings of setting Basal schedules to solve Phase (Lytrix)]]
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
-* [[Set Basal Example (Lytrix)]]
+* [[Set Basal Examples (Lytrix)]]
 
 Temp Basal
 * [[All Temp basal units for 0.5h]]
