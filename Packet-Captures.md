@@ -34,6 +34,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Priming and Deploying New Pod (Lytrix)]]
 * [[Raw capture pairing with RFcat (Lytrix)]]
 * [[Pairing (ajs)]]
+* [[Initial-priming-bolus-difference-in-first-or-second-half-hour (Lytrix)]]
 
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 
