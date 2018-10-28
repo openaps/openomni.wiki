@@ -44,6 +44,7 @@ Basal schedules
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
 * [[Set Basal Examples (Lytrix)]]
+* [Change Basal real world and weird setup (AJsCGM)](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
 Temp Basal
 * [[All Temp basal units for 0.5h]]
