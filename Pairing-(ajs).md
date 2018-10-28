@@ -1,4 +1,12 @@
-Capture of the complete process of priming and insertion. LOT L43745 TID: T350321, basal schedule: 00:00-04:00 unites 0.60, 04:00-10:00 units 0.75, 10:00-24:00 units 0.65
+Capture of the complete process of priming and insertion. 
+
+LOT L43745 
+TID: T350321
+
+basal schedule
+* 00:00-04:00 units 0.60 
+* 04:00-10:00 units 0.75
+* 10:00-24:00 units 0.65
 
 ```
 2018-10-15T21:19:30.847 ID1:ffffffff PTYPE:PDM SEQ:00 ID2:ffffffff B9:00 BLEN:6 BODY:07041f0b2b6e800c CRC:d1
