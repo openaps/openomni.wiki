@@ -33,6 +33,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
 * [[Raw capture pairing with RFcat (Lytrix)]]
+* [[Pairing (ajs)]]
 
 ### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
 
