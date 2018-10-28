@@ -8,7 +8,8 @@ PDM Time When resuming: 11:38
 
 ### 1a command
 ```
-1a16dd02937f0002991728880006f00a000af0093009a00a
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp
+1a 16 dd02937f 00 0299 17 2888 0006 f00a 000a f009 3009 a00a
 ```
 ### 13 command (part of the BODY+CON)
 ```
