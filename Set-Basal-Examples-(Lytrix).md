@@ -95,7 +95,8 @@ PDM Time Basal activated: 11:54
 
 ### 1a command
 ```
-1a409489a5110012c91708c8001100280064000a0073001400 7d001e0087002800910032009b003c00a5004600af005000b9005a00c30064000af06e506e000c280b
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+1a 40 9489a511 00 12c9 17 08c8 0011 0028 0064 000a 0073 0014 007d 001e 0087 0028 0091 0032 009b 003c 00a5 0046 00af 0050 00b9 005a 00c3 0064 000a f06e 506e 000c 280b
 ```
 ### 13 command
 ```
