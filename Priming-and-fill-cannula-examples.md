@@ -1,6 +1,6 @@
 # Initial priming bolus difference in first or second half hour 
 
-### First half hour          
+### Priming bolus          
 ```
 1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e e2a3496d 02 010a 01 01a0 0034 0034 17 0d 00 0208 000186a0 0000 00000000 0142 20:16:51 // first half hour (+00:01:50 for PDM time)
@@ -8,13 +8,15 @@
 1a 0e 56505c30 02 010a 01 01a0 0034 0034 17 0d 00 0208 000186a0 0000 00000000 0045 21:21:02 // Example from AJS
 1a 0e ce629e28 02 010a 01 01a0 0034 0034 17 0d 00 0208 000186a0 0000 00000000 03a5 22:24:56 // Example from Pete 
 1a 0e 784b5ad1 02 010a 01 01a0 0034 0034 17 0d 00 0208 000186a0 0000 00000000 03a6 16:12:54 // Example from Wedding
+1a 0e 6d27ebbe 02 010a 01 01a0 0034 0034 17 0d 00 0208 000186a0 0000 00000000 01e1 13:33:52 	
 ```
 
-### Second half hour
+### Fill Cannula bolus
 ```
 1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e 863fb8b8 02 0065 01 0050 000a 000a 17 0d 00 0064 000186a0 0000 00000000 0175 11:38:27 // Current session Lytrix
-1a 0e be8be6c4 02 0065 01 0050 000a 000a 17 0d 00 0064 000186a0 0000 00000000 0236 20:46:40 // Other pairing session Lytrix					    
+1a 0e be8be6c4 02 0065 01 0050 000a 000a 17 0d 00 0064 000186a0 0000 00000000 0236 20:46:40 // Other pairing
+1a 0e 33b65412 02 0065 01 0050 000a 000a 17 0d 00 0064 000186a0 0000 00000000 01ea 13:34:53 				    
 ```
 
 ### Basal rate SSSS and NNNN difference
