@@ -1,5 +1,6 @@
 # All Temp basal units for 0.5h PDM vs OmniKit
 
+- Rtlomni recordings PDM: https://github.com/openaps/openomni/wiki/All-Temp-basal-units-for-0.5h
 - Rtlomni recording: [[0-5U-Temp-Basal-recording-OmniPod]]
 - Xcode log recording:[[0-5U-Temp-Basal-xcodelogs-OmniPod]]
 - Extract 1a command and combine script (python): https://gist.github.com/Lytrix/f5d426ad3dccd1d41ee5edc913d80073
