@@ -19,6 +19,17 @@ Recorded with PDM by hand, on the OmniPod by using the Testcommand:
 ```
 
 ## Results 0-3U/h for 0.5h
+First remarks:
+- RR is set to 00 on the OmniPod to silence the reminders.
+
+- Different XXXXXXXX YYYY ZZZZZZZZ values:
+```
+n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65   .75   .80   .90  .95
+0.00           0.15      0.25                                              0.75  0.80   0.90
+1.00      1.10                                     1.50  1.55  1.60  1.65  1.75  1.80 
+2.00                2.20 2.25           2.40
+```
+- If you issue the same temp basal a second or third time, the value returns different/correct/shifts << 2, 2 examples are 0.00 and 2.25.
 
 ```
  U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
