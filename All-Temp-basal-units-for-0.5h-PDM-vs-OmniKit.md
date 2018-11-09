@@ -31,7 +31,7 @@ Recorded with PDM by hand, on Loop using open loop and using this Testcommand in
 - rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result.
   Tested this by running 2.25U every 1 minutes for 30 minutes [[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
 
-- PPPP values on OmniKit is sometimes one pulse lower on these values:
+- PPPP values on Omnikit are sometimes one pulse lower on these values:
 
   - 0.30
   - 0.70
