@@ -42,6 +42,9 @@ Time                    XXXXXXXX YYYY ZZZZZZZZ
 2018-11-09T11:28:57.074 007a1200 00e1 007a1200 (matches PDM)
 ```
 
+## Side by side reference
+First command is from the PDM the second is from the OmniPod.
+
 ```
  U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
  0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
