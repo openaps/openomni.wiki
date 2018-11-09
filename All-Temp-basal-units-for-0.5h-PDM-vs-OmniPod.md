@@ -42,7 +42,7 @@ Time                    XXXXXXXX YYYY ZZZZZZZZ
 ```
 
 ## Side by side reference
-First command is from the PDM the second is from the OmniPod.
+First command is from the PDM the second is from Omnikit.
 
 ```
  U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
