@@ -1,4 +1,4 @@
-# All Temp basal units for 0.5h PDM vs OmniKit
+# All Temp basal units from 0U-3U for 0.5h PDM vs OmniKit
 
 - Rtlomni recordings PDM: [[All-Temp-basal-units-for-0.5h]]
 - Rtlomni recordings OmniKit: [[0-5U-Temp-Basal-recording-OmniKit]]
@@ -31,7 +31,17 @@ Recorded with PDM by hand, on Loop using open loop and using the Testcommand in 
 
 - rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result
 - Different PPPP values is one pulse lower on Loop than on the PDM on:
-  0.30, 0.70, 1.20, 1.40, 1.90, 2.30, 2.40, 2.80, 2.90
+
+  - 0.30
+  - 0.70
+  - 1.20
+  - 1.40
+  - 1.90
+  - 2.30
+  - 2.40
+  - 2.80 
+  - 2.90
+
 ```
 n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  .75   .80   .90  .95
 0.00                          0.30                                             0.70
