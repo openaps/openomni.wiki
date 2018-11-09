@@ -48,16 +48,10 @@ n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  
 1.00                1.20                1.40                                               1.90
 2.00                          2.30      2.40                                         2.80  2.90
 ```
-- If you issue the same temp basal a second or third time, the value returns different/correct/shifts << 2, 2 examples are 0.00 and 2.25.
 
-#### 2.25 OmniPod values
+
 ```
-Time                    XXXXXXXX YYYY ZZZZZZZZ
-2018-11-09T11:24:26.163 007c3a00 dc00 7cd83a82
-2018-11-09T11:24:41.584 007a0000 e100 7a120002
-2018-11-09T11:28:57.074 007a1200 00e1 007a1200 (matches PDM)
-```
-I further tested this by running 2.25U every 1 minutes for 30 minutes, which shows it returns different values sometimes:
+I further tested this by running 2.25U every 1 minutes for 30 minutes, which shows it returns different values sometimes, but this turned out to be due to the rtlomni sometimes missing a byte in the xxxxXXxx:
 [[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
 
 ## Side by side reference
