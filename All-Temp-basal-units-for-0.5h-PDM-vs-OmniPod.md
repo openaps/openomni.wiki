@@ -1,7 +1,7 @@
 # All Temp basal units for 0.5h PDM vs OmniPod
 
-- Rtlomni recording: [[0-5U-h-0.5h-Temp-Basal-recording-OmniPod]]
-- Xcode log recording:[[0-5U-h-0.5h-Temp-Basal-xcodelog-OmniPod]]
+- Rtlomni recording: [[0-5U-Temp-Basal-recording-OmniPod]]
+- Xcode log recording:[[0-5U-Temp-Basal-xcodelogs-OmniPod]]
 
 Recorded with PDM by hand, on the OmniPod by using the Testcommand:
 ```
