@@ -32,16 +32,18 @@ Recorded with PDM by hand, on Loop using open loop and using this Testcommand in
   Tested this by running 2.25U every 1 minutes for 30 minutes [[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
 
 - PPPP values on Omnikit are one pulse lower on these values:
-
-  - 0.30
-  - 0.70
-  - 1.20
-  - 1.40
-  - 1.90
-  - 2.30
-  - 2.40
-  - 2.80 
-  - 2.90
+```
+U/h  Time send    diff abs minute
+0.30 20:43:03.056 + 3
+0.70 20:46:14.620 +14
+1.20 20:47:52.316 - 8
+1.40 20:48:56.038 - 4
+1.90 20:51:41.595 -19
+2.30 20:53:50.752 -10
+2.40 20:54:26.036 - 6
+2.80 20:56:33.485 -28
+2.90 20:57:07.255 + 7
+```
 
 ```
 n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  .75   .80   .90  .95
