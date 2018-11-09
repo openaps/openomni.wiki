@@ -27,6 +27,7 @@ Recorded with PDM by hand, on Loop using open loop and using the Testcommand in 
 - RR is set to 00 on the OmniPod to silence the reminders.
 
 - Different XXXXXXXX YYYY ZZZZZZZZ values:
+- rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result
 ```
 n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65   .75   .80   .90  .95
 0.00           0.15      0.25                                              0.75  0.80   0.90
