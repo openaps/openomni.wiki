@@ -22,26 +22,3 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x1D` | |[Pod Status Response](Command-1D-Status-response) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/PodState.swift) | Partial | Complete | Not Started |  Command 0x0E with a type = 0 and other commands produce this as an acknowledgement |
 | `0x1E` | | [Diagnose Pod](Command-1E-Diagnose-Pod) | Not Started | Not Started | Partial | Not Started |
 | `0x1F` | | [Cancel Delivery](Command-1F-Cancel-Request) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift) | Partial | Complete | Not Started |
-
-Many message types have currently unknown meanings. Some speculative notes:
-
-| Command | Notes |
-| ----------------- | ----------- |
-| `0x08` | 8-byte request, used in 0x1d message to state >50 units |
-| `0x09` | Used in 0x1d message to state <50 units |
-| `0x18` | |
-| `0x1B` | |
-| `0x21` | |
-| `0x30` | 8-byte request. Returns data from info log? |
-| `0x31` | Sets a lot of parameters. 7-byte request. |
-| `0x32` | 23-byte response, mostly fixed data, along with Lot, TID and state. |
-| `0x33` | Changes state. 3-byte request. |
-| `0x34` | |
-| `0x35` | Two-byte request. Returns hardware pin input values. |
-| `0x36` | Two-byte request. Returns pod address, Lot, TID. |
-| `0x37` | |
-| `0x38` | Six-byte request. Resets pod address? |
-| `0x39` | 4-byte request. RF-related? | 
-| `0x3A` | RF-related? |
-| `0x3B` | Sets a lot of parameters. 15-byte request. |
-| `0x3C` | Subcommand used in temp basal statement |
