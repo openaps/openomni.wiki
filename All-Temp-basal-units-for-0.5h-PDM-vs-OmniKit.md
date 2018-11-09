@@ -29,8 +29,10 @@ Recorded with PDM by hand, on Loop using open loop and using the Testcommand in 
 ### Findings
 - RR is set to 00 on the OmniPod to silence the reminders.
 
-- rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result
-- Different PPPP values is one pulse lower on Loop than on the PDM on:
+- rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result.
+  Tested this by running 2.25U every 1 minutes for 30 minutes [[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
+
+- PPPP values on OmniKit is sometimes one pulse lower on these commands:
 
   - 0.30
   - 0.70
@@ -48,11 +50,6 @@ n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  
 1.00                1.20                1.40                                               1.90
 2.00                          2.30      2.40                                         2.80  2.90
 ```
-
-
-```
-I further tested this by running 2.25U every 1 minutes for 30 minutes, which shows it returns different values sometimes, but this turned out to be due to the rtlomni sometimes missing a byte in the xxxxXXxx:
-[[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
 
 ## Side by side reference
 First command is from the PDM the second is from Omnikit.
