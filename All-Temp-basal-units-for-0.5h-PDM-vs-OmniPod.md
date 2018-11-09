@@ -21,8 +21,7 @@ Recorded with PDM by hand, on the OmniPod by using the Testcommand:
 
 ```
 
-## Results 0-3U/h for 0.5h
-First remarks:
+### Findings
 - RR is set to 00 on the OmniPod to silence the reminders.
 
 - Different XXXXXXXX YYYY ZZZZZZZZ values:
@@ -34,7 +33,7 @@ n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65   .75 
 ```
 - If you issue the same temp basal a second or third time, the value returns different/correct/shifts << 2, 2 examples are 0.00 and 2.25.
 
-2.25 values:
+#### 2.25 OmniPod values
 ```
 Time                    XXXXXXXX YYYY ZZZZZZZZ
 2018-11-09T11:24:26.163 007c3a00 dc00 7cd83a82
