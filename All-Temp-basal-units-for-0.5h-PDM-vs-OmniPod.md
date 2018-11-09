@@ -21,6 +21,7 @@ Recorded with PDM by hand, on the OmniPod by using the Testcommand:
 ## Results 0-3U/h for 0.5h
 
 ```
+ U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
  0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
  0.00  0.5h 1a 0e 0439fdd3 01 0079 01 3840 0000      16 0e 00 00 0000 6b49d200 0000 6b49d200
  
