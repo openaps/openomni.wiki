@@ -54,7 +54,7 @@ n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  
 First command is from the PDM the second is from Omnikit.
 
 ```
-Time send     U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM           0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
 20:41:25.559  0.00  0.5h 1a 0e 543c2725 01 0079 01 3840 0000 0000 16 0e 00 00 0000 6b49d200 0000 6b49d200
  
