@@ -46,22 +46,6 @@ First run      Second run    U/h
 20:57:07.255   not recorded  2.90 
 ```
 
-
-
-
-
-
-
-
- 
-
-```
-n     .05  .10  .15  .20  .25  .30  .35  .40  .45   .50   .55   .60   .65  .70  .75   .80   .90  .95
-0.00                          0.30                                             0.70
-1.00                1.20                1.40                                               1.90
-2.00                          2.30      2.40                                         2.80  2.90
-```
-
 ## Side by side reference
 First command is from the PDM the second is from Omnikit.
 
