@@ -1,8 +1,7 @@
 # All Temp basal units for 0.5h PDM vs OmniPod
 
-RTLomni recording:
-https://github.com/openaps/openomni/wiki/0-5U-h-0.5h-Temp-Basal-recording-OmniPod
-
+- Rtlomni recording: https://github.com/openaps/openomni/wiki/0-5U-h-0.5h-Temp-Basal-recording-OmniPod
+- Xcode log recording:
 Recorded with PDM by hand, on the OmniPod by using the Testcommand:
 ```
     public func testingCommands() throws {
