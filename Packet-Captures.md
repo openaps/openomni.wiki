@@ -49,6 +49,7 @@ Basal schedules
 
 Temp Basal
 * [[All Temp basal units for 0.5h]]
+* [[All Temp basal units for 0.5h PDM vs OmniPod]]
 
 * [[Alarms off: Temp basal set for .9U/hr for .5 hour (Includes command to cancel) (Heltzel)]]
 * [[Change Time (Heltzel)]]
