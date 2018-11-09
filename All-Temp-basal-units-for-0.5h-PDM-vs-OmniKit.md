@@ -2,7 +2,7 @@
 
 - Rtlomni recordings PDM: [[All-Temp-basal-units-for-0.5h]]
 - Rtlomni recordings OmniKit: [[0-5U-Temp-Basal-recording-OmniKit]]
-- Xcode log recording:[[0-5U-Temp-Basal-xcodelogs-OmniPod]]
+- Xcode log recording:[[0-5U-Temp-Basal-xcodelogs-OmniKit]]
 - Extract 1a command and combine script (python): https://gist.github.com/Lytrix/f5d426ad3dccd1d41ee5edc913d80073
 
 Recorded with PDM by hand, on the OmniPod by using the Testcommand:
