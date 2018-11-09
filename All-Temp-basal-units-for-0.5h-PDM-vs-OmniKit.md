@@ -42,6 +42,8 @@ Time                    XXXXXXXX YYYY ZZZZZZZZ
 2018-11-09T11:24:41.584 007a0000 e100 7a120002
 2018-11-09T11:28:57.074 007a1200 00e1 007a1200 (matches PDM)
 ```
+I further tested this by running 2.25U every 1 minutes for 30 minutes, which shows it returns different values sometimes:
+[[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
 
 ## Side by side reference
 First command is from the PDM the second is from Omnikit.
