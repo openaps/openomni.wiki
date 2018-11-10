@@ -24,6 +24,10 @@ Recorded with PDM by hand, on Loop using open loop and using this Testcommand in
             }
         }
 ```
+### The difference in PPPP values fixed
+Here is the new recording which tested the fix:
+[[0-3U Temp Basal OmniKit]]
+
 
 ### Findings
 - RR is set to 00 on the OmniPod to silence the reminders.
