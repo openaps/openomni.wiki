@@ -1,3 +1,6 @@
+Parsed the issue report using this script:
+https://gist.github.com/Lytrix/921a2aee915915f6491d6e252360f45b
+
 ```
 Time send                        U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM                              2.65  0.5h 1a 0e ab1d019a 01 00ad 01 3840 001a 001a 16 0e 3c 00 0109 0067a504 0109 0067a504
