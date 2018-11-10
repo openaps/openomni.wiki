@@ -1,4 +1,4 @@
-# 67 Error temp basals (Joe)
+# 67 Error temp basals
 
 ```
 PDM                              2.65  0.5h 1a 0e ab1d019a 01 00ad 01 3840 001a 001a 16 0e 3c 00 0109 0067a504 0109 0067a504
