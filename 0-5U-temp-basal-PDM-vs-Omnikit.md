@@ -1,4 +1,27 @@
 New test run after fixing rate quantization bugs for both basals and boluses:
+- Rtlomni recordings PDM: [[All-Temp-basal-units-for-0.5h]]
+- Xcode log recording:[[0-5U-Temp-Basal-xcodelogs-OmniKit-v2]]
+- Extract 1a command and combine script (python): https://gist.github.com/Lytrix/f5d426ad3dccd1d41ee5edc913d80073
+
+Recorded with PDM by hand, on Loop using open loop and using this Testcommand in rileylink_ios:
+```
+    public func testingCommands() throws {
+        let _ = try cancelDelivery(deliveryType: .tempBasal, beepType: .noBeep)
+        var count: Int8
+        var setRate: Double
+        count = 0
+        
+        while count <= 100 {
+            setRate =  Double(round(100 * podPulseSize * Double(count))/100)
+            let _ = try setTempBasal(rate:  setRate, duration: .minutes(30), confidenceReminder: false, programReminderInterval: .minutes(0))
+            NSLog("send Rate: \(setRate)")
+            sleep(7)
+            count += 1
+            let _ = try cancelDelivery(deliveryType: .tempBasal, beepType: .noBeep)
+            sleep(4)
+            }
+        }
+```
 
 ```
 Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
