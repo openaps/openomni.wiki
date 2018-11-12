@@ -1,10 +1,19 @@
-Many of the commands require a "nonce" in order to be accepted by the POD. This ensures that "dangerous" commands (such as insulin injection) are only sent by a valid PDM and only to the right POD.
+Many of the commands require a "nonce" in order to be accepted by the Pod.
+This ensures that important commands (such as insulin delivery)
+are only sent to the correct Pod by the instance of the master that originally paired with it
+(i.e., a PDM, Loop app or RileyLink app) without any duplicate or missing important commands.
+A given Pod can only be controlled by the original
+pairing device/software instance during the course of its life.
 
-The nonce is a four-byte pseudo-random number generated in sequence using the lot number (Lot) and serial number (TID) as a seed.
-The PDM sends a nonce to the POD, which checks that the nonce is the expected value. If not, the command is rejected. The PDM and POD both run the nonce algorithm with the same seed so they normally stay in sync.
-(The PDM receives the Lot and TID numbers from the POD during initial pairing.) If the two sides fall out of sync, the nonce generation may be restarted.
+The nonce is a four-byte pseudo-random number generated in a sequence
+using the lot number (Lot) and serial number (TID) as a seed.
+The PDM sends a nonce to the Pod, which checks that the nonce is the expected value.
+If not, the command is rejected.
+The PDM and Pod both run the nonce algorithm with the same seed so they normally stay in sync.
+(The PDM receives the Lot and TID numbers from the Pod during initial pairing.)
+If the two sides fall out of sync, the nonce generation may be re-synced.
 
-## Example nonces
+## Example Nonces
 
 Example nonces corresponding to known Lot and TID values can be extracted from traces.
 
@@ -22,16 +31,12 @@ The Lot and TID are in an earlier message:
 MTYPE:0115 BODY:0207000207000202<i>0000a377</i> <i>0003ab37</i>9f1f00ee87
 
 ## Commands
-The commands that are known to require a nonce are:
-* 0x8
-* 0x11
+The basic commands that require use of the nonce are:
+* 0x11 [Acknowledge Alerts](Command-11-Acknowledge-Alerts)
 * 0x19 [Configure Alerts](Command-19-Configure-Alerts)
 * 0x1A [Insulin Schedule](Command-1A-Insulin-Schedule)
 * 0x1C [Deactivate Pod](Command-1C-Deactivate-POD)
-* 0x1F [Cancel Bolus](Command-1F-Cancel-Request)
-* 0x21
-* 0x31
-* 0x38
-* 0x3B
+* 0x1F [Cancel Request](Command-1F-Cancel-Request)
 
-The nonce appears as the first four bytes of the command (after the mtype and length).
+The nonce is always the four bytes of the command immediately after
+the mtype and length bytes for the commands that require its use.
