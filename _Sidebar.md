@@ -21,4 +21,4 @@ Device driver development
 Hardware
 
 * [Pin schema PDM SC9508ER](https://github.com/openaps/openomni/wiki/SC9S08ER)
-* [Eros Omnipod teardown paper](https://github.com/openaps/openomni/wiki/Pod-Teardown)
+* [Eros Omnipod teardown](https://github.com/openaps/openomni/wiki/Pod-Teardown)
