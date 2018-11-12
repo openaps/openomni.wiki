@@ -38,7 +38,7 @@ PDM Time When resuming: 12:59
 2018-10-28T14:40:40.359 ID1:1f0b2b6e PTYPE:ACK SEQ:23 ID2:00000000 CRC:8b
 ```
 
-# Real World Example #2
+## Real World Example #2
 
 PDM Time When resuming: 13:00
 ### Three Entry Basal Schedule
@@ -195,7 +195,7 @@ PDM Time Basal activated: 20:25
 2018-10-29T22:25:22.356 ID1:1f0b2b6e PTYPE:POD SEQ:30 ID2:1f0b2b6e B9:00 BLEN:10 BODY:1d19041778000042495400a8 CRC:4e
 2018-10-29T22:25:22.444 ID1:1f0b2b6e PTYPE:ACK SEQ:31 ID2:00000000 CRC:92
 ```
-# Extreme Example #3
+## Extreme Example #3
 
 PDM Time Basal activated: 20:29
 ### Fifteen Entry Basal Schedule
