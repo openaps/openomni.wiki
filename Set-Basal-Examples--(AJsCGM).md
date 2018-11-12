@@ -1,10 +1,24 @@
-# Realworld example
+
+
+# Set Basal examples
+
+## Real World Example #1
 
 PDM Time When resuming: 12:59
-### Basal Schedule 2 entries
+### Two Entry Basal Schedule
 * 00:00 - 10:00 `0.60`
 * 10:00 - 24:00 `0.65`
 
+### $1a command
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp
+1a 16 9fd917e5 00 01ef 19 00a8 0000 f006 4006 0007 f806 9806
+```
+### $13 command
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 14 40 01 0597 01406f13 04b0 01c9c380 071c 01a68d13
+```
 
 ### Capture
 ```
@@ -24,13 +38,24 @@ PDM Time When resuming: 12:59
 2018-10-28T14:40:40.359 ID1:1f0b2b6e PTYPE:ACK SEQ:23 ID2:00000000 CRC:8b
 ```
 
-# Realworld example 2
+# Real World Example #2
 
 PDM Time When resuming: 13:00
-### Basal Schedule 3 entries
+### Three Entry Basal Schedule
 * 00:00 - 04:00 `0.60`
 * 04:00 - 10:00 `0.75`
 * 10:00 - 23:00 `0.65`
+
+### $1a command
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp
+1a 14 a94c17e5 00 021e 1a 3688 0006 7006 b807 f806 b806
+```
+### $13 command
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 1a 40 02 0595 0005de66 01e0 01c9c380 0384 016e3600 071c 01a68d13
+```
 
 ### Capture
 ```
@@ -52,10 +77,10 @@ PDM Time When resuming: 13:00
 2018-10-28T14:41:56.225 ID1:1f0b2b6e PTYPE:ACK SEQ:23 ID2:00000000 CRC:8b
 ```
 
-# Extreme examples
+## Extreme Example #1
 
 PDM Time Basal activated: 13:02
-### 15 entries
+### Fifteen Entry Basal Schedule
 * 00:00- 00:30 `0.05`
 * 00:30- 01:00 `0.15`
 * 01:00- 01:30 `2.00`
@@ -72,6 +97,16 @@ PDM Time Basal activated: 13:02
 * 20:30- 21:30 `0.95` 
 * 21:30- 24:00 `0.05`
 
+### $1a command
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+1a 32 bbb96827 00 01b6 1a 3438 000e 0000 0002 0014 3802 0000 0006 0001 4800 0002 1801 3008 3003 500f 2807 500b 000a 0009 0001 3800 
+```
+### $13 command
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 62 40 0a 037a 002dc6c0 0005 15752a00 000f 07270e00 00c8 00895440 0064 044aa200 0005 15752a00 003c 01c9c380 001e 15752a00 002d 07270e00 0140 015752a0 0078 03938700 0384 00b71b00 00e1 016e3600 0294 00f9b074 00be 01211d28 0019 15752a00
+```
 
 ### Capture
 ```
@@ -105,10 +140,10 @@ PDM Time Basal activated: 13:02
 ```
 
 
-# Extreme examples #2
+## Extreme Example #2
 
 PDM Time Basal activated: 20:25
-### 15 entries
+### Fifteen Entry Basal Schedule
 * 00:00- 00:30 `0.50`
 * 00:30- 01:00 `0.30`
 * 01:00- 01:30 `1.40`
@@ -125,6 +160,16 @@ PDM Time Basal activated: 20:25
 * 20:30- 21:30 `2.00` 
 * 21:30- 24:00 `0.35`
 
+### $1a command
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+1a 30 9cd56827 00 026c 28 08e0 0002 0005 0003 000e 3006 0005 0013 0001 4800 000a 1809 3813 3800 5002 2803 500e 1014 0004 3803
+```
+### $13 command
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 62 40 0c 0017 00116fe4 0032 02255100 001e 03938700 008c 00c42f36 00f0 01c9c380 0037 01f360e8 00be 00908e94 001e 15752a00 011d 01211d28 030c 008cd9b1 0014 15752a00 0078 055d4a80 0069 0310bcdb 0348 00c42f36 0190 00895440 00af 0310bcdb
+```
 
 ### Capture
 ```
@@ -150,10 +195,10 @@ PDM Time Basal activated: 20:25
 2018-10-29T22:25:22.356 ID1:1f0b2b6e PTYPE:POD SEQ:30 ID2:1f0b2b6e B9:00 BLEN:10 BODY:1d19041778000042495400a8 CRC:4e
 2018-10-29T22:25:22.444 ID1:1f0b2b6e PTYPE:ACK SEQ:31 ID2:00000000 CRC:92
 ```
-# Extreme examples #3
+# Extreme Example #3
 
 PDM Time Basal activated: 20:29
-### 15 entries
+### Fifteen Entry Basal Schedule
 * 00:00- 00:30 `2.00`
 * 00:30- 01:00 `1.05`
 * 01:00- 01:30 `0.05`
@@ -170,6 +215,16 @@ PDM Time Basal activated: 20:29
 * 20:30- 21:30 `1.95` 
 * 21:30- 24:00 `1.35`
 
+### $1a command
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+1a 2e 851072aa 00 01ba 28 0240 0000 0014 000a 0001 3808 0002 000f 5001 2014 3003 0001 2800 5002 0004 1803 5807 1813 480d 
+```
+### $13 command
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 62 40 0c 0003 016e3600 00c8 00895440 0069 01059449 0005 15752a00 0154 01432096 0014 055d4a80 009b 00b132e7 003c 0aba9500 0258 00895440 0078 03938700 0014 15752a00 0078 055d4a80 0069 0310bcdb 01c2 016e3600 0186 008cd9b1 02a3 00cb7355 
+```
 
 ### Capture
 ```
