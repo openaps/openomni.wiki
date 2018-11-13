@@ -6,6 +6,7 @@ First findings:
 - If a long temp basal is running with continuously reissuing the same value, that can add to the hours of when a failure occurs in a segment.
 - There are 2 occasions where the fault happens at 10AM.
 - I tried to look at a race condition by counting the number of pulses staring with half the period. Many cases have around 2-12 seconds where it could issue a next pulse in the last succesful issued temp basal. Sometimes this value only is true if the pulse starts at the end or beginning of the period, not halfway.
+- Some of the earlier logs only contained 24 hours of dosages.
 
 * [[6A-Fault-event-1h-segment-2---temp-basal-overlaps-segment]]
 * [[6a-fault-event-1-h-segment-1-less-then-100-seconds-temp-basal-start]]
