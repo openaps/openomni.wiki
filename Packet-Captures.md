@@ -45,6 +45,7 @@ Basal schedules
 * [[Enable Different Preset Basal packets]]
 * [[Enable Different Preset Basal (Lytrix)]]
 * [[Set Basal Examples (Lytrix)]]
+* [[Set Basal Examples (Heltzel)]]
 * [Change Basal real world and weird setup (AJsCGM)](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * [[Set Basal Examples (yeagerm)]]
 
