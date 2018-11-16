@@ -65,6 +65,17 @@ PDM Time When resuming: 13:00
 2018-10-28T14:40:39 1a 14 a94c17e5 00 021e 1a 3688 0006 7006 b807 f806 b806 13 1a 40 02 0595 0005de66 01e0 01c9c380 0384 016e3600 071c 01a68d13
 ```
 
+[3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
+PDM Time When resuming: 11:38
+
+* 00:00 - 08:30 1.00
+* 08:30 - 18:30 0.90
+* 18:30 - 24:00 1.00
+```
+1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+1a 16 dd02937f 00 0299 17 2888 0006 f00a 000a f009 3009 a00a 13 1a 40 01 04d3 01036640 06a4 0112a880 0708 01312d00 044c 0112a880
+```
+
 [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
 PDM time when resuming: 6:18 p.m.
