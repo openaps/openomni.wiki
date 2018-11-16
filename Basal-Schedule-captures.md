@@ -30,6 +30,17 @@
 2018-10-12T18:01:20 1a 12 d4143883 00 032b 24 35d0 000a f80a f80a f80a 13 0e 40 00 04e8 0075b5ed 13b0 01059449
 2018-10-12T21:00:17 1a 12 9c664dfd 00 0264 2a 3800 000a f80a f80a f80a 13 0e 40 00 0276 008b8249 13b0 01059449
 ````
+
+[2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+* 00:00 - 10:00 `0.60`
+* 10:00 - 24:00 `0.65`
+
+PDM Time When resuming: 12:59
+```
+                    1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+2018-10-28T14:40:39 1a 16 9fd917e5 00 01ef 19 00a8 0000 f006 4006 0007 f806 9806 13 14 40 01 0597 01406f13 04b0 01c9c380 071c 01a68d13
+```
+
 24 entries
 * 00:00 -00:30  `0,50`
 * 00:30 -01:00 `10,00`
