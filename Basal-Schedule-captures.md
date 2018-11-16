@@ -1,4 +1,6 @@
-### 1.0 U/hr for 24 hours
+### 1 Entry
+
+* 00:00 - 24:00 `1.0`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -14,7 +16,9 @@
 2018-10-12T22:44:54 1a 12 a68649b6 00 029e 2d 1c70 0005 f00a f00a f00a 13 0e 40 00 00fb 00989680 12c0 0112a880
 ```
 
-### 1.05 U/hr for 24 hours
+### 1 Entry
+
+* 00:00 - 24:00 `1.05`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
