@@ -16,7 +16,7 @@ PDM time when resuming: 4:29 p.m.
 ```
 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 13 1a 40 02 054a 0121eac0 0438 01312d00 0708 00b71b00 0870 01312d00 8098 
-```
+ ```
 
 ### Capture
 ```
@@ -69,8 +69,8 @@ PDM time when resuming: 6:18 p.m.
 # 1a command
 
 ```
-1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp  
-1a 20 77cc23d2 00 19f9 24 1658 003b 181b 00ca 0032 0065 000100
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp
+1a 20 77cc23d2 00 19f9 24 1658 003b 181b 00ca 0032 0065 0001 0000 0023 f096 f096 7096
 ```
 # 13 command (part of the BODY+CON)
 ```
