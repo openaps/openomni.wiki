@@ -30,6 +30,11 @@
 2018-10-12T18:01:20 1a 12 d4143883 00 032b 24 35d0 000a f80a f80a f80a 13 0e 40 00 04e8 0075b5ed 13b0 01059449
 2018-10-12T21:00:17 1a 12 9c664dfd 00 0264 2a 3800 000a f80a f80a f80a 13 0e 40 00 0276 008b8249 13b0 01059449
 ````
+24 entries
+```
+                    1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+2018-06-30T01:18:42 1a 3e bc4ebdc4 00 0a0b 1b 0358 0000 0000 0064 000a 0073 0014 007d 001e 0087 0028 0091 0032 009b 003c 00a5 0046 00af 0050 00b9 005a 00c3 0064 000b 006e f80b 880b
+```
 
 More raw 1.05 U/hr for 24 hour packets:
 ```
