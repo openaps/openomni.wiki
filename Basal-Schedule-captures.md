@@ -1,4 +1,4 @@
-1.0 U/hr for 24 hours
+### 1.0 U/hr for 24 hours
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -14,7 +14,7 @@
 2018-10-12T22:44:54 1a 12 a68649b6 00 029e 2d 1c70 0005 f00a f00a f00a 13 0e 40 00 00fb 00989680 12c0 0112a880
 ```
 
-1.05 U/hr for 24 hours
+### 1.05 U/hr for 24 hours
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -31,7 +31,7 @@
 2018-10-12T21:00:17 1a 12 9c664dfd 00 0264 2a 3800 000a f80a f80a f80a 13 0e 40 00 0276 008b8249 13b0 01059449
 ````
 
-[2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+### [2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * 00:00 - 10:00 `0.60`
 * 10:00 - 24:00 `0.65`
 
@@ -41,7 +41,7 @@ PDM Time When resuming: 12:59
 2018-10-28T14:40:39 1a 16 9fd917e5 00 01ef 19 00a8 0000 f006 4006 0007 f806 9806 13 14 40 01 0597 01406f13 04b0 01c9c380 071c 01a68d13
 ```
 
-[3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
+### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
 
 * 12:00a - 06:00am 0.90
 * 06:00a - 12:00pm 1.50
@@ -53,7 +53,7 @@ PDM time when resuming: 4:29 p.m.
 2018-11-14T16:29:12 1a 14 5b862916 00 0292 20 0278 0000 b009 b00f f009 7009 13 1a 40 02 054a 0121eac0 0438 01312d00 0708 00b71b00 0870 01312d00
 ```
 
-[3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+### [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * 00:00 - 04:00 0.60
 * 04:00 - 10:00 0.75
 * 10:00 - 23:00 0.65
@@ -64,7 +64,7 @@ PDM Time When resuming: 13:00
 2018-10-28T14:40:39 1a 14 a94c17e5 00 021e 1a 3688 0006 7006 b807 f806 b806 13 1a 40 02 0595 0005de66 01e0 01c9c380 0384 016e3600 071c 01a68d13
 ```
 
-[3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
+### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
 
 * 00:00 - 08:30 1.00
 * 08:30 - 18:30 0.90
@@ -76,7 +76,7 @@ PDM Time When resuming: 11:38
 2018-10-28T11:38:26 1a 16 dd02937f 00 0299 17 2888 0006 f00a 000a f009 3009 a00a 13 1a 40 01 04d3 01036640 06a4 0112a880 0708 01312d00 044c 0112a880
 ```
 
-[6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+### [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
 * 12:00a - 01:00am 2.75
 * 01:00a - 01:30am 20.25
@@ -92,7 +92,7 @@ PDM time when resuming: 6:18 p.m.
 ```
 
 
-24 entries
+### 24 entries
 * 00:00 -00:30  `0,50`
 * 00:30 -01:00 `10,00`
 * 01:00 -01:30  `1,00`
@@ -121,7 +121,8 @@ PDM time when resuming: 6:18 p.m.
                     1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 2018-06-30T01:18:42 1a 3e bc4ebdc4 00 0a0b 1b 0358 0000 0000 0064 000a 0073 0014 007d 001e 0087 0028 0091 0032 009b 003c 00a5 0046 00af 0050 00b9 005a 00c3 0064 000b 006e f80b 880b 13 98 40 16 3c0f 001794de 0032 02255100  03e8 001b7740 0064 0112a880 047e 0017e221 00c8 0089544004e2 0015f900 012c 005b8d80 0546 00145855 0190 0044aa20 05aa 0012f123 01f4 0036ee80 060e 0011b84a 0258 002dc6c0 0672 0010a55d 02bc 00273ca4 06d6 000fb1db 0320 00225510 073a 000ed8ac 0384 001e8480 079e 000e15c4 03e8 001b7740 0069 01059449 5e88 0018f80b 01cc 00eed54d
 ```
-24 entries
+
+### 24 entries
 * 00:00 : 0.95
 * 01:00 : 0.95
 * 02:00 : 0.95
