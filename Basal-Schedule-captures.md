@@ -42,7 +42,7 @@ PDM Time When resuming: 12:59
 ```
 
 
-[3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM)))
+[3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
 PDM Time When resuming: 13:00
 * 00:00 - 04:00 0.60
