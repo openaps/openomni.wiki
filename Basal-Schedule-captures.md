@@ -41,6 +41,17 @@ PDM Time When resuming: 12:59
 2018-10-28T14:40:39 1a 16 9fd917e5 00 01ef 19 00a8 0000 f006 4006 0007 f806 9806 13 14 40 01 0597 01406f13 04b0 01c9c380 071c 01a68d13
 ```
 
+[3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
+PDM time when resuming: 4:29 p.m.
+
+* 12:00a - 06:00am 0.90
+* 06:00a - 12:00pm 1.50
+* 12:00p - 12:00a 0.90
+
+```
+                      1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+2018-11-14T16:29:121a 14 5b862916 00 0292 20 0278 0000 b009 b00f f009 7009 13 1a 40 02 054a 0121eac0 0438 01312d00 0708 00b71b00 0870 01312d00
+```
 
 [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
