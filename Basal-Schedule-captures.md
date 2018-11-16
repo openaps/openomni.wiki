@@ -92,7 +92,7 @@ PDM time when resuming: 6:18 p.m.
 ```
 
 
-### 24 entries
+### [24 entries](https://github.com/openaps/openomni/wiki/Differences-between-PDM-and-RL-with-24-entries-basal-schedule-%28Lytrix%29)
 * 00:00 -00:30  `0,50`
 * 00:30 -01:00 `10,00`
 * 01:00 -01:30  `1,00`
