@@ -57,6 +57,7 @@ PDM time when resuming: 4:29 p.m.
 * 00:00 - 04:00 0.60
 * 04:00 - 10:00 0.75
 * 10:00 - 23:00 0.65
+
 PDM Time When resuming: 13:00
 ```
                     1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
@@ -64,19 +65,18 @@ PDM Time When resuming: 13:00
 ```
 
 [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
-PDM Time When resuming: 11:38
 
 * 00:00 - 08:30 1.00
 * 08:30 - 18:30 0.90
 * 18:30 - 24:00 1.00
+
+PDM Time When resuming: 11:38
 ```
                     1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 2018-10-28T11:38:26 1a 16 dd02937f 00 0299 17 2888 0006 f00a 000a f009 3009 a00a 13 1a 40 01 04d3 01036640 06a4 0112a880 0708 01312d00 044c 0112a880
 ```
 
 [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
-
-PDM time when resuming: 6:18 p.m.
 
 * 12:00a - 01:00am 2.75
 * 01:00a - 01:30am 20.25
@@ -85,6 +85,7 @@ PDM time when resuming: 6:18 p.m.
 * 02:30a - 3:30a 0.05
 * 03:30p - 04:00a 3.50
 
+PDM time when resuming: 6:18 p.m.
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 2018-11-14T18:18:38 1a 20 77cc23d2 00 19f9 24 1658 003b 181b 00ca 0032 0065 0001 0000 0023 f096 f096 7096 13 32 40 06 42c8 000f4240 0226 0063e02e 07e9 000d9038 01f4 0036ee80 03f2 001b31a2 000a 15752a00 015e 004e7949 ea60 00124f80
