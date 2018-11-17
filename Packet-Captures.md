@@ -115,6 +115,7 @@ Type 93 error tests
 * [[Deactivate-Pod-Normally-46U-left(Lytrix)]]
 * [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 * [[Beeps change POD (Lytrix)]]
+* [[Beeps due to faulted POD + auto deactivate (jweismann)]]
 * [[Flatline-Beeeeeep-POD-(Lytrix)]]
 * [[Shutdown-screaming-pod-(ps2)]]
 * [[Flatline triggered by Auto-off 1 hour (Lytrix)]]
