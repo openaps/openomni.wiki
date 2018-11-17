@@ -32,6 +32,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Pod-setup-with-known-Lot-and-TID]]
 * [[Priming and Deploying New Pod (Wedding)]]
 * [[Priming and Deploying New Pod (Lytrix)]]
+* [[Priming and Deploying New Pod (jweismann)]]
 * [[Raw capture pairing with RFcat (Lytrix)]]
 * [[Pairing (ajs)]]
 
