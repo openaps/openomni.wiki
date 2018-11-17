@@ -3,7 +3,7 @@
 LOT:
 TID:
 
-## 1. PDM initiates initial pairing and define serialised ID for all future communication)
+## 1. Initial pairing
 ```
 2018-11-17T10:00:56.604 ID1:ffffffff PTYPE:PDM SEQ:00 ID2:ffffffff B9:00 BLEN:6 BODY:07041f17321700fa CRC:93
 2018-11-17T10:00:56.707 ID1:ffffffff PTYPE:POD SEQ:01 ID2:ffffffff B9:04 BLEN:23 BODY:011502070002070002020000aaa1000139d48e1f17321780bb CRC:bd
