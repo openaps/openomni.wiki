@@ -15,8 +15,13 @@ Breakdown of the PDM 07 request: 07041f17321700fa
 
 07       (1byte) : mtype - Assign ID command
 04       (1byte) : mlen (static==4 in this case)
-1f173217 (4bytes): new serialised POD ID (can we reproduce how this is computed ???)
-00fa     (2bytes): checksum - FIXME, show computation
+1f173217 (4bytes): new serialised POD ID (FIXME: can we reproduce how this is computed ???)
+00fa     (2bytes): checksum, cf. computation below 
+
+msg = "ffffffff000607041f173217".decode("hex")
+crc = crc16.calc(msg)
+print(crc)
+print "{0:x}".format(crc)
 
 Pod 01 Response:
 2018-11-17T10:00:56.707 ID1:ffffffff PTYPE:POD SEQ:01 ID2:ffffffff B9:04 BLEN:23 BODY:011502070002070002020000aaa1000139d48e1f17321780bb CRC:bd
@@ -35,7 +40,14 @@ Breakdown of the POD 01 response command: 1502070002070002020000aaa1000139d48e1f
 000139d4 (4bytes): (TID), hex2dec(000139d4)  = 80340
 8e       (1byte) : (8e= 10 001110), 2 bit gain = 10 = 2, 6-bit rss = 001110 = 0e
 1f173217 (4bytes): the new serialised ID
-80bb     (2bytes): checksum - FIXME, show computation
+80bb     (2bytes): checksum, cf. below 
+
+???
+msg = "ffffffff0423011502070002070002020000aaa1000139d48e1f173217".decode("hex")
+crc = crc16.calc(msg)
+print(crc)
+print "{0:x}".format(crc)
+gives 82d4 and not 80bb - to be investigated. FIXME
 ```
 
 FIXME - what happens if PDM and POD is moved apart after the first two packages but before the ACK from the PDM, i.e. the ACK doesn't reach the POD within reasonable time ? How does the POD response to that ? Starts to beep and request a deactivation or?
@@ -100,7 +112,7 @@ Breakdown of the 1a command: 1a0e9a9ea72202010a0101a000340034170d000208000186a0
 1a 0e 9a9ea722 02 010a 01 01a0 0034 0034            17 0d000208000186a0
 1a       (1byte) : Mtype 0x1A Command: Insulin Schedules for Basal Patterns, Temp Basals and Boluses
 0e       (1byte) : Length, == $0e for normal bolus
-9a9ea722 (4bytes): nonce, the 32-bit validator - FIXME, can we reproduce the computation of this number
+9a9ea722 (4bytes): nonce, the 32-bit validator, cf. below.
 02       (1byte) : TableNum, 02=bolus
 010a     (2bytes): CheckSum byte sum of the remaining 7 bytes
 01       (1byte) : Number of resulting Half Hour insulin table entries, 1 for normal bolus and > 1 for extended bolus
@@ -112,6 +124,13 @@ Breakdown of the 1a command: 1a0e9a9ea72202010a0101a000340034170d000208000186a0
 00                 ?????
 0208     (2bytes): unknown
 000186a0 (4bytes): unknown
+
+The nonce number can be reproduced with nonce.py (proper hardcoding of LOT,TID):
+The program generates 15 nonce numbers and the one used is the third (FIXME how do we know its the third one?) :
+
+python2 ./nonce.py |grep 9a9ea722
+Number 3 Nonce: 9a9ea722
+
 ```
 
 
