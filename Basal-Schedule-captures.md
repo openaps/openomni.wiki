@@ -87,7 +87,6 @@ PDM Time When resuming: 13:00
 * 08:30-18:30 0.90
 * 18:30-24:00 1.00
 
-PDM Time When resuming: 11:38
 ```
                     1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp 
 2018-10-28T11:38:26 1a 16 dd02937f 00 0299 17 2888 0006 f00a 000a f009 3009 a00a 
@@ -155,8 +154,12 @@ PDM Time When resuming: 11:38
 * 15:30-16:30 0.15 
 * 16:30-24:00 0.80 
 
-
 ```
+                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp 
+No recording only status command records.
+```
+```
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 No recording only status command records.
 ```
 
