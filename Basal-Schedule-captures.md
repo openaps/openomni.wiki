@@ -18,7 +18,7 @@
 
 ## 1 Entry
 
-* 00:00-24:00 `1.05`
+* 00:00-24:00 1.0`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -99,9 +99,9 @@ PDM Time When resuming: 11:38
 
 ## [4 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-* 00:00-00:30 0,65
+* 00:00-00:30 0.65
 * 00:30-07:30 0.60
-* 07:30-15:30 0,65
+* 07:30-15:30 0.65
 * 15:30-24:00 0.80
 
 ```
@@ -130,12 +130,12 @@ PDM Time When resuming: 11:38
 
 ## [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
-* 00:00 - 01:00  2.75
-* 01:00 - 01:30 20.25
-* 01:30 - 02:00  5.00
-* 02:00 - 02:30 10.10
-* 02:30 - 15:30  0.05
-* 15:30 - 00:00  3.50
+* 00:00-01:00  2.75
+* 01:00-01:30 20.25
+* 01:30-02:00  5.00
+* 02:00-02:30 10.10
+* 02:30-15:30  0.05
+* 15:30-00:00  3.50
 
 PDM time when resuming: 6:18 p.m.
 ```
@@ -153,7 +153,7 @@ PDM time when resuming: 6:18 p.m.
 PDM time when cancel: 14:49
 
 * 00:00-00:30 0.60 
-* 07:30-08:30 0,65 
+* 07:30-08:30 0.65 
 * 08:30-09:30 0.50 
 * 09:30-15:30 0.65 
 * 15:30-16:30 0.15 
@@ -648,10 +648,10 @@ PDM time when cancel: 16:50
 ### [24 entries](https://github.com/openaps/openomni/wiki/Differences-between-PDM-and-RL-with-24-entries-basal-schedule-%28Lytrix%29)
 * 00:00-00:30  0.50
 * 00:30-01:00 10.00
-* 01:00-01:30  1,00
-* 01:30-02:00 11,50
-* 02:00-02:30  2,00
-* 02:30-03:00 12,50
+* 01:00-01:30  1.00
+* 01:30-02:00 11.50
+* 02:00-02:30  2.00
+* 02:30-03:00 12.50
 * 03:00-03:30  3.00
 * 03:30-04:00 13.50
 * 04:00-04:30  4.00
