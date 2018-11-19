@@ -1,6 +1,6 @@
 ### 1 Entry
 
-* 00:00 - 24:00 `1.0`
+* 00:00-24:00 `1.0`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -18,7 +18,7 @@
 
 ### 1 Entry
 
-* 00:00 - 24:00 `1.05`
+* 00:00-24:00 `1.05`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -36,8 +36,8 @@
 ````
 
 ### [2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
-* 00:00 - 10:00 `0.60`
-* 10:00 - 24:00 `0.65`
+* 00:00-10:00 `0.60`
+* 10:00-24:00 `0.65`
 
 PDM Time When resuming: 12:59
 ```
@@ -47,9 +47,9 @@ PDM Time When resuming: 12:59
 
 ### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
 
-* 12:00a - 06:00am 0.90
-* 06:00a - 12:00pm 1.50
-* 12:00p - 12:00a 0.90
+* 12:00-06:00 0.90
+* 06:00-12:00 1.50
+* 12:00-24:00 0.90
 
 PDM time when resuming: 4:29 p.m.
 ```
@@ -58,9 +58,9 @@ PDM time when resuming: 4:29 p.m.
 ```
 
 ### [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
-* 00:00 - 04:00 0.60
-* 04:00 - 10:00 0.75
-* 10:00 - 23:00 0.65
+* 00:00-04:00 0.60
+* 04:00-10:00 0.75
+* 10:00-23:00 0.65
 
 PDM Time When resuming: 13:00
 ```
@@ -70,9 +70,9 @@ PDM Time When resuming: 13:00
 
 ### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
 
-* 00:00 - 08:30 1.00
-* 08:30 - 18:30 0.90
-* 18:30 - 24:00 1.00
+* 00:00-08:30 1.00
+* 08:30-18:30 0.90
+* 18:30-24:00 1.00
 
 PDM Time When resuming: 11:38
 ```
@@ -82,10 +82,10 @@ PDM Time When resuming: 11:38
 
 ### 4 Entries
 
-* 00:00-00:30 0,65 units
-* 00:30-07:30 0.60 units
-* 07:30-15:30 0,65 units
-* 15:30-24:00 0.80 units
+* 00:00-00:30 0,65
+* 00:30-07:30 0.60
+* 07:30-15:30 0,65
+* 15:30-24:00 0.80
 
 ```
                     1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
@@ -120,60 +120,60 @@ PDM time when resuming: 6:18 p.m.
 
 
 ### [24 entries](https://github.com/openaps/openomni/wiki/Differences-between-PDM-and-RL-with-24-entries-basal-schedule-%28Lytrix%29)
-* 00:00 -00:30  `0,50`
-* 00:30 -01:00 `10,00`
-* 01:00 -01:30  `1,00`
-* 01:30 -02:00 `11,50`
-* 02:00 -02:30  `2,00`
-* 02:30 -03:00 `12,50`
-* 03:00 -03:30  `3,00`
-* 03:30 -04:00 `13,50`
-* 04:00 -04:30  `4,00`
-* 04:30 -05:00 `14,50`
-* 05:00 -05:30  `5,00`
-* 05:30 -06:00 `15,50`
-* 06:00 -06:30  `6,00`
-* 06:30 -07:00 `16,50`
-* 07:00 -07:30  `7,00`
-* 07:30 -08:00 `17,50`
-* 08:00 -08:30  `8,00`
-* 08:30 -09:00 `18,50`
-* 09:00 -09:30  `9,00`
-* 09:30 -10:00 `19,50`
-* 10:00 -10:30 `10,00`
-* 10:30 -11:30  `1,05`
-* 11:00 -22:00 `11,00`
-* 22:00 -24:00  `1,15`
+* 00:00-00:30  `0,50`
+* 00:30-01:00 `10,00`
+* 01:00-01:30  `1,00`
+* 01:30-02:00 `11,50`
+* 02:00-02:30  `2,00`
+* 02:30-03:00 `12,50`
+* 03:00-03:30  `3,00`
+* 03:30-04:00 `13,50`
+* 04:00-04:30  `4,00`
+* 04:30-05:00 `14,50`
+* 05:00-05:30  `5,00`
+* 05:30-06:00 `15,50`
+* 06:00-06:30  `6,00`
+* 06:30-07:00 `16,50`
+* 07:00-07:30  `7,00`
+* 07:30-08:00 `17,50`
+* 08:00-08:30  `8,00`
+* 08:30-09:00 `18,50`
+* 09:00-09:30  `9,00`
+* 09:30-10:00 `19,50`
+* 10:00-10:30 `10,00`
+* 10:30-11:30  `1,05`
+* 11:00-22:00 `11,00`
+* 22:00-24:00  `1,15`
 ```
                     1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 2018-06-30T01:18:42 1a 3e bc4ebdc4 00 0a0b 1b 0358 0000 0000 0064 000a 0073 0014 007d 001e 0087 0028 0091 0032 009b 003c 00a5 0046 00af 0050 00b9 005a 00c3 0064 000b 006e f80b 880b 13 98 40 16 3c0f 001794de 0032 02255100  03e8 001b7740 0064 0112a880 047e 0017e221 00c8 0089544004e2 0015f900 012c 005b8d80 0546 00145855 0190 0044aa20 05aa 0012f123 01f4 0036ee80 060e 0011b84a 0258 002dc6c0 0672 0010a55d 02bc 00273ca4 06d6 000fb1db 0320 00225510 073a 000ed8ac 0384 001e8480 079e 000e15c4 03e8 001b7740 0069 01059449 5e88 0018f80b 01cc 00eed54d
 ```
 
 ### 24 entries
-* 00:00 : 0.95
-* 01:00 : 0.95
-* 02:00 : 0.95
-* 03:00 : 0.9
-* 04:00 : 1.1
-* 05:00 : 1.05
-* 06:00 : 1.05
-* 07:00 : 1
-* 08:00 : 1.05
-* 09:00 : 1.15
-* 10:00 : 1.25
-* 11:00 : 1.2
-* 12:00 : 1.15
-* 13:00 : 1.15
-* 14:00 : 1.15
-* 15:00 : 1.15
-* 16:00 : 1.15
-* 17:00 : 1.05
-* 18:00 : 1.1
-* 19:00 : 1.1
-* 20:00 : 1.15
-* 21:00 : 1.1
-* 22:00 : 1
-* 23:00 : 0.95
+* 00:00-01:00 0.95
+* 01:00-02:00 0.95
+* 02:00-03:00 0.95
+* 03:00-04:00 0.90
+* 04:00-05:00 1.10
+* 05:00-06:00 1.05
+* 06:00-07:00 1.05
+* 07:00-08:00 1.00
+* 08:00-09:00 1.05
+* 09:00-10:00 1.15
+* 10:00-11:00 1.25
+* 11:00-12:00 1.20
+* 12:00-13:00 1.15
+* 13:00-14:00 1.15
+* 14:00-15:00 1.15
+* 15:00-16:00 1.15
+* 16:00-17:00 1.15
+* 17:00-18:00 1.05
+* 18:00-19:00 1.10
+* 19:00-20:00 1.10
+* 20:00-21:00 1.15
+* 21:00-22:00 1.10
+* 22:00-23:00 1.00
+* 23:00-24:00 0.95
 
 ```
                     1a LL NNNNNNNN TT CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
