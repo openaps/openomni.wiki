@@ -127,7 +127,7 @@ PDM Time When resuming: 13:00
 13 26 40 02 008f 0084a22f 0041 01a68d13 0348 01c9c380 0410 01a68d13 001e 07270e00 04b0 015752a0
 ```
 
-## [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+## [6 entries]()
 
 * 00:00-01:00  2.75
 * 01:00-01:30 20.25
@@ -161,7 +161,7 @@ PDM Time When resuming: 13:00
 
 ```
 
-## [8 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
+## [9 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
 * 00:00-03:00 0.05 
 * 03:00-07:30 0.60 
