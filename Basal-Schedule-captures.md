@@ -96,7 +96,7 @@ PDM Time When resuming: 11:38
 13 1a 40 01 04d3 01036640 06a4 0112a880 0708 01312d00 044c 0112a880
 ```
 
-### 4 Entries
+### [4 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
 * 00:00-00:30 0,65
 * 00:30-07:30 0.60
@@ -111,7 +111,7 @@ PDM Time When resuming: 11:38
 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 13 20 40 02 0095 0139643d 0041 01a68d13 0348 01c9c380 0410 01a68d13 0550 015752a0
 ```
-### 5 entries
+### [5 entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 * 00:00-00:30 0.65 
 * 00:30-07:30 0.60 
 * 07:30-15:30 0.65 
