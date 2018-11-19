@@ -86,7 +86,7 @@ Loop 2018-11-19 18:43:18 1a 12 0fcfa54a 00 028a 25 1f48 0006 f80a f80a f80a 13 0
 ```
 
 
-## 4 entries OK
+## 4 entries Some differences, but probably of wrong hours written down
 
 * 00:00-00:30 0.65
 * 00:30-07:30 0.60
