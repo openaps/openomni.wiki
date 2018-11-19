@@ -49,7 +49,7 @@ Basal schedules
 * [[Set Basal Examples (Heltzel)]]
 * [Change Basal real world and weird setup (AJsCGM)](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * [[Set Basal Examples (yeagerm)]]
-* [[Basal schedule recording 4 - 23 entries (AJsCGM)]]
+* [[Basal captures 4 - 23 entries (AJsCGM)]]
 
 Temp Basal
 * [[All Temp basal units for 0.5h]]
