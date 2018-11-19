@@ -137,7 +137,6 @@ PDM Time When resuming: 11:38
 * 02:30-15:30  0.05
 * 15:30-00:00  3.50
 
-PDM time when resuming: 6:18 p.m.
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp 
 2018-11-14T18:18:38 1a 20 77cc23d2 00 19f9 24 1658 003b 181b 00ca 0032 0065 0001 0000 0023 f096 f096 7096
@@ -147,10 +146,7 @@ PDM time when resuming: 6:18 p.m.
 13 32 40 06 42c8 000f4240 0226 0063e02e 07e9 000d9038 01f4 0036ee80 03f2 001b31a2 000a 15752a00 015e 004e7949 ea60 00124f80
 ```
 
-
 ## [7 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 14:49
 
 * 00:00-00:30 0.60 
 * 07:30-08:30 0.65 
@@ -159,14 +155,12 @@ PDM time when cancel: 14:49
 * 15:30-16:30 0.15 
 * 16:30-24:00 0.80 
 
-Captures:
+
 ```
 No recording only status command records.
 ```
 
 ## [8 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 14:51
 
 * 00:00-03:00 0.05 
 * 03:00-07:30 0.60 
@@ -189,8 +183,6 @@ PDM time when cancel: 14:51
 
 ## [Basal 9](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 14:53
-
 * 00:00-03:00 0.85
 * 03:00-07:30 1.00
 * 07:30-08:30 0.65
@@ -201,7 +193,6 @@ PDM time when cancel: 14:53
 * 15:30-16:30 0.15
 * 16:30-24:00 0.85
 
-Captures:
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp
 2018-11-18T14:51:43 1a 20 851072aa 00 0264 1d 0bc8 0001 5808 800a 1806 1005 2806 1006 0007 5806 1801 e808 
@@ -212,8 +203,6 @@ Captures:
 ```
 
 ## [10 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 15:06
 
 * 00:00-03:00 0.85
 * 03:00-07:30 1.00
@@ -226,7 +215,6 @@ PDM time when cancel: 15:06
 * 15:30-16:30 0.15
 * 16:30-24:00 0.85
 
-Captures:
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp
 2018-11-18T15:06:17 1a 24 851072aa 00 0270 1e 2c88 000d 5808 800a 1806 1005 2806 1006 0007 2806 0011 1810 1801 e808
@@ -238,8 +226,6 @@ Captures:
 ```
 
 ## [11 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 15:14
 
 * 00:00-02:00 0.05 
 * 02:00-03:00 0.85
@@ -263,8 +249,6 @@ PDM time when cancel: 15:14
 ```
 
 ## [12 entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 15:22
 
 * 00:00-00:30 1.30
 * 00:30-02:00 0.05
@@ -290,8 +274,6 @@ PDM time when cancel: 15:22
 
 ## [13 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 15:31
-
 * 00:00-00:30 1.30
 * 00:30-02:00 0.05
 * 02:00-02:30 1.70
@@ -316,8 +298,6 @@ PDM time when cancel: 15:31
 ```
 
 ## [14 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 15:41
 
 * 00:00-01:00 1.30
 * 01:00-01:30 2.50
@@ -346,8 +326,6 @@ Captures:
 
 ## [15 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel 15:54
-
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
 * 01:00-01:30 2.50
@@ -375,8 +353,6 @@ PDM time when cancel 15:54
 
 ## [Basal 16](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 16:02
-
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
 * 01:00-01:30 0.10
@@ -394,7 +370,6 @@ PDM time when cancel: 16:02
 * 15:30-16:30 0.15
 * 16:30-24:00 0.85
 
-Captures:
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
 2018-11-18T16:02:45 1a 30 851072aa 00 020c 20 3328 0001 0013 000d 0001 0000 0011 0009 0001 700a 1806 1005 2806 1006 0007 2806 0011 1810 1801 e808
@@ -405,8 +380,6 @@ Captures:
 ```
 
 ## [17 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 16:10
 
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
@@ -436,8 +409,6 @@ PDM time when cancel: 16:10
 ```
 
 ## [18 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM when cancel: 16:21
 
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
@@ -469,8 +440,6 @@ PDM when cancel: 16:21
 
 ## [19 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 16:27
-
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
 * 01:00-01:30 0.10
@@ -501,8 +470,6 @@ PDM time when cancel: 16:27
 ```
 
 ## [20 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel: 16:33
 
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
@@ -539,8 +506,6 @@ Bad Nonce
 
 ## [21 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 16:39
-
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
 * 01:00-01:30 0.10
@@ -573,8 +538,6 @@ PDM time when cancel: 16:39
 ```
 
 ## [22 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
-
-PDM time when cancel:16:43
 
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
@@ -610,8 +573,6 @@ PDM time when cancel:16:43
 
 ## [23 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
-PDM time when cancel: 16:50
-
 * 00:00-00:30 1.90
 * 00:30-01:00 1.30
 * 01:00-01:30 0.10
@@ -645,7 +606,8 @@ PDM time when cancel: 16:50
 13 92 40 16 04c3 01138e26 00be 00908e94 0082 00d34689 000a 0aba9500 0005 15752a00 00aa 00a1904b 0055 01432096 000a 0aba9500 00d2 0082ca24 0122 005eb5b0 0082 00d34689 0014 055d4a80 0109 0067a504 0055 01432096 00c8 0112a880 0082 01a68d13 0064 02255100 0082 01a68d13 0078 01c9c380 0005 15752a00 0104 01a68d13 01ef 00a675a2 001e 07270e00 04fb 01432096 837a CRC:5d
 ```
 
-### [24 entries](https://github.com/openaps/openomni/wiki/Differences-between-PDM-and-RL-with-24-entries-basal-schedule-%28Lytrix%29)
+## [24 entries](https://github.com/openaps/openomni/wiki/Differences-between-PDM-and-RL-with-24-entries-basal-schedule-%28Lytrix%29)
+
 * 00:00-00:30  0.50
 * 00:30-01:00 10.00
 * 01:00-01:30  1.00
@@ -670,6 +632,7 @@ PDM time when cancel: 16:50
 * 10:30-11:30  1.05
 * 11:00-22:00 11.00
 * 22:00-24:00  1.15
+
 ```
                     1a LL NNNNNNNN TT CCCC HH AAAA PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp 
 2018-06-30T01:18:42 1a 3e bc4ebdc4 00 0a0b 1b 0358 0000 0000 0064 000a 0073 0014 007d 001e 0087 0028 0091 0032 009b 003c 00a5 0046 00af 0050 00b9 005a 00c3 0064 000b 006e f80b 880b 
@@ -680,6 +643,7 @@ PDM time when cancel: 16:50
 ```
 
 ### 24 entries
+
 * 00:00-01:00 0.95
 * 01:00-02:00 0.95
 * 02:00-03:00 0.95
