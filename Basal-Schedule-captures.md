@@ -1,6 +1,6 @@
 ### 1 Entry
 
-* 00:00-24:00 `1.0`
+* 00:00-24:00 `1.00`
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
