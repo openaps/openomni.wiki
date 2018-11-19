@@ -1,4 +1,4 @@
-### 1 Entry
+## 1 Entry
 
 * 00:00-24:00 1.00
 
@@ -49,7 +49,7 @@ PDM Time When resuming: 12:59
 13 14 40 01 0597 01406f13 04b0 01c9c380 071c 01a68d13
 ```
 
-### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
+## [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
 
 * 12:00-06:00 0.90
 * 06:00-12:00 1.50
@@ -65,7 +65,7 @@ PDM time when resuming: 4:29 p.m.
 13 1a 40 02 054a 0121eac0 0438 01312d00 0708 00b71b00 0870 01312d00
 ```
 
-### [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+## [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * 00:00-04:00 0.60
 * 04:00-10:00 0.75
 * 10:00-23:00 0.65
@@ -80,7 +80,7 @@ PDM Time When resuming: 13:00
 13 1a 40 02 0595 0005de66 01e0 01c9c380 0384 016e3600 071c 01a68d13
 ```
 
-### [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
+## [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
 
 * 00:00-08:30 1.00
 * 08:30-18:30 0.90
@@ -96,7 +96,7 @@ PDM Time When resuming: 11:38
 13 1a 40 01 04d3 01036640 06a4 0112a880 0708 01312d00 044c 0112a880
 ```
 
-### [4 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
+## [4 Entries](Basal-captures-4-to-23-entries-%28AJsCGM%29)
 
 * 00:00-00:30 0,65
 * 00:30-07:30 0.60
@@ -127,7 +127,7 @@ PDM Time When resuming: 11:38
 13 26 40 02 008f 0084a22f 0041 01a68d13 0348 01c9c380 0410 01a68d13 001e 07270e00 04b0 015752a0
 ```
 
-### [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+## [6 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 
 * 00:00 - 01:00  2.75
 * 01:00 - 01:30 20.25
