@@ -41,6 +41,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 Basal schedules
 * [[Basal-Schedule-captures]]
 * [[Set Basal schedule with 24 time slots (Lytrix)]]
+* [[Differences between PDM and RL with multiple entries (AJsCGM and Lytrix)]
 * [[Differences between PDM and RL with 24 entries basal schedule (Lytrix)]]
 * [[Pulse timings of setting Basal schedules to solve Phase (Lytrix)]]
 * [[Enable Different Preset Basal packets]]
