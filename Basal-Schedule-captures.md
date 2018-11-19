@@ -16,7 +16,7 @@
 2018-10-12T22:44:54 1a 12 a68649b6 00 029e 2d 1c70 0005 f00a f00a f00a 13 0e 40 00 00fb 00989680 12c0 0112a880
 ```
 
-### 1 Entry
+## 1 Entry
 
 * 00:00-24:00 `1.05`
 
@@ -35,7 +35,7 @@
 2018-10-12T21:00:17 1a 12 9c664dfd 00 0264 2a 3800 000a f80a f80a f80a 13 0e 40 00 0276 008b8249 13b0 01059449
 ````
 
-### [2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+## [2 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
 * 00:00-10:00 0.60
 * 10:00-24:00 0.65
 
@@ -51,7 +51,7 @@ PDM Time When resuming: 12:59
 
 ## [3 entries](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Heltzel%29)
 
-* 12:00-06:00 0.90
+* 00:00-06:00 0.90
 * 06:00-12:00 1.50
 * 12:00-24:00 0.90
 
@@ -66,6 +66,7 @@ PDM time when resuming: 4:29 p.m.
 ```
 
 ## [3 entries](https://github.com/openaps/openomni/wiki/Set-basal-examples--(AJsCGM))
+
 * 00:00-04:00 0.60
 * 04:00-10:00 0.75
 * 10:00-23:00 0.65
@@ -152,7 +153,7 @@ PDM time when resuming: 6:18 p.m.
 PDM time when cancel: 14:49
 
 * 00:00-00:30 0.60 
-* 07:30- 8:30 0,65 
+* 07:30-08:30 0,65 
 * 08:30-09:30 0.50 
 * 09:30-15:30 0.65 
 * 15:30-16:30 0.15 
