@@ -153,6 +153,7 @@ PDM Time When resuming: 13:00
 * 09:30-15:30 0.65 
 * 15:30-16:30 0.15 
 * 16:30-24:00 0.80 
+* 18:00-24:00 0.60 
 
 ```
                     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp 
