@@ -134,7 +134,7 @@ Loop 13 2c 00 05 0e60 0023e4db 0226 0063e02e 07e9 000d9038 01f4 0036ee80 03f2 00
 * 16:30-24:00 0.80
 
 @07:30 0.65 for 1 hour 
-`e006 `1806` -> `f006` `0007`
+`e006` `1806` -> `f006` `0007`
 Continues with previous 0.30U per half hour to fill segment and adds 7x0.05.
 
 ```
