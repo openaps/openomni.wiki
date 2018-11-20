@@ -10,7 +10,7 @@ Findings:
 
 Merge example from Joe's basal schedule and Anders' PDM capture
 
-* 00:00-02:00 0.80
+* 00:00-03:00 0.80
 * 03:00-05:00 0.90
 * 05:00-07:30 0.85
 * 07:30-12:30 0.85
