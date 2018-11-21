@@ -1,7 +1,16 @@
 # Check PPPP values for 3.0U/h 24 hour
 
 Findings
-* The pulses rate is fixed for 3.0U/h and is issued between 55-60 seconds and is given at the end of the rate, not the start or halfway. 
+* The pulses rate is fixed for 3.0U/h and is issued between 55-60 seconds and is given at the end of the rate phase 360 or 330.
+These values are also returning values seen in the XXXXXXXX as:
+```
+lines                pulse rate    XXXXXXXX  = decimals
+6,7,10,13,14,15      60 seconds = `005b8d80` =   600.000 
+4,5,9,11,12,16,21    55 seconds = `000f4240` = 1.000.000
+8,19                 55 seconds = `001e8480` = 2.000.000
+20                   55 seconds = `002dc6c0` = 3.000.000
+26                   60 seconds = `003d0900` = 4.000.000
+```
 * The pulse is given using the start time of the resume basal not the real time.
 * The PPPP is calculated using the real time and floors the time/rate value.
 
