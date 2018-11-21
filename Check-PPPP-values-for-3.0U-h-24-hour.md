@@ -54,7 +54,7 @@ line Type of check  segment - elapsed   (starttime - recordtime + PDM time) = se
   13 Last pulse     30:00   - 28:58     (21:00:00  - 20:28:43   + 15s     ) = 1800 - 1722  =   72s/60s       = floor(1,3000000) =      1 = 0x0001
 ```
 
-## Check modulo(SSSS/8;6) and XXXXXXXX
+## Check mod(hex2dec(SSSS)/8;6) and hex2dec(XXXXXXXX)
 ```
 nr	Time	        SSSS	(SSSS/8) % 6 XXXXXXX(dec) XXXXXXXX
 4	20:11:45	21c8	1	     1000000	  000f4240
