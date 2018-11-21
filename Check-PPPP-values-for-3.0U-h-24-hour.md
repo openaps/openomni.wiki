@@ -2,7 +2,10 @@
 
 Findings
 * The pulses rate is fixed for 3.0U/h and is issued between 55-60 seconds and is given at the end of the rate phase 360 or 330.
-These values are also returning values seen in the XXXXXXXX as:
+* The pulse is given using the start time of the resume basal not the real time.
+* The PPPP is calculated using the real time and floors the time/rate value.
+
+Returning values seen in the XXXXXXXX:
 ```
 lines                pulse rate    XXXXXXXX  = decimals  resume times
 6,7,10,13,14,15      60 seconds = `005b8d80` =   600.000 
@@ -11,8 +14,6 @@ lines                pulse rate    XXXXXXXX  = decimals  resume times
 20,25                55 seconds = `002dc6c0` = 3.000.000 20:40:31, 20:59:48
 17,26                60 seconds = `003d0900` = 4.000.000 20:35:48, 21:03:00 
 ```
-* The pulse is given using the start time of the resume basal not the real time.
-* The PPPP is calculated using the real time and floors the time/rate value.
 
 ```
 nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse rate from start PDM time
