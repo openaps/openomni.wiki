@@ -15,12 +15,12 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps, rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps; typical values of $00, $3c, $40 and $7c
 * `MM` = Schedule entry index. [0 .. number_of_schedule_entries - 1]
 * `NNNN` = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
-* `XXXXXXXX` = Delay until next pulse, expressed in counts of 100kHz timer.
+* `XXXXXXXX` = Delay until next 1/10th of a pulse, expressed in microseconds.
 * `YYYY` = Total insulin for this schedule entry, in terms of # of pulses * 10
-* `ZZZZZZZZ` = Delay between pulses, expressed in counts of a 100kHz timer. Example: `3.0 U/hr = 60 pulses per hour = 60s between pulses = 6000000 counts = 0x5b8d80`
+* `ZZZZZZZZ` = Delay between tenths of a pulse, expressed in microseconds. Example: `3.0 U/hr = 60 pulses per hour = 1min between pulses = 6s for 1/10th of a pulse = 6000000us = 0x5b8d80`
 
 The *XXXXXXXX* and *ZZZZZZZZ* values have
-a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
+a minimum value of 0x30d40 (=200,000us, i.e., 0.2 seconds between 1/10th of a pulse, or 2s between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
 Another set of *YYYY ZZZZZZZZ* fields are
