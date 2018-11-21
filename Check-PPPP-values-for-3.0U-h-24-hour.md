@@ -5,15 +5,7 @@ Findings
 * The pulse is given using the start time of the resume basal not the real time.
 * The PPPP is calculated using the real time and floors the time/rate value.
 
-Returning values seen in the XXXXXXXX:
-```
-lines                pulse rate    XXXXXXXX  = decimals  resume times
-6,7,10,13,14,15      60 seconds = `005b8d80` =   600.000 
-4,5,9,11,12,16,21    55 seconds = `000f4240` = 1.000.000
-8,19,24              55 seconds = `001e8480` = 2.000.000 20:18:45, 20:38:44, 20:58:43
-20,25                55 seconds = `002dc6c0` = 3.000.000 20:40:31, 20:59:48
-17,26                60 seconds = `003d0900` = 4.000.000 20:35:48, 21:03:00 
-```
+## Rtlomni recording and counted seconds between resume basal and first click
 
 ```
 nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse rate from start PDM time
@@ -53,11 +45,34 @@ nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL 
 26 2018-11-21 21:03:00 1a 12 c0e61832 00 0646 2a 3230 001a f01e f01e f01e 13 0e 40 00 06e8 003d0900 3840 005b8d80 60 seconds 21:03:59 +17s PDM time
 ```
 
-Check PPPP values:
+## Check PPPP values
 ```
 line Type of check  segment - elapsed   (starttime - recordtime + PDM time) = seconds left = time/pulse rate = floor(time/rate) = pulses = PPPP
    2 Start Basal    30:00   - 12:00     (20:00:00  - 20:11:45   + 15s     ) = 1800 -  720  = 1080s/60s       = floor(18,000000) =     18 = 0x0012
   20 +46s PDM start 30:00   - 10:46     (20:30:00  - 20:40:31   + 15s     ) = 1800 -  631  = 1169s/60s       = floor(19,483333) =     19 = 0x0013 
   25 Start segment  30:00   - 00:04     (21:00:00  - 20:59:48   + 15s     ) = 1800 -    4  = 1796s/60s       = floor(19,483333) =     30 = 0x001e
   13 Last pulse     30:00   - 28:58     (21:00:00  - 20:28:43   + 15s     ) = 1800 - 1722  =   72s/60s       = floor(1,3000000) =      1 = 0x0001
+```
+
+## Check modulo(SSSS/8;6) and XXXXXXXX
+```
+nr	Time	        SSSS	(SSSS/8) % 6 XXXXXXX(dec) XXXXXXXX
+4	20:11:45	21c8	1	     1000000	  000f4240
+5	20:12:45	1fe8	1	     1000000  	  000f4240
+6	20:14:46	1c20	0	     6000000	  005b8d80
+7	20:16:45	1860	0	     6000000	  005b8d80
+8	20:18:45	14b0	2	     2000000	  001e8480
+9	20:20:46	10e8	1	     1000000	  000f4240
+10	20:22:46	0d20	0	     6000000	  005b8d80
+11	20:24:45	968	1	     1000000	  000f4240
+12	20:26:45	05a8	1	     1000000	  000f4240
+13	20:28:46	01E0	0	     6000000	  005b8d80
+14	20:29:52	3810	0	     6000000	  005b8d80
+15	20:31:46	3480	0	     6000000	  005b8d80
+16	20:33:46	30c8	1	     1000000	  000f4240
+17	20:35:48	2cf0	4	     4000000	  003d0900
+18	20:37:16	2a30	0	     6000000	  005b8d80
+19	20:38:44	2770	2	     2000000	  001e8480
+20	20:40:31	2418	3	     3000000	  002dc6c0
+21	20:44:46	1c28	1	     1000000	  000f4240
 ```
