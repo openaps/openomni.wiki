@@ -9,7 +9,7 @@ lines                pulse rate    XXXXXXXX  = decimals
 4,5,9,11,12,16,21    55 seconds = `000f4240` = 1.000.000
 8,19                 55 seconds = `001e8480` = 2.000.000
 20                   55 seconds = `002dc6c0` = 3.000.000
-17,26                60 seconds = `003d0900` = 4.000.000
+17,26                60 seconds = `003d0900` = 4.000.000 21:03:00
 ```
 * The pulse is given using the start time of the resume basal not the real time.
 * The PPPP is calculated using the real time and floors the time/rate value.
@@ -33,7 +33,7 @@ nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL 
 14 2018-11-21 20:29:52 1a 12 721aa056 00 062e 29 3810 001d f01e f01e f01e 13 0e 40 00 0833 005b8d80 3840 005b8d80 60 seconds 20:30:52 +17s PDM time
 15 2018-11-21 20:31:46 1a 12 834c2031 00 0699 29 3480 001c f01e f01e f01e 13 0e 40 00 0820 005b8d80 3840 005b8d80 60 seconds 20:30:46 + 0s PDM time
 16 2018-11-21 20:33:46 1a 12 961044bd 00 06db 29 30c8 001a f01e f01e f01e 13 0e 40 00 080d 000f4240 3840 005b8d80 55 seconds 20:34:40 + 1s PDM time
-17 2018-11-21 20:35:48 1a 12 96035bf3 00 06fd 29 2cf0 0018 f01e f01e f01e 13 0e 40 00 07f8 003d0900 3840 005b8d80 55 seconds 20:34:40 + 3s PDM time
+17 2018-11-21 20:35:48 1a 12 96035bf3 00 06fd 29 2cf0 0018 f01e f01e f01e 13 0e 40 00 07f8 003d0900 3840 005b8d80 55 seconds 20:36:40 + 3s PDM time
 18 2018-11-21 20:37:16 1a 12 45f08a33 00 0639 29 2a30 0016 f01e f01e f01e 13 0e 40 00 07e9 005b8d80 3840 005b8d80 60 seconds 20:38:16 +31s PDM time
 19 2018-11-21 20:38:44 1a 12 2fe7b6ed 00 0675 29 2770 0015 f01e f01e f01e 13 0e 40 00 07db 001e8480 3840 005b8d80 55 seconds 20:40:40 - 1s PDM time
 20 2018-11-21 20:40:31 1a 12 7d642b0d 00 0618 29 2418 0013 f01e f01e f01e 13 0e 40 00 07c9 002dc6c0 3840 005b8d80 55 seconds 20:41:27 +46s PDM time
