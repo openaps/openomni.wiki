@@ -1,14 +1,16 @@
-# Check PPPP values for 3.0U/h 24 hour
-
-Findings
+# Findings
 * The pulses rate is fixed for 3.0U/h and is issued between 55-60 seconds and is given at the end of the rate phase 360 or 330.
 * The pulse is given using the start time of the resume basal not the real time.
 * The PPPP is calculated using the real time and floors the time/rate value.
+* Most resume commands had a 55 or 60 second delay, which translates to the XXXXXXXX values:
+XXXXXXXX = 1s = 55 seconds delay and 
+XXXXXXXX = 6s = 60 seconds delay
+* (SSSS/8) % 6 * 1.000.000 translates to XXXXXXXX value, where 0==6
 
 ## Rtlomni recording and counted seconds between resume basal and first click
 
 ```
-nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse rate from start PDM time
+nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse delay from start PDM time
  1 2018-11-21 20:09:32 1a 0e 2fdcd98b 02 010a 01 01a0 0034 0034 170d 0002 08 00 01 86 a000 00000000 0081 80       Priming
  2 2018-11-21 20:10:33 1a 12 35c0221f 00 00b5 28 2408 0001 f002 f002 f002 13 0e 40 00 0099 0459e440 03c0 055d4a80 Basal Pairing
  3 2018-11-21 20:10:34 1a 0e dd033708 02 0065 01 0050 000a 000a 170d 0000 64 00 01 86 a000 00000000 0001 54       Fill Canula
@@ -47,7 +49,7 @@ nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL 
 
 ## Check PPPP values
 ```
-line Type of check  segment - elapsed   (starttime - recordtime + PDM time) = seconds left = time/pulse rate = floor(time/rate) = pulses = PPPP
+line Type of check  segment - elapsed   (starttime - recordtime + PDM time) = seconds left = time/pulse delay= floor(time/rate) = pulses = PPPP
    2 Start Basal    30:00   - 12:00     (20:00:00  - 20:11:45   + 15s     ) = 1800 -  720  = 1080s/60s       = floor(18,000000) =     18 = 0x0012
   20 +46s PDM start 30:00   - 10:46     (20:30:00  - 20:40:31   + 15s     ) = 1800 -  631  = 1169s/60s       = floor(19,483333) =     19 = 0x0013 
   25 Start segment  30:00   - 00:04     (21:00:00  - 20:59:48   + 15s     ) = 1800 -    4  = 1796s/60s       = floor(19,483333) =     30 = 0x001e
@@ -75,4 +77,17 @@ nr	Time	        SSSS	(SSSS/8) % 6 XXXXXXX(dec) XXXXXXXX
 19	20:38:44	2770	2	     2000000	  001e8480
 20	20:40:31	2418	3	     3000000	  002dc6c0
 21	20:44:46	1c28	1	     1000000	  000f4240
+```
+
+## Heard pulse delay vs XXXXXXXX
+Most resume commands had a 55 or 60 second delay, which translates to the XXXXXXXX values:
+1s = 55 seconds
+6s = 60 seconds
+```
+lines                pulse delay   XXXXXXXX  = decimals  resume times
+4,5,9,11,12,16,21    55 seconds   `000f4240` = 1.000.000
+8,19,24              55 seconds   `001e8480` = 2.000.000 20:18:45, 20:38:44, 20:58:43
+20,25                55 seconds   `002dc6c0` = 3.000.000 20:40:31, 20:59:48
+17,26                60 seconds   `003d0900` = 4.000.000 20:35:48, 21:03:00
+6,7,10,13,14,15      60 seconds   `005b8d80` = 6.000.000
 ```
