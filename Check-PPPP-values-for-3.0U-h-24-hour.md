@@ -9,7 +9,7 @@ lines                pulse rate    XXXXXXXX  = decimals
 4,5,9,11,12,16,21    55 seconds = `000f4240` = 1.000.000
 8,19                 55 seconds = `001e8480` = 2.000.000
 20                   55 seconds = `002dc6c0` = 3.000.000
-26                   60 seconds = `003d0900` = 4.000.000
+17,26                60 seconds = `003d0900` = 4.000.000
 ```
 * The pulse is given using the start time of the resume basal not the real time.
 * The PPPP is calculated using the real time and floors the time/rate value.
