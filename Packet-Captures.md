@@ -52,6 +52,7 @@ Basal schedules
 * [[Set Basal Examples (yeagerm)]]
 * [[Basal captures 4 to 23 entries (AJsCGM)]]
 * [[1.55U/h 0.5h segment and 1.50U/h segment, moving from the first to the last half hour (Lytrix)]]
+* [[1.55U/h 1.0h segment and 1.50U/h segment, moving from the first to the last half hour (Lytrix)]]
 
 Temp Basal
 * [[All Temp basal units for 0.5h]]
