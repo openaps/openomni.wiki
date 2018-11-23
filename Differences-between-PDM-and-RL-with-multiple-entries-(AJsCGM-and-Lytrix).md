@@ -288,11 +288,16 @@ Loop 13 62 00 0e 0376 00731108 00be 00908e94 0082 00d34689 00fa 006ddd00 0005 15
 * 15:30-16:30 0.15
 * 16:30-24:00 0.85
 
-02:30-03:00 0.85: `0009` vs `0008`: second half hour segment is rounded up instead of down.
-09:30-10:30 0.65: `2806` 09:30-11:00 pulls the next 0.60 half hour to 11:00 in the entry. 
-10:30-11:30 0.60  `1006` 11:00-12:00 pulls the next 0.60 half hour into the next entry.
-11:30-14:00 0.65  `0007` 12:00-12:30 adds the extra 0.05 in this part
-			      `2806` 12:30-14:00 remaining 3x 0.60 half hours
+```
+02:30-03:00 0.85U `0009` vs `0008`: second half hour segment is rounded up instead of down.
+```
+
+```
+09:30-10:30 0.65U `2806` 09:30-11:00 pulls the next 0.60 half hour to 11:00 in the entry. 
+10:30-11:30 0.60U `1006` 11:00-12:00 pulls the next 0.60 half hour into the next entry.
+11:30-14:00 0.65U `0007` 12:00-12:30 adds the extra 0.05 in this part
+	          `2806` 12:30-14:00 remaining   3x 0.60 half hours
+```
 
 ```
                          1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
