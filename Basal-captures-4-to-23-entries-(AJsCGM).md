@@ -200,7 +200,7 @@ Captures:
 2018-11-18T14:24:40.811 ID1:1f0b2b6d PTYPE:CON SEQ:19 CON:0204df0174144201e001c9c3800384016e3600
 ```
 
-## Basal 7, PDM is 12 seconds behind computer clock
+## Basal 6, PDM is 12 seconds behind computer clock
 PDM time when cancel 22:12
 
 * 00:00-07:30 0.60
