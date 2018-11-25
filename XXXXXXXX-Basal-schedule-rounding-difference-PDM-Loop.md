@@ -86,3 +86,12 @@ XXXXXXXX PDM  = 81c26ff3 = 2.177.003.507 // Probably an rtlomni recording error:
 XXXXXXXX Loop = 00f6059e =    16.123.294 -> ...not valid PDM recording.
 ```
 
+### E - 2,2 seconds offset
+```
+     Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+PDM  2018-11-25T14:33:06.085 1a 12 51d58c75 00 02b0 1d 3278 0009 f00a f00a f00a 13 0e 40 00 0762 00c65d40 12c0 0112a880
+Loop 2018-11-25 14:33:03.868 1a 12 6ea6796d 00 02c8 1d 3290 0009 f00a f00a f00a 13 0e 00 00 0762 00f0ddba 12c0 0112a880
+
+```
+XXXXXXXX PDM  = 00c65d40 = 13.000.000 
+XXXXXXX
