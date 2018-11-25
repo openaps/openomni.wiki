@@ -82,7 +82,7 @@ SSSS PDM  = 0df0 = 3568 / 8 = 446 =   7:26
 SSSS Loop = 0e00 = 3584 / 8 = 448  =  7:28  2 seconds more difference
 ```
 ```
-XXXXXXXX PDM  = 81c26ff3 = 2.177.003.507 // Probably an rtlomni recording error: the 81 is part of the CRC at the end
+XXXXXXXX PDM  = 81c26ff3 = 2.177.003.507 // Probably an rtlomni recording error: the 81 is part of the YYYY 0f81
 XXXXXXXX Loop = 00f6059e =    16.123.294 -> ...not valid PDM recording.
 ```
 
