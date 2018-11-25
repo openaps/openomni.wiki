@@ -71,11 +71,18 @@ SSSS Loop = 37e8 = 14312 / 8 = 1789  = 29:49  4 seconds more difference
 XXXXXXXX PDM  = 002dc6c0 = 3.000.000
 XXXXXXXX Loop = 00699e63 = 6.921.827 -> 3.821.827 diff.
 ```
-### D - 4 seconds offset
+### D - 2,2 seconds offset
 ```
      Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM  2018-11-25T13:22:36.184 1a 12 7b60d722 00 02f9 1a 0df0 0002 f00a f00a f00a 13 0e 40 00 080f 81c26ff3 0f81 c26f8605
 Loop 2018-11-25 13:22:33.986 1a 12 b5dda02f 00 020a 1a 0e00 0002 f00a f00a f00a 13 0e 00 00 084d 00f6059e 12c0 0112a880
 ```
-
+```
+SSSS PDM  = 0df0 = 3568 / 8 = 446 =   7:26  
+SSSS Loop = 0e00 = 3584 / 8 = 448  =  7:28  2 seconds more difference
+```
+```
+XXXXXXXX PDM  = 81c26ff3 = 2.177.003.507 // Probably an rtlomni recording error: the 81 is part of the CRC at the end
+XXXXXXXX Loop = 00f6059e =    16.123.294 -> ...not valid PDM recording.
+```
 
