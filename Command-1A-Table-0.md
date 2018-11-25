@@ -19,7 +19,8 @@ The $1A command format for a basal schedule is as follows:
 * `HH` (1 byte): *HalfHrOfDay*, current 1/2 hour of day value (0 => 00:00-00:29, $2f (47 dec) => 23:30-23:59)
 * `SSSS` (2 bytes): *SecX8Left*, 8 x seconds to end of this 1/2 hour (max $3840 = 14,400 (dec) = 8x30x60)
 * `PPPP` (2 bytes): *Pulses*, number of remaining pulses in this half hour
-* `napp napp napp [napp...]` (2 bytes per element): 3 or more *InsulinSchueduleElements* used to describe 24 consecutive hours
+* `napp napp napp [napp...]` (2 bytes per element): 3 or more *InsulinScheduleElements* used to describe 24 consecutive hours, details of these elements can be found
+[here](Command-1A-Insulin-Schedule##InsulinScheduleElement)
 
 * `13`... *Next Command* is always $13 for basal schedule and is described here: [$13 Basal Schedule](Command-13-Extra-Basal)
 
@@ -88,11 +89,11 @@ can describe a maximum of an 8 hour interval,
 there is a minimum of 3 *InsulinScheduleElements*
 that will be needed to describe insulin delivery for a 24-hour period.
 Consult the *InsulinScheduleElement* section of the common
-[Command 1A Insulin Schedule](Command-1A-Insulin-Schedule)
+[Command 1A Insulin Schedule](Command-1A-Insulin-Schedule##InsulinScheduleElement)
 document for details and examples of how to interpret these elements.
 
-These example basal schedules were taken from here:
-[[Enable-Different-Preset-Basal-(Lytrix)]].
+These example basal schedules were taken from
+[Enable Different Preset Basal](Enable-Different-Preset-Basal-%28Lytrix%29).
 
 ```
 U/h  time | U/h time
@@ -107,10 +108,267 @@ U/h  time | U/h time
 0.75 00-01|1.5 01-24 -> 1a 14 d201e0ce 00 038a 07 02c0 0000  1807 f00f f00f d00f
 ```
 
+
+### Real World Example
+
+This real world example basal pattern was taken from [here](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29).
+
+* 00:00-03:00 @ 0.80 U/h
+* 03:00-05:00 @ 0.90 U/h
+* 05:00-07:30 @ 0.85 U/h
+* 07:30-12:30 @ 0.85 U/h
+* 12:30-15:00 @ 0.85 U/h
+* 15:00-18:00 @ 0.70 U/h
+* 18:00-18:00 @ 0.90 U/h
+* 20:00-24:00 @ 1.10 U/h
+
+```
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
+1a 1a 851072aa 00 0242 2a 1e50 0006 5008 3009 f808 3808 5007 3009 700b
+
+00:00-03:00 napp = $5008 -> [8 8 8 8 8 8]
+3 hours for a total of 6x8 pulses = 48 pulses or 2.4U/3h or 0.80 U/h
+00:30-05:00 napp = $3009 -> [9 9 9 9]
+2 hours for a total of 4x9 pulses = 36 pulses or 1.8U/2u or 0.90 U/h
+05:00-13:00 napp = $f808 -> [8 9 8 9 8 9 8 9 8 9 8 9 8 9 8 9]
+8 hours for a total of (8+9)x8 = 136 pulses or 6.8U/8h or 0.85 U/h
+13:00-15:00 napp = $3808 -> [8 9 8 9]
+2 hours for a total of (8+9)x2 = 34 pulses or 1.7U/2h or 0.85 U/h
+15:00-18:00 napp = $5007 -> [7 7 7 7 7 7]
+3 hours for a total of 7x6 = 42 pulses or 2.1U/3h or 0.70 U/h
+18:00-20:00 napp = $3009 -> [9 9 9 9]
+2 hours for a total of 9x4 = 36 pulses or 1.8U/2h or 0.90 U/h
+20:00-24:00 napp = $700b -> [11 11 11 11 11 11 11 11]
+4 hours for a total of 11x8 = 88 pulses or 4.4U/4h or 1.10 U/h
+```
+
+As this example shows,
+the *InsulinScheduleElement* (`napp`) intervals might
+not map one to one to the basal program intervals.
+The PDM will merge adjacent basal program intervals
+of the same rate to a single `napp` element.
+In this example there were actually 3 consecutive basal program
+segments of 2.5, 5 & 2.5 hours with the same 0.85 U/h rate
+that were logically combined into a single 10 hour interval.
+But since a single *InsulinScheduleElement* can only
+specify a maximum of 8 hours,
+this logical 10 hour interval then had to be split into
+an 8 hour element (`napp` == $f808)
+and a 2 hour element (`napp` == $3808).
+
+
+### Complex Example
+
+This derived complex basal example basal program was taken from [Basal 13 segments](Basal-captures-4-to-23-entries-%28AJsCGM%29)
+
+* 00:00-00:30 @ 1.30 U/h
+* 00:30-02:00 @ 0.05 U/h
+* 02:00-02:30 @ 1.70 U/h
+* 02:30-03:00 @ 0.85 U/h
+* 03:00-07:30 @ 1.00 U/h
+* 07:30-08:30 @ 0.65 U/h
+* 08:30-09:30 @ 0.50 U/h
+* 09:30-10:30 @ 0.65 U/h
+* 10:30-11:30 @ 0.60 U/h
+* 11:30-14:00 @ 0.65 U/h
+* 14:00-15:30 @ 1.65 U/h
+* 15:30-16:30 @ 0.15 U/h
+* 16:30-24:00 @ 0.85 U/h
+
+```
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp napp napp napp napp napp napp napp
+1a 2a 851072aa 00 01dd 27 1518 0003 000d 2800 0011 1809 700a 1806 1005 2806 1006 0007 2806 0011 1810 1801 e808
+
+napp = $000d -> [13]
+00:00-00:30 0.5 hours with 13 pulses = 0.65U/0.5h or 1.30 U/h
+napp = $2800 -> [0 1 0]
+00:30-02:00 1.5 hours with 1 pulse = 0.05U/1.5h or 0.033333 U/h
+napp = $0011 -> [17]
+02:00-02:30 0.5 hours with 17 pulses = 0.85U/0.5h or 1.70 U/h
+napp = $1809 -> [9 10]
+02:30-03:30 1.0 hour with 9+10=19 total pulses or 0.95U/1.0h or 0.95 U/h
+                    OR
+02:30-3:00 0.5 hours with 9 pulses or 0.45U/0.5h or 0.90 U/h
+03:00-3:30 0.5 hours with 10 pulses or 0.50U/0.5h or 1.00 U/h
+napp = $700a -> [10 10 10 10 10 10 10 10]
+03:30-7:30 4.0 hours with 8x10=80 total pulses or 4.0U/4h or 1.00 U/h
+napp = $1806 -> [6 7]
+07:30-8:30 1.0 hour with 6+7=13 total pulses or 0.65U/1.0h or 0.65 U/h
+napp = $1005 -> [5 5]
+08:30-9:30 1.0 hour with 5+5=10 total pulses or 0.50U/1.0h or 0.50 U/h
+napp = $2806 -> [6 7 6]
+napp = $1006 -> [6 6]
+napp = $0007 -> [7]
+napp = $2806 -> [6 7 6]
+09:30-11:00 1.5 hours with 6+7+6=19 total pulses or 0.95U/1.5h or 0.63333 U/h
+11:00-12:00 1.0 hours with 6+6=12 total pulses or 0.60U/1.0h or 0.60 U/h
+12:00-12:30 0.5 hours with 7 pulses or 0.35U/0.5h or 0.70 U/h
+12:30-14:00 1.5 hours with 6+7+6=19 total pulses or 0.95U/1.5h or 0.63333 U/h
+                    OR
+09:30-10:30 1.0 hour with 6+7=13 total pulses or 0.65U/1.0h or 0.65 U/h
+10:30-11:30 1.0 hours with 6+6=12 pulses or 0.60U/1.0h or 0.60 U/h
+11:30-14:00 2.5 hours with 6+7+6+7+6=32 total pulses or 1.6U/2.5h or .64 U/h
+napp = $0011 -> [17]
+napp = $1810 -> [16 17]
+14:00-14:30 0.5 hours with 17 pulses or 0.85U/0.5h or 1.70 U/h
+14:30-15:30 1.0 hour with 16+17=33 total pulses or 1.65U/1.0h or 1.65 U/h
+                    OR
+14:00-15:30 1.5 hour with 17+16+17=50 total pulses or 2.5U/1.5h or 1.666666 U/h
+napp = $1801 -> [1 2]
+15:30-16:30 1.0 hour with 1+2=3 total pulses or 0.15U/1.0 h = 0.15 U/h
+napp = $e808 -> [8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+16:30-24:00 7.5 hours with (8+9)x7+8=127 total pulses or 6.35U/7.5h = 0.84666 U/h
+```
+
+To understand why the PDM used this interesting encoding,
+it is informative to first look how the 48 element Insulin Schedule Table (IST) is actually built and then encoded.
+First let's step through each of the user specified rates in increasing time order.
+With the Pod's fixed integral 0.05U pulse size and the user able to specify a basal rate down to 0.05U per hour,
+there will be an odd number of pulses to be delivered each hour for any hourly basal rate that ends in 0.05U
+(0.05U/h = 1 pulse per hour, 0.15U/h is 3 pulses per hour, 0.25U/h is 5 pulses per hour, etc).
+Another issue the PDM has to deal with is a rate that ends in 0.05U that isn't a multiple of an hour
+as the PDM will have a missing 1/2 pulse issue to handle
+(e.g., 0.15U/h for 0.5h only one pulse can be scheduled and half a pulse is still remaining).
+By default when an hourly basal rate that ends in 0.05U that requires alternating +1 values every half hour,
+the PDM will always schedule with the lower value for that half hour (to avoid over-insulinization).
+However, if there is a missing 1/2 pulse from an earlier segment,
+the PDM will then schedule the n+1 value first.
+
+```
+00:00-00:30 @ 1.30 U/h, 1.30U = 26 pulses/hr or 13 pulses per 0.5h
+[13]
+
+00:30-02:00 @ 0.05 U/h, 0.05U = 1 pulse/hr or 1.5 pulses per 1.5h
+Use [0 1 0] for only 1 pulse (to not over-insulinize), short 1/2 pulse
+[13 0 1 0]
+
+02:00-02:30 @ 1.70 U/h, 1.70U = 34 pulses/hr or 17 pulses per 0.5h
+[13 0 1 0 17]
+
+02:30-03:00 @ 0.85 U/h, 0.85U = 17 pulses/hr or 8.5 pulses per 0.5h
+Use 9 pulses instead of 8 for 8.5 pulses because we were short 1/2 pulse from an earlier segment
+[13 0 1 0 17 9]
+
+03:00-07:30 @ 1.00 U/h, 1.00U = 20 pulses/hr or 90 pulses per 4.5h
+Use [10 10 10 10 10 10 10 10 10] for 90 pulses in 4.5h
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 10]
+
+07:30-08:30 @ 0.65 U/h, 0.65U = 13 pulses per 1.0h
+Use [6 7] for 13 pulses in an hour (default encoding)
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7]
+
+08:30-09:30 @ 0.50 U/h, 0.50U = 10 pulses per 1.0h
+Use [5 5] for 10 pulses in a hour
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5]
+
+09:30-10:30 @ 0.65 U/h, 0.65U = 13 pulses per 1.0h
+Use [6 7] for 13 pulses in an hour
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7]
+
+10:30-11:30 @ 0.60 U/h, 0.60U = 12 pulses per hour
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6]
+Use [6 6] for 12 pulses in an hour
+
+11:30-14:00 @ 0.65 U/h, 0.65U = 13 pulses/hr or 32.5 pulses per 2.5h
+Use [6 7 6 7 6] = 32 pulses in 2.5h, now short 1/2 pulse
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6]
+
+14:00-15:30 @ 1.65 U/h, 1.65U = 33 pulses/hr or 49.5 pulses per 1.5h
+Use [17 16 17] = 50 pulses instead of [16 17 16] for 1.5h as we were short 1/2 pulse from last segment
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17]
+
+15:30-16:30 @ 0.15 U/h, 0.15U = 3 pulses per hour
+Use [1 2] for 3 pulses in an hour
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2]
+
+16:30-24:00 @ 0.85 U/h, 0.85U = 17 pulses/hr = 127.5 pulses per 7.5h
+Use [8 9 8 9 8 9 8 9 8 9 8 9 8 9 8] for 127 pulses in 7.5 hours, short 1/2 pulse for entire day
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next the PDM encodes this 48 element IST using the longest possible encoding for each *InsulinScheduleElement*.
+Because of the `napp` encoding is either for all the same rate per each half hour or using the $0800 bit,
+the odd entries gets an extra pulse,
+the longest encoding is when the next element is different and it's not possibly a sequence of [n, n+1] when the $0800 can be used.
+
+Now let's look on how to encode this particular IST step by step.
+```
+[13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Going left to right, since a 0 follows the 13, the first element is for 1/2 hour, `napp` == $000d.
+```
+0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Advancing the next array entry,
+there is a three entry 0 1 0 sequence which results in the next `napp` element value of $2800. 
+```
+17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next there is a 17 pulse entry followed by a 9 pulse entry,
+so this has to be encoded a single half hour `napp` value of $0011.
+```
+9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next there is a 9 pulse entry followed by a number of 10's pulse entries.
+Rather than encoding this is a single 9 pulse `napp` value of $0009,
+the PDM will maximize the element interval length by using an 
+alternating `napp` encoding for the 9 10 with a 1 hour `napp` value of $1809.
+```
+10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next there eight entries of 10 which results in an `napp` of $700a.
+```
+6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next there are entries of 6 7 which results in an `napp` using the alternating bit of $1806.
+```
+5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next there are two entries of 5 which results in an `napp` of $1005.
+```
+6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next the longest possible element encoding for the next set of entries is a 1.5h element with a `napp` of $2806.
+```
+6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Next the longest possible element encoding for the next set of entries is a 1.0h element with a `napp` of $1006.
+```
+7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+With a sequence starting with a n+1, n, the alternate pulse bit cannot be used
+(because with the $0800 bit, the extra pulse is on the 2nd entry and so it can be only be used for a n, n+1 sequence.
+So the longest element possible is a single 0.5 `napp` of $0007.
+```
+6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+With a sequence starting of n, n+1, n, the longest encoding is a
+three entry element using the alternate pulse for a `napp` of $2806.
+```
+17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Again, with a sequence starting with a n+1, n,
+the alternate pulse bit cannot be used
+so the longest element possible is a single entry element for a`napp` of $00011.
+```
+16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+With a sequence starting of n, n+1, n, the longest encoding is a
+two entry element using the alternate pulse bit encoding for a `napp` of $1810.
+```
+1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+Again with a sequence starting of n, n+1, n, the longest encoding is a
+two entry element using the alternate pulse bit encoding for a `napp` of $1801.
+```
+8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
+```
+And finally, there is an extended n, n+1 sequence for fifteen entry element for a `napp` of $e808.
+
+
 ## Detailed Packet Information
 
-Data for the above example basal schedules were taken from
-[[Enable-Different-Preset-Basal-(Lytrix)]].
+Most of the data for the above example basal schedules were taken from
+[Enable Different Preset Basal](Enable-Different-Preset-Basal-(Lytrix)).
 
 ### 1.0 U/h from 0:00-24:00
 ```
