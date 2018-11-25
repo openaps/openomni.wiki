@@ -39,7 +39,7 @@ XXXXXXXX PDM  = 00895440 = 9.000.000 (1 second earlier)
 XXXXXXXX Loop = 0002101b = 0.135.195 9.135.195 diff?
 ```
 
-### B - 1 second offset
+### B - 1,6 second offset
 
 ```
      Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
@@ -56,7 +56,7 @@ XXXXXXXX PDM  = 001e8480 = 2.000.000 same time
 XXXXXXXX Loop = 0054ce7e = 5.557.886 3.557.886 diff.
 ```
 
-### C - 2 seconds offset
+### C - 2,3 seconds offset
 
 ```
      Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
