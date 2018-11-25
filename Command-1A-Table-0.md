@@ -160,7 +160,8 @@ and a 2 hour element (`napp` == $3808).
 
 ### Complex Example
 
-This derived complex basal example basal program was taken from [Basal 13](Basal-captures-4-to-23-entries-%28AJsCGM%29#Basal-13,-PDM-time-when-cancel:-19:49).
+This derived complex example basal program was taken from
+[13 Entries NOTOK](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29#13-entries-notok).
 
 * 00:00-00:30 @ 1.30 U/h
 * 00:30-02:00 @ 0.05 U/h
