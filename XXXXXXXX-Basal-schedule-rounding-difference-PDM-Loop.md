@@ -1,7 +1,7 @@
 ### Starting Basal 1.0U/h 24hours
 
 
-## Matching starting basal
+## Matching time and SSSS
 
 PDM=Computer time example
 
@@ -9,6 +9,19 @@ PDM=Computer time example
      Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM  2018-11-25T13:52:45.789 1a 12 51d99b84 00 02b2 1b 0da8 0002 f00a f00a f00a 13 0e 00 00 07e9 003d0900 12c0 0112a880 
 Loop 2018-11-25 13:52:45.306 1a 12 51d99b84 00 02b2 1b 0da8 0002 f00a f00a f00a 13 0e 00 00 07e9 0049217e 12c0 0112a880
+```
+
+## Another matching SSSS and 2 second offset
+
+PDM=Computer time example
+```
+     Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+PDM  2018-11-25T14:32:51.063 1a 12 198a1bf3 00 0328 1d 32f0 0009 f00a f00a f00a 13 0e 40 00 0763 00989680 12c0 0112a880
+Loop 2018-11-25 14:32:53.213 1a 12 731249f3 00 0328 1d 32f0 0009 f00a f00a f00a 13 0e 00 00 0763 00960733 12c0 0112a880
+```
+```
+XXXXXXXX PDM  = 00989680 = 10.000.000
+XXXXXXXX Loop = 00960733 =  9.832.243 -> 167.757 diff.
 ```
 
 PDM and Loop same timing start basal schedule XXXXXXXX difference:
