@@ -20,7 +20,7 @@ The $1A command format for a basal schedule is as follows:
 * `SSSS` (2 bytes): *SecX8Left*, 8 x seconds to end of this 1/2 hour (max $3840 = 14,400 (dec) = 8x30x60)
 * `PPPP` (2 bytes): *Pulses*, number of remaining pulses in this half hour
 * `napp napp napp [napp...]` (2 bytes per element): 3 or more *InsulinScheduleElements* used to describe 24 consecutive hours, details of these elements can be found
-[here](Command-1A-Insulin-Schedule##InsulinScheduleElement)
+[here](Command-1A-Insulin-Schedule#InsulinScheduleElement)
 
 * `13`... *Next Command* is always $13 for basal schedule and is described here: [$13 Basal Schedule](Command-13-Extra-Basal)
 
@@ -89,7 +89,7 @@ can describe a maximum of an 8 hour interval,
 there is a minimum of 3 *InsulinScheduleElements*
 that will be needed to describe insulin delivery for a 24-hour period.
 Consult the *InsulinScheduleElement* section of the common
-[Command 1A Insulin Schedule](Command-1A-Insulin-Schedule##InsulinScheduleElement)
+[Command 1A Insulin Schedule](Command-1A-Insulin-Schedule#InsulinScheduleElement)
 document for details and examples of how to interpret these elements.
 
 These example basal schedules were taken from
@@ -159,7 +159,7 @@ and a 2 hour element (`napp` == $3808).
 
 ### Complex Example
 
-This derived complex basal example basal program was taken from [Basal 13 segments](Basal-captures-4-to-23-entries-%28AJsCGM%29)
+This derived complex basal example basal program was taken from [Basal 13](Basal-captures-4-to-23-entries-%28AJsCGM%29).
 
 * 00:00-00:30 @ 1.30 U/h
 * 00:30-02:00 @ 0.05 U/h
@@ -294,7 +294,8 @@ Now let's look on how to encode this particular IST step by step.
 ```
 [13 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
-Going left to right, since a 0 follows the 13, the first element is for 1/2 hour, `napp` == $000d.
+Going left to right, since a 0 entry follows the 13 entry,
+the first element is for half hour `napp` element value of $000d.
 ```
 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
@@ -315,7 +316,7 @@ alternating `napp` encoding for the 9 10 with a 1 hour `napp` value of $1809.
 ```
 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
-Next there eight entries of 10 which results in an `napp` of $700a.
+Next there are eight entries of 10 which results in an `napp` of $700a.
 ```
 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
@@ -336,8 +337,9 @@ Next the longest possible element encoding for the next set of entries is a 1.0h
 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
 With a sequence starting with a n+1, n, the alternate pulse bit cannot be used
-(because with the $0800 bit, the extra pulse is on the 2nd entry and so it can be only be used for a n, n+1 sequence.
-So the longest element possible is a single 0.5 `napp` of $0007.
+(because with the $0800 bit,
+the extra pulse is on the 2nd entry and so it can be only be used for a n, n+1 sequence.
+So the longest element possible is a single entry 0.5h `napp` of $0007.
 ```
 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
@@ -362,7 +364,7 @@ two entry element using the alternate pulse bit encoding for a `napp` of $1801.
 ```
 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
-And finally, there is an extended n, n+1 sequence for fifteen entry element for a `napp` of $e808.
+And finally there is an extended n, n+1 sequence for fifteen entry element for a `napp` of $e808.
 
 
 ## Detailed Packet Information
