@@ -111,7 +111,8 @@ U/h  time | U/h time
 
 ### Real World Example
 
-This real world example basal pattern was taken from [here](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29).
+This real world example basal pattern was taken from
+[Differences between PDM and RL with multiple entries](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29).
 
 * 00:00-03:00 @ 0.80 U/h
 * 03:00-05:00 @ 0.90 U/h
@@ -159,7 +160,7 @@ and a 2 hour element (`napp` == $3808).
 
 ### Complex Example
 
-This derived complex basal example basal program was taken from [Basal 13](Basal-captures-4-to-23-entries-%28AJsCGM%29).
+This derived complex basal example basal program was taken from [Basal 13](Basal-captures-4-to-23-entries-%28AJsCGM%29#Basal-13,-PDM-time-when-cancel:-19:49).
 
 * 00:00-00:30 @ 1.30 U/h
 * 00:30-02:00 @ 0.05 U/h
@@ -221,7 +222,8 @@ napp = $e808 -> [8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
 
 To understand why the PDM used this interesting encoding,
-it is informative to first look how the 48 element Insulin Schedule Table (IST) is actually built and then encoded.
+it is informative to first look how the 48 element Insulin Schedule Table (IST)
+is actually built and then encoded.
 First let's step through each of the user specified rates in increasing time order.
 With the Pod's fixed integral 0.05U pulse size and the user able to specify a basal rate down to 0.05U per hour,
 there will be an odd number of pulses to be delivered each hour for any hourly basal rate that ends in 0.05U
