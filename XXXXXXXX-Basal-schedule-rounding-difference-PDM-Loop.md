@@ -1,3 +1,16 @@
+### Starting Basal 3.00U/h 24hour
+```
+     Time                    1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+PDM  2018-11-25T17:19:43.956 1a 12 a6eaaaf6 00 062f 22 1350 000a f01e f01e f01e 13 0e 40 00 0fa3 005b8d80 3840 005b8d80
+Loop 2018-11-25 17:19:45.975 1a 12 38229705 00 062f 22 1350 000a f01e f01e f01e 13 0e 00 00 0fa3 00583245 3840 005b8d80
+```
+```
+SSSS Loop = SSSS PDM
+
+XXXXXXXX PDM  = 005b8d80 = 6.000.000
+XXXXXXXX Loop = 00583245 = 5.780.037 -> 219.963 diff.
+```
+
 ### Starting Basal 1.05U/h 24hours
 
 ```
