@@ -79,8 +79,9 @@ Temp Basal
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
 
 Bolus
-* [[All bolus commands from 0.05-1.65 (Lytrix)]]
+* [[All Immediate Bolus Commands]]
 
+* [[All bolus commands from 0.05-1.65 (Lytrix)]]
 * [[Bolus]] packets
 * [[Bolus larger amounts (Lytrix)]]
 * [[Bolus 0,50 units with temp basal 1,10 (Lytrix)]]
