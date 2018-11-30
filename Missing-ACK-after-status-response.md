@@ -1,6 +1,7 @@
 
-# After a status response the Pod receives no ACK from Loop
+# No ACK from Loop after status response Pod
 
+Taken from this capture: [[Capture-missing-ACK-after-status-response-Pod]]
 ## 3 occurrances:
 
 ```
