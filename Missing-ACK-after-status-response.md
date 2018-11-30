@@ -4,6 +4,8 @@
 Taken from this capture: [[Capture-missing-ACK-after-status-response-Pod]]
 ## 3 occurrances:
 
+using: `grep -e 'B9:04.*0e01' *.omni`
+
 ```
 faultevent92.omni:2018-10-07T07:19:43.199 ID1:1f0b8ae8 PTYPE:PDM SEQ:02 ID2:1f0b8ae8 B9:04 BLEN:3 BODY:0e01008103 CRC:84
 faultevent92.omni:2018-10-07T08:33:37.962 ID1:1f0b8ae8 PTYPE:PDM SEQ:02 ID2:1f0b8ae8 B9:04 BLEN:3 BODY:0e01008103 CRC:84
