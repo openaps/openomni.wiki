@@ -1,5 +1,5 @@
 Reset sequence examples, taken from:
-[[Full-life-of-a-pod-%28omni-flo%29]]
+[[Full-life-of-a-pod-(omni-flo)]]
 
 ## After idle for 30 minutes or more
 ```
