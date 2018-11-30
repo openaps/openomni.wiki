@@ -22,7 +22,7 @@ Reset sequence examples, taken from:
 2018-05-28T07:54:21.207989 ID1:1f16b11e PTYPE:PDM SEQ:00 ID2:1f16b11e B9:14 BLEN:3 BODY:0e01008383 CRC:14
 ```
 
-## Missing the SEQ 01 with the status response (RFCat issue)
+## Missing the SEQ 31 with the getstatus (RFCat issue)
 ```
 2018-05-26T20:17:49.796265 ID1:1f16b11e PTYPE:PDM SEQ:30 ID2:1f16b11e B9:00 BLEN:3 BODY:0e010081a0 CRC:95
 2018-05-26T20:17:49.921373 ID1:1f16b11e PTYPE:ACK SEQ:00 ID2:00000000 CRC:b9
