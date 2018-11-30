@@ -13,8 +13,9 @@ faultevent92.omni:2018-10-07T09:42:29.659 ID1:1f0b8ae8 PTYPE:PDM SEQ:02 ID2:1f0b
 ```
 
 
-## First occurance: 1 minute plus 2 seconds
+## First occurance
 
+Status response keeps sending for 1 minute plus 2 seconds
 07:18:41.898 - 07:19:43.903 = 00:01:02.102
 
 ```
