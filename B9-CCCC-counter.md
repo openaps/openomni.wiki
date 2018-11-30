@@ -16,7 +16,7 @@ https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-prim
 #### Setup Pod 03
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
 
-###Examples:
+### Examples of different commands:
 #### Status commands 0e and 1d:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#idle-for-a-while
 
