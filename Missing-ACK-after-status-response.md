@@ -13,9 +13,10 @@ faultevent92.omni:2018-10-07T09:42:29.659 ID1:1f0b8ae8 PTYPE:PDM SEQ:02 ID2:1f0b
 ```
 
 
-## First occurance
+## First occurrance
 
 Status response keeps sending for 1 minute plus 2 seconds
+
 07:18:41.898 - 07:19:43.903 = 00:01:02.102
 
 ```
@@ -35,7 +36,9 @@ Status response keeps sending for 1 minute plus 2 seconds
 2018-10-07T07:23:46.284 ID1:1f0b8ae8 PTYPE:ACK SEQ:02 ID2:1f0b8ae8 CRC:41
 ```
 
-## Second occurance: 25 seconds 
+## Second occurance: 
+
+Status response keeps sending for 25 seconds 
 
 08:32:36.358 - 08:33:02.173 = 00:00:25:825 
 
@@ -58,7 +61,9 @@ Status response keeps sending for 1 minute plus 2 seconds
 2018-10-07T08:38:42.054 ID1:1f0b8ae8 PTYPE:ACK SEQ:02 ID2:1f0b8ae8 CRC:41
 ```
 
-# Third occurance: 26 seconds
+# Third occurance: 
+
+Status response keeps sending for 26 seconds
 
 09:38:27.677 - 09:38:53.492 = 00:00:26.225
 
