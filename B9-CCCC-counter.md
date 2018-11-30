@@ -1,5 +1,36 @@
-B9's CCCC 4-bit counter counts from 0-15 for adding 1 for every request and response
+## Command counter
+B9's CCCC 4-bit counter counts every command from 0-15 in a loop, excluding the CONs.
+Setup Pod command 0x03 is the last reset command of the counter after assigning the id 0x07. It will then count forever with reset, only a hold when a bad nonce occurs.
 
+### Status commands 0e and 1d:
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#idle-for-a-while
+
+### Bolus command 1a
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#give-a-10u-bolus-1
+
+### Basal command 1a
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#change-basal-to-14uh--resume
+
+### Temp basal 1a
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#set-temp-basal
+
+### Suspend command 1f
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-15-hours
+
+After disconnection with PDM it continues counting once it has contact again:
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#regained-connectivity
+
+It stops counting if a bad nonce is received and put the B9 on the next command if the nonce is correct again:
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-2-hours
+
+Commands which Reset B9 counters:
+### Assign ID 07:
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
+
+### Setup Pod 03
+https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
+
+## CCCC counter written out:
 ```
 2018-05-25T15:04:58.797869 ID1:1f16b11e PTYPE:PDM SEQ:03 ID2:1f16b11e B9:00 BLEN:3 BODY:0e010081a0 CRC:96
 CCCC = 0 B9:00->bits 00 0000 00
