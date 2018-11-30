@@ -1,6 +1,7 @@
 ## Command counter
 B9's CCCC 4-bit counter counts every command from 0-15 in a loop, excluding the CONs.
-Setup Pod command 0x03 is the last reset command of the counter after assigning the id 0x07. It will then count forever with reset, only a hold when a bad nonce occurs.
+
+Setup Pod command 0x03 is the last reset command of the counter after assigning the id 0x07. It will then count forever, only a holding the B9 value when a bad nonce occurs.
 
 ### Status commands 0e and 1d:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#idle-for-a-while
