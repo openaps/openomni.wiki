@@ -1,7 +1,7 @@
 Reset sequence examples, taken from:
 [[Full-life-of-a-pod-(omni-flo)]]
 
-## After idle > 20 minutes
+## After idle > 30 minutes
 
 1 hour and 30 minutes
 ```
@@ -20,13 +20,14 @@ Reset sequence examples, taken from:
 2018-05-27T14:49:00.319683 ID1:1f16b11e PTYPE:PDM SEQ:00 ID2:1f16b11e B9:04 BLEN:3 BODY:0e010000ab CRC:96
 ```
 
-24 minutes, could before segment change @ 08:00
+## B9:14
+24 minutes, could segment change related
 ```
 2018-05-28T07:28:26.688999 ID1:1f16b11e PTYPE:ACK SEQ:11 ID2:00000000 CRC:06
 2018-05-28T07:54:21.207989 ID1:1f16b11e PTYPE:PDM SEQ:00 ID2:1f16b11e B9:14 BLEN:3 BODY:0e01008383 CRC:14
 ```
 
-One exception with 29 minutes which seems to continue:
+B9:14 has one exception with 29 minutes which seems to continue:
 ```
 2018-05-26T10:10:11.366646 ID1:1f16b11e PTYPE:ACK SEQ:30 ID2:00000000 CRC:d9
 2018-05-26T10:39:31.442554 ID1:1f16b11e PTYPE:PDM SEQ:31 ID2:1f16b11e B9:14 BLEN:3 BODY:0e01008383 CRC:ad
