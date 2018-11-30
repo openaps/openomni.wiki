@@ -61,7 +61,7 @@ Status response keeps sending for 25 seconds
 2018-10-07T08:38:42.054 ID1:1f0b8ae8 PTYPE:ACK SEQ:02 ID2:1f0b8ae8 CRC:41
 ```
 
-# Third occurance: 
+# Third occurrance: 
 
 Status response keeps sending for 26 seconds
 
