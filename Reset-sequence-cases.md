@@ -26,7 +26,7 @@ Reset sequence examples, taken from:
 2018-05-28T07:54:21.207989 ID1:1f16b11e PTYPE:PDM SEQ:00 ID2:1f16b11e B9:14 BLEN:3 BODY:0e01008383 CRC:14
 ```
 
-Shorter then 20 minutes the sequence continues
+One exception with 29 minutes which seems to continue:
 ```
 2018-05-26T10:10:11.366646 ID1:1f16b11e PTYPE:ACK SEQ:30 ID2:00000000 CRC:d9
 2018-05-26T10:39:31.442554 ID1:1f16b11e PTYPE:PDM SEQ:31 ID2:1f16b11e B9:14 BLEN:3 BODY:0e01008383 CRC:ad
