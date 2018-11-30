@@ -1,3 +1,4 @@
+Used this issue report:
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
 
 ## Order of events in GMT +0000
