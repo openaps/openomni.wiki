@@ -3,7 +3,7 @@ B9's CCCC 4-bit counter counts every command from 0-15 in a loop, excluding the 
 
 Setup Pod command 0x03 is the last reset command of the counter after assigning the id 0x07. It will then count forever, only a holding the B9 value when a bad nonce occurs.
 
-When a status response keeps sending without stopping, it continues counting once it has received the expected send or receive command again:
+When a status response keeps sending without stopping (When the PDM is out of range probably), it continues counting once it has received the expected send or receive command again:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#regained-connectivity
 
 It stops counting if a bad nonce is received and put the B9 on the next command if the nonce is correct again:
