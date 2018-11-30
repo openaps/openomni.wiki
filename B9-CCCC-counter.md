@@ -9,18 +9,18 @@ https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#regained-
 It stops counting if a bad nonce is received and put the B9 on the next command if the nonce is correct again:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-2-hours
 
-Commands which Reset B9 counters:
-### Assign ID 07:
+### Commands which Reset B9 counters:
+#### Assign ID 07:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
 
-### Setup Pod 03
+#### Setup Pod 03
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
 
-Examples:
-### Status commands 0e and 1d:
+###Examples:
+#### Status commands 0e and 1d:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#idle-for-a-while
 
-### Bolus command 1a
+#### Bolus command 1a
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#give-a-10u-bolus-1
 
 ### Basal command 1a
@@ -31,6 +31,7 @@ https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#set-temp-
 
 ### Suspend command 1f
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-15-hours
+
 
 ## CCCC counter written out:
 ```
