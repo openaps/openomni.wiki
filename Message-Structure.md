@@ -15,7 +15,7 @@ The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e4000001505
 Let's break the above message down into parts, in order:
 
 * Pod ID (4 bytes): `1f07b1ee`. This is assigned by the PDM, often in an incrementing fashion, with each pod getting a subsequent id which we call a [[Nonce]]. This is used to only let a specific PDM communicate with a POD.
-* B9 (1 byte): `30`.  Bit format: ABCCCCLL. Bits A and B have unknown meaning. Bits CCCC are a 4-bit counter. Bits LL are the top bits of the message body length.
+* B9 (1 byte): `30`.  Bit format: ABCCCCLL. Bits A and B have unknown meaning. Bits CCCC are a 4-bit counter. Bits LL are the top bits of the message body length. [[B9-CCCC-counter]]
 * BLEN (1 byte): `20`. Bits LL and BLEN specify the total length of the message body. 
 * Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
     * The first byte (`1a`) indicates the [message type](Message-Types) 
