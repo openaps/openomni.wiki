@@ -1,6 +1,6 @@
 ## Faraday Bag!
 
-To test pdm sequence # behavior, I paired a pod with the PDM, and then ran a number of tests with it in and out of the faraday bag (which seems to work very effectively, btw!). 
+To test pdm sequence # behavior, I paired a pod with the PDM, and then ran a number of tests with it in and out of the faraday bag (which seems to work very effectively, btw!). This is a test where I started with the pod in the bag, ran some status requests, a suspend, and then took the pod out of the bag.
 
 ### Initial status request
 The pod is in the bag. Packet seq = 30, message seq (b9) = 24
