@@ -97,6 +97,10 @@ Extended Bolus
 * [[Bolus with extended delivery (Lytrix)]]
 * [[Bolus with active extended bolus (Lytrix)]]
 
+Type 6a errors
+* [[Evaluating 6a Failure with long status response error]]
+* [[PDM-Message-Sequence-Testing]]
+
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
