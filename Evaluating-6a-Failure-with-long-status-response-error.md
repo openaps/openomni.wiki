@@ -1,41 +1,58 @@
-Used this issue report:
+## 6a failure after 4 hours
+
+Both Pods failed in the second basal entry after a status response ran for 5 minutes.
+
+Pete:
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
 
-## Order of events in GMT +0000
-```
-GMT+0000   GMT-0600     Event
-02:30:00   20:30:00  	Basal entry 0.60U
-03:31:52   21:31:52 	Start Pod
-05:44:05   23:44:05	Start long status response for 5 minutes
-05:49:47   23:49:47	Stop  status response with ACK
-06:00:00   00:00:00	Basal entry 0.45U
-06:14:05   00:14:05 	Supposed error after 30 minutes but not occurring because of start new schedule (00:14:05)
-08:00:00   02:00:00	Basal entry 0.30U
-10:10:15   04:10:15	Pod failure $6a (4 hours and 26 minutes after long status response)
-10:30:00   04:30:00	Basal entry 0.45U
-```
+Joe:
+https://loop.zulipchat.com/user_uploads/8196/GpC1C4Axpi97RH1y8c8c65JH/Loop-Report-2018-12-01-231323-0800.md
 
-Failure after 4 hours (half a segment of 8 hours) and 34 minutes since start long status reponse)
-
-## Status response send for 5 minutes and 42 seconds
-last command below sends ACK
+## 6a error of Pete:
 
 ```
-* 2018-11-26 05:44:02 +0000 send 1f07adaf10201a0efc7e6f48010095013840000e000e160e0000008c00c42f36008c00c42f368292
-* 2018-11-26 05:44:05 +0000 receive 1f07adaf140a1d280048a00000021fff0272
-* 2018-11-26 05:48:45 +0000 send 1f07adaf00030e0100038f
-* 2018-11-26 05:49:46 +0000 send 1f07adaf00030e0100038f
-* 2018-11-26 05:49:47 +0000 send 1f07adaf04030e01008284 
+GMT+0000   GMT-0600	Event
+           20:30:00	Basal entry (0.60U for 3,5 hours)
+03:31:52   21:31:52	Start Pod
+05:44:05   23:44:05	Status response (sending for 5 minutes)
+05:49:47   23:49:47	ACK status response
+           00:00:00	1st Basal entry after ACK (0.45U for 2 hours)
+           02:00:00	2nd Basal entry after ACK (0.30U for 2.5 hours)
+10:10:15   04:10:15	Pod failure $6a (last 1/2 hour)
+           04:30:00	Basal entry (0.45U for 2.5 hours)
 ```
 
-Fault time
+## 6a error of Joe:
+
 ```
-* 2018-11-26 10:10:08 +0000 send 1f07adaf00030e0100038f
-* 2018-11-26 10:10:10 +0000 receive 1f07adaf04180216020d0000000400be6a018c03ff01910000289f08016e819c
+GMT+0000   GMT-0800	Event
+           05:00:00	Basal entry 0.85U for 7,5 hours
+22:09:52   14:09:52     Start Pod
+           15:00:00	Basal entry 0.70U for 1 hour
+00:36:03   16:36:03	Start response (sending for 5 minutes)
+00:41:07   16:41:07	Stop response with ACK
+	   18:00:00	1st Basal entry after ACK (0.90U for 2 hours)
+           20:00:00	2nd Basal entry after ACK (1.10U for 4 hours)
+04:36:04   20:36:04	Pod failure $6a (end of first 1/2 hour)
+	   00:00:00	Basal entry (0.80U for 2,5 hours)
 ```
 
-## Basal schedule
+## Basal schedule Joe
 ```
+hour 	U/h
+00:00	0.80
+03:00	0.90
+05:00	0.85
+07:30	0.85
+12:30	0.85
+15:00	0.70
+18:00	0.90
+20:00	1.10
+```
+
+## Basal schedule Pete
+```
+hour 	U/h
 00:00	0.45
 02:00	0.3
 04:30	0.45
@@ -46,7 +63,7 @@ Fault time
 20:30	0.6
 ```
 
-## Basal schedule entries/segments
+## Basal schedule entries/segments Pete 
 ```
                                     0.45 0.3  0.45 0.6  0.4  0.4  0.6
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
