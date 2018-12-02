@@ -2,6 +2,8 @@
 
 Both Pods failed in the second basal entry after a status response ran for 5 minutes.
 
+The last 1/2 hour error of Pete happened with a 2.5 hour basal entry, the first half hour error of Joe with a 4.0 hour basal entry.
+
 Pete:
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
 
@@ -18,7 +20,7 @@ GMT+0000   GMT-0600	Event
 05:49:47   23:49:47	ACK status response
            00:00:00	1st Basal entry after ACK (0.45U for 2 hours)
            02:00:00	2nd Basal entry after ACK (0.30U for 2.5 hours)
-10:10:15   04:10:15	Pod failure $6a (last 1/2 hour)
+10:10:15   04:10:15	Pod failure $6a (first pulse in last 1/2 hour)
            04:30:00	Basal entry (0.45U for 2.5 hours)
 ```
 
@@ -33,7 +35,7 @@ GMT+0000   GMT-0800	Event
 00:41:07   16:41:07	Stop response with ACK
 	   18:00:00	1st Basal entry after ACK (0.90U for 2 hours)
            20:00:00	2nd Basal entry after ACK (1.10U for 4 hours)
-04:36:04   20:36:04	Pod failure $6a (end of first 1/2 hour)
+04:36:04   20:36:04	Pod failure $6a (first pulse in first 1/2 hour)
 	   00:00:00	Basal entry (0.80U for 2,5 hours)
 ```
 
