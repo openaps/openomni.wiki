@@ -1,8 +1,10 @@
 ## 6a failure after 4 hours
 
-Both Pods failed in the second basal entry after a status response ran for 5 minutes.
+Both Pods failed in the second basal entry after a last successful status response (without ACK instead of response).
 
 The last 1/2 hour error of Pete happened with a 2.5 hour basal entry, the first half hour error of Joe with a 4.0 hour basal entry.
+
+
 
 Pete:
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
@@ -16,8 +18,8 @@ https://loop.zulipchat.com/user_uploads/8196/GpC1C4Axpi97RH1y8c8c65JH/Loop-Repor
 GMT+0000   GMT-0600	Event
            20:30:00	Basal entry (0.60U for 3,5 hours)
 03:31:52   21:31:52	Start Pod
-05:44:05   23:44:05	Status response (sending for 5 minutes)
-05:49:47   23:49:47	ACK status response
+05:44:05   23:44:05	Last successful Status response
+05:49:47   23:49:47	response with ACK
            00:00:00	1st Basal entry after ACK (0.45U for 2 hours)
            02:00:00	2nd Basal entry after ACK (0.30U for 2.5 hours)
 10:10:15   04:10:15	Pod failure $6a (first pulse in last 1/2 hour)
@@ -31,12 +33,29 @@ GMT+0000   GMT-0800	Event
            05:00:00	Basal entry 0.85U for 7,5 hours
 22:09:52   14:09:52     Start Pod
            15:00:00	Basal entry 0.70U for 1 hour
-00:36:03   16:36:03	Start response (sending for 5 minutes)
-00:41:07   16:41:07	Stop response with ACK
+00:36:03   16:36:03	Last successful status response
+00:41:07   16:41:07	response with ACK
 	   18:00:00	1st Basal entry after ACK (0.90U for 2 hours)
            20:00:00	2nd Basal entry after ACK (1.10U for 4 hours)
 04:36:04   20:36:04	Pod failure $6a (first pulse in first 1/2 hour)
 	   00:00:00	Basal entry (0.80U for 2,5 hours)
+```
+
+```
+GMT+0000   GMT-0800     Event
+           20:00        1.1 U/h for 4 hours
+06:46:18   22:46:18     Message Log start
+           00:00        0.8 U/h for 3 hours
+10:26:02   02:26:02     one status request command with no response
+10:26:03   02:26:03     send status request command with B9 == 04 (ACK instead of response)
+           03:00        0.9 U/h for 2 hours
+           05:00        0.85 U/h for 8 hours alternating
+13:58:04   05:58:04     start of 7 request commands with no response
+14:04:09   06:04:09     send status request command with B9 == 04 (ACK instead of response)
+16:48:59   08:48:59     start of 4 request commands with no response
+16:51:53   08:51:53     send status request command with B9 == 04 (ACK instead of response)
+18:52:38   10:52:38     receive Pod failure $6a response
+           13:00:00     0.85 U/h for 2 hours alternating
 ```
 
 ## Basal schedule Joe
