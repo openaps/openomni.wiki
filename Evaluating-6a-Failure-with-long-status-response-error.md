@@ -3,7 +3,7 @@
 All 4 Pods failed in the second basal entry after a first successful status response after returning an ACK instead of response.
 
 ## 6a Error (Pete):
-The last 1/2 hour error with a 2.5 hour basal entry, 
+The last 1/2 hour error of the second segment, 
 [issue report](https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md)
 ```
 GMT+0000   GMT-0600	Event
