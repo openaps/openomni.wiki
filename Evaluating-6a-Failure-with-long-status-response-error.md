@@ -90,6 +90,14 @@ hour 	U/h
 ## Basal schedule entries/segments Pete 
 ```
                                     0.45 0.3  0.45 0.6  0.4  0.4  0.6
+                                                        8h   2.5h
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
 1a 1a 318a1e4a 00 0190 1f 0098 0000 3804 4003 4804 5006 f004 4004 6006
+```
+## Basal schedule entries/segments Joe
+```
+                                    0.80 0.90 0.85 0.85 0.70 0.90 1.10 
+                                              8h   2h
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
+1a 1a 851072aa 00 0242 2a 1e50 0006 5008 3009 f808 3808 5007 3009 700b
 ```
