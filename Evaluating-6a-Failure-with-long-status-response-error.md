@@ -1,4 +1,4 @@
-## 6a and 67 failures
+## 6a and 69 failures
 
 All 3 Pods failed in the second basal entry after a last successful status response (without ACK instead of response).
 
@@ -43,7 +43,7 @@ GMT+0000   GMT-0800	Event
 	   00:00:00	Basal entry (0.80U for 2,5 hours)
 ```
 
-## 67 error of Joe:
+## 69 error of Joe:
 ```
 GMT+0000   GMT-0800     Event
            20:00        1.1 U/h for 4 hours
@@ -57,7 +57,7 @@ GMT+0000   GMT-0800     Event
 14:04:09   06:04:09     send status request command with B9 == 04 (ACK instead of response)
 16:48:59   08:48:59     start of 4 request commands with no response
 16:51:53   08:51:53     send status request command with B9 == 04 (ACK instead of response)
-18:52:38   10:52:38     receive Pod failure $67 response
+18:52:38   10:52:38     receive Pod failure $69 response
            13:00:00     0.85 U/h for 2 hours alternating
 ```
 
