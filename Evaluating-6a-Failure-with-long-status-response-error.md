@@ -1,18 +1,17 @@
 ## 6a failure after 4 hours
 
-Both Pods failed in the second basal entry after a last successful status response (without ACK instead of response).
-
-The last 1/2 hour error of Pete happened with a 2.5 hour basal entry, the first half hour error of Joe with a 4.0 hour basal entry.
-
-
+All 3 Pods failed in the second basal entry after a last successful status response (without ACK instead of response).
 
 Pete 6a Error:
+The last 1/2 hour error with a 2.5 hour basal entry, 
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
 
 Joe 6a Error:
+The first half hour with a 4.0 hour basal entry.
 https://loop.zulipchat.com/user_uploads/8196/GpC1C4Axpi97RH1y8c8c65JH/Loop-Report-2018-12-01-231323-0800.md
 
 Joe 67 Error:
+2 hours before the end of 8h hour basal entry.
 https://loop.zulipchat.com/user_uploads/8196/sdfHEbZyCozZijaVrBsuhurp/Loop-Report-2018-12-02-105807-0800_0x69.md
 
 ## 6a Error of Pete:
