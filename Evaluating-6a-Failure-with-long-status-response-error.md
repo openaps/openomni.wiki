@@ -6,13 +6,16 @@ The last 1/2 hour error of Pete happened with a 2.5 hour basal entry, the first 
 
 
 
-Pete:
+Pete 6a Error:
 https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md
 
-Joe:
+Joe 6a Error:
 https://loop.zulipchat.com/user_uploads/8196/GpC1C4Axpi97RH1y8c8c65JH/Loop-Report-2018-12-01-231323-0800.md
 
-## 6a error of Pete:
+Joe 67 Error:
+https://loop.zulipchat.com/user_uploads/8196/sdfHEbZyCozZijaVrBsuhurp/Loop-Report-2018-12-02-105807-0800_0x69.md
+
+## 6a Error of Pete:
 
 ```
 GMT+0000   GMT-0600	Event
@@ -41,6 +44,7 @@ GMT+0000   GMT-0800	Event
 	   00:00:00	Basal entry (0.80U for 2,5 hours)
 ```
 
+## 67 error of Joe:
 ```
 GMT+0000   GMT-0800     Event
            20:00        1.1 U/h for 4 hours
@@ -54,7 +58,7 @@ GMT+0000   GMT-0800     Event
 14:04:09   06:04:09     send status request command with B9 == 04 (ACK instead of response)
 16:48:59   08:48:59     start of 4 request commands with no response
 16:51:53   08:51:53     send status request command with B9 == 04 (ACK instead of response)
-18:52:38   10:52:38     receive Pod failure $6a response
+18:52:38   10:52:38     receive Pod failure $67 response
            13:00:00     0.85 U/h for 2 hours alternating
 ```
 
