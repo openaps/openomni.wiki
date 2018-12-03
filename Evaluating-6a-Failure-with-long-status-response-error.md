@@ -3,7 +3,8 @@
 All 4 Pods failed in the second basal entry after a first successful status response after returning an ACK instead of response.
 
 ## 6a Error (Pete):
-The last 1/2 hour error of the second segment, 
+2 hours next segment + 10 minutes into the second segment.
+ 
 [issue report](https://loop.zulipchat.com/user_uploads/8196/433yL4nZrQJ0lZ1Di05dIPpQ/Loop-Report-2018-11-26-045114-0600.md)
 ```
 GMT+0000   GMT-0600	Event
@@ -18,7 +19,8 @@ GMT+0000   GMT-0600	Event
 ```
 
 ## 6a error (Joe):
-The first half hour with a 4.0 hour basal entry.
++36 minutes into alternating second segment
+
 [issue report](https://loop.zulipchat.com/user_uploads/8196/GpC1C4Axpi97RH1y8c8c65JH/Loop-Report-2018-12-01-231323-0800.md)
 ```
 GMT+0000   GMT-0800	Event
@@ -34,7 +36,8 @@ GMT+0000   GMT-0800	Event
 ```
 
 ## 69 error (Joe):
-2 hours before the end of 8h hour basal entry.
+2 hours of previous segment into second segment.
+
 [issue report](https://loop.zulipchat.com/user_uploads/8196/sdfHEbZyCozZijaVrBsuhurp/Loop-Report-2018-12-02-105807-0800_0x69.md)
 ```
 GMT+0000   GMT-0800     Event
@@ -54,8 +57,9 @@ GMT+0000   GMT-0800     Event
 ```
 
 # 68 Fault (Joe) 
-Running with new continuous counting sequence and message B9.
+16 minutes into last 1/2 hour (+3 hours does not fit in 2 hour segment)
 [issue report](https://loop.zulipchat.com/user_uploads/8196/QNITjqkmBjMX6NEmfzfx3Z1C/Loop-Report-2018-12-03-044714-0800.md)
+(Running with new continuous counting sequence and message B9.)
 ```
           20:00:00  1.10 U/h for 4 hours
  06:09:28 22:09:28  Start Pod
