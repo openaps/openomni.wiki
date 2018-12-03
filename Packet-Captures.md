@@ -100,6 +100,7 @@ Extended Bolus
 Type 6a errors
 * [[Evaluating 6a Failure with long status response error]]
 * [[PDM-Message-Sequence-Testing]]
+* [[PDM-Unexpected-ACK-Sequence-Testing]]
 
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
