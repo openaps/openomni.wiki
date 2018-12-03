@@ -1,4 +1,4 @@
-## 6a failure after 4 hours
+## 6a and 67 failures
 
 All 3 Pods failed in the second basal entry after a last successful status response (without ACK instead of response).
 
