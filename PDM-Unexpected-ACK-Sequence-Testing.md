@@ -1,6 +1,9 @@
 ## Many status requests with interupted signals
 
-Tested with a PDM in a cookie yar with random opening and closing while asking for a status request to mimic ACK instead of CON Pod reaction.
+### Test setup
+Tested with a PDM in a cookie yar with a small opening 1 meter away from the Pod.
+Continuously pushing the status request button to mimic ACK instead of CON Pod reaction.
+
 PDM time: 20:00:00 Computer time: 20:00:33
 
 Because this recording is very large I made some title placeholders to navigate to the most important ones:
