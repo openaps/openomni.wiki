@@ -8,14 +8,14 @@ PDM time: 20:00:00 Computer time: 20:00:33
 
 Because this recording is very large I made some title placeholders to navigate to the most important ones:
 #### ACK > 10 seconds
-* [2 Requests (24 seconds)](PDM-Unexpected-ACK-Sequence-Testing#2-requests-24-seconds)
-* [2 Requests (22 seconds)](PDM-Unexpected-ACK-Sequence-Testing#2-requests-22-seconds)
-* [4 Requests, 2 rejected ACKs (60 seconds)](PDM-Unexpected-ACK-Sequence-Testing#4-requests-with-2-rejected-acks-60-seconds)
-* [4 Requests, 2 rejected ACKs (18 seconds)](PDM-Unexpected-ACK-Sequence-Testing#4-responserequests-with-2-rejected-acks-18-seconds)
-* [8 Requests (60 seconds) with solving >20s requests](PDM-Unexpected-ACK-Sequence-Testing#8-requests-60-seconds-with-solving-20s-request-times)
+* [2 Requests (24 seconds)](PDM-status-response-Testing#2-requests-24-seconds)
+* [2 Requests (22 seconds)](PDM-status-response-Testing#2-requests-22-seconds)
+* [4 Requests, 2 rejected ACKs (60 seconds)](PDM-status-response-Testing#4-requests-with-2-rejected-acks-60-seconds)
+* [4 Requests, 2 rejected ACKs (18 seconds)](PDM-status-response-Testing#4-responserequests-with-2-rejected-acks-18-seconds)
+* [8 Requests (60 seconds) with solving >20s requests](PDM-status-response-Testing#8-requests-60-seconds-with-solving-20s-request-times)
 #### ACK < 10 seconds
-* [Normal Requests ACK < 10 seconds](PDM-Unexpected-ACK-Sequence-Testing#normal-status-requestresponses-ack--10-seconds)
-* [Normal Requests ACK < 1 second](PDM-Unexpected-ACK-Sequence-Testing#normal-status-requestresponses)
+* [Normal Requests ACK < 10 seconds](PDM-status-response-Testing#normal-status-requestresponses-ack--10-seconds)
+* [Normal Requests ACK < 1 second](PDM-status-response-Testing#normal-status-requestresponses)
 
 ### Pairing
 ```
