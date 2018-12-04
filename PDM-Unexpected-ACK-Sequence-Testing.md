@@ -4,13 +4,13 @@ Tested with a PDM in a cookie yar with random opening and closing while asking f
 PDM time: 20:00:00 Computer time: 20:00:33
 
 Because this recording is very large I made some title placeholders to navigate to the most important ones:
-ACK > 10 seconds
+#### ACK > 10 seconds
 * [2 Requests (24 seconds)](PDM-Unexpected-ACK-Sequence-Testing#2-requests-24-seconds)
 * [2 Requests (22 seconds)](PDM-Unexpected-ACK-Sequence-Testing#2-requests-22-seconds)
 * [4 Requests, 2 rejected ACKs (60 seconds)](PDM-Unexpected-ACK-Sequence-Testing#4-requests-with-2-rejected-acks-60-seconds)
 * [4 Requests, 2 rejected ACKs (18 seconds)](PDM-Unexpected-ACK-Sequence-Testing#4-responserequests-with-2-rejected-acks-18-seconds)
 
-ACK < 10 seconds
+#### ACK < 10 seconds
 * [Normal Requests](PDM-Unexpected-ACK-Sequence-Testing#normal-status-requestresponses-ack--10-seconds)
 
 ### Pairing
