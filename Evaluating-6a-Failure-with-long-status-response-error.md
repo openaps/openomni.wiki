@@ -41,6 +41,7 @@ GMT+0000   GMT-0800	Event
 [issue report](https://loop.zulipchat.com/user_uploads/8196/sdfHEbZyCozZijaVrBsuhurp/Loop-Report-2018-12-02-105807-0800_0x69.md)
 ```
 GMT+0000   GMT-0800     Event
+18:48:21   10:48:21     Pod started
            20:00        1.1 U/h for 4 hours
 06:46:18   22:46:18     Message Log start
            00:00        0.8 U/h for 3 hours
@@ -80,11 +81,13 @@ Fault seems to have same time around 10:30 as the 68 fault
 [issue report](https://loop.zulipchat.com/user_uploads/8196/lHfmlo4HuP7uirVW-p6JV1KG/Loop-Report-2018-12-03-101338-0800_iPhone_6s_6a_fault_after_23_hours.md)
 ```
 GMT+0000   GMT-0800     Event
-           00:00:00	0.80 U/h
+19:05:22   11:05:22     Pod started
+	   00:00:00	0.80 U/h
 09:48:02   01:48:02	ACK instead of CON
 	   03:00:00	0.90 U/h
 	   05:00:00	0.85 U/h
-18:12:46   10:12:46 	Fault
+18:12:46   10:12:46 	Fault (-48 minutes till end of 24 day)
+19:05:22   11:05:22     24 hour active
 	   13:00:00	0.85 U/h
 ```
 
