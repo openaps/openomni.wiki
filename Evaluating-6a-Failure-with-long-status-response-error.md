@@ -61,6 +61,7 @@ GMT+0000   GMT-0800     Event
 [issue report](https://loop.zulipchat.com/user_uploads/8196/QNITjqkmBjMX6NEmfzfx3Z1C/Loop-Report-2018-12-03-044714-0800.md)
 (Running with new continuous counting sequence and message B9.)
 ```
+ GMT+0000 GMT-0800  Event
           20:00:00  1.10 U/h for 4 hours
  06:09:28 22:09:28  Start Pod
  07:08:48 23:08:48  1f0d26bd1c0a1d28003220000000efff01eb
@@ -72,6 +73,19 @@ GMT+0000   GMT-0800     Event
  	  03:00:00  0.90 U/h for 2 hours
  12:46:30 04:46:30  $6a Fault (16 minutes into last 1/2 hour)
  	  05:00:00  0.85 U/h
+```
+
+# 6a Fault (Joe) 
+Fault seems to have same time around 10:30 as the 68 fault
+[issue report](https://loop.zulipchat.com/user_uploads/8196/lHfmlo4HuP7uirVW-p6JV1KG/Loop-Report-2018-12-03-101338-0800_iPhone_6s_6a_fault_after_23_hours.md)
+```
+GMT+0000   GMT-0800     Event
+           00:00:00	0.80 U/h
+09:48:02   01:48:02	ACK instead of CON
+	   03:00:00	0.90 U/h
+	   05:00:00	0.85 U/h
+18:12:46   10:12:46 	Fault
+	   13:00:00	0.85 U/h
 ```
 
 ## Basal schedule Joe
