@@ -2357,7 +2357,9 @@ Time
 2018-12-03T20:18:21.759 ID1:1f05e70a PTYPE:ACK SEQ:25 ID2:1f05e70a CRC:f9
 ```
 
-### Last one with a lot of noise
+### 8 requests (60 seconds) with solving >20s request times
+
+This recording contains a lot of rtlomni wrongly parsed captures
 
 The last request was issued twice with a SEQ + 1 also because the next request took 20 seconds.
 
