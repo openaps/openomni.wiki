@@ -1,6 +1,6 @@
 # 02 Pod Information Response
 
-The 02 response provides pod information,
+The 02 response provides Pod information,
 typically responding to a [[Command-0E-Status-Request]].
 There are multiple types of 02 responses,
 selected by the third byte (the first data byte)
@@ -13,7 +13,7 @@ This type is echoed in the third byte
 
 The most common Pod information response to a $0E status request command is type 0.
 This request returns a [[Command-1D-Status-response]],
-unless there is an fault event.
+unless there is a fault event.
 For fault events a 02 response type 2 (below) is returned.
 
 
@@ -52,7 +52,7 @@ none of alerts 0 through 7 are active.
 [[Example 2|https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-%28omni-flo%29]]:
 ```
 02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
-02 13 01 0000 0000 0000 0000 0000 0000 0bd7 0c40 0000 
+02 13 01 0000 0000 0000 0000 0000 0000 0bd7 0c40 0000
 ```
 In this example a 2 hour suspend is being deactivated after 2:30 hours
 
@@ -67,7 +67,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `16` (1 byte) [$1]: *mlen* of a type 2 response is always $16
 * `02` (1 byte) [$2]: *type* of this status format is 2
 * `0J` (1 byte) [$3]: Pod progress value
-  * 0: Initial value (or reset by $38 command)
+  * 0: Initial value
   * 1: Tank power activated
   * 2: Tank fill completed
   * 3: Pairing success
@@ -77,9 +77,9 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 7: Priming cannula
   * 8: Running (Typical value)
   * 9: Running with <= 50U left in reservoir
-  * $A: Not used (except possibly with a $33 command)
-  * $B: Not used (except possibly with a $33 command)
-  * $C: Not used (except possibly with a $33 command)
+  * $A: Not used (except for possible debug testing use)
+  * $B: Not used (except for possible debug testing use)
+  * $C: Not used (except for possible debug testing use)
   * $D: Error event logged, shutting down
   * $E: Alert expired during initialization, shutting down
   * $F: Pod inactive ($1C Deactivate Pod or packet header mismatch)
@@ -95,8 +95,8 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation
 * `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining if <= 50U or $3ff if > 50U
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
-* `TT` (1 byte) [$11]: secondary logged fault event during status command
-* `UU` (1 byte) [$12]: 2 if there was a log_event error or 0
+* `TT` (1 byte) [$11]: bit mask of unacknowledged command $19 alerts
+* `UU` (1 byte) [$12]: 2 if there is a fault accessing tables
 * `VV` (1 byte) [$13]: bits `abbcdddd` with information about logged fault event
    * `a`: insulin state table corruption found during error logging
    * `bb`: internal 2-bit variable set and manipulated in main loop routines
