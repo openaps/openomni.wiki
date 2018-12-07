@@ -7,7 +7,7 @@ The $1D status response has the following form:
 
 ```
 00 01 02030405 06070809
-1d SS 0PPPSNNN SSTTTTRR
+1d SS 0PPPSNNN AATTTTRR
 ```
  * `1d` byte $1d: The message type
  * `SS` byte: bits `abcdeeee`
@@ -17,7 +17,7 @@ The $1D status response has the following form:
      * `c` 2: Temp basal active, exclusive of 1 bit
      * `d` 1: Basal active, exclusive of 2 bit
    * 4-bit `eeee` nibble is Pod progress value (0 to $F)
-     * 0: Initial value (or reset by $38 command)
+     * 0: Initial value
      * 1: Tank power activated
      * 2: Tank fill completed
      * 3: Pairing success
@@ -27,9 +27,9 @@ The $1D status response has the following form:
      * 7: Priming cannula
      * 8: Running (Typical value)
      * 9: Running with <= 50U left in reservoir
-     * $A: Not used (except possibly after a $33 command)
-     * $B: Not used (except possibly after a $33 command)
-     * $C: Not used (except possibly after a $33 command)
+     * $A: Not used (except for possible debug testing use)
+     * $B: Not used (except for possible debug testing use)
+     * $C: Not used (except for possible debug testing use)
      * $D: Error event logged, shutting down
      * $E: Alert expired during initialization, shutting down
      * $F: Pod inactive (after $1C Deactivate Pod or packet header mismatch)
@@ -38,17 +38,10 @@ The $1D status response has the following form:
    * `ppppppppppppp` 13 bits, Total 0.05U insulin pulses
    * `ssss` 4 bits, message sequence number (saved B9>>2)
    * `nnn nnnn nnnn` 11 bits, 0.05U Insulin pulses not delivered if cancelled by user
- * `SSTTTTRR` dword = `abcd efg0 0ttt tttt tttt ttrr rrrr rrrr`
-   * `SS` 8 bit mask `abcdefg0` (Alarm to PDM: preemption):
-      * `a` $80: Event $14 logged
-      * `b` $40: Pod expired
-      * `c` $20: Insulin Suspend Period Ended
-      * `d` $10: Insulin Suspended
-      * `e` $80: <= 50U left
-      * `f` $40: Pod expires in 1 hour
-      * `g` $20: Pod deactivated
-      * `0` $10: Not used, always zero
-   * `0ttttttttttttt` 1+13 bits, Pod active time in minutes
+ * `AATTTTRR` dword = `0aaa aaaa attt tttt tttt ttrr rrrr rrrr`
+   * `0` 1 zero bit
+   * `aaaaaaaa` 8 bits, Mask for unacknowledged $19 command alerts
+   * `ttttttttttttt` 13 bits, Pod active time in minutes
    * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
 Unlike other messages,
@@ -68,7 +61,7 @@ PDM: press `Home` then `Status`:
 2017-09-29T17:03:54.463921 ID1:1f0b3557 PTYPE:POD SEQ:28 ID2:1f0b3557 B9:38 BLEN:10 BODY:1d180258f80000146fff81f8 CRC:ce
 2017-09-29T17:03:54.501481 ID1:1f0b3557 PTYPE:ACK SEQ:29 ID2:00000000 CRC:60
 
-1d SS 0PPPSNNN SSTTTTRR
+1d SS 0PPPSNNN AATTTTRR
 1d 18 0258f800 00146fff
 
 $18: $10 => Basal active, $08 = Running
@@ -78,8 +71,8 @@ PPP = $4B1 (13 bits) = 1201 decimal pulses x 0.05U/pulse = 60U
 S = $F (4 bits), sequence #
 NNN = 0 (11 bits), no units of insulin not delivered
 
-SSTTTTRR = 00146fff => 0000 0000|0001 0100 0110 11|11 1111 1111
-SS = (8 bits) 0
+AATTTTRR = 00146fff => 0000 0000|0001 0100 0110 11|11 1111 1111
+AA = 0 (8 bits), no unacknowledged alerts
 TTTT = $51B (13 bits) = 1307 minutes = Pod active 21 hours, 47 minutes
 RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
 ```
@@ -92,6 +85,7 @@ RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
   Sequence # = 2
   Pod alive time = 0 minutes
   Insulin remaining = $3ff (> 50U)
+
 1d 03 00002000 000003ff
   Pod progress = 3
   Sequence # = 4
@@ -122,12 +116,13 @@ RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
   Sequence # = $A
   Pod alive time = 1 minute
   Insulin remaining = $3ff (> 50U)
+
 1d 16 00176000 00000bff
   Basal active
   Pod progress = 6
   Insulin = 2 x 0.05U = 0.10U
   Sequence # = $C
-  Pod alive time = 2 Minutes
+  Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
 
 
@@ -137,7 +132,7 @@ RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
   Pod progress = 7
   Insulin = 2 x 0.05U = 0.10U
   Sequence # = $E
-  Pod alive time = 2 Minutes
+  Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
 
 
@@ -146,22 +141,17 @@ RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
   Pod progress = 8 (Running)
   Insulin = 3 x 0.05U = 0.15U
   Sequence # = $E
-  Pod alive time = 2 Minutes
+  Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
+
 1d 18 001c7000 000017ff
   Basal active
   Pod progress = 8 (Running)
   Insulin = 3 x 0.05U = 0.15U
   Sequence # = $E
-  Pod alive time = 5 Minutes
+  Pod alive time = 5 minutes
   Insulin remaining = $3ff (> 50U)
-1d 18 001c7000 000017ff
-  Basal active
-  Pod progress = 8 (Running)
-  Insulin = 3 x 0.05U = 0.15U
-  Sequence # = $E
-  Pod alive time = 5 Minutes
-  Insulin remaining = $3ff (> 50U)
+
 ```
 
-Many $1D status response examples can be found in [[Status Response 1D long run (Lytrix)]].
+Many $1D status response examples can be found in [Status Response 1D long run](Status-Response-1D-long-run-(Lytrix)).
