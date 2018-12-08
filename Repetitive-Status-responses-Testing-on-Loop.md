@@ -1,4 +1,6 @@
-Stress test by issuing status requests continuously
+Stress test by issuing status requests continuously.
+
+rtlomni capture: [[get_status_continously_test_loop]]
 
 #### Restart request < 10 seconds after timeout
 ```
