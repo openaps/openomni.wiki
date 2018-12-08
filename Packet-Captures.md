@@ -101,7 +101,7 @@ Type 6a errors
 * [[Evaluating 6a Failure with long status response error]]
 * [[PDM-Message-Sequence-Testing]]
 * [[PDM-status-response-Testing]]
-* [[Repetitive Status responses Testing on Loop]]
+* [[Repetitive get Status Testing on Loop]]
 
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
