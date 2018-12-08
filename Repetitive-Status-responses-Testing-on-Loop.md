@@ -1,6 +1,6 @@
 Stress test by issuing status requests continuously.
 
-rtlomni capture: [[get_status_continously_test_loop]]
+rtlomni capture: [[repeating-get-status-command-Loop]]
 
 #### Restart request < 10 seconds after timeout
 ```
