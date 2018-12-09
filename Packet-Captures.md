@@ -102,6 +102,7 @@ Type 6a errors
 * [[PDM-Message-Sequence-Testing]]
 * [[PDM-status-response-Testing]]
 * [[Repetitive get Status Testing on Loop]]
+* [[62 Fault after repetitive get status after 1 day 19 hours]]
 
 Type 93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
