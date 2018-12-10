@@ -9,8 +9,7 @@
 - The following [`$19` command](#7-Set-Alarms-3)  sets bit `A` to 1 of `ABCCCCLL` of B9 using an `b` on 
 the first bit.
 - `A` is also set when resuming the basal schedule, but sometimes `A` is back to zero. Could be segment related, but not entirely sure yet, the state of `A` spans over >30 minutes. 
-  [Switch between A example Lytrix](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
-  [
+  [example of A switch (Lytrix)](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
 
 ### 1d command
 - The [status response](#1d-s-misses-1-message-count) `S` misses 1 message count, maybe because of the SEQ reset
