@@ -26,6 +26,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 ### [Assign ID](Command-07-Assign-ID) / [Setup Pod](Command-03-Setup-Pod)
 
 
+* [[All Pairing steps]]
 * [[Pairing]]
 * [[Pairing-02]]
 * [[Pairing-03]]
