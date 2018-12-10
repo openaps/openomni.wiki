@@ -1,4 +1,4 @@
-## Found differences PDM1,2,3 vs Loop
+## Found differences between 3 PDM pairing recordings vs a Loop pairing
 - PDM SEQ starts at `00` and continues on without resetting on [$03](#seq-does-not-reset-on-03-command) and on [$19](#seq-and-B9-do-not-reset-on-first-19-command)
 - PDM B9 resets to `00` only on [$07](#1-Assign-ID) and  [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
 - PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets bit `A` to 1 of `ABCCCCLL` of B9 using an `a` on the first bit, not a `2` which would normally follow.
