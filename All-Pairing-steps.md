@@ -1,6 +1,6 @@
 ## Found differences
 - PDM SEQ starts at `00` and continues on without resetting on [$03](#seq-does-not-reset-on-03-command) and on [$19](#seq-and-B9-do-not-reset-on-first-19-command)
-- PDM B9 resets to `00` only on [$07](#1-Assign-ID-07) and  [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
+- PDM B9 resets to `00` only on [$07](#1-Assign-ID) and  [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
 - PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets an `a` on the first bit, not a `2` which would normally follow.
 - The following [`$19` command](#7-Set-Alarms-3) sets a `b`, not a `3` which would normally follow.
 - The [status response](#1d-s-misses-1-message-count) `S` misses 1 message count, maybe because of the SEQ reset
@@ -10,7 +10,7 @@
 note: Both Pods from the PDM recording came from the same LOT, therefore got the same address.
 
 Steps:
-1.  [Assign ID ($07)](#1-Assign-ID-07)
+1.  [Assign ID](#1-Assign-ID)
 2.  [Setup Pod](#2-setup-pod)
 3.  [Set Alarms 1](#3-set-alarms-1)
 4.  [Priming step](#4-priming-step)
@@ -21,7 +21,7 @@ Steps:
 9.  [Fill cannula](#9-fill-cannula)
 10. [Check status](#10-check-status)
 
-## 1 Assign ID ($07)
+## 1 Assign ID
 ```
 PDM1 2018-12-09T19:39:26.788 ID1:ffffffff PTYPE:PDM SEQ:00 ID2:ffffffff B9:00 BLEN:6 BODY:07041f05e70b834c CRC:3c
 PDM2 2018-10-09T20:55:08.883 ID1:ffffffff PTYPE:PDM SEQ:00 ID2:ffffffff B9:00 BLEN:6 BODY:07041f05e70b834c CRC:3c
