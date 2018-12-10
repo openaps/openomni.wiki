@@ -1,7 +1,7 @@
 **First log with omni_listen_rfcat**
 
 _Suspend insulin delivery for 30 minutes_
-
+```
 2018-09-25T23:58:49.795209 ID1:1f11da7a PTYPE:ACK SEQ:23 ID2:1f11da7a CRC:7f
 2018-09-25T23:58:50.050725 ID1:1f11da7a PTYPE:POD SEQ:25 ID2:1f11da7a B9:04 BLEN:10 BODY:1d0801290000000ecbff82ae CRC:8f
 2018-09-25T23:58:50.179048 ID1:1f11da7a PTYPE:POD SEQ:25 ID2:1f11da7a B9:04 BLEN:10 BODY:1d0801290000000ecbff82ae CRC:8f
@@ -9,10 +9,10 @@ _Suspend insulin delivery for 30 minutes_
 2018-09-25T23:59:12.552705 ID1:1f11da7a PTYPE:PDM SEQ:27 ID2:1f11da7a B9:08 BLEN:3 BODY:0e01008019 CRC:89
 2018-09-25T23:59:12.858989 ID1:1f11da7a PTYPE:PDM SEQ:27 ID2:1f11da7a B9:08 BLEN:3 BODY:0e01008019 CRC:89
 2018-09-25T23:59:12.930481 ID1:1f11da7a PTYPE:POD SEQ:28 ID2:1f11da7a B9:0c BLEN:10 BODY:1d0801290000000ecbff01f7 CRC:34
-
+```
 _Change time on PDM from 23:57 to 22:57_
 _Resume insulin delivery_
-
+```
 2018-09-26T00:00:09.745427 ID1:1f11da7a PTYPE:PDM SEQ:30 ID2:1f11da7a B9:90 BLEN:68 BODY:1a1a9d8b29d00001a82d052800007005500af8074807000118 CRC:6f
 2018-09-26T00:00:09.816070 ID1:1f11da7a PTYPE:ACK SEQ:31 ID2:1f11da7a CRC:66
 2018-09-26T00:00:10.159817 ID1:1f11da7a PTYPE:PDM SEQ:00 ID2:1f11da7a B9:90 BLEN:68 BODY:1a1a9d8b29d00001a82d052800007005500af8074807000118 CRC:17
@@ -27,18 +27,18 @@ _Resume insulin delivery_
 2018-09-26T00:00:11.563844 ID1:1f11da7a PTYPE:POD SEQ:05 ID2:1f11da7a B9:14 BLEN:10 BODY:1d1801292000000ecfff0177 CRC:0c
 2018-09-26T00:00:11.688539 ID1:1f11da7a PTYPE:POD SEQ:08 ID2:1f11da7a B9:1c BLEN:10 BODY:1d1801293000000ecfff825d CRC:7c
 2018-09-26T00:00:11.706616 ID1:1f11da7a PTYPE:ACK SEQ:09 ID2:00000000 CRC:3a
-
+```
 ----
 **Second log with logger.py (wine mug/omnipy)**
 
 _Suspend insulin delivery for 30 minutes_
-
+```
 2018-09-26 21:42:03.410038 Msg PDM: 1f0508fa2d7901191008fa2d79580f000f06046800001e (ERROR, ACK'd) (seq: 0x04, unkn.: 0x00)
 2018-09-26 21:42:04.043411 Msg POD: 1d080298200000232bff (OK, ACK'd) (seq: 0x05, unkn.: 0x00)
-
+```
 _Change time on PDM from 21:43 to 22:43_
 _Resume insulin delivery_
-
+```
 2018-09-26 21:42:54.453643 Msg PDM: 1a1ac130f2fb0002162d1f7800047005500af807480700 (ERROR, ACK'd) (seq: 0x06, unkn.: 0x02)
 Warning: Sequencing error. Expected sequence: 0x06 Received: 0x07
 Warning: ACK received for already acknowledged message
@@ -48,20 +48,20 @@ Warning: ACK received for already acknowledged message
 Warning: Sequencing error. Expected sequence: 0x0a Received: 0x0c
 2018-09-26 21:42:55.757752 Msg POD: 1d180298300000232fff (OK, NOACK) (seq: 0x07, unkn.: 0x00)
 2018-09-26 21:42:56.382764 Msg POD: 1d180298400000232fff (OK, ACK'd) (seq: 0x09, unkn.: 0x00)
-
+```
 _Suspend insulin delivery for 30 mins_
-
+```
 Warning: Sequencing error. Expected sequence: 0x10 Received: 0x11
 Warning: ACK received for already acknowledged message
-
 2018-09-26 21:43:16.867638 Msg PDM: 1f055621195e0119105621195e580f000f06046800001e (ERROR, ACK'd) (seq: 0x0a, unkn.: 0x00)
 2018-09-26 21:43:17.482734 Msg POD: 1d080298500000232fff (OK, ACK'd) (seq: 0x0b, unkn.: 0x00)
-
+```
 _Change time on PDM 22:44 to 21:44_
 _Resume insulin delivery_
-
+```
 2018-09-26 21:44:05.203548 Msg PDM: 1a1a55d66e440002622b1dc800047005500af807480700 (ERROR, ACK'd) (seq: 0x0c, unkn.: 0x02)
 2018-09-26 21:44:05.665722 Msg PDM: 1a1a55d66e440002622b1dc800047005500af80748070001180098071326400401540103664001900225510002580112a8800627016e3600000f15752a0002ee016e3600 (OK, ACK'd) (seq: 0x0c, unkn.: 0x02)
 Warning: Sequencing error. Expected sequence: 0x1b Received: 0x1d
 2018-09-26 21:44:06.569258 Msg POD: 1d1802986000002333ff (OK, NOACK) (seq: 0x0d, unkn.: 0x00)
 2018-09-26 21:44:07.194365 Msg POD: 1d1802987000002333ff (OK, ACK'd) (seq: 0x0f, unkn.: 0x00)
+```
