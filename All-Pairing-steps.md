@@ -7,7 +7,7 @@
 - The [status response](#1d-s-misses-1-message-count) `T` value is different, maybe because of time differences when the pod pairing started.
 - The [status response](#1d-s-misses-1-message-count-and-sets-a-c-for-s) `S` sets an `c` instead of an expected `4`
 
-note: Both Pods from the PDM recording came from the same LOT, therefore got the same address.
+note: PDM 1 and PDM2 are 2 PDM/Pod sessions with both Pods coming from the same LOT, with the difference that PDM2 has an extra CON in het basal schedule
 
 Steps:
 1.  [Assign ID](#1-Assign-ID)
