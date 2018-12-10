@@ -1,4 +1,4 @@
-## Found differences between 3 PDM pairing recordings vs a Loop pairing
+## Found differences between 3 PDM pairing sessions and Loop
 
 ### SEQ
 - PDM SEQ starts at `00` and continues on without resetting on [$03](#seq-does-not-reset-on-03-command) and on [$19](#seq-and-B9-do-not-reset-on-first-19-command)
