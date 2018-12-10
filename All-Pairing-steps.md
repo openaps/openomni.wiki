@@ -9,7 +9,6 @@
 
 ### Notes about the 3 PDM sessions: 
 - PDM1 and PDM2 are 2 PDM/Pod sessions with both Pods coming from the same LOT.
-- PDM1
 - PDM2 has an extra CON for the larger basal schedule. 
 - PDM3 has a bad nonce when issuing the basal schedule.
 
