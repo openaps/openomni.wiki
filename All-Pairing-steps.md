@@ -1,9 +1,16 @@
 ## Found differences between 3 PDM pairing recordings vs a Loop pairing
+
+### SEQ
 - PDM SEQ starts at `00` and continues on without resetting on [$03](#seq-does-not-reset-on-03-command) and on [$19](#seq-and-B9-do-not-reset-on-first-19-command)
+
+### B9
 - PDM B9 resets to `00` only on [$07](#1-Assign-ID) and  [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
 - PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets bit `A` to 1 of `ABCCCCLL` of B9 using an `a` on the first bit, not a `2` which would normally follow.
 - The following [`$19` command](#7-Set-Alarms-3)  sets bit `A` to 1 of `ABCCCCLL` of B9 using an `b` on 
 the first bit.
+- A is also set when resuming the basal schedule. [example lytrix](#Suspend-Resume-Capture-all-0.5-2hrs-Lytrix.md),[example csholmq](#Temp-basal-pc-with-suspend-cancel-csholmq)
+
+### 1d command
 - The [status response](#1d-s-misses-1-message-count) `S` misses 1 message count, maybe because of the SEQ reset
 - The [status response](#1d-s-misses-1-message-count) `T` value is different, maybe because of time differences when the pod pairing started.
 - The [status response](#1d-s-misses-1-message-count-and-sets-a-c-for-s) `S` sets an `c` instead of an expected `4`
