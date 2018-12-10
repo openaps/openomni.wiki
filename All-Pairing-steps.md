@@ -8,7 +8,9 @@
 - PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets bit `A` to 1 of `ABCCCCLL` of B9 using an `a` on the first bit, not a `2` which would normally follow.
 - The following [`$19` command](#7-Set-Alarms-3)  sets bit `A` to 1 of `ABCCCCLL` of B9 using an `b` on 
 the first bit.
-- A is also set when resuming the basal schedule. [example lytrix](#Suspend-Resume-Capture-all-0.5-2hrs-Lytrix.md),[example csholmq](#Temp-basal-pc-with-suspend-cancel-csholmq)
+- `A` is also set when resuming the basal schedule, but sometimes `A` is back to zero. Could be segment related, but not entirely sure yet, the state of `A` spans over >30 minutes. 
+  [Switch between A example Lytrix](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
+  [
 
 ### 1d command
 - The [status response](#1d-s-misses-1-message-count) `S` misses 1 message count, maybe because of the SEQ reset
