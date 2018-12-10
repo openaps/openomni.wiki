@@ -111,6 +111,7 @@ Type 93 error tests
 
 
 ### [1F Cancel Request](Command-1F-Cancel-Request)
+* [[Suspend-delivery-for-time-change,-resume-delivery-(danevans-dexdan)]]
 * [[Cancel Bolus with Temp Basal active (Lytrix)]]
 * [[Cancel Temp Basal (Lytrix)]]
 * [[Suspend insulin delivery packets]]
