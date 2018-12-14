@@ -1,5 +1,5 @@
 
-This part is continued from the 1d command and sits before the 0x05 command as an unknown type.
+The 0xd5 part is continued from the 1d command and sits before the 0x05 command as an unknown type.
 It looks like the garbled version of the ID1 and ID2 and CRC:
 
 For example:
