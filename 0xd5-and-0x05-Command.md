@@ -1,12 +1,17 @@
-# 0xd5 Command
 
-It's not certain this really a command, but this part is continued from the 1d command and sits before the 0x05 command as an unknown type.
-The d5 seems to be send every 5-10-20 minutes or maybe with each status request.
+This part is continued from the 1d command and sits before the 0x05 command as an unknown type.
+It looks like the garbled version of the ID1 and ID2 and CRC:
 
+For example:
 ```
-00 01 02 030405 06 07 08090A 0B
-d5 LL AA ZZZZZZ NN BB XXXXXX MM
+2018-12-14T20:20:57.009 ID1:d5d5d5d5 PTYPE:CON SEQ:30 CON:0f811adffe8f811adf86050e8c0044480000040bff810b CRC:4f
 ```
+Put next to how a RL status response which is received just before in Xcode from the same Pod:
+```
+dd 21 bb 1f0235bf fd 1f0235bf 0c 0a 1d1800889000000817ff02169f
+d5 .. 0f 811adffe 8f 811adf86 .. 4f 050e8c0044480000040bff810b
+```
+
 ### Recorded 05 examples of 1 running Pod for 12 hours:
 ```
 d5 .. 0f 811adf f6 0f 811adf 92  // 18:02:09
@@ -14,18 +19,6 @@ d5 .. 0f 811adf ff 0f 811adf 8a  // 18:27:28
 d5 .. 0f 811adf ff 8f 811adf 9e  // 19:39:31
 d5 .. 0f 811adf fe 8f 811adf 86  // 21:53:05
 ```
-* `d5` (1 byte): *Mtype* value of $d5 but could be a parse error
-* `LL` (1 byte): *Length*, mostly $9e, but could be a parse error
-* `AA` (1 byte): always 0f so far.
-* `ZZZZZZ` (6 bytes): Looks like describing a half hour
-   `8abcde`  
-   `8` always 8
-   `a` passed segment number of half hours starting at 0? Seen values: 2,5,8
-   `b` seen values: 1,9,f
-   `CCC` counter? unknown yet.
-* `BB` (1 byte): first byte is 0 or 8. Sets first or second half hour.
-* `ZZZZZZ` (6 bytes): Looks like describing the half hour that is currently running
-
 #### Other examples
 ```
 d5 LL AA ZZZZZZ NN BB XXXXXX MM  
