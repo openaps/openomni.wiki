@@ -51,7 +51,7 @@ The $05 Extra command format is as follows:
 05 0e 8c 00 2d30 0000 02 f5 ff 8177 // 18:02:09 
 05 0e 8c 00 2f70 0000 03 27 ff c1c5 // 18:27:28
 05 0e 8c 00 40c8 0000 03 b7 ff c175 // 19:39:31
-05 0e 8c 00 4448 0000 04 0b ff 810b // 
+05 0e 8c 00 4448 0000 04 0b ff 810b // 20:20:57
 
 ```
 * `05` (1 byte): *Mtype* value of $05 specifies ...
