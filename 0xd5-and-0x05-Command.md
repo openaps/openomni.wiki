@@ -19,7 +19,7 @@ d5 .. 0f 811adfff 0f 811adf8a  // 18:27:28
 d5 .. 0f 811adfff 8f 811adf9e  // 19:39:31
 d5 .. 0f 811adffe 8f 811adf86  // 21:53:05
 ```
-#### Other examples
+#### Examples from other captures
 ```
 d5 9e 0f 859aaa77 8f 859aaa04 
 d5 9e 0f 82f384f9 8f 82f3849e 
