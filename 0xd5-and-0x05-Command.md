@@ -14,19 +14,18 @@ d5 .. 0f 811adffe 8f 811adf86 .. 4f 050e8c0044480000040bff810b
 
 ### Recorded 05 examples of 1 running Pod for 12 hours:
 ```
-d5 .. 0f 811adf f6 0f 811adf 92  // 18:02:09
-d5 .. 0f 811adf ff 0f 811adf 8a  // 18:27:28
-d5 .. 0f 811adf ff 8f 811adf 9e  // 19:39:31
-d5 .. 0f 811adf fe 8f 811adf 86  // 21:53:05
+d5 .. 0f 811adff6 0f 811adf92  // 18:02:09
+d5 .. 0f 811adfff 0f 811adf8a  // 18:27:28
+d5 .. 0f 811adfff 8f 811adf9e  // 19:39:31
+d5 .. 0f 811adffe 8f 811adf86  // 21:53:05
 ```
 #### Other examples
 ```
-d5 LL AA ZZZZZZ NN BB XXXXXX MM  
-d5 9e 0f 859aaa 77 8f 859aaa 04 
-d5 9e 0f 82f384 f9 8f 82f384 9e 
-d5 9e 0f 82f385 78 0f 82f385 08 
-d5 9e 0f 859aaa 7e 8f 859aaa 1c 
-d5 9e 0f 859aab 7e 8f 859aab 16 
+d5 9e 0f 859aaa77 8f 859aaa04 
+d5 9e 0f 82f384f9 8f 82f3849e 
+d5 9e 0f 82f38578 0f 82f38508 
+d5 9e 0f 859aaa7e 8f 859aaa1c 
+d5 9e 0f 859aab7e 8f 859aab16 
 ```
    
 # 0x05 Command 
