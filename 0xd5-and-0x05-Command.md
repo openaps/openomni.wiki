@@ -12,7 +12,7 @@ dd 21 bb 1f0235bf fd 1f0235bf 0c 0a 1d1800889000000817ff02169f
 d5 .. 0f 811adffe 8f 811adf86 .. 4f 050e8c0044480000040bff810b
 ```
 
-### Recorded 05 examples of 1 running Pod for 12 hours:
+### Recorded examples of 1 running Pod for 12 hours:
 ```
 d5 .. 0f 811adff6 0f 811adf92  // 18:02:09
 d5 .. 0f 811adfff 0f 811adf8a  // 18:27:28
