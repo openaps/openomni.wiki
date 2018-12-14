@@ -2,11 +2,14 @@
 The 0xd5 part is continued from the 1d command and sits before the 0x05 command as an unknown type.
 It looks like the garbled version of the ID1 and ID2 and CRC:
 
-For example:
+For example this line and the status response received by the rileylink just before:
 ```
 2018-12-14T20:20:57.009 ID1:d5d5d5d5 PTYPE:CON SEQ:30 CON:0f811adffe8f811adf86050e8c0044480000040bff810b CRC:4f
 ```
-Put next to how a RL status response which is received just before in Xcode from the same Pod:
+```
+2018-12-14 20:20:56.616328+0100 Loop[1647:155640] [PeripheralManager+RileyLink] RL Recv(single): dd21bb1f0235bffd1f0235bf0c0a1d1800889000000817ff02169f
+```
+Put next to each other:
 ```
 dd 21 bb 1f0235bf fd 1f0235bf 0c 0a 1d1800889000000817ff02169f
 d5 .. 0f 811adffe 8f 811adf86 .. 4f 050e8c0044480000040bff810b
