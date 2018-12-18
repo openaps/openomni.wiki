@@ -4,12 +4,12 @@
 - PDM SEQ starts at `00` and continues on without resetting on [$03](#seq-does-not-reset-on-03-command) and on [$19](#seq-and-B9-do-not-reset-on-first-19-command)
 
 ### B9
-- PDM B9 resets to `00` only on [$07](#1-Assign-ID) and  [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
-- PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets bit `A` to 1 of `ABCCCCLL` of B9 using an `a` on the first bit, not a `2` which would normally follow.
-- The following [`$19` command](#7-Set-Alarms-3)  sets bit `A` to 1 of `ABCCCCLL` of B9 using an `b` on 
+- PDM B9 resets to `00` only on [$07](#1-Assign-ID) and [$03](#seq-does-not-reset-on-03-command) commands, not on the [$19](#seq-and-B9-do-not-reset-on-first-19-command) command.
+- PDM B9 of the [$1a basal schedule](#6-set-basal-schedule) sets bit `A` to 1 of `A0CCCCLL` of B9 using an `a` on the first bit, not a `2` which would normally follow.
+- The following [`$19` command](#7-Set-Alarms-3) sets bit `A` to 1 of `A0CCCCLL` of B9 using an `b` on 
 the first bit.
-- `A` is also set when resuming the basal schedule, but sometimes `A` is set to zero. Could be segment related, but not entirely sure yet, the state of `A` spans over >30 minutes. 
-  [example of A switch (Lytrix)](https://github.com/openaps/openomni/wiki/Set-Basal-Examples-%28Lytrix%29)
+- `A` is also set when resuming the basal schedule, but sometimes `A` is set to zero.
+- When the `A` bit is set, the Pod is programmed to expect to receive another subsequent non-status (non-$0E) command within 4 minutes or the Pod will fail with a $33 fault. The PDM can use this feature to insure that the Pod receives all the important commands needed for certain situations involving more than one message. This feature could also be selective used by the Loop app in select cases.
 
 ### 1d command
 - The [status response](#1d-s-misses-1-message-count) `S` misses 1 message count, maybe because of the SEQ reset
