@@ -14,17 +14,25 @@ The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e4000001505
 
 Let's break the above message down into parts, in order:
 
-* Pod ID (4 bytes): `1f07b1ee`. This is assigned by the PDM, often in an incrementing fashion, with each pod getting a subsequent id which we call a [[Nonce]]. This is used to only let a specific PDM communicate with a POD.
-* B9 (1 byte): `30`.  Bit format: ABCCCCLL. Bits A and B have unknown meaning. Bits CCCC are a 4-bit counter. Bits LL are the top bits of the message body length. [[B9-CCCC-counter]]
-* BLEN (1 byte): `20`. Bits LL and BLEN specify the total length of the message body. 
+* Pod ID (4 bytes): `1f07b1ee`. This 32-bit ID is assigned by the PDM at startup and
+is then used throughout the active life of the Pod for all its subsequence communication with the PDM.
+This ID is programmed into both the S08 MCU on both the Pod and the PDM as a packet selector.
+* B9 (1 byte): `30`.  Bit format: A0CCCCLL.
+Bit A sets a 4 minute alarm in which the pod must receive a non $E command in or else the pod will fail with a $33 fault.
+Bits CCCC are a 4-bit sequence # counter [[B9-CCCC-counter]].
+Bits LL are the top 2 bits of the 10-bit message body length.
+* BLEN (1 byte): `20`. Bits LL and BLEN specify the total 10-bit length of the message body.
 * Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
-    * The first byte (`1a`) indicates the [message type](Message-Types) 
+    * The first byte (`1a`) indicates the [message type](Message-Types)
+    * The second byte (`0e`) is the sub-command length. One message consists of one or more sub-commands. In this example, there is actually a second sub-command.
 * CRC16 (2 bytes): `8137`. This is a [pseudo CRC16](https://github.com/openaps/openomni/blob/12cd96c0df0e5d360d40ecf1b703adf532693c3d/openomni/crc16.py)
 
 The length of the message type + body above is 0x20 bytes, matching the BLEN.
 
 ### Message sequence number (B9)
-Message sequence number is usually incremented by PDM and POD. But there are some cases where it is not. For example when nonce fake resync (# is the message sequence): 
+Message sequence number is usually incremented by PDM and POD.
+But there are some cases where it is not.
+For example when nonce fake resync (# is the message sequence):
 
 `#3 PDM 1a(14)->Insulin Schedule:Nonce:851072aa(-1) Type:02 Bolus CheckSum:0088/0088 Duration:01(30 minutes) FiledA:0320 UnitRate:0032(2.5U) UnitRateSchedule:0032(2.5U) `
 
@@ -36,7 +44,7 @@ Message sequence number is usually incremented by PDM and POD. But there are som
 
 `#3 PDM 17(13)->InsulinExtra(short):Immediate`
 
-But appears also when some particular status from POD 
+But appears also when some particular status from POD
 
 `#8 PDM 0e(1)->Get Status type 00`
 
