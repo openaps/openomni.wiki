@@ -12,4 +12,5 @@ https://github.com/ps2/rileylink_ios/commits/omnipod-testing
 1. Generate issue reports
    Save the issue report before replacing the Pod, faulty or not.
    Any report is useful, the more the better we can see similarities. You can save them directly from your phone to dropbox, one drive or google drive and post the link to that file or folder, then no PC is needed.
-2. Add the link or file to a message into the relevant fault or succes topic or create a new topic if the fault is not present, like: $6a Event Failures.
+2. Share the logs to the developers and other testers.
+   That way we can compare errors. Add the link or file to a message into the relevant fault or succes topic or create a new topic if the fault is not present, like: $6a Event Failures.
