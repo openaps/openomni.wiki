@@ -5,7 +5,7 @@ To see all fixes done currently, check the commits of the omnipod-testing branch
 https://github.com/ps2/rileylink_ios/commits/omnipod-testing
 
 ### Current Faults
-80% of all fault codes meaning have been identified but not all codes are clear what causes it. We still have many faults happening after 1 hour till 3 days with these numbers: $67,$68,$6a
+80% of all fault codes meaning have been identified and described [here](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/FaultEventCode.swift) but not all codes are clear what causes it. We still have many faults happening after 1 hour till 3 days with these numbers: $67,$68,$6a
 
 ### Guidelines for testers:
 
