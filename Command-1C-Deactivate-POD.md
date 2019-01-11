@@ -28,3 +28,8 @@ The deactivate Pod command has no arguments other than the nonce.
 
 #### Deactivate when flatline
 * `1c 04 1793f587` [[Flatline-Beeeeeep-POD-(Lytrix)]]
+
+
+## Restrictions
+
+This command can only be used when the current [[Pod-Progress-State]] is between 3 and 14.
