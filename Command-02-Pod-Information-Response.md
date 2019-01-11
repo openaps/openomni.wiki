@@ -66,23 +66,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `16` (1 byte) [$1]: *mlen* of a type 2 response is always $16
 * `02` (1 byte) [$2]: *type* of this status format is 2
-* `0J` (1 byte) [$3]: Pod progress value
-  * 0: Initial value
-  * 1: Tank power activated
-  * 2: Tank fill completed
-  * 3: Pairing success
-  * 4: Purging
-  * 5: Ready for injection
-  * 6: Injection done
-  * 7: Priming cannula
-  * 8: Running (Typical value)
-  * 9: Running with <= 50U left in reservoir
-  * $A: Not used (except for possible debug testing use)
-  * $B: Not used (except for possible debug testing use)
-  * $C: Not used (except for possible debug testing use)
-  * $D: Error event logged, shutting down
-  * $E: Alert expired during initialization, shutting down
-  * $F: Pod inactive ($1C Deactivate Pod or packet header mismatch)
+* `0J` (1 byte) [$3]: Current [[Pod Progress State]] value
 * `0K` (1 byte) [$4]: bit mask for active insulin delivery
   * 1: Basal active, exclusive of 2 bit
   * 2: Temp basal active, exclusive of 1 bit
@@ -90,9 +74,9 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 8: Extended bolus active, exclusive of 4 bit  
 * `LLLL` (2 bytes) [$5:$6]: 0.05U insulin pulses not delivered
 * `MM` (1 byte) [$7]: message sequence number (saved B9>>2)
-* `NNNN` (1 bytes) [$8:$9]: value stored in $4x00 page (Tab1[2])
+* `NNNN` (1 bytes) [$8:$9]: total # of pulses delivered
 * `PP` (1 byte) [$A]: original logged fault event, if any
-* `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation
+* `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
 * `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining if <= 50U or $3ff if > 50U
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
 * `TT` (1 byte) [$11]: bit mask of unacknowledged command $19 alerts
@@ -101,11 +85,11 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
    * `a`: insulin state table corruption found during error logging
    * `bb`: internal 2-bit variable set and manipulated in main loop routines
    * `c`: immediate bolus in progress during error
-   * `dddd`: Pod progress at time of first logged fault event (same as `0X`)
+   * `dddd`: [Pod progress](Pod-Progress-State) at time of first logged fault event (same as `0X` value)
 * `WW` (1 byte): [$14] bits `aabbbbbb`
    * `aa`: receiver low gain
    * `bbbbbb`: radio RSSI
-* `0X` (1 byte): [$15] Pod progress at time of first logged fault event
+* `0X` (1 byte): [$15] [Pod progress](Pod-Progress-State) at time of first logged fault event
 * `YYYY` (2 bytes): [$16:$17] unknown
 
 [[Examples|Insulin Delivery Error during priming]]:
@@ -159,7 +143,7 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 Pod information response type 6 returns a fixed hardcoded set
 of bytes built up by OR'ing in each bit.
 Perhaps this type was used for testing purposes.
-The fixed response for type 6 request is as follows:
+The fixed response for type 6 request for firmware version 2.7.0 is as follows:
 ```
 OFF 1  2  3  4  5  6
 02 05 06 01 00 3F A8
@@ -197,8 +181,7 @@ and thus `LL` will always be $7c.
 ## Type $50
 
 Pod information response type $50 dumps data from the flash log at $4200.
-It's unclear what this logs;
-some sort of analog data.
+These entries appear to be densely packed information about the pump state during each pulse event that are not understood at this time.
 Type $50 dumps the last 50 entries from the log
 (or less, depending on log length).
 ```
@@ -221,7 +204,7 @@ OFF 1  2  3 4  5 6 7 8
 ## Type $51
 
 Pod information response type $51 is similar to type $50,
-except it dumps the (up to) 50 entries
+except it dumps (up to) 50 entries
 before the last 50 (decimal) dumped by type $50.
 ```
 OFF 1  2  3 4  5 6 7 8
