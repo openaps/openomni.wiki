@@ -66,3 +66,8 @@ Thus this Pod was initialized using the PDM's
 time and date values of 11:08 am, September 11, 2017.
 The Lot and TID of this Pod were `$0000a640` = L42560
 and `$00097c27` = 621607 respectively.
+
+
+## Restrictions
+
+This command can only be used when the current [[Pod-Progress-State]] is 2 (Tank fill complete).
