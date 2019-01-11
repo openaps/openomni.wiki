@@ -1,6 +1,8 @@
 # 0x1D Status Response
 
-The $1D status response is sent from the Pod to provide information on its internal state, including pod active time, and reservoir level (when reservoir level is <= 50U), etc.
+The $1D status response is sent from the Pod to provide information on its internal state,
+including insulin delivery, unacknowledged alerts, pod active time, reservoir level, etc
+as the normal response to most commands.
 This page explains how the different values are packed into the $1D status response.
 
 The $1D status response has the following form:
@@ -16,42 +18,25 @@ The $1D status response has the following form:
      * `b` 4: Immediate bolus active, exclusive of 8 bit
      * `c` 2: Temp basal active, exclusive of 1 bit
      * `d` 1: Basal active, exclusive of 2 bit
-   * 4-bit `eeee` nibble is Pod progress value (0 to $F)
-     * 0: Initial value
-     * 1: Tank power activated
-     * 2: Tank fill completed
-     * 3: Pairing success
-     * 4: Purging
-     * 5: Ready for injection
-     * 6: Injection done
-     * 7: Priming cannula
-     * 8: Running (Typical value)
-     * 9: Running with <= 50U left in reservoir
-     * $A: Not used (except for possible debug testing use)
-     * $B: Not used (except for possible debug testing use)
-     * $C: Not used (except for possible debug testing use)
-     * $D: Error event logged, shutting down
-     * $E: Alert expired during initialization, shutting down
-     * $F: Pod inactive (after $1C Deactivate Pod or packet header mismatch)
+   * 4-bit `eeee` nibble is the [[Pod Progress State]] value (0 to $F)
  * `0PPPSNNN` dword = `0000 pppp pppp pppp psss snnn nnnn nnnn`
    * `0000` 4 zero bits
    * `ppppppppppppp` 13 bits, Total 0.05U insulin pulses
    * `ssss` 4 bits, message sequence number (saved B9>>2)
    * `nnn nnnn nnnn` 11 bits, 0.05U Insulin pulses not delivered if cancelled by user
- * `AATTTTRR` dword = `0aaa aaaa attt tttt tttt ttrr rrrr rrrr`
-   * `0` 1 zero bit
+ * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
+   * `f` 1 bit, 0 or 1 if the Pod has entered fault event $14
    * `aaaaaaaa` 8 bits, Mask for unacknowledged $19 command alerts
    * `ttttttttttttt` 13 bits, Pod active time in minutes
    * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
 Unlike other messages,
-the second byte for a $1D status response
-does not contain the message length.
-The reason for this different format is not understood.
+the second byte for a $1D status response is not a message length.
+The reason for this different format is not known,
+but perhaps it was deemed important to save a byte on this often used response.
 
-The $1D status response appears to be sent in response to commands
-8, 9, 0xE, 0x11, 0x13, 0x16, 0x17, 0x19, 0x1A, 0x1C,
-0x1E, 0x1F, 0x21, 0x31, 0x33, 0x38, 0x3B, 0x3C.
+The $1D status response ia the normal response to every non-specialized startup command
+including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
 
 ## Detailed Example
 PDM: press `Home` then `Status`:
@@ -67,18 +52,21 @@ PDM: press `Home` then `Status`:
 $18: $10 => Basal active, $08 = Running
 
 0PPPSNNN = 0258f800 => 0000|0010 0101 1000 1|111 1|000 0000 0000
-PPP = $4B1 (13 bits) = 1201 decimal pulses x 0.05U/pulse = 60U
-S = $F (4 bits), sequence #
-NNN = 0 (11 bits), no units of insulin not delivered
+                       0000 pppp pppp pppp p sss s nnn nnnn nnnn
+ppppppppppppp = $4B1 (13 bits) = 1201 pulses x 0.05U/pulse = 60U total insulin delivered
+ssss = $F (4 bits), sequence #
+nnnnnnnnnnn = 0 (11 bits), no units of insulin not delivered
 
-AATTTTRR = 00146fff => 0000 0000|0001 0100 0110 11|11 1111 1111
-AA = 0 (8 bits), no unacknowledged alerts
-TTTT = $51B (13 bits) = 1307 minutes = Pod active 21 hours, 47 minutes
-RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
+AATTTTRR = 00146fff => 0|000 0000 0|001 0100 0110 11|11 1111 1111
+                       f aaa aaaa a ttt tttt tttt tt rr rrrr rrrr
+f = 0, not in fault state $14
+aaaaaaaa = 0 (8 bits), no unacknowledged alerts
+ttttttttttttt = $51B (13 bits) = 1307 minutes, Pod active 21 hours, 47 minutes
+rrrrrrrrrr = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
 ```
 
-## Other Example Responses Grouped by Pod progress:
-
+## Other Example Responses
+The following examples are grouped by the [Pod progress](Pod-Progess-State):
 ```
 1d 03 00001000 000003ff
   Pod progress = 3
@@ -154,4 +142,4 @@ RR = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
 
 ```
 
-Many $1D status response examples can be found in [Status Response 1D long run](Status-Response-1D-long-run-(Lytrix)).
+Many $1D status response examples can be found in [Status Response 1D](Status-Response-1D-long-run-(Lytrix)).
