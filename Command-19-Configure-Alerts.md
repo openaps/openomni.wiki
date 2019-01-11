@@ -444,3 +444,7 @@ hazard alarm if not acknowledged within 15 minutes.
 19 0a e3955e60 7837 0005 0802
 19 0a b76fae1a 3800 10a4 0302
 ```
+
+## Restrictions
+
+This command can only be used when the current [[Pod-Progress-State]] is between 3 and 12.
