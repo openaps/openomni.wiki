@@ -10,13 +10,15 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 ```
 17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
-* `17` (1 byte): *Mtype* value of $17
+* `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for a 1A command Table 2.
 is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
 always $0d
-* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps,
-rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps;
-typical values of $00, $3c, $40 and $7c
+* `RR` (1 byte): Reminders mcrrrrrr:
+m bit ($80) for beep modifier (always observed to be zero),
+c bit ($40) for Confidence Reminder beep,
+rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
+typical values of $00, $3x, $40 and $7c.
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
 minimum value of $30D40 = 200,000 (2 seconds) during normal Pod use and
@@ -27,7 +29,7 @@ minimum value of $186A0 = 100,000 (1 second) during Pod startup.
 `NNNN` will be 0 if there is no immediate bolus.
 `YYYY` and `ZZZZZZZZ` will both be 0 if there is no extended bolus.
 For an extended bolus,
-*XXXXXXXX* and *ZZZZZZZZ* values have
+`XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
@@ -43,7 +45,7 @@ a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pul
 The `NNNN` value of `000a` says that 10/10 = a single 0.05U pulse is to be delivered.
 The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 200,000/100,000 = 2 second delay before the single 0.05U pulse is delivered.
-The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
+The zero `YYYY` and `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
 ### Immediate Bolus of 0.10U
@@ -57,7 +59,7 @@ The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
 The `NNNN` value of `00014` indicates that 20/10 = two 0.05U pulses are to be delivered.
 The minimum `XXXXXXXX` value of `00030d40` = 200,000 indicates that there is a
 200,000/100,000 = 2 second delay before the two 0.05U pulses are delivered.
-The zero `YYYY` & `ZZZZZZZZ` values indicate that there is no extended bolus.
+The zero `YYYY` and `ZZZZZZZZ` values indicate that there is no extended bolus.
 
 
 ### 0.5U Bolus During Insert Cannula
@@ -311,3 +313,9 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 2018-04-20T16:20:58.967 ID1:1f0ddcd8 PTYPE:POD SEQ:05 ID2:1f0ddcd8 B9:04 BLEN:10 BODY:1d58004c80210002a3ff81cf CRC:82
 2018-04-20T16:20:59.056 ID1:1f0ddcd8 PTYPE:ACK SEQ:06 ID2:1f0ddcd8 CRC:c4
 ```
+
+
+## Restrictions
+
+This $17 subcommand for bolus can only be used when the current [[Pod-Progress-State]] is 3, 6 or between 8 and 12
+and no bolus (ether immediate or extended) is currently active.
