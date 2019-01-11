@@ -264,3 +264,9 @@ the `SSSS` value is 8 times
 (instead of the typical 16 = $10 times)
 the `PPPP` value for one second between pulses instead of
 the default 2 seconds between boluses that the Pod uses for normal immediate bolus delivery.
+
+
+## Restrictions
+
+The conditions for when use of a $1A Command for Table 2: Bolus is restricted are those of the accommanying 
+[$17 Bolus Extra subcommand](Command-17-Bolus-extra#Restrictions).
