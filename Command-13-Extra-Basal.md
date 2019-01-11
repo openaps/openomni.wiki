@@ -11,20 +11,39 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
 ```
 
-* `LL` = length of command
-* `RR` (1 byte): *Reminders* 0crrrrrr: c bit ($40) for Confidence Reminder beeps, rrrrrrr # of minutes ($3c = 60 minutes) between Program Reminder beeps; typical values of $00, $3c, $40 and $7c
-* `MM` = Schedule entry index. [0 .. number_of_schedule_entries - 1]
-* `NNNN` = Remaining insulin to deliver for current entry, in terms of # of pulses * 10
-* `XXXXXXXX` = Delay until next 1/10th of a pulse, expressed in microseconds.
-* `YYYY` = Total insulin for this schedule entry, in terms of # of pulses * 10
-* `ZZZZZZZZ` = Delay between tenths of a pulse, expressed in microseconds. Example: `3.0 U/hr = 60 pulses per hour = 1min between pulses = 6s for 1/10th of a pulse = 6000000us = 0x5b8d80`
+* `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a 1A command Table 0.
+* `LL` (1 byte): Length of command
+* `RR` (1 byte): Reminders mcrrrrrr:
+m bit ($80) for beep modifier (always observed to be zero),
+c bit ($40) for Confidence Reminder beep,
+rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
+typical values of $00, $3c, $40 and $7c.
+* `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
+* `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses * 10).
+* `XXXXXXXX` (4 bytes): Delay until next 1/10th of a pulse, expressed in microseconds.
+* `YYYY` (2 bytes): Total 1/10th of a pulses of insulin for this schedule entry (i.e., # of pulses * 10).
+* `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a pulse, expressed in microseconds.
+Example: `3.0 U/hr = 60 pulses per hour = 1 min between pulses = 6 secs for 1/10th of a pulse = 6,000,000 uS = 0x5b8d80`
 
 The *XXXXXXXX* and *ZZZZZZZZ* values have
-a minimum value of 0x30d40 (=200,000us, i.e., 0.2 seconds between 1/10th of a pulse, or 2s between pulses) and
+a minimum value of 0x30d40 (=200,000 uS, i.e., 0.2 secs between 1/10th of a pulse or 2 secs between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
-Another set of *YYYY ZZZZZZZZ* fields are
-added for each additional entry in the schedule.
+As many sets of YYYY ZZZZZZZZ schedule entries are used as needed to fill out an entire 24 hour schedule.
+There is typically one YYYY ZZZZZZZZ pair for each *InsulinScheduleElement* in the Insulin Schedule of the $1A Command,
+but this is not necessarily the case as the PDM always tries to use the smallest length encoding possible.
+Since a single *InsulinScheduleElement* can only describe a maximum of 8 hours (see details
+[here](Command-1A-Insulin-Schedule#InsulinScheduleElement)),
+adjacent *napp* elements with the same rate can have their pulse schedule specified by a single schedule entry.
+
+
+## NNNN and XXXXXXXX Calculation 
+The Pod internally deals with tenths of pulses and thus the time between pulses divided by ten.
+The XXXXXXXX (delayUntilNextTenthOfPulse) and NNNN (remainingPulses) values can be computed by the following Swift calculations:
+```
+delayUntilNextTenthOfPulse = timeRemainingInEntry.truncatingRemainder(dividingBy: (timeBetweenPulses / 10))
+remainingPulses = pulsesPerHour * (timeRemainingInEntry-delayUntilNextTenthOfPulse) / .hours(1) + 0.1
+```
 
 
 ## Examples
@@ -106,3 +125,72 @@ added for each additional entry in the schedule.
                                                    0.05          0.10          0.15          0.20          0.25          0.30          0.35          0.40          0.45          0.50          0.55          0.60          0.65          0.70          0.05              
 2018-03-29T11:50:34 13 62 40 0b 0014 01406f40 000a 15752a00 0014 0aba9500 001e 07270e00 0028 055d4a80 0032 044aa200 003c 03938700 0046 0310bcdb 0050 02aea540 005a 02625a00 0064 02255100 006e 01f360e8 0078 01c9c380 0082 01a68d13 008c 01885e6d 0064 15752a00
 ```
+
+## Real World Example
+
+This real world example was taken from [here](Differences-between-PDM-and-RL-with-multiple-entries-(AJsCGM-and-Lytrix#merge-notok).
+
+* 00:00-02:59 @ 0.80 U/h
+* 03:00-04:59 @ 0.90 U/h
+* 05:00-07:29 @ 0.85 U/h
+* 07:30-12:29 @ 0.85 U/h
+* 12:30-14:59 @ 0.85 U/h
+* 15:00-17:59 @ 0.70 U/h
+* 18:00-19:59 @ 0.90 U/h
+* 20:00-23:59 @ 1.10 U/h
+
+```
+1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
+1a 1a 851072aa 00 0242 2a 1e50 0006 5008 3009 f808 3808 5007 3009 700b
+
+13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+13 2c 40 05 0262 00455b9c 01e0 015752a0 0168 01312d00 06a4 01432096 01a4 01885e6d 0168 01312d00 0370 00f9b074
+```
+
+See [here](Command-1A-Table-0#Real-World-Example) for details on how the $1A portion of this command is encoded which involved
+merging the adjacent segments for the same 0.85 U/h rate and then
+splitting that result segment when encoding because it exceed the maximum 8 hour limit of a single *InsulinScheduleElement*.
+
+The MM of 05 specifes the index #5 of the six YYYY ZZZZZZZZZ schedule entries.
+In this example, this is the last one of YYYY ZZZZZZZZ = $0370 $00f9b074 which
+works out to have 880 one-tenths of a pulse and 16.363636 seconds per one-tenth of pulse.
+```
+NNNN     $0262 => 610 tenths of pulses (61 pulses) to deliver in initial segment
+XXXXXXXX $00455b9c => 4,545,436 uS or 4.545436 seconds to the next tenth of a pulse
+
+YYYY     $01e0 => 480 / 10 = 48 total pulses
+ZZZZZZZZ $015752a0 => 22,500,000 uS per 1/10 pulse or 225 sec/pulse
+225 sec/pulse x 48 total pulses = 10,800 total seconds or 3 hours which corresponds to the
+napp of $5008 [6 half hours at 8 pulses per half hour or 3 hours at 0.8 U/h]
+
+YYYY     $0168 => 360 / 10 = 36 total pulses
+ZZZZZZZZ $01312d00 => 20,000,000 uS per 1/10 pulse or 200 sec/pulse
+200 sec/pulse x 36 total pulses = 7,200 total seconds or 2 hours which corresponds to the
+napp of $3009 [4 half hours at 9 pulses per half hour or 2 hours at 0.9 U/h]
+
+YYYY     $06a4 => 1700 / 10 = 170 total pulses
+ZZZZZZZZ $01432096 => 121,176,470 uS per 1/10 pulse or 211.76470 sec/pulse
+211.76470 sec/pulse x 170 total pulses = ~36,0000 total seconds or ~10 hours which corresponds to the adjacent 
+napp of $f808 [16 half hours at 8.5 pulses per half hour or 8 hours at 0.85 U/h] and the
+napp of $3808 [4 half hours at 8.5 pulses per half hour or 2 hours at 0.85 U/h]
+
+YYYY     $01a4 => 420 / 10 = 42 total pulses
+ZZZZZZZZ $01885e6d => 25,717,285 uS per 1/10 pulse or 257.17285 sec/pulse
+257.17285 sec/pulse x 42 total pulses = ~10,800 total seconds or ~3 hours which corresponds to the
+napp of $5007 [10 half hours at 7 pulses per half hour or 5 hours at 0.7 U/h]
+
+YYYY     $0168 => 360 / 10 = 36 total pulses
+ZZZZZZZZ $01312d00 => 20,000,000 uS per 1/10 pulse or 200 sec/pulse
+200 sec/pulse x 36 total pulses = 7,200 total seconds or 2 hours which corresponds to the
+napp of $3009 [4 half hours at 9 pulses per half hour or 2 hours at 0.9 U/h]
+
+YYYY     $0370 => 880 / 10 = 88 total pulses (8 half hours at 11 pulses per half hour)
+ZZZZZZZZ $00f9b074 => 16,363,636 uS per 1/10 pulse or 163.63636 sec/pulse
+163.63636 sec/pulse x 88 total pulses = ~14,400 total seconds or ~4 hours which corresponds to the
+napp of $700b [8 half hours at 11 pulses per half hour or 4 hours at 1.1 U/h]
+```
+
+
+## Restrictions
+
+This $13 subcommand to set basal schedule can only be used when the current [[Pod-Progress-State]] is 5, 6 or between 8 and 12.
