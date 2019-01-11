@@ -100,3 +100,8 @@ the `$1F` command `AX` value is `64`.
 The `aaaa` nibble value will generate one longer beep
 and the `b` ($04) bit being set specifies to cancel the bolus
 and clears any associated Confidence and Program Reminders.
+
+
+## Restrictions
+
+This command can only be used when the current [[Pod-Progress-State]] is between 8 and 12.
