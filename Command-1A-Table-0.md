@@ -71,7 +71,7 @@ while a value of $2f indicates the time is between 23:30:00 and 23:59:59.
 
 ## SecX8Left
 The `SecX8Left` field gives the number of seconds remaining before the next 1/2 hour time boundary times 8 (left shifted 3) for the current time.
-This field should have a maximum value of 30 * 60 * 8 = 14,400 decimal or $3840 if there is a full 30 minute interval remaining
+This field should have a maximum value of 30 x 60 x 8 = 14,400 decimal or $3840 if there is a full 30 minute interval remaining
 (i.e., the current time is exactly on the half hour).
 Between *HalfHrOfDay* and *SecX8Left* it is possible to derived the time
 that a command was issued according to the PDM's clock.
@@ -79,6 +79,12 @@ that a command was issued according to the PDM's clock.
 ## Pulses
 The `Pulses` field is the number of pulses remaining to be delivered in the
 current half hour segment of the resulting insulin schedule table.
+The Pod internally deals with tenths of pulses and thus the time between pulses divided by ten.
+The *PPPP* (pulsesRemainingInSegment) value can be computed with the following Swift calculation:
+```
+offsetToNextTenth = timeRemainingInSegment.truncatingRemainder(dividingBy: timeBetweenPulses / 10.0)
+pulsesRemainingInSegment = (timeRemainingInSegment + timeBetweenPulses / 10.0 - offsetToNextTenth) / timeBetweenPulses
+```
 
 ## Example Basal Schedules
 In the examples below
@@ -114,14 +120,14 @@ U/h  time | U/h time
 This real world example basal pattern was taken from
 [Differences between PDM and RL with multiple entries](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29).
 
-* 00:00-03:00 @ 0.80 U/h
-* 03:00-05:00 @ 0.90 U/h
-* 05:00-07:30 @ 0.85 U/h
-* 07:30-12:30 @ 0.85 U/h
-* 12:30-15:00 @ 0.85 U/h
-* 15:00-18:00 @ 0.70 U/h
-* 18:00-18:00 @ 0.90 U/h
-* 20:00-24:00 @ 1.10 U/h
+* 00:00-02:59 @ 0.80 U/h
+* 03:00-04:59 @ 0.90 U/h
+* 05:00-07:29 @ 0.85 U/h
+* 07:30-12:29 @ 0.85 U/h
+* 12:30-14:59 @ 0.85 U/h
+* 15:00-17:59 @ 0.70 U/h
+* 18:00-19:59 @ 0.90 U/h
+* 20:00-23:59 @ 1.10 U/h
 
 ```
 1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp napp napp napp napp
@@ -303,7 +309,7 @@ the first element is for half hour `napp` element value of $000d.
 0 1 0 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
 Advancing the next array entry,
-there is a three entry 0 1 0 sequence which results in the next `napp` element value of $2800. 
+there is a three entry 0 1 0 sequence which results in the next `napp` element value of $2800.
 ```
 17 9 10 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
 ```
@@ -314,7 +320,7 @@ so this has to be encoded a single half hour `napp` value of $0011.
 ```
 Next there is a 9 pulse entry followed by a number of 10's pulse entries.
 Rather than encoding this is a single 9 pulse `napp` value of $0009,
-the PDM will maximize the element interval length by using an 
+the PDM will maximize the element interval length by using an
 alternating `napp` encoding for the 9 10 with a 1 hour `napp` value of $1809.
 ```
 10 10 10 10 10 10 10 10 6 7 5 5 6 7 6 6 6 7 6 7 6 17 16 17 1 2 8 9 8 9 8 9 8 9 8 9 8 9 8 9 8]
@@ -518,3 +524,9 @@ Most of the data for the above example basal schedules were taken from
 "2017-12-29T03:59:13.076131 ID1:1f05e709 PTYPE:POD SEQ:06 ID2:1f05e709 B9:28 BLEN:10 BODY:1d1800c648000006c7ff8103 CRC:be",
 "2017-12-29T03:59:13.085158 ID1:1f05e709 PTYPE:ACK SEQ:07 ID2:1f05e709 CRC:eb"
 ```
+
+
+## Restrictions
+
+The conditions for when use of a $1A Command for Table 0: Basal Schedule is restricted are those of the accompanying 
+[$13 Basal Schedule subcommand](Command-13-Extra-Basal#Restrictions).
