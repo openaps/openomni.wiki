@@ -5,9 +5,7 @@ PDM commands using during startup and has different formats
 of varying lengths depending on the PDM command.
 The 01 Response can occur in response to request mtype
 [07 Assign ID Command](Command-07-Assign-ID) and
-[03 Setup Pod Command](Command-03-Setup-Pod)
-in addition to various internal debug commands
-($32, $35, $36, $39 & $3A) with varying sizes.
+[03 Setup Pod Command](Command-03-Setup-Pod).
 
 
 ## Command 07 response (*mlen* $15)
@@ -22,23 +20,7 @@ OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
 * `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
 * `02` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
-* `0J` (1 byte) [9]: Pod progress value between 0 and $F
-  * 0: Initial value (or reset by $38 command)
-  * 1: Tank power activated
-  * 2: Tank fill completed
-  * 3: Pairing success
-  * 4: Purging
-  * 5: Ready for injection
-  * 6: Injection done
-  * 7: Priming cannula
-  * 8: Running (Typical value)
-  * 9: Running with <= 50U left in reservoir
-  * $A: Not used (except possibly with a $33 command)
-  * $B: Not used (except possibly with a $33 command)
-  * $C: Not used (except possibly with a $33 command)
-  * $D: Error event logged, shutting down
-  * $E: Alert expired during initialization, shutting down
-  * $F: Pod inactive ($1C Deactivate Pod or packet header mismatch)
+* `0J` (1 byte) [9]: [[Pod Progress State]] value between 0 and $F
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
 * `GS` (1 byte) [$12]: `ggssssss` where `gg` = two bits of receiver gain, `ssssss` = 6 bits of rssi value
@@ -76,7 +58,7 @@ Because this format 01 Response is used to reply to
 ([07 Command](Command-07-Assign-ID),
 which used as part of a fixed sequence when activating a new Pod,
 the Pod progress byte `0J`
-should typically be `02` (Tank fill completed).
+should always be `02` (Tank fill completed) for this response format.
 
 
 ## Command 03 response (*mlen* $1b)
@@ -93,23 +75,7 @@ OFF 1  2 3 4 5 6 7 8  91011 121314 15 16 17181920 21222324 25262728
 * `MXMYMZ` (3 bytes) [9:$B]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [$C:$E]: PI IX.IY.IZ
 * `02` (1 byte) [$F]: always 2 (for PM == PI == 2.7.0)
-* `0J` (1 byte) [$10]: Pod progress value between 0 and $F
-  * 0: Initial value (or reset by $38 command)
-  * 1: Tank power activated
-  * 2: Tank fill completed
-  * 3: Pairing success
-  * 4: Purging
-  * 5: Ready for injection
-  * 6: Injection done
-  * 7: Priming cannula
-  * 8: Running (Typical value)
-  * 9: Running with <= 50U left in reservoir
-  * $A: Not used (except possibly with a $33 command)
-  * $B: Not used (except possibly with a $33 command)
-  * $C: Not used (except possibly with a $33 command)
-  * $D: Error event logged, shutting down
-  * $E: Alert expired during initialization, shutting down
-  * $F: Pod inactive ($1C Deactivate Pod or packet header mismatch)
+* `0J` (1 byte) [9]: [[Pod Progress State]] value between 0 and $F
 * `LLLLLLLL` (4 bytes) [$11:$14]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$15:$18]: Pod TID
 * `IIIIIIII` (4 bytes) [$19:$1C]: Connection ID (Pod address)
@@ -136,14 +102,9 @@ than there is for the 01 Command format with mlen $15
 for a ([07 Command](Command-07-Assign-ID) response
 since the unknown byte sequence of `13881008340a50`
 is fixed value (at least for PM == PI == 2.7.0).
-Since [03 Command](Command-03-Setup-Pod) is used by the PDM
-to complete the Pod pairing & activation operation,
-the Pod progress byte `0J` should typically be `03` (Pairing success).
 
-
-## Other 01 Version Response Lengths for Debug Commands
-
-* *mlen* $02 for Commands $39 and $3A
-* *mlen* $04 for Command $35
-* *mlen* $0c for Command $36
-* *mlen* $17 for Command $32
+Because this format 01 Response is used as a response to a
+[03 Command](Command-03-Setup-Pod),
+which used as part of a fixed sequence when activating a new Pod,
+the Pod progress byte `0J`
+should always be `03` (Pairing success) for this response format.
