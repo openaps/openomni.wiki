@@ -1,48 +1,48 @@
 # 0x1E Diagnose Pod Command
 
-Command 1E is an reminder configuration and also tests the alarms from the POD.
+Command 0x1E is a reminder configuration and also tests the alarms from the Pod.
 
 On the PDM you issue this command by going to:
  * settings->system settings->signals/reminders->confirmation reminder on PDM
  * settings->system settings->signals/reminders->program reminder
  * settings->diagnostic->check alarms
 
-It has the following format:
+The $1e; has the following format:
 
 ```
 1e 04 AABBCCDD
 ```
- * `1e` (1 byte): mtype of this command is $1e
+ * `1e` (1 byte): mtype of Diagnose Pod Command is $1e
  * `04` (1 byte): length (fixed)
  * `AABBCCDD` (4 bytes)
 
-### Some observed value are:
-
-* `1e 04 0240 7c7c`
-* `1e 04 0e40 7c7c`
-* `1e 04 0240 4040` Test replace pod sound (beep beep beep beep)
-* `1e 04 0e40 4040` Test faulty pod (beeeeeeeep)
-* `1e 04 0f40 4040` Confirmation reminder on PDM on
-* `1e 04 0f40 0000` Confirmation reminder on PDM off
-* `1e 04 0f40 3c3c` Program reminder on
-* `1e 04 0f40 0000` Program reminder off
-
-The last 4 bits of `AA` seems to be type of alarm:
- * `02` : Beeeeep Beep Beeeeep Beep
+The lower 4 bits of `AA` are the type of beep:
+ * `02` : BipBeep BipBeep  BipBeep BipBeep
  * `0e` : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
  * `0f` : Beep Beep (on PDM)
 
+The `BB` byte corresponds to `RR` Reminder byte & ~0x80 in the [$13 Basal Schedule](Command-13-Extra-Basal) command.
 
-The `BB` byte corresponds to `RR` Reminder byte in the [$13 Basal Schedule](Command-13-Extra-Basal) command.
+The `CC` byte corresponds to `RR` Reminder byte & ~0x80 in the [$16 Temp Basal](Command-16-Temp-Basal) command.
 
-The `CC` byte corresponds to `RR` Reminder byte in the [$16 Temp Basal](Command-16-Temp-Basal) command.
+The `DD` byte corresponds to `RR` Reminder byte & ~0x80 in the [$17 Bolus Extra](Command-17-Bolus-extra) command.
 
-The `DD` byte corresponds to `RR` Reminder byte in the [$17 Bolus Extra](Command-17-Bolus-extra) command.
+
+### Some observed value are:
+
+* `1e 04 02407c7c`
+* `1e 04 0e407c7c`
+* `1e 04 02404040` Test replace pod sound (beep beep beep beep)
+* `1e 04 0e404040` Test faulty pod (beeeeeeeep)
+* `1e 04 0f404040` Confirmation reminder on PDM on
+* `1e 04 0f400000` Confirmation reminder on PDM off
+* `1e 04 0f403c3c` Program reminder on
+* `1e 04 0f400000` Program reminder off
 
 ## Program reminder on/off with new pod
 ```
-1e 04 0f40 0000  // off
-1e 04 0f40 3c3c  // on
+1e 04 0f400000  // off
+1e 04 0f403c3c  // on
 ```
 
 ### Confirmation reminder
@@ -107,3 +107,7 @@ On
 2018-06-16T23:13:50.138448 ID1:1f05e70a PTYPE:PDM SEQ:29 ID2:1f05e70a B9:30 BLEN:6 BODY:1e040e404040808c CRC:a7
 2018-06-16T23:13:50.204532 ID1:1f05e70a PTYPE:POD SEQ:30 ID2:1f05e70a B9:34 BLEN:10 BODY:1d080021600000005bff01cb CRC:56
 ```
+
+## Restrictions
+
+This command can only be used when the current [[Pod-Progress-State]] is between 3 and 12.
