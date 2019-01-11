@@ -7,7 +7,7 @@ On the PDM you issue this command by going to:
  * settings->system settings->signals/reminders->program reminder
  * settings->diagnostic->check alarms
 
-The $1e; has the following format:
+The $1e Diagnose Pod Command has the following format:
 
 ```
 1e 04 AABBCCDD
