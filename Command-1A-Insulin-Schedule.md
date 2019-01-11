@@ -37,13 +37,13 @@ by the following *Next Commands*:
 * [$17 Bolus Extra](Command-17-Bolus-extra) for bolus (*TableNum* = 2)
 
 ## Length
-The number of elements for any 1A command is the (*length* - 0xC) / 2.
+The number of elements for any $1A command is the (*length* - 0xC) / 2.
 0xC is the fixed overhead of the fields before the first *InsulinScheduleElement*.
-Since the each 1A command consists of one or more *InsulinScheduleElements*,
-the minimum 1A command length value is $0e,
-a 1A command length value of $12 has ($12-$C)/2 = 3 elements
+Since the each $1A command consists of one or more *InsulinScheduleElements*,
+the minimum $1A command length value is $0e,
+a $1A command length value of $12 has ($12-$C)/2 = 3 elements
 (the minimum value for a 24-hour basal pattern),
-a 1A command length value of $16 has ($16-$C)/2 = 5 elements, etc.
+a $1A command length value of $16 has ($16-$C)/2 = 5 elements, etc.
 
 ## TableNum
 The `TableNum` field can have the value 0, 1 or 2 and
@@ -70,7 +70,7 @@ to describe an insulin delivery over an interval based
 on the number of 0.05U pulses delivered every half hour.
 These elements are used to generate an internal
 insulin schedule table that is then used to drive the Omnipod's pump
-and is also used for the 1A command *CheckSum* calculation.
+and is also used for the $1A command *CheckSum* calculation.
 
 The basic format for each of these elements is `napp`:
 * `n`: there are `n`+1 half hour entries described by this element
@@ -236,3 +236,13 @@ the Omnipod to more closely approximate the requested basal rate.
 An element value of $6802 generates a 7 entry insulin schedule table of
 [2 3 2 3 2 3 2] which will deliver a total of (7*2 + 1+1+1) pulses or
 17 * 0.05U = 0.85U total over 3.5h which is 0.243 U/h for 3.5 hour.
+
+
+## Restrictions
+
+The conditions for when use of a $1A Insulin Schedule Command is restricted are those of the accommanying 
+[$13 Basal Schedule](Command-13-Extra-Basal#Restrictions) for basal schedule (*TableNum* = 0),
+[$16 Temp Basal](Command-16-Temp-Basal#Restrictions) for temp basal (*TableNum* = 1),
+or
+[$17 Bolus Extra](Command-17-Bolus-extra#Restrictions) for bolus (*TableNum* = 2)
+subcommand restrictions.
