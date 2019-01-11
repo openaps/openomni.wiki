@@ -49,6 +49,7 @@ This command is parsed as:
 for a fixed rate this will always be *InsulinScheduleElement* & $3ff
 * `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
 
+
 ## CheckSum
 For all cases of the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
 the *CheckSum* is the byte sum of the bytes
@@ -58,6 +59,7 @@ However for a temporary basal for a fixed rate command,
 this value will also end up being the same as sum of the
 following bytes the command due to the fixed nature of the
 bolus insulin schedule commands and the *InsulinScheduleElement* format.
+
 
 ### Example Temp Basals for Fixed Rates
 
@@ -645,3 +647,8 @@ Various 12 hour high temp basal rates tests run by @csholmq:
 2018-06-08T16:23:46.602 ID1:1f0ddcdb PTYPE:ACK SEQ:20 ID2:1f0ddcdb CRC:40
 2018-06-08T16:23:46.799 ID1:1f0ddcdb PTYPE:CON SEQ:21 CON:09fcd1f7120009fcd10abe0009fcd10253 CRC:75
 ```
+
+## Restrictions
+
+The conditions for when use of a $1A Command for Table 1: Temporary Basal is restricted are those of the accommanying 
+[$16 Temp Basal subcommand](Command-16-Temp-Basal#Restrictions).
