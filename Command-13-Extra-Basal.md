@@ -19,18 +19,18 @@ c bit ($40) for Confidence Reminder beep,
 rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
 typical values of $00, $3c, $40 and $7c.
 * `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
-* `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses * 10).
+* `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses x 10).
 * `XXXXXXXX` (4 bytes): Delay until next 1/10th of a pulse, expressed in microseconds.
-* `YYYY` (2 bytes): Total 1/10th of a pulses of insulin for this schedule entry (i.e., # of pulses * 10).
+* `YYYY` (2 bytes): Total 1/10th of a pulses of insulin for this schedule entry (i.e., # of pulses x 10).
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a pulse, expressed in microseconds.
 Example: `3.0 U/hr = 60 pulses per hour = 1 min between pulses = 6 secs for 1/10th of a pulse = 6,000,000 uS = 0x5b8d80`
 
-The *XXXXXXXX* and *ZZZZZZZZ* values have
+The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 uS, i.e., 0.2 secs between 1/10th of a pulse or 2 secs between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
-As many sets of YYYY ZZZZZZZZ schedule entries are used as needed to fill out an entire 24 hour schedule.
-There is typically one YYYY ZZZZZZZZ pair for each *InsulinScheduleElement* in the Insulin Schedule of the $1A Command,
+As many sets of `YYYY ZZZZZZZZ` schedule entries are used as needed to fill out an entire 24 hour schedule.
+There is typically one `YYYY ZZZZZZZZ` pair for each *InsulinScheduleElement* in the Insulin Schedule of the $1A Command,
 but this is not necessarily the case as the PDM always tries to use the smallest length encoding possible.
 Since a single *InsulinScheduleElement* can only describe a maximum of 8 hours (see details
 [here](Command-1A-Insulin-Schedule#InsulinScheduleElement)),
@@ -39,7 +39,7 @@ adjacent *napp* elements with the same rate can have their pulse schedule specif
 
 ## NNNN and XXXXXXXX Calculation 
 The Pod internally deals with tenths of pulses and thus the time between pulses divided by ten.
-The XXXXXXXX (delayUntilNextTenthOfPulse) and NNNN (remainingPulses) values can be computed by the following Swift calculations:
+The `XXXXXXXX` (delayUntilNextTenthOfPulse) and `NNNN` (remainingPulses) values can be computed by the following Swift calculations:
 ```
 delayUntilNextTenthOfPulse = timeRemainingInEntry.truncatingRemainder(dividingBy: (timeBetweenPulses / 10))
 remainingPulses = pulsesPerHour * (timeRemainingInEntry-delayUntilNextTenthOfPulse) / .hours(1) + 0.1
@@ -151,8 +151,8 @@ See [here](Command-1A-Table-0#Real-World-Example) for details on how the $1A por
 merging the adjacent segments for the same 0.85 U/h rate and then
 splitting that result segment when encoding because it exceed the maximum 8 hour limit of a single *InsulinScheduleElement*.
 
-The MM of 05 specifes the index #5 of the six YYYY ZZZZZZZZZ schedule entries.
-In this example, this is the last one of YYYY ZZZZZZZZ = $0370 $00f9b074 which
+The MM of 05 specifes the index #5 of the six `YYYY ZZZZZZZZZ` schedule entries.
+In this example, this is the last one of `YYYY ZZZZZZZZ` = $0370 $00f9b074 which
 works out to have 880 one-tenths of a pulse and 16.363636 seconds per one-tenth of pulse.
 ```
 NNNN     $0262 => 610 tenths of pulses (61 pulses) to deliver in initial segment
