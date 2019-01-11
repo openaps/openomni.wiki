@@ -7,30 +7,31 @@ The generic format of the 0x16 basal schedule follow-on command is:
 ```
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
-* `16` (1 byte): *Mtype* value of $16 specifies follow-on for a 1A command Table 1 (temp basal).
+* `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a 1A command Table 1.
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
-* `RR` (1 byte): Reminders 0crrrrrr: c bit ($40) for Confidence Reminder beep, rrrrrrr # of minutes ($3c = 60 min) for Program Reminder beep
+* `RR` (1 byte): Reminders mcrrrrrr:
+m bit ($80) for beep modifier (always observed to be zero),
+c bit ($40) for Confidence Reminder beep,
+rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
+typical values of $00, $3c, $40 and $7c
 * `MM` (1 byte): Always observed to be `00`.
-* `NNNN` (2 bytes): Remaining insulin to deliver for first element,
-in terms of # of 0.05U pulses x 10.
+* `NNNN` (2 bytes): Remaining 1/10th of a 0.05u pulse of insulin to deliver for first entry (i.e., # of pulses x 10).
 `NNNN` must be <= the first `YYYY` value,
 for fixed rate temp basal it will be same as the only `YYYY` value.
-* `XXXXXXXX` (4 bytes): Delay until the next pulse,
-expressed in counts of 100kHz timer (i.e., # of microseconds x 10).
+* `XXXXXXXX` (4 bytes): Delay until next 1/10th of a 0.05u pulse, expressed in microseconds.
 `XXXXXXXX` must be <= the first `ZZZZZZZZ` value.
-* `YYYY` (2 bytes): Total insulin for this insulin schedule table entry,
-in terms of # of 0.05U pulses x 10.
-* `ZZZZZZZZ` (4 bytes): Delay between pulses for this insulin schedule entry,
-expressed in counts of 100kHz timer (i.e., # of microseconds x 10).
+* `YYYY` (2 bytes): Total 1/10th of a 0.05u pulses of insulin for this schedule entry (i.e., # of pulses x 10).
+* `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a 0.05u pulse, expressed in microseconds.
+Example: `1.0 U/hr = 20 pulses per hour = 3 min (180 secs) between pulses = 18 secs for 1/10th of a pulse = 18,000,000 uS = 0x112a880`
 
-The *XXXXXXXX* and *ZZZZZZZZ* values have
+The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
 
-Another set of *YYYY ZZZZZZZZ* fields are
+Another set of `YYYY ZZZZZZZZ` fields are
 added for each additional segment in the schedule.
-Fixed rate temp basal commands typically only have one *YYYY ZZZZZZZZ*
+Fixed rate temp basal commands typically only have one `YYYY ZZZZZZZZ`
 segment except for longer requests with a very large requested basal rate
 which might require two segments.
 Percentage temp basal commands can consist of up to 25 segments
@@ -55,9 +56,9 @@ to be delivered for the 1.5 hour fixed rate temp basal
 and that 1.65U / 1.5 hours = 1.10 U/h as requested.
 There are 163 seconds between pulses during this
 fixed rate temp basal for 1.5 hours which is the same as
-(1.5*60*60) / 33 pulses or 163 secs/pulse.
-Note that the *NNNN* value of `00f9b074` matches the *YYYY* value
-and that the *XXXXXXXX* value of `014a` matches the *ZZZZZZZZ* value.
+(1.5 x 60 x 60) / 33 pulses or 163 secs/pulse.
+Note that the `NNNN` value of `00f9b074` matches the `YYYY` value
+and that the `XXXXXXXX` value of `014a` matches the `ZZZZZZZZ` value.
 
 
 ## Fixed Temp Rate Examples
@@ -133,17 +134,17 @@ The 0.5U total over half an hour is the requested 1.0 U/h rate and
     900 pulses x 6 sec/pulse = 5,400 secs = 1.5 hours
 ```
 This maximum duration and maximum basal rate fixed example
-requires two *YYYY ZZZZZZZZ* segments to describe due to limits
-on pulse encoding for *YYYY* ($ffff -> 6553 pulses).
+requires two `YYYY ZZZZZZZZ` segments to describe due to limits
+on pulse encoding for `YYYY` ($ffff -> 6553 pulses).
 A total of 315U + 45U = 360U of insulin will be delivered over 24 half hours
 which is the requested 30 U/h rate over 12 hours.
 The pulses will be delivered every 6 seconds over the entire 12 hours
 and 6300 + 900 = 7200 total pulses x 6 secs/pulse =
 43,200 secs = 720 minutes or 12 hours as expected.
-The first *YYYY ZZZZZZZZ* segement describes a 10.5 hour interval
-and the second *YYYY ZZZZZZZZ* segment describes a 1.5 hour interval.
+The first `YYYY ZZZZZZZZ` segement describes a 10.5 hour interval
+and the second `YYYY ZZZZZZZZ` segment describes a 1.5 hour interval.
 This is in contrast to the two *InsulinScheduleElements* in
-the *$1A* command which are split as an
+the $1A command which are split as an
 8 hour segment (its maximum) and a 4 hour segment.
 
 
@@ -164,11 +165,11 @@ the *$1A* command which are split as an
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
     300 pulses x 6 sec/pulse = 1,800 secs = 0.5 hours
 ```
-The `$1A` command segments are split as 8 hours and 3 hours
-while the `$16` subcommand segments are split as 10.5 hours and 0.5 hours.
-The two *InsulinScheduleElements* in the *$1A* command deliver
+The $1A command segments are split as 8 hours and 3 hours
+while the $16 subcommand segments are split as 10.5 hours and 0.5 hours.
+The two *InsulinScheduleElements* in the $1A command deliver
 (16+6) x 300 x 0.05U = 330U total insulin over (16+6) = 22 half hours
-while the two `YYYY` values in the *$16* deliver
+while the two `YYYY` values in the $16 subcommand deliver
 a total of 315+15 = 330U of insulin over 10.5 + 0.5 = 11 hours.
 Using the values of either command a 30 U/h temp basal rate
 is delivered over 11 hours as requested.
@@ -187,12 +188,12 @@ is delivered over 11 hours as requested.
   $000a0f8c = 659,084 / 100,000 = 6.59084 seconds between pulses
   6552 pulses x 6.59084 secs/pulse = 43183 secs = 11.99 hours
 ```
-From the two *InsulinScheduleElements* in the `$1A` command,
+From the two *InsulinScheduleElements* in the $1A command,
 273 x (16+8) x 0.05U = 327.6U of insulin will be delivered
-which matches the total encoded in the single *YYYY* component of $16 subcommand.
+which matches the total encoded in the single `YYYY` component of $16 subcommand.
 327.6U / 12 hours is the requested 27.3 U/h temp basal rate for 12 hours.
-The corresponding `$16` subcommand only uses a single
-interval to describes the 12 hour interval using a near maximum *YYYY* value.
+The corresponding $16 subcommand only uses a single
+interval to describes the 12 hour interval using a near maximum `YYYY` value.
 
 
 #### 27.35 U/h for 12 hrs
@@ -212,19 +213,19 @@ interval to describes the 12 hour interval using a near maximum *YYYY* value.
   $000a0ad7 = 658135 / 100,000 = 6.58135 seconds between pulses
   273.5 pulses x 6.58135 sec/pulse = 1799.999 secs = 0.49999 hours
 ```
-From the two *InsulinScheduleElements* in the `$1A` command,
+From the two *InsulinScheduleElements* in the $1A command,
 273.5 x (16+8) x 0.05U = 328.2U of insulin will be delivered
-which matches the total encoded in the two *YYYY* components
-of the $16 subcommand of 314.525U + 13.675U = 328.2U
+which matches the total encoded in the two `YYYY` components
+of the '$16' subcommand of 314.525U + 13.675U = 328.2U
 (ignoring possible round off issues).
 328.2U / 12 hours is the requested 27.35 U/h temp basal rate for 12 hours.
 
 It can be seen that when the total number of pulses needed for
 the duration of the temporary basal exceeds the
-65535/10 = 6553 pulse limit of a *YYYY* value,
-the PDM selects the first *YYYY* value to be the largest value
+65535/10 = 6553 pulse limit of a `YYYY` value,
+the PDM selects the first `YYYY` value to be the largest value
 for a segment which ends on a half hour boundary using the
-*ZZZZZZZZZ* value (which is computed as
+`ZZZZZZZZZ` value (which is computed as
 (temp-basal-duration-in-secs/total-pulses-needed) x 100,000)
 and then the remainder of the needed pulses are handled in the next segment.
 
@@ -242,12 +243,12 @@ and then the remainder of the needed pulses are handled in the next segment.
   $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
   5400 pulses x 6 sec/pulse = 32,400 secs = 9 hours
 ```
-From the two *InsulinScheduleElements* in the `$1A` command,
+From the two *InsulinScheduleElements* in the $1A command,
 300 x (16+2) x 0.05U = 270U of insulin will be delivered
 over 9 hours which is the requested 30 U/h rate for 9 hours.
-The corresponding `$16` subcommand only uses a single
+The corresponding $16 subcommand only uses a single
 segment to describes this 9 hour interval
-since the number of needed pulses fits in a single *YYYY* value.
+since the number of needed pulses fits in a single `YYYY` value.
 
 
 #### 1.0 U/h for 11 hours
@@ -263,10 +264,10 @@ since the number of needed pulses fits in a single *YYYY* value.
   $0112a880 = 18,000,000 / 100,000 = 180 seconds between pulses
   220 * 3 min/pulse = 660 min = 11 hours
 ```
-From two elements from the `$1A` command,
+From two elements from the $1A command,
 10 x (16+6) x 0.05U = 11U of insulin will be delivered
 over 22 half hours which is the requested 1.0 U/h for 11 hours.
-The *YYYY ZZZZZZZZ* from the `$16` command perfectly match
+The `YYYY ZZZZZZZZ` from the $16 command perfectly match
 with 220 pulses x 0.05U = 11U and
 220 pulses x 180 secs/pulse = 39,600 secs = 11 hours.
 
@@ -284,10 +285,10 @@ with 220 pulses x 0.05U = 11U and
   $0112a880 = 18,000,000 / 100,00 = 180 seconds between pulses
   180 * 3 min/pulse = 540 min = 9 hours
 ```
-From two elements from the `$1A` command,
+From two elements from the $1A command,
 10 x (16+2) x 0.05U = 9U of insulin will be delivered
 over 18 half hours which is the requested 1.0 U/h for 9 hours
-which matches the *YYYY ZZZZZZZZ* calculations
+which matches the `YYYY ZZZZZZZZ` calculations
 with 180 pulses x 0.05U = 9U and
 180 pulses x 180 secs/pulse = 32400 secs = 9 hours.
 
@@ -300,7 +301,7 @@ of [Command 0x1A Table 1](Command-1A-Table-1),
 percent temporary rates are implemented by the PDM creating
 a replacement insulin schedule that replaces the default
 basal program in effect.
-For the `$16` command,
+For the $16 subcommand,
 this means that up to 25 6-byte chunks might be needed
 to describe a 12-hour maximum temp basal using percentages
 which replaces a basal rate that can potentially change each half hour.
@@ -350,7 +351,7 @@ means that the next pulse will be delivered in 140 seconds.
 00:30-00:59
 01:00-01:00  $0002    $000d-> 13/10 = 1.3   $00d47304->13,923,076/100,000 = 139.2  1.3 x 139.2 = 180.96 secs
 ```
-It seems like the YYYY value for the last interval is too small
+It seems like the `YYYY` value for the last interval is too small
 given that 2 pulses are to be delivered and there is 139 seconds between the pulses.
 Perhaps this is due to some special case handling in the last runt internal.
 
@@ -401,3 +402,9 @@ Packet information detail for temporary basal runs can be found in
 [Command 1A Table 1](Command-1A-Table-1).
 Many fixed rate temporary basal for 1/2 hour examples can found
 [here](All-Temp-basal-units-for-0.5h).
+
+
+## Restrictions
+
+This $16 subcommand for temporary basal can only be used when the current [[Pod-Progress-State]] is between 8 and 12
+and no tempoary bolus is currently active.
