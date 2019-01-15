@@ -25,18 +25,18 @@ The $1D status response has the following form:
    * `ssss` 4 bits, message sequence number (saved B9>>2)
    * `nnn nnnn nnnn` 11 bits, 0.05U Insulin pulses not delivered if cancelled by user
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
-   * `f` 1 bit, 0 or 1 if the Pod has entered fault event $14
+   * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
    * `aaaaaaaa` 8 bits, Mask for unacknowledged $19 command alerts
    * `ttttttttttttt` 13 bits, Pod active time in minutes
    * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
 Unlike other messages,
 the second byte for a $1D status response is not a message length.
-The reason for this different format is not known,
-but perhaps it was deemed important to save a byte on this often used response.
+Perhaps this was done this way because it was deemed important enough
+to save a byte on this densely packed and often used response.
 
-The $1D status response ia the normal response to every non-specialized startup command
-including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
+The $1D status response is the normal (non-error) response to every non-specialized (non-startup related)
+command including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
 
 ## Detailed Example
 PDM: press `Home` then `Status`:
