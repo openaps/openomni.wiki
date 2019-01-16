@@ -2,9 +2,9 @@
 
 When the $1A command is given a `TableNum` of 0,
 the command specifies a 24 hour basal schedule.
-This page documents the details of the 1A command for this case.
+This page documents the details of the $1A command for this case.
 See the [[Command 1A Insulin Schedule]] page
-for general background on the 1A insulin schedule command.
+for general background on the $1A insulin schedule command.
 
 The $1A command format for a basal schedule is as follows:
 ```
@@ -529,4 +529,4 @@ Most of the data for the above example basal schedules were taken from
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 0: Basal Schedule is restricted are those of the accompanying [[$13 Basal Schedule subcommand|Command-13-Extra-Basal#Restrictions]].
+The conditions for when use of a $1A Command for Table 0: Basal Schedule is restricted are those of the accompanying [[$13 Basal Schedule|Command-13-Extra-Basal#Restrictions]] subcommand.
