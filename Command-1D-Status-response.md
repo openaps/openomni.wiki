@@ -1,8 +1,8 @@
 # 0x1D Status Response
 
 The $1D status response is sent from the Pod to provide information on its internal state,
-including insulin delivery, unacknowledged alerts, Pod active time, reservoir level, etc
-as the normal response to most commands.
+including insulin delivery, unacknowledged alerts, Pod active time, reservoir level, etc.
+as the normal response to non-specialized commands.
 This page explains how the different values are packed into the $1D status response.
 
 The $1D status response has the following form:
@@ -27,10 +27,9 @@ The $1D status response has the following form:
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
    * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
-   (1 << alert \#)
-   from the [[Command 19 Configure Alerts]];
+   (1 << alert \#) from the [[Command 19 Configure Alerts]];
    this bit mask is the same as the `TT` byte in the
-   [[Command 02 Pod Information Response#Type 2]]
+   [[02 Error Response Type 2|Command-02-Pod-Information-Response#Type-2]]
    * `ttttttttttttt` 13 bits, Pod active time in minutes
    * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
@@ -146,4 +145,4 @@ The following examples are grouped by the [[Pod Progress State]]:
 
 ```
 
-Many $1D status response examples can be found in [Status Response 1D](Status-Response-1D-long-run-(Lytrix)).
+Many $1D status response examples can be found in [[Status Response 1D|Status-Response-1D-long-run-(Lytrix)]].
