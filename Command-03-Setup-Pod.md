@@ -9,7 +9,7 @@ it is advanced to state 3 (pairing completed).
 This command typically uses the long format (*mlen* $13) which
 includes the Pod's Lot and TID which is verified against
 the unique values that are initialized in each Pod which
-is used right after [[Command-07-Assign-ID]] during start up.
+is used right after [[Command 07 Assign ID]] during start up.
 There is also a short format (*mlen* $0b) which hasn't been captured
 that doesn't include the Lot and TID.
 
@@ -70,4 +70,4 @@ and `$00097c27` = 621607 respectively.
 
 ## Restrictions
 
-This command can only be used when the current [[Pod-Progress-State]] is 2 (Tank fill complete).
+This command can only be used when the current [[Pod Progress State]] is 2 (Tank fill complete).
