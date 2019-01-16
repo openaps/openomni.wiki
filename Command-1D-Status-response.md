@@ -1,7 +1,7 @@
 # 0x1D Status Response
 
 The $1D status response is sent from the Pod to provide information on its internal state,
-including insulin delivery, unacknowledged alerts, pod active time, reservoir level, etc
+including insulin delivery, unacknowledged alerts, Pod active time, reservoir level, etc
 as the normal response to most commands.
 This page explains how the different values are packed into the $1D status response.
 
@@ -18,7 +18,7 @@ The $1D status response has the following form:
      * `b` 4: Immediate bolus active, exclusive of 8 bit
      * `c` 2: Temp basal active, exclusive of 1 bit
      * `d` 1: Basal active, exclusive of 2 bit
-   * 4-bit `eeee` nibble is the [[Pod Progress State]] value (0 to $F)
+   * 4-bit `eeee` nibble is the [[Pod Progress State]] value (`0` thru to `F`)
  * `0PPPSNNN` dword = `0000 pppp pppp pppp psss snnn nnnn nnnn`
    * `0000` 4 zero bits
    * `ppppppppppppp` 13 bits, Total 0.05U insulin pulses
@@ -26,16 +26,20 @@ The $1D status response has the following form:
    * `nnn nnnn nnnn` 11 bits, 0.05U Insulin pulses not delivered if cancelled by user
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
-   * `aaaaaaaa` 8 bits, Mask for unacknowledged $19 command alerts
+   * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
+   (1 << alert \#)
+   from the [[Command 19 Configure Alerts]];
+   this bit mask is the same as the `TT` byte in the
+   [[Command 02 Pod Information Response#Type 2]]
    * `ttttttttttttt` 13 bits, Pod active time in minutes
    * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
 Unlike other messages,
 the second byte for a $1D status response is not a message length.
-Perhaps this was done this way because it was deemed important enough
-to save a byte on this densely packed and often used response.
+It is speculated that this is because it was deemed important enough
+to save a byte on this often used and densely packed response.
 
-The $1D status response is the normal (non-error) response to every non-specialized (non-startup related)
+The $1D status response is the normal (i.e., non-error) response to every non-specialized (i.e., non-startup)
 command including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
 
 ## Detailed Example
@@ -66,7 +70,7 @@ rrrrrrrrrr = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
 ```
 
 ## Other Example Responses
-The following examples are grouped by the [Pod progress](Pod-Progess-State):
+The following examples are grouped by the [[Pod Progress State]]:
 ```
 1d 03 00001000 000003ff
   Pod progress = 3
