@@ -15,21 +15,21 @@ The deactivate Pod command has no arguments other than the nonce.
 ## Example Pod Deactivations
 
 #### Normal Deactivation
-* `1c 04 ee6cfd72` [[Full-life-of-a-pod-(omni-flo)]]
-* `1c 04 96cddee7` [[Change-and-activate-new-Pod-packets-(yeagerm)]]
-* `1c 04 0f7dc405` [[Deactivate-POD-Normally-(Lytrix)]]
+* `1c 04 ee6cfd72` [[Full life of a pod|Full-life-of-a-pod-(omni-flo)]]
+* `1c 04 96cddee7` [[Change and activate new Pod packets|Change-and-activate-new-Pod-packets-(yeagerm)]]
+* `1c 04 0f7dc405` [[Deactivate Pod Normally|Deactivate-POD-Normally-(Lytrix)]]
 
 #### Running out of Insulin
-* `1c 04 561571ca` [[Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
+* `1c 04 561571ca` [[Deactivate Pod after running out of Insulin|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
 
 #### Deactivate after 8 hours
-* `1c 04 9171dd42` [[Shutdown-screaming-pod-(ps2)]]
-* `1c 04 9df61349` [[Shutdown-screaming-pod-(ps2)]] Using a new *nonce* after 06 bad nonce response
+* `1c 04 9171dd42` [[Shutdown screaming Pod|Shutdown-screaming-pod-(ps2)]]
+* `1c 04 9df61349` [[Shutdown screaming Pod|Shutdown-screaming-pod-(ps2)]] Using a new *nonce* after 06 bad nonce response
 
 #### Deactivate when flatline
-* `1c 04 1793f587` [[Flatline-Beeeeeep-POD-(Lytrix)]]
+* `1c 04 1793f587` [[Flatline Beeeeeep Pod|Flatline-Beeeeeep-POD-(Lytrix)]]
 
 
 ## Restrictions
 
-This command can only be used when the current [[Pod-Progress-State]] is between 3 and 14.
+This command can only be used when the current [[Pod Progress State]] is between 3 and 14.
