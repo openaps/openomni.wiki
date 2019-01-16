@@ -153,7 +153,7 @@ OFF 1  2  3  4  5  6
 ```
 
 
-## Type 0x46
+## Type $46
 
 Pod information type $46 dumps low flash variables starting at $4000
 which includes Pod state, initialization time, faults, etc.
@@ -181,7 +181,7 @@ and thus `LL` will always be $7c.
 ```
 
 
-## Type 0x50
+## Type $50
 
 Pod information response type $50 dumps data from the flash log at $4200.
 These entries appear to be densely packed information about the pump state during each pulse event that are not understood at this time.
@@ -204,7 +204,7 @@ OFF 1  2  3 4  5 6 7 8
 ```
 
 
-## Type 0x51
+## Type $51
 
 Pod information response type $51 is similar to type $50,
 except it dumps (up to) 50 entries
