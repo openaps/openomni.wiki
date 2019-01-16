@@ -3,6 +3,7 @@
 Command `$1F` is the Cancel command. It has the following format:
 
 ```
+OFF 1  2 3 4 5  6
 1f 05 NNNNNNNN AX
 ```
  * `1f` (1 byte): *Mtype* value of $1f specifies a cancel command
@@ -19,13 +20,13 @@ Command `$1F` is the Cancel command. It has the following format:
    Values of `A` larger than 8 are out of range and can lock up a Pod with a constant beep.
    * The `b` ($04) bit being set will cancel any ongoing bolus
    and will turn off the `RR` reminder variables set
-   from the [$17 Bolus Extra](Command-17-Bolus-extra) command.
+   from the [[$17 Bolus Extra|Command-17-Bolus-extra]] command.
    * The `c` ($02) bit being set will cancel any ongoing temporary basal
    and will turn off the `RR` reminder variables set
-   from the [$16 Temp Basal](Command-16-Temp-Basal) command.
+   from the [[$16 Temp Basal|Command-16-Temp-Basal]] command.
    * The `d` ($01) bit being set will cancel the basal program
    and will turn off the `RR` reminder variables set
-   from the [$13 Basal Schedule](Command-13-Extra-Basal) command.
+   from the [[$13 Basal Schedule|Command-13-Extra-Basal]] command.
 
 The Pod responds to the `$1F` command with a `$1D` status message.
 
@@ -51,8 +52,8 @@ An example cancel temporary basal sequence:
 
 ## Pod Deactivate
 
-A cancel is also done as part of
-[Deactivate Pod](Deactivate-POD-Normally-(Lytrix))
+A cancel is also done as part of a
+[[Deactivate Pod|Deactivate-POD-Normally-(Lytrix)]].
 ```
 1f 05 NNNNNNNN AX
 1f 05 e1f78752 07
@@ -67,7 +68,7 @@ and clears any associated Confidence and Program Reminders.
 The `$1F` command is also used as part of a "Suspend"
 in conjunction with a `$19` command.
 Consider this example Suspend for 0.5 hours taken from
-[[Temp basal with suspend cancel (csholmq)]].
+[[Temp basal with suspend cancel|Temp-basal-with-suspend-cancel-(csholmq)]].
 ```
 1f 05 NNNNNNNN AX  19 LL NNNNNNNN IVXX YYYY 0J0K IVXX YYYY 0J0K
 1f 05 b15898b0 03  19 10 b15898b0 580f 000f 0604 6800 001e 0302
@@ -104,4 +105,4 @@ and clears any associated Confidence and Program Reminders.
 
 ## Restrictions
 
-This command can only be used when the current [[Pod-Progress-State]] is between 8 and 12.
+This command can only be used when the current [[Pod Progress State]] is between 8 and 12.
