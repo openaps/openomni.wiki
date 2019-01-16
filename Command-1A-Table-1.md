@@ -1,10 +1,10 @@
 # 0x1A Command for Table 1: Temporary Basal Command
 
-When the 1A command is given a `TableNum` of 1,
+When the $1A command is given a `TableNum` of 1,
 the command specifies a temporary basal rate to be delivered.
-This page documents the details of the 1A command for this case.
-See the [Command 1A Insulin Schedule](Command-1A-Insulin-Schedule)
-page for general background on the 1A Insulin Schedule command.
+This page documents the details of the $1A command for this case.
+See the [[Command 1A Insulin Schedule]] page
+for general background on the $1A Insulin Schedule command.
 
 Percent Temporary basal rates also use this
 same $1A Command with a `TableNum` of 1,
@@ -27,7 +27,8 @@ The generic $1A command format for any temporary basal command is as follows:
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver in the first half hour segment
 * `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate
 
-* `16`... *Next Command* is always $16 for temp basals and is described here: [$16 Temp Basal](Command-16-Temp-Basal)
+* `16`... *Next Command* is always $16 for temp basals and is described in
+[[Command-16-Temp-Basal]]
 
 
 ## Example Temporary Basal using a Fixed Rate
@@ -51,7 +52,7 @@ for a fixed rate this will always be *InsulinScheduleElement* & $3ff
 
 
 ## CheckSum
-For all cases of the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
+For all cases of the [[1A Insulin Schedule|Command-1A-Insulin-Schedule]],
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
 along with the bytes in the generated insulin schedule table.
@@ -63,8 +64,8 @@ bolus insulin schedule commands and the *InsulinScheduleElement* format.
 
 ### Example Temp Basals for Fixed Rates
 
-Many 0.5 hour and extreme 12h temp basal examples can be found here:
-https://github.com/openaps/openomni/wiki/All-Temp-basal-units-for-0.5h
+Many 0.5 hour and extreme 12h temp basal examples can be found
+[[here|All-Temp-basal-units-for-0.5h]].
 
 ##### 0.20 U/h for 1/2 hour
 ```
@@ -233,12 +234,12 @@ This generates an internal 48 entry insulin schedule table of:
 ```
 When looking at the following examples,
 the pulse count of interest in the insulin schedule table is the
-starting hour *HH* x 2
+starting hour `HH` x 2
 (since each internal insulin schedule table entry describes one half hour),
-and the base pulses count for hour *HH* for this Nth will be $a + *HH*.
+and the base pulses count for hour `HH` for this Nth will be $a + `HH`.
 Thus for 2 am,
 the base 3rd entry value is $a + *2* = $c
-while for 10 pm (*HH* = 21 decimal or 0x15),
+while for 10 pm (`HH` = 21 decimal or 0x15),
 the base 42nd entry value is $a + $15 = $1f.
 
 ## Temporary Basal Timing Considerations  
@@ -267,7 +268,7 @@ In this example two *InsulinScheduleElements* of `100c` and `0002`
 generate a 3 entry (*Duration* = `03`) insulin schedule table of [$c $c 2]
 which effectively becomes [$a $c 2] with `PPPP` value of `000a`.
 Since this command was run at 12:01 am,
-*HH* = 0 and the normal 0th entry value will be $a + 0 = $a.
+`HH` = 0 and the normal 0th entry value will be $a + 0 = $a.
 ```
                                        Number of 0.05U pulses
                                   Original                +20%
@@ -292,7 +293,7 @@ In this example the two *InsulinScheduleElements* values of `1008` and `0001`
 generates a 3 entry (*Duration* = `03`) insulin schedule table of [8 8 1],
 which effectively becomes [7 8 1] with the `PPPP` value of `0007`.
 Since this command was run at 12:01 am,
-*HH* = 0 and the normal 0th entry value will be $a + 0 = $a.
+`HH` = 0 and the normal 0th entry value will be $a + 0 = $a.
 ```
                                        Number of 0.05U pulses
                                   Original                -20%
@@ -318,7 +319,7 @@ generate a six entry (*Duration* = `06`)
 insulin schedule table of [$15 $16 $16 $17 $18 2],
 which effectively becomes [$14 $16 $16 $17 $18 2] with the `PPPP` value of `0014`.
 Since this command was run at 8:02 am,
-*HH* = 8 and the base 16th entry value will be $a + 8 = $12 or 18 decimal.
+`HH` = 8 and the base 16th entry value will be $a + 8 = $12 or 18 decimal.
 ```
                                        Number of 0.05U pulses
                                   Original                +20%
@@ -348,7 +349,7 @@ generate a six entry (*Duration* = `06`)
 insulin schedule table of [$e $e $f $f $10 $3],
 which effectively becomes [$c $e $f $f $10 $3] with the `PPPP` value of `000c`.
 Since this command was run at 8:05 am,
-*HH* = 8 and the base 16th entry value will be $0a + 8 = $12 or 18 decimal.
+`HH` = 8 and the base 16th entry value will be $0a + 8 = $12 or 18 decimal.
 ```
 Number of 0.05U pulses
                                   Original                -20%
@@ -388,7 +389,7 @@ insulin schedule table of [$25 $26 $26 $26 $28 $28 $c $c $d $d $1],
 which effectively becomes [$22 $26 $26 $26 $28 $28 $c $c $d $d $1]
 with the `PPPP` value of `0022`.
 Since this command was run at 9:01 pm,
-*HH* = 21 and the base 42th entry value will be 10 + 21 = 31 decimal or $1f.
+`HH` = 21 and the base 42th entry value will be 10 + 21 = 31 decimal or $1f.
 Since this temp basal starts at 9:01 am and lasts for 5 hours,
 it crosses 6 different basal rates and also crosses a 24-hour boundary.
 ```
@@ -445,7 +446,7 @@ for an effective basal rate change of 185/234 - 1 = -20.9%.
 ## Detailed Packet Information
 
 Packet information detail for percent temporary basal runs taken from
-[Percent Temp Basal Packets](Percent-Temp-Basal-Packets-(Heltzel)).
+[[Percent Temp Basal Packets|Percent-Temp-Basal-Packets-(Heltzel)]].
 
 ```
 12:01 a.m.  Temp basal: +20% for 1 hour:
@@ -554,7 +555,7 @@ Packet information detail for percent temporary basal runs taken from
 
 
 Packet information detail for max temporary basal taken from
-[Temp Basal Max setting 30 U/H 12 hours](https://github.com/openaps/openomni/wiki/Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)).
+[[Temp Basal Max setting 30 U/H 12 hours||Temp-Basal-Max-setting-30U-H-12-hours-(Lytrix)]].
 
 ```
 30 U/h for 12 hours
@@ -573,7 +574,7 @@ Packet information detail for max temporary basal taken from
 
 
 Packet information detail for 30 U/h temporary basal of various long durations taken from
-[Temp Basal 30U with cancel](https://github.com/openaps/openomni/wiki/Temp-Basal-30U-with-cancel-(csholmq)).
+[[Temp Basal 30U with cancel|Temp-Basal-30U-with-cancel-(csholmq)]].
 
 ```
 30 U/h for 11 hours
@@ -595,7 +596,7 @@ Packet information detail for 30 U/h temporary basal of various long durations t
 ```
 
 
-Various 12 hour high temp basal rates tests run by @csholmq:
+Various 12 hour high temp basal rates results:
 ```
 26.00 U/hr for 12 hours
 2018-06-08T16:09:01.160 ID1:1f0ddcdb PTYPE:PDM SEQ:15 ID2:1f0ddcdb B9:34 BLEN:34 BODY:1a10f4078eb401010d1838400104f1047104160e0000f3c000 CRC:3d
@@ -650,5 +651,5 @@ Various 12 hour high temp basal rates tests run by @csholmq:
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 1: Temporary Basal is restricted are those of the accommanying 
-[$16 Temp Basal subcommand](Command-16-Temp-Basal#Restrictions).
+The conditions for when use of a $1A Command for Table 1: Temporary Basal is restricted are
+those of the accompanying [[$16 Temp Basal subcommand|Command-16-Temp-Basal#Restrictions]].
