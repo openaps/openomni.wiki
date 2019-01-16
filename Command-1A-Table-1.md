@@ -28,7 +28,7 @@ The generic $1A command format for any temporary basal command is as follows:
 * `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate
 
 * `16`... *Next Command* is always $16 for temp basals and is described in
-[[Command-16-Temp-Basal]]
+[[Command 16 Temp Basal]]
 
 
 ## Example Temporary Basal using a Fixed Rate
@@ -652,4 +652,4 @@ Various 12 hour high temp basal rates results:
 ## Restrictions
 
 The conditions for when use of a $1A Command for Table 1: Temporary Basal is restricted are
-those of the accompanying [[$16 Temp Basal subcommand|Command-16-Temp-Basal#Restrictions]].
+those of the accompanying [[$16 Temp Basal|Command-16-Temp-Basal#Restrictions]] subcommand.
