@@ -5,7 +5,7 @@ the command specifies a bolus to be delivered.
 The 1A command for Table 2 command can be either a normal bolus or an extended bolus
 (which consists of an immediately portion and extended bolus portion).
 This page documents the details of the 1A command for this case.
-See the [Command 1A Insulin Schedule](Command-1A-Insulin-Schedule)
+See the [[Command 1A Insulin Schedule]]
 page for general background on the 1A Insulin Schedule command.
 
 The $1A command format for a bolus command is as follows:
@@ -30,7 +30,7 @@ although the firmware shows this can be as actually high as $384 (x 0.05U = 45U!
 * [`napp`...] (2 bytes per additional element): 1 or more *InsulinScheduleElements* used to describe any extended bolus
 
 * `17`... The *Next Command* for a bolus is always $17
-as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
+as documented in [[Command 17 Bolus extra]]
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
@@ -48,11 +48,11 @@ This command is parsed as:
 * `0006`: Same as the *InsulinScheduleElement* value of `0006`
 * `0006`: *InsulinScheduleElement* for a single six 0.05U pulse element
 
-* `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
+* `17`... The start of the fixed next subcommand as documented in [[Command 17 Bolus extra]]
 
 
 ### Checksum for Normal Bolus
-For the [1A Insulin Schedule](Command-1A-Insulin-Schedule) commands,
+For the [[1A Insulin Schedule|Command-1A-Insulin-Schedule]] commands,
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
 along with the bytes in the generated insulin schedule table.
@@ -122,7 +122,7 @@ with more than one *InsulinScheduleElement* to describe
 both the immediate and the extended bolus delivery.
 There can only be one active extended bolus in effect at one time.
 As illustrated in
-[Bolus with active extended bolus (Lytrix)](Bolus-with-active-extended-bolus-(Lytrix)),
+[[Bolus with active extended bolus|Bolus-with-active-extended-bolus-(Lytrix)]],
 it appears that the PDM apparently also needs
 to send an remaining extended bolus insulin schedule when
 a normal bolus is done while an extended bolus is still active.
@@ -130,7 +130,7 @@ It appears that the immediate and the extended portions
 of a bolus are tightly tied together.
 
 Consider the following example taken from
-[Bolus with extended delivery (Lytrix)](Bolus-with-extended-delivery-(Lytrix))
+[[Bolus with extended delivery|Bolus-with-extended-delivery-(Lytrix)]]
 of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp  17...
@@ -151,7 +151,7 @@ This command is parsed as:
 * `100d`: `n=1`+1 = 2 entries (1 hour) of [13 13]
 * `000e`: `n=0`+1 = 1 entry (0.5 hour) of [14]
 
-* `17`... The start of the fixed next subcommand as documented in [$17 Bolus Extra](Command-17-Bolus-extra)
+* `17`... The start of the fixed next subcommand as documented in [[Command 17 Bolus extra]]
 
 The five *InsulinScheduleElements* in this extended bolus command example
 expand to make the following 7 entry insulin schedule table which describes
@@ -169,7 +169,7 @@ the immediate bolus and the 3 hour extended bolus:
 
 
 ### Extended Bolus Checksum
-For the [1A Insulin Schedule](Command-1A-Insulin-Schedule),
+For the [[1A Insulin Schedule|Command-1A-Insulin-Schedule]] command,
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
 along with the bytes in the generated insulin schedule table.
@@ -198,7 +198,7 @@ print(hex(checksum))  # 0x129
 
 ### Extended Bolus with No Immediate Bolus
 In this example taken from
-[Bolus with only extended delivery (Lytrix)](Bolus-with-only-extended-delivery-(Lytrix)),
+[[Bolus with only extended delivery|Bolus-with-only-extended-delivery-(Lytrix)]],
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp  17...
@@ -230,7 +230,7 @@ The way the bolus commands are defined,
 when another immediate bolus command is given to a pod with an active extended bolus,
 the PDM also needs to send information for the remaining extended bolus.
 In this example taken from
-[Bolus extended with superimposed immediate bolus (csholmq)](Bolus-extended-with-superimposed-immediate-bolus-(csholmq)),
+[[Bolus extended with superimposed immediate bolus|Bolus-extended-with-superimposed-immediate-bolus-(csholmq)]],
 an immediate bolus of 1.0U is requested
 35 minutes into a 1.0U extended bolus over 1.5 hours.
 ```
@@ -268,5 +268,5 @@ the default 2 seconds between boluses that the Pod uses for normal immediate bol
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 2: Bolus is restricted are those of the accommanying 
-[$17 Bolus Extra subcommand](Command-17-Bolus-extra#Restrictions).
+The conditions for when use of a $1A Command for Table 2: Bolus is restricted are those of the accompanying 
+[$17 Bolus Extra](Command-17-Bolus-extra#Restrictions) subcommand.
