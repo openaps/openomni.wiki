@@ -21,11 +21,14 @@ The lower 4 bits of `AA` are the type of beep:
  * `0e` : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
  * `0f` : Beep Beep (on PDM)
 
-The `BB` byte corresponds to `RR` Reminder byte & ~0x80 in the [$13 Basal Schedule](Command-13-Extra-Basal) command.
+The `BB` byte corresponds to `RR` Reminder byte & ~0x80
+in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand.
 
-The `CC` byte corresponds to `RR` Reminder byte & ~0x80 in the [$16 Temp Basal](Command-16-Temp-Basal) command.
+The `CC` byte corresponds to `RR` Reminder byte & ~0x80
+in the [[$16 Temp Basal|Command-16-Temp-Basal]] subcommand.
 
-The `DD` byte corresponds to `RR` Reminder byte & ~0x80 in the [$17 Bolus Extra](Command-17-Bolus-extra) command.
+The `DD` byte corresponds to `RR` Reminder byte & ~0x80
+in the [[$17 Bolus Extra|Command-17-Bolus-extra]] subcommand.
 
 
 ### Some observed value are:
@@ -110,4 +113,4 @@ On
 
 ## Restrictions
 
-This command can only be used when the current [[Pod-Progress-State]] is between 3 and 12.
+This command can only be used when the current [[Pod Progress State]] is between 3 and 12.
