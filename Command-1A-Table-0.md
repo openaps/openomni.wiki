@@ -1,10 +1,10 @@
 # 0x1A Command for Table 0: Basal Schedule
 
-When the 1A command is given a `TableNum` of 0,
+When the $1A command is given a `TableNum` of 0,
 the command specifies a 24 hour basal schedule.
 This page documents the details of the 1A command for this case.
-See the [Command 1A Insulin Schedule](Command-1A-Insulin-Schedule)
-page for general background on the 1A insulin schedule command.
+See the [[Command 1A Insulin Schedule]] page
+for general background on the 1A insulin schedule command.
 
 The $1A command format for a basal schedule is as follows:
 ```
@@ -20,9 +20,10 @@ The $1A command format for a basal schedule is as follows:
 * `SSSS` (2 bytes): *SecX8Left*, 8 x seconds to end of this 1/2 hour (max $3840 = 14,400 (dec) = 8x30x60)
 * `PPPP` (2 bytes): *Pulses*, number of remaining pulses in this half hour
 * `napp napp napp [napp...]` (2 bytes per element): 3 or more *InsulinScheduleElements* used to describe 24 consecutive hours, details of these elements can be found
-[here](Command-1A-Insulin-Schedule#InsulinScheduleElement)
+[[here|Command-1A-Insulin-Schedule#InsulinScheduleElement]]
 
-* `13`... *Next Command* is always $13 for basal schedule and is described here: [$13 Basal Schedule](Command-13-Extra-Basal)
+* `13`... *Next Command* is always $13 for basal schedule and is described here:
+[[$13 Basal Schedule|Command-13-Extra-Basal]]
 
 Consider the following example basal schedule command for a flat 1.0 U/h for 24 hours:
 ```
@@ -95,11 +96,11 @@ can describe a maximum of an 8 hour interval,
 there is a minimum of 3 *InsulinScheduleElements*
 that will be needed to describe insulin delivery for a 24-hour period.
 Consult the *InsulinScheduleElement* section of the common
-[Command 1A Insulin Schedule](Command-1A-Insulin-Schedule#InsulinScheduleElement)
+[[Command 1A Insulin Schedule|Command-1A-Insulin-Schedule#InsulinScheduleElement]]
 document for details and examples of how to interpret these elements.
 
 These example basal schedules were taken from
-[Enable Different Preset Basal](Enable-Different-Preset-Basal-%28Lytrix%29).
+[[Enable Different Preset Basal|Enable-Different-Preset-Basal-(Lytrix)]].
 
 ```
 U/h  time | U/h time
@@ -118,7 +119,7 @@ U/h  time | U/h time
 ### Real World Example
 
 This real world example basal pattern was taken from
-[Differences between PDM and RL with multiple entries](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29).
+[[Differences between PDM and RL with multiple entries|Differences-between-PDM-and-RL-with-multiple-entries-(AJsCGM-and-Lytrix)]].
 
 * 00:00-02:59 @ 0.80 U/h
 * 03:00-04:59 @ 0.90 U/h
@@ -167,7 +168,7 @@ and a 2 hour element (`napp` == $3808).
 ### Complex Example
 
 This derived complex example basal program was taken from
-[13 Entries NOTOK](Differences-between-PDM-and-RL-with-multiple-entries-%28AJsCGM-and-Lytrix%29#13-entries-notok).
+[[13 Entries NOTOK|Differences-between-PDM-and-RL-with-multiple-entries-(AJsCGM-and-Lytrix)#13-entries-notok]].
 
 * 00:00-00:30 @ 1.30 U/h
 * 00:30-02:00 @ 0.05 U/h
@@ -528,5 +529,4 @@ Most of the data for the above example basal schedules were taken from
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 0: Basal Schedule is restricted are those of the accompanying 
-[$13 Basal Schedule subcommand](Command-13-Extra-Basal#Restrictions).
+The conditions for when use of a $1A Command for Table 0: Basal Schedule is restricted are those of the accompanying [[$13 Basal Schedule subcommand|Command-13-Extra-Basal#Restrictions]].
