@@ -7,10 +7,10 @@ but this value is always accessed by using a routine
 that finds the highest bit that is set
 to indicate the progress of the Pod.
 This 4-bit Pod Progress State value is included within many of the responses:
-[01 Version Response](Command-01-Version-Response),
-[02 Type 2 Fault Response](Command-02-Pod-Information-Response#Type-2)
+[[01 Version Response|Command-01-Version-Response]],
+[[02 Type 2 Fault Response|Command-02-Pod-Information-Response#Type-2]]
 and
-[1D Status Response](Command-1D-Status-response).
+[[1D Status Response|Command-1D-Status-response]].
 
   * 0: Initial value
   * 1: Tank power activated
