@@ -12,8 +12,8 @@ This type is echoed in the third byte
 ## Type 0
 
 The most common Pod information response to a $0E status request command is type 0.
-This request returns a [[Command-1D-Status-response]],
-unless there is a fault event.
+This request returns a [$1D Status Response](Command-1D-Status-response),
+unless there is some fault event.
 For fault events a 02 response type 2 (below) is returned.
 
 
@@ -35,9 +35,9 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
  from [[Command 19 Configure Alerts]] of either zeroes
  (if the alert \# is not active)
  or the alert value when the alert became active.
- The interpretation of the alert value depends on the
- (Command 0x19)[Command 19 Configure Alerts]
- *'b' ($04) bit* that was last used to set up the alert \#:
+ The interpretation of the alert value depends on the value of the `b` ($04) bit
+ in the [$19 Command](Command-19-Configure-Alerts)
+ that was last used to set up the alert \#:
    * 0 - `VVVV` is the elapsed minutes from Pod start
    * 1 - `VVVV` is the \# of 0.05U pulses left
 
@@ -54,7 +54,8 @@ none of alerts 0 through 7 are active.
 02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
 02 13 01 0000 0000 0000 0000 0000 0000 0bd7 0c40 0000
 ```
-In this example a 2 hour suspend is being deactivated after 2:30 hours
+In this example a 2 hour suspend is ending 3136 minutes (2 days, 4 hours, 16 minutes) into the life of the Pod
+(alert \#6 = `0c40` = 3136).
 
 ## Type 2
 
@@ -66,7 +67,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `16` (1 byte) [$1]: *mlen* of a type 2 response is always $16
 * `02` (1 byte) [$2]: *type* of this status format is 2
-* `0J` (1 byte) [$3]: Current [[Pod Progress State]] value
+* `0J` (1 byte) [$3]: Current [Pod progress](Pod-Progress-State) value (`00` thru `0F`)
 * `0K` (1 byte) [$4]: bit mask for active insulin delivery
   * 1: Basal active, exclusive of 2 bit
   * 2: Temp basal active, exclusive of 1 bit
@@ -79,7 +80,11 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
 * `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining if <= 50U or $3ff if > 50U
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
-* `TT` (1 byte) [$11]: bit mask of unacknowledged command $19 alerts
+* `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
+(1 << alert \#)
+from the [$19 Command](Command-19-Configure-Alerts),
+this bit mask is the same as the `aaaaaaaaa` bits in the
+[$1D Response](Command-1D-Status-Response)
 * `UU` (1 byte) [$12]: 2 if there is a fault accessing tables
 * `VV` (1 byte) [$13]: bits `abbcdddd` with information about logged fault event
    * `a`: insulin state table corruption found during error logging
@@ -150,7 +155,7 @@ OFF 1  2  3  4  5  6
 ```
 
 
-## Type $46
+## Type 0x46
 
 Pod information type $46 dumps low flash variables starting at $4000
 which includes Pod state, initialization time, faults, etc.
@@ -178,7 +183,7 @@ and thus `LL` will always be $7c.
 ```
 
 
-## Type $50
+## Type 0x50
 
 Pod information response type $50 dumps data from the flash log at $4200.
 These entries appear to be densely packed information about the pump state during each pulse event that are not understood at this time.
@@ -201,7 +206,7 @@ OFF 1  2  3 4  5 6 7 8
 ```
 
 
-## Type $51
+## Type 0x51
 
 Pod information response type $51 is similar to type $50,
 except it dumps (up to) 50 entries
