@@ -20,7 +20,7 @@ The deactivate Pod command has no arguments other than the nonce.
 * `1c 04 0f7dc405` [[Deactivate Pod Normally|Deactivate-POD-Normally-(Lytrix)]]
 
 #### Running out of Insulin
-* `1c 04 561571ca` [[Deactivate Pod after running out of Insulin|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]
+* `1c 04 561571ca` [[Deactivate Pod after running out of Insulin|Deactivate-Pod-after-running-out-of-Insulin-(Lytrix)]]
 
 #### Deactivate after 8 hours
 * `1c 04 9171dd42` [[Shutdown screaming Pod|Shutdown-screaming-pod-(ps2)]]
