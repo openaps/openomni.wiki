@@ -15,8 +15,9 @@ when the user issues a suspend.
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `IVXX` (2 bytes): bit format `0iiiabcx xxxxxxxx` as follows:
   * `0iii` is the 3-bit alert \#.
-  In the [[Command 1D Status response]]
-  `aaaaaaaa` bits and in the `TT` byte of the [[Command 02 Pod Information Response#Type 2]]
+  In the [$1D Status Response](Command-1D-Status-response)
+  `aaaaaaaa` bits and in the `TT` byte of the
+  [$02 Pod Info Response Type 2](Command-02-Pod-Information-Response#Type-2),
   active, unacknowledged alerts are returned as a bit mask (1 << alert \#).
   * The `a` ($0800) bit being set indicates that this alert is active.
   * The `b` ($0400) bit being set indicates that this alert is for setting a low reservoir alert and a not time based alert.
@@ -42,7 +43,7 @@ when the user issues a suspend.
     * 7 - Beep at 14, 29, 44 and 59 minutes
     * 8 - Beep every 5 minutes
   * The `K` nibble is a beep type value from 0 (silent) to 8 as given in
-[[all possible Pod beeps recordings (Lytrix)]]:
+[Beep types](All-possible-Pod-Beeps-recordings-(Lytrix)):
     * 0 - No Sound
     * 1 - _BeepBeepBeepBeep_
     * 2 - _BipBeep BipBeep  BipBeep BipBeep_
@@ -124,20 +125,22 @@ the reservoir has dropped to the requested level),
 the limit value reached is saved and a flag is
 set marking this alert \# as unacknowledged.
 The Pod can use a
-[[Command 02 Pod Information Response#Type 1]]
+[Type 1 $02 Response](Command-02-Pod-Information-Response#Type-1)
 to return the limit values (time or reservoir) reached
 so that the PDM can then use to notify
 the user for the reason of each triggered alert.
-The [[Command 02 Pod Information Response#Type 1]]
+The [Type 1 $02 Response](Command-02-Pod-Information-Response#Type-1)
 has a fixed length `$13`, followed by a `01` byte,
 followed by an word, followed by 8 words
 for the alert values 0..7 respectively that have been reached or
 zeroes if that alert limit has not been reached.
 
-In the `aaaaaaaa` bits of the [[Command 1D Status response]] and
-the `TT` byte of the [[Command 02 Pod Information Response#Type 2]],
+In the `aaaaaaaa` bits of the [$1D status response](Command 1D Status response) and
+the `TT` byte of the [$02 Pod info response type 2](Command-02-Pod-Information-Response#Type-2),
 active, unacknowledged alerts are returned as a bit mask (1 << alert \#).
-The PDM can issue a [[Command 11 Acknowledge Alerts]] to acknowledge a triggered alert
+The PDM can issue a
+[$11 Acknowledge Alerts](Command-11-Acknowledge-Alerts)
+command to acknowledge a triggered alert
 which will clear the unacknowledged bit for the
 specified alert #'s to suppress the audio beeps
 without actually clearing the triggered alert.
@@ -295,10 +298,10 @@ in multiple locations to clear both alerts set
 as part of a resume like operation:
 
 * [[Resume insulin delivery packets]]
-* [[Enable Different Preset Basal (Lytrix)]]
-* [[Full life of a pod (omni-flo)]]
-* [[Temp basal (pc) with suspend cancel (csholmq)]]
-* [[Temp basal with suspend cancel (csholmq)]]
+* [Enable Different Preset Basal](Enable-Different-Preset-Basal-(Lytrix))
+* [Full life of a Pod](Full-life-of-a-pod-(omni-flo))
+* [Temp basal (pc) with suspend cancel](Temp-basal-(pc)-with-suspend-cancel-(csholmq))
+* [Temp basal with suspend cancel](Temp-basal-with-suspend-cancel-(csholmq))
 
 These examples are used to cancel
 existing alerts for #5 and #6 using all zero values for
@@ -403,7 +406,7 @@ will be delivered between
 
 ## Set Auto-off Alert \#0
 
-Taken from [[Warning if no POD status is available within X hour (Lytrix)]]:
+Taken from [Warning if no Pod status is available](Warning-if-no-POD-status-is-available-within-X hour-(Lytrix)):
 
 ```
 19 LL NNNNNNNN IVXX YYYY 0ZZZ
