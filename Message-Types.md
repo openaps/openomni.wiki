@@ -8,7 +8,7 @@ Messages can have multiple commands in them.  Each command starts with a single 
 | `0x03` | | [Setup Pod](Command-03-Setup-Pod) | Complete | Partial | Complete | Not Started |  |
 | `0x06` | |[Bad Nonce Error Response](Command-06-Error-response-bad-nonce) | Not Started | Not Started | Complete (nonce) | Not Started |  Returned if there is a nonce resynchronisation request or error |
 | `0x07` | | [Assign ID](Command-07-Assign-ID) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/SetPodTimeCommand.swift) | Not Started | Complete | Partial |
-| `0x08` | | [Pump Configure](Command-08-Pump-Configure) | Complete | Not Started | Not Started | Not Started |
+| `0x08` | | [Configure Delivery Flags](Command-08-Configure-Delivery-Flags) | Complete | Not Started | Not Started | Not Started |
 | `0x0E` | | [Get Status](Command-0E-Status-Request) | [Complete](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/GetStatusCommand.swift) | Not Started | Complete | Complete |
 | `0x11` | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | Not Started | Not Started | Not Started | Not Started
 | `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [Partial](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageBlocks/ConfigurePodCommand.swift) | Not Started | Partial | Not Started |
