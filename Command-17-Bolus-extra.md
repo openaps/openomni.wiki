@@ -14,11 +14,10 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
 always $0d
-* `RR` (1 byte): Reminders mcrrrrrr:
-m bit ($80) for beep modifier (always observed to be zero),
-c bit ($40) for Confidence Reminder beep,
-rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
-typical values of $00, $3x, $40 and $7c.
+* `RR` (1 byte): Reminder bits `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
+a bit ($80) for Acknowledgement beep (command received, not used by PDM)
+c bit ($40) for Confidence Reminder beeps (start and end of delivery)
+rrrrrr (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
 minimum value of $30D40 = 200,000 (2 seconds) during normal Pod use and
