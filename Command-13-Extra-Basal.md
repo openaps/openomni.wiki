@@ -13,11 +13,10 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 
 * `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a 1A command Table 0.
 * `LL` (1 byte): Length of command
-* `RR` (1 byte): Reminders mcrrrrrr:
-m bit ($80) for beep modifier (always observed to be zero),
-c bit ($40) for Confidence Reminder beep,
-rrrrrrr (6 bits) # of minutes ($3c = 60 min) for Program Reminder beeps;
-typical values of $00, $3c, $40 and $7c.
+* `RR` (1 byte): Reminder bits `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
+a bit ($80) for Acknowledgement beep (command received, not used by PDM)
+c bit ($40) for Confidence Reminder beeps (start and end of delivery)
+rrrrrr (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 * `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
 * `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses x 10).
 * `XXXXXXXX` (4 bytes): Delay until next 1/10th of a pulse, expressed in microseconds.
@@ -37,7 +36,7 @@ Since a single *InsulinScheduleElement* can only describe a maximum of 8 hours (
 adjacent *napp* elements with the same rate can have their pulse schedule specified by a single schedule entry.
 
 
-## NNNN and XXXXXXXX Calculation 
+## NNNN and XXXXXXXX Calculation
 The Pod internally deals with tenths of pulses and thus the time between pulses divided by ten.
 The `XXXXXXXX` (delayUntilNextTenthOfPulse) and `NNNN` (remainingPulses) values can be computed by the following Swift calculations:
 ```
@@ -170,7 +169,7 @@ napp of $3009 [4 half hours at 9 pulses per half hour or 2 hours at 0.9 U/h]
 
 YYYY     $06a4 => 1700 / 10 = 170 total pulses
 ZZZZZZZZ $01432096 => 121,176,470 uS per 1/10 pulse or 211.76470 sec/pulse
-211.76470 sec/pulse x 170 total pulses = ~36,0000 total seconds or ~10 hours which corresponds to the adjacent 
+211.76470 sec/pulse x 170 total pulses = ~36,0000 total seconds or ~10 hours which corresponds to the adjacent
 napp of $f808 [16 half hours at 8.5 pulses per half hour or 8 hours at 0.85 U/h] and the
 napp of $3808 [4 half hours at 8.5 pulses per half hour or 2 hours at 0.85 U/h]
 
