@@ -21,13 +21,13 @@ The lower 4 bits of `AA` are the type of beep:
  * `0e` : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
  * `0f` : Beep Beep (on PDM)
 
-The `BB` byte corresponds to `RR` Reminder byte & ~0x80
+The `BB` byte corresponds to `RR` Reminder byte & ~0x80 (i.e., `0crrrrrr`)
 in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand.
 
-The `CC` byte corresponds to `RR` Reminder byte & ~0x80
+The `CC` byte corresponds to `RR` Reminder byte & ~0x80 (i.e., `0crrrrrr`)
 in the [[$16 Temp Basal|Command-16-Temp-Basal]] subcommand.
 
-The `DD` byte corresponds to `RR` Reminder byte & ~0x80
+The `DD` byte corresponds to `RR` Reminder byte & ~0x80 (i.e., `0crrrrrr`)
 in the [[$17 Bolus Extra|Command-17-Bolus-extra]] subcommand.
 
 
