@@ -11,9 +11,10 @@ The generic format of the 0x16 basal schedule follow-on command is:
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
 * `RR` (1 byte): Reminder bits `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-a bit ($80) for Acknowledgement beep (command received, not used by PDM)
-c bit ($40) for Confidence Reminder beeps (start and end of delivery)
-rrrrrr (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
+  * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
+  * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
+  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
+
 * `MM` (1 byte): Always observed to be `00`.
 * `NNNN` (2 bytes): Remaining 1/10th of a 0.05u pulse of insulin to deliver for first entry (i.e., # of pulses x 10).
 `NNNN` must be <= the first `YYYY` value,
