@@ -94,7 +94,7 @@ The following examples are grouped by the [[Pod Progress State]]:
 
 1d 05 00174000 000007ff
   Pod progress = 5
-  Insulin = 2 x 0.05U = 0.10U
+  Insulin = $2E pulses (46 x 0.05U = 2.30U)
   Sequence # = 8
   Pod alive time = 1 minute
   Insulin remaining = $3ff (> 50U)
@@ -103,7 +103,7 @@ The following examples are grouped by the [[Pod Progress State]]:
 1d 16 00175000 000007ff
   Basal active
   Pod progress = 6
-  Insulin = 2 x 0.05U = 0.10U
+  Insulin = $2E pulses (46 x 0.05U = 2.30U)
   Sequence # = $A
   Pod alive time = 1 minute
   Insulin remaining = $3ff (> 50U)
@@ -111,7 +111,7 @@ The following examples are grouped by the [[Pod Progress State]]:
 1d 16 00176000 00000bff
   Basal active
   Pod progress = 6
-  Insulin = 2 x 0.05U = 0.10U
+  Insulin = $2E pulses (46 x 0.05U = 2.30U)
   Sequence # = $C
   Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
@@ -121,7 +121,7 @@ The following examples are grouped by the [[Pod Progress State]]:
   Basal activate
   Immediate bolus active
   Pod progress = 7
-  Insulin = 2 x 0.05U = 0.10U
+  Insulin = $2E pulses (46 x 0.05U = 2.30U)
   Sequence # = $E
   Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
@@ -130,7 +130,7 @@ The following examples are grouped by the [[Pod Progress State]]:
 1d 18 001c7000 00000bff
   Basal active
   Pod progress = 8 (Running)
-  Insulin = 3 x 0.05U = 0.15U
+  Insulin = $38 pulses (56 x 0.05U = 2.80U)
   Sequence # = $E
   Pod alive time = 2 minutes
   Insulin remaining = $3ff (> 50U)
@@ -138,11 +138,10 @@ The following examples are grouped by the [[Pod Progress State]]:
 1d 18 001c7000 000017ff
   Basal active
   Pod progress = 8 (Running)
-  Insulin = 3 x 0.05U = 0.15U
+  Insulin = $38 pulses (56 x 0.05U = 2.80U)
   Sequence # = $E
   Pod alive time = 5 minutes
   Insulin remaining = $3ff (> 50U)
-
 ```
 
 Many $1D status response examples can be found in [[Status Response 1D|Status-Response-1D-long-run-(Lytrix)]].
