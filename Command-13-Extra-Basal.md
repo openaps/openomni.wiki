@@ -8,12 +8,12 @@ command with Table 0 (basal schedule) in the same message.
 The generic format of the 0x13 basal schedule follow-on command format is:
 
 ```
-13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
+13 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
 ```
 
 * `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a 1A command Table 0.
 * `LL` (1 byte): Length of command
-* `RR` (1 byte): Reminder bits `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
+* `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
   * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
   * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
