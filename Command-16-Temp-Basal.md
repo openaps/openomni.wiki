@@ -5,12 +5,12 @@ This command always immediately follows the 0x1A command with Table 1 (temp basa
 
 The generic format of the 0x16 basal schedule follow-on command is:
 ```
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
 * `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a 1A command Table 1.
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
-* `RR` (1 byte): Reminder bits `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
+* `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
   * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
   * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
@@ -40,11 +40,11 @@ need to be replaced by the percentage temp basal command.
 
 Consider the following fixed rate temp basal example of 1.10 U/h for 1.5 hours:
 ```
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 014a 00f9b074 014a 00f9b074
 ```
 * `0e` *Length* of command is $0e bytes ($0e is very typical for a fixed rate temp basal)
-* `7c` *RR* $40 Confidence Reminder enabled, Program Reminder beeps every $3c = 60 minutes
+* `7c` *BO* $40 Confidence Reminder enabled, Program Reminder beeps every $3c = 60 minutes
 * `00` *MM* always 00
 * `014a` *NNNN* $014a = 330 (decimal) / 10 = 33 pulses remaining
 * `00f9b074` *XXXXXXXX* = 16,363,636 / 100,000 = 163 seconds to the next pulse
@@ -68,7 +68,7 @@ and that the `XXXXXXXX` value of `014a` matches the `ZZZZZZZZ` value.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
 1a 0e c43f85a9 01 00d3 01 3840 012c 012c
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 3c 00 0bb8 000927c0 0bb8 000927c0
     $0bb8 = 3000 (decimal) / 10 = 300 pulses x 0.05U/pulses = 15U total
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
@@ -84,7 +84,7 @@ The pulses will be delivered every 6 seconds and
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
 1a 0e b238ca0b 01 0079 01 3840 0000 0000
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 3c 00 0005 15752a00 0005 15752a00
     $0005 = 5 / 10 = one half pulse!
     $15752a00 = 360,000,000 (decimal) / 100,000 = 3600 secs = 1 hour between pulses
@@ -107,7 +107,7 @@ this can be delivered with a single pulse over the 1 hour temp basal period.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp
 1a 0e 1a4b342d 01 008d 01 3840 000a 000a
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 3c 00 0064 0112a880 0064 0112a880
     $0064 = 100 / 10 = 10 pulses x 0.05U/pulse = 0.5U total
     $0112a880 = 18,000,000 / 100,000 = 180 seconds between pulses
@@ -123,7 +123,7 @@ The 0.5U total over half an hour is the requested 1.0 U/h rate and
     $f12c describes 16 half hour entries of $12c (300) pulses each (8 hours)
     $712c describes  8 half hour entries of $12c (300) pulses each (4 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 14 3c 00 f618 000927c0 f618 000927c0 2328 000927c0
     $f618 = 63000 (decimal) / 10 = 6300 pulses x 0.05U/pulse = 315U
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
@@ -155,7 +155,7 @@ the $1A command which are split as an
   $f12c describes 16 half hour entries of $12c (300) pulses each (8 hours)
   $512c describes  6 half hour entries of $12c (300) pulses each (3 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 14 00 00 f618 000927c0 f618 000927c0 0bb8 000927c0
     $f618 = 63,000 (decimal) / 10 = 6300 pulses x 0.05 U/pulse = 315U
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
@@ -182,7 +182,7 @@ is delivered over 11 hours as requested.
   $f111 describes 16 half hour entries of $111 (273) pulses each (8 hours)
   $7111 describes  8 half hour entries of $111 (273) pulses each (4 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 00 00 fff0 000a0f8c fff0 000a0f8c
   $fff0 = 65,520 (decimal) / 10 = 6552 pulses x 0.05 U/pulse = 327.6U
   $000a0f8c = 659,084 / 100,000 = 6.59084 seconds between pulses
@@ -203,7 +203,7 @@ interval to describes the 12 hour interval using a near maximum `YYYY` value.
   $f911 describes 16 half hour entries of $111+0.5 (273.5) pulses each (8 hours)
   $7911 describes  8 half hour entries of $111+0.5 (273.5) pulses each (4 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 14 00 00 f5b9 000a0ad7 f5b9 000a0ad7 0aaf 000a0ad7
   $f5b9 = 62,905 (decimal) / 10 = 6290.5 pulses x 0.05 U/pulse = 314.525U
   $000a0ad7 = 658135 / 100,000 = 6.58135 seconds between pulses
@@ -237,7 +237,7 @@ and then the remainder of the needed pulses are handled in the next segment.
   $f12c describes 16 half hour entries of $12c (300) pulses each (8 hours)
   $112c describes  2 half hour entries of $12c (300) pulses each (1 hour)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 00 00 d2f0 000927c0 d2f0 000927c0
   $d2f0 = 54,000 (decimal) / 10 = 5400 pulses x 0.05 U/pulse = 270U
   $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
@@ -258,7 +258,7 @@ since the number of needed pulses fits in a single `YYYY` value.
   $f00a describes 16 half hour entries of $a (10) pulses each (8 hours)
   $500a describes  6 half hour entries of $a (10) pulses each (3 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 00 00 0898 0112a880 0898 0112a880
   $0898 = 2,200 / 10 = 220 pulses x 0.05 U/pulse = 11.0U
   $0112a880 = 18,000,000 / 100,000 = 180 seconds between pulses
@@ -279,7 +279,7 @@ with 220 pulses x 0.05U = 11U and
   $f00a describes 16 half hour entries of $a (10) pulses each (8 hours)
   $100a describes  2 half hour entries of $a (10) pulses each (1 hours)
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 00 00 0708 0112a880 0708 0112a880
   $0708 = 1800 / 10 = 180 pulses x 0.05 U/pulse = 9.0U
   $0112a880 = 18,000,000 / 100,00 = 180 seconds between pulses
@@ -328,7 +328,7 @@ immediately followed by subcommand 0x16 in the same message:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp
 1a 10 01ec4830 01 00f1 03 3298 000a 100c 0002
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 14 7c 00 00e4 00d59f80 00f0 00e4e1c0 000d 00d47304
 ```
 The two *InsulinScheduleElements* of `100c` and `0002`
@@ -362,7 +362,7 @@ immediately followed by subcommand 0x16 in the same message:
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp
 1a 14 fc929c7b 01 0155 06 2ec8 000c 100e 100f 0010 0003
 
-16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
 16 20 7c 00 0108 0090f560 0120 00bebc20 0130 00b4b239 00a0 00aba950 001a 00b1d2d6
 ```
 The four *InsulinScheduleElements* of `100e`, `100f`, `0010` and `0003`
