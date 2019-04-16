@@ -4,7 +4,7 @@ See [[Temp-Basal-Examples-Longer-Than-0.5h]] for example temp basal commands lon
 Recorded with the help of all our contributors!
 
 ```
- U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+ U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
  0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
  0.05  0.5h 1a 0e b238ca0b 01 0079 01 3840 0000 0000 16 0e 3c 00 0005 15752a00 0005 15752a00
  0.10  0.5h 1a 0e 7f2bcdfb 01 007b 01 3840 0001 0001 16 0e 3c 00 000a 0aba9500 000a 0aba9500
