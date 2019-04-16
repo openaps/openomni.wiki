@@ -11,18 +11,25 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 13 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
 ```
 
-* `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a 1A command Table 0.
-* `LL` (1 byte): Length of command
-* `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for acknowledgement beep (basal command received), not used by PDM
-  * `c` bit ($40) for completion beep (basal command completed)
-  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
+* `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a [Command 0x1A Table 0](Command-1A-Table-0).
+* `LL` (1 byte): *Length* of command.
+* `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
+  * `a` bit ($80) for acknowledgement beep (basal command received), not used by PDM (see below).
+  * `c` bit ($40) for completion beep (basal command completed).
+  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 * `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
 * `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses x 10).
 * `XXXXXXXX` (4 bytes): Delay until next 1/10th of a pulse, expressed in microseconds.
 * `YYYY` (2 bytes): Total 1/10th of a pulses of insulin for this schedule entry (i.e., # of pulses x 10).
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a pulse, expressed in microseconds.
 Example: `3.0 U/hr = 60 pulses per hour = 1 min between pulses = 6 secs for 1/10th of a pulse = 6,000,000 uS = 0x5b8d80`
+
+The PDM does not use the `a` ($80) acknowledgement bit
+on the `BO` *Beep Options* byte to implement **Confidence Reminders**.
+Rather, the PDM will beep itself at the start of the basal
+(probably when this command has been acknowledged by the Pod)
+and uses the `b` ($40) completion bit
+to have the Pod beep upon completion of the basal.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 uS, i.e., 0.2 secs between 1/10th of a pulse or 2 secs between pulses) and
