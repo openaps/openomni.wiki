@@ -7,13 +7,13 @@ The generic format of the 0x16 basal schedule follow-on command is:
 ```
 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
-* `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a 1A command Table 1 (temp basal).
+* `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a [Command 0x1A Table 1](Command-1A-Table-1).
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
-* `BO` (1 byte): Beep Options `acrrrrrr`, formerly `RR` Reminders, (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM (see below)
-  * `c` bit ($40) for completion beep (temp basal command completed)
-  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
+* `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
+  * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM (see below).
+  * `c` bit ($40) for completion beep (temp basal command completed).
+  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 
 * `MM` (1 byte): Always observed to be `00`.
 * `NNNN` (2 bytes): Remaining 1/10th of a 0.05u pulse of insulin to deliver for first entry (i.e., # of pulses x 10).
