@@ -256,7 +256,7 @@ is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 ### Insert Cannula (during pairing)
 ```
-1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17 LL RR NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a  17 0d 00 0064 000186a0 0000 00000000
 ```
 For this special case 0.5U bolus,
