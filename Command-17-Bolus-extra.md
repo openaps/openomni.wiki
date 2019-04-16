@@ -10,12 +10,12 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 ```
 17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
-* `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for a 1A command Table 2 (bolus)
-* `LL` (1 byte): *Length* of the following bytes for this command, always $0d
-* `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM (see below)
-  * `c` bit ($40) for completion beep (bolus command completed)
-  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
+* `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for [Command 0x1A Table 2](Command-1A-Table-2).
+* `LL` (1 byte): *Length* of the following bytes for this command, always $0d.
+* `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
+  * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM (see below).
+  * `c` bit ($40) for completion beep (bolus command completed).
+  * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
 minimum value of $30D40 = 200,000 (2 seconds) during normal Pod use and
