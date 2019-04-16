@@ -7,11 +7,11 @@ The generic format of the 0x16 basal schedule follow-on command is:
 ```
 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
-* `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a 1A command Table 1.
+* `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a 1A command Table 1 (temp basal).
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
-* `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM
+* `BO` (1 byte): Beep Options `acrrrrrr`, formerly `RR` Reminders, (typical PDM values $00, $3c, $40 and $7c):
+  * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM (see below)
   * `c` bit ($40) for completion beep (temp basal command completed)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 
@@ -24,6 +24,13 @@ for fixed rate temp basal it will be same as the only `YYYY` value.
 * `YYYY` (2 bytes): Total 1/10th of a 0.05u pulses of insulin for this schedule entry (i.e., # of pulses x 10).
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a 0.05u pulse, expressed in microseconds.
 Example: `1.0 U/hr = 20 pulses per hour = 3 min (180 secs) between pulses = 18 secs for 1/10th of a pulse = 18,000,000 uS = 0x112a880`
+
+The PDM does not use the `a` ($80) acknowledgement bit
+on the `BO` Beep Options byte to implement **Confidence Reminders**.
+Rather, the PDM will beep itself at the start of the temporary basal
+(probably after the command has been acknowledged by the Pod)
+and uses the `b` ($40) completion bit
+to have the Pod beep upon completion of the temporary basal.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
