@@ -14,8 +14,8 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `13` (1 byte): *Mtype* value of $13 specifies set basal schedule follow-on command for a 1A command Table 0.
 * `LL` (1 byte): Length of command
 * `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
-  * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
+  * `a` bit ($80) for acknowledgement beep (basal command received), not used by PDM
+  * `c` bit ($40) for completion beep (basal command completed)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 * `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
 * `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses x 10).
