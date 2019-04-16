@@ -11,8 +11,8 @@ The generic format of the 0x16 basal schedule follow-on command is:
 * `LL` (1 byte): *Length* of the following bytes for this command.
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
 * `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
-  * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
+  * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM
+  * `c` bit ($40) for completion beep (temp basal command completed)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 
 * `MM` (1 byte): Always observed to be `00`.
@@ -44,7 +44,7 @@ Consider the following fixed rate temp basal example of 1.10 U/h for 1.5 hours:
 16 0e 7c 00 014a 00f9b074 014a 00f9b074
 ```
 * `0e` *Length* of command is $0e bytes ($0e is very typical for a fixed rate temp basal)
-* `7c` *BO* $40 Confidence Reminder enabled, Program Reminder beeps every $3c = 60 minutes
+* `7c` *BO* $40 completion beep, Program Reminder beeps every $3c = 60 minutes
 * `00` *MM* always 00
 * `014a` *NNNN* $014a = 330 (decimal) / 10 = 33 pulses remaining
 * `00f9b074` *XXXXXXXX* = 16,363,636 / 100,000 = 163 seconds to the next pulse
