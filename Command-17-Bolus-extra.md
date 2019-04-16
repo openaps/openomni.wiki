@@ -15,8 +15,8 @@ is the follow-on command for a 1A command Table 2 (bolus)
 * `LL` (1 byte): *Length* of the following bytes for this command,
 always $0d
 * `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for Acknowledgement beep (command received), not used by PDM
-  * `c` bit ($40) for Confidence Reminder beeps (start and end of delivery)
+  * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM
+  * `c` bit ($40) for completion beep (bolus command completed)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
@@ -31,7 +31,6 @@ For an extended bolus,
 `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
 a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
-
 
 ### Immediate Bolus of 0.05U
 ```
@@ -100,7 +99,7 @@ which is the minimum value allowed during Pod startup.
 *  
 * `17`        *Mtype* value of $17 is the follow-on command for a bolus
 * `0d`        Length of the following bytes for this $17 subcommand, minimum length
-* `3c`        No acknowledgement beep, no Confidence Reminder, Program Reminder beeps every $3c = 60 minutes
+* `3c`        No acknowledgement beep, no completion beep, Program Reminder beeps every $3c = 60 minutes
 * `190`       Number of 0.05U pulses to deliver now x 10 ($190 = 400x0.05 = 20/10 = 2.0U)
 * `00030d40`  Delay in 100 kHZ to next pulse (=200,000 or 2 seconds), minimum normal use value
 * `0320`      Number of 0.05U pulses to deliver x 10 ($320 = 800/10 = 80x0.05 = 4.0U)
