@@ -10,7 +10,7 @@ XXXXXXXX = 6s = 60 seconds delay
 ## Rtlomni recording and counted seconds between resume basal and first click
 
 ```
-nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse delay from start PDM time
+nr Day        Time     1a LL NNNNNNNN 00 CCCC HH SSSS PPPP napp napp napp 13 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ Pulse delay from start PDM time
  1 2018-11-21 20:09:32 1a 0e 2fdcd98b 02 010a 01 01a0 0034 0034 170d 0002 08 00 01 86 a000 00000000 0081 80       Priming
  2 2018-11-21 20:10:33 1a 12 35c0221f 00 00b5 28 2408 0001 f002 f002 f002 13 0e 40 00 0099 0459e440 03c0 055d4a80 Basal Pairing
  3 2018-11-21 20:10:34 1a 0e dd033708 02 0065 01 0050 000a 000a 170d 0000 64 00 01 86 a000 00000000 0001 54       Fill Canula
