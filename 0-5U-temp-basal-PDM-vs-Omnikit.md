@@ -24,7 +24,7 @@ Recorded with PDM by hand, on Loop using open loop and using this Testcommand in
 ```
 
 ```
-Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM           0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
 22:42:45.645  0.00  0.5h 1a 0e 04d9c6aa 01 0079 01 3840 0000 0000 16 0e 00 00 0000 6b49d200 0000 6b49d200
  
