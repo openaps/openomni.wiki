@@ -10,12 +10,10 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 ```
 17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
-* `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for a 1A command Table 2.
-is the follow-on command for a 1A command Table 2 (bolus)
-* `LL` (1 byte): *Length* of the following bytes for this command,
-always $0d
+* `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for a 1A command Table 2 (bolus)
+* `LL` (1 byte): *Length* of the following bytes for this command, always $0d
 * `BO` (1 byte): Beep Options `acrrrrrr` (typical PDM values $00, $3c, $40 and $7c):
-  * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM
+  * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM (see below)
   * `c` bit ($40) for completion beep (bolus command completed)
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between Program Reminder beeps
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
@@ -24,6 +22,13 @@ minimum value of $30D40 = 200,000 (2 seconds) during normal Pod use and
 minimum value of $186A0 = 100,000 (1 second) during Pod startup.
 * `YYYY` (2 bytes): # of 0.05U pulses x 10 to deliver for extended bolus interval
 * `ZZZZZZZZ` (4 bytes): delay interval in 100 kHz between pulses for extended bolus interval
+
+The PDM does not use the `a` ($80) acknowledgement bit
+on the `BO` Beep Options byte to implement **Confidence Reminders**.
+Rather, the PDM will beep itself at the start of the bolus
+(probably when this command has been acknowledged by the Pod)
+and uses the `b` ($40) completion bit
+to have the Pod beep upon completion of the bolus.
 
 `NNNN` will be 0 if there is no immediate bolus.
 `YYYY` and `ZZZZZZZZ` will both be 0 if there is no extended bolus.
