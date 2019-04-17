@@ -30,7 +30,7 @@ Here is the new recording which tested the fix:
 
 
 ### Findings
-- RR is set to 00 on the OmniPod to silence the reminders.
+- BO set to 00 on the OmniPod to silence the Beep Options.
 
 - rtlomni sometimes drops the xxxxXXxx byte, which is showing a different result.
   Tested this by running 2.25U every 1 minutes for 30 minutes [[2.25U-temp-basal-every-1-minute-for-30-minutes-OmniKit]]
@@ -255,7 +255,7 @@ Different PPPP:
 ```
 
 ```
-Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+Time send     U/h   time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 PDM           0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 6b49d200 0000 6b49d200
 21:54:35.158  0.00  0.5h 1a 0e 28828610 01 0079 01 3840 0000 0000 16 0e 00 00 0000 6b49d200 0000 6b49d200
  
