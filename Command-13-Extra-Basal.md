@@ -24,11 +24,11 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a pulse, expressed in microseconds.
 Example: `3.0 U/hr = 60 pulses per hour = 1 min between pulses = 6 secs for 1/10th of a pulse = 6,000,000 uS = 0x5b8d80`
 
-The PDM does not use the `a` ($80) acknowledgement bit
-on the `BO` *Beep Options* byte to implement **Confidence Reminders**.
-Rather, the PDM will beep itself at the start of the basal
-(probably when this command has been acknowledged by the Pod)
-and uses the `b` ($40) completion bit
+The PDM does not use the `a` acknowledgement bit ($80)
+on the `BO` Beep Options byte to implement **Confidence Reminders**.
+Rather, the PDM itself will beep at the start of the basal
+(presumably when this command has been acknowledged by the Pod)
+and uses the `b` completion beep bit ($40)
 to have the Pod beep upon completion of the basal.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
