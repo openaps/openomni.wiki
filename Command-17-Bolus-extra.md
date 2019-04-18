@@ -23,12 +23,13 @@ minimum value of $186A0 = 100,000 (1 second) during Pod startup.
 * `YYYY` (2 bytes): # of 0.05U pulses x 10 to deliver for extended bolus interval
 * `ZZZZZZZZ` (4 bytes): delay interval in 100 kHz between pulses for extended bolus interval
 
-The PDM does not use the `a` ($80) acknowledgement bit
+The PDM does not use the `a` acknowledgement bit ($80)
 on the `BO` Beep Options byte to implement **Confidence Reminders**.
-Rather, the PDM will beep itself at the start of the bolus
-(probably when this command has been acknowledged by the Pod)
-and uses the `b` ($40) completion bit
-to have the Pod beep upon completion of the bolus.
+Rather, the PDM itself will beep at the start of the bolus
+(presumably when this command has been acknowledged by the Pod)
+and uses the `b` completion beep bit ($40)
+to have the Pod beep upon completion of
+both the immediate and extended portions of the bolus.
 
 `NNNN` will be 0 if there is no immediate bolus.
 `YYYY` and `ZZZZZZZZ` will both be 0 if there is no extended bolus.
