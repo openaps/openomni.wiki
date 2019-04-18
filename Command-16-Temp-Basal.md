@@ -25,12 +25,12 @@ for fixed rate temp basal it will be same as the only `YYYY` value.
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a 0.05u pulse, expressed in microseconds.
 Example: `1.0 U/hr = 20 pulses per hour = 3 min (180 secs) between pulses = 18 secs for 1/10th of a pulse = 18,000,000 uS = 0x112a880`
 
-The PDM does not use the `a` ($80) acknowledgement bit
+The PDM does not use the `a` acknowledgement bit ($80)
 on the `BO` Beep Options byte to implement **Confidence Reminders**.
-Rather, the PDM will beep itself at the start of the temporary basal
-(probably after the command has been acknowledged by the Pod)
-and uses the `b` ($40) completion bit
-to have the Pod beep upon completion of the temporary basal.
+Rather, the PDM itself will beep at the start of the temporary basal rate
+(presumably when this command has been acknowledged by the Pod)
+and uses the `b` completion beep bit ($40)
+to have the Pod beep upon completion of the temporary basal rate.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
