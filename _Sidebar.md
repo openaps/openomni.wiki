@@ -8,6 +8,7 @@ Communications
 * [Message Types](Message-Types)
 * [Message Checksum](Message-Body-Checksum)
 * [[Nonce]]
+* [[Fault Event Codes](Fault-event-codes)
 
 Message decoding
 * [Packet-Captures](Packet-Captures)
