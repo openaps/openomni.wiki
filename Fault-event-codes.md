@@ -2,6 +2,13 @@
 
 Fault events are non-recoverable fatal errors that result in a screeching faulted Pod.
 
+
+### Important sidenote:
+Pods always perform safety checks and if a potential problem is found, the pod will abort itself by screaming and stopping the insulin delivery.
+
+_During our extensive tests after getting every command properly working, we had many failures after 2 days due to these safety checks. it needed to recover within 30 minutes else the the Pod would scream. This was mostly due to the much higher number of commands we are issuing to the Pod, without giving the Pod a 30 minute recover time (with a normal basal period for example). To solve this a new pod starts with a debug mode setting of a Pod which ignores ONLY the safety checks of this typical 30 minute time recovery. These are the 096-106 errors which we had mostly near the end of development of the rileylink_ios testing._
+
+
 All fault event codes that have been found in the Pod's firmware are also located here to re-use in the issue report when a Pod fails:
 
 https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/FaultEventCode.swift
@@ -9,7 +16,7 @@ https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/FaultEve
 There is also another wiki describing PDM Pod errors:
 https://forum.fudiabetes.org/t/omnipod-alarm-explanations/3022
 
-This wiki describes the following:
+### PDM fault codes
 Omnipod alarm codes on the PDM are displayed under Alarm History. The alarm number is a sequence of 2 digits, followed by 5 digits, followed by another 5 digits, and ending with 3 digits.
 
 `XX-12345-12345-YYY`
@@ -24,29 +31,16 @@ There are only 3 different prefixes (XX) you can get at the beginning:
 
 So 17, 19, or 11 tells you the general type of error.
 
-Now, on the last 3 digits (YYY), it gets somewhat nebulous because Insulet tech support is not part of the Insulet company, it is outsourced. Here is a list gathered from previous discussions with tech support reps:
+Now, on the last 3 digits (YYY), it gets somewhat nebulous because Insulet tech support is not part of the Insulet company, it is outsourced. In the PDM column is a list gathered how to explain the error from previous discussions with tech support reps.
 
-* 000 - occlusion
-* 016 - safety check, insulin delivery stopped
-* 064 - interruption in the flow of insulin
-* 066 - safety check, delivery problem inside the pod not on the site; (pod software or hardware error)
-* 068 - unlabeled per tech support, insulin deliver stops, siren ON
-* 069 - software or hardware failure in pod
-* 078 - safety check, delivery problem inside the pod not on the site
-* 080, 018, 052 - static electricity
-* 092 - problem with a safety check occurred
-* (pods always perform safety checks and if a potential problem is found, the pod will abort itself)
-* 103,104,105,106 - insulin delivery has stopped, change site
-(the pod is not able to keep delivering, the error indicates a site issue, but that is not definite)
-
-The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault DDD in case when the fault was not for:
+The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault DDD in case when the fault was not for not Pod related issues like:
 * 028, Pod expired
 * 024, Empty reservoir
 * 000, Occlusion fault
 
 |Pod Fault | Hex | Firmware | PDM description |
 | ---| ----- | --------------- | ----------- |
-| 000 | 00 | Occlusion |  |
+| 000 | 00 | | Occlusion |
 | 001 | 01 | Flash erase failed |  |
 | 002 | 02 | Flash store failed |  |
 | 003 | 03 | Basal subcommand table corruption |  |
@@ -64,17 +58,17 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 015 | 0F | Reset due to illegal address |  |
 | 016 | 10 | Reset due to SAWCOP | Safety check, insulin delivery stopped |
 | 017 | 11 | Corruption in byte_866 |  |
-| 018 | 12 | Reset due to LVD |  |
+| 018 | 12 | Reset due to LVD | static electricity |
 | 019 | 13 | Message length too long |  |
 | 020 | 14 | Problem in big_routine_3 |  |
 | 021 | 15 | Corruption in word_129 table/word_86A/dword_86E |  |
 | 022 | 16 | Corruption in byte_868 | Safety check, insulin delivery stopped |  |
 | 023 | 17 | Corruption in a validated table |  |
-| 024 | 18 | Reservoir empty or exceeded maximum pulse delivery |  |
+| 024 | 18 | Reservoir empty or exceeded maximum pulse delivery | Empty reservoir |
 | 025 | 19 | Bad Power Switch Array Status and Control Register value 1 before starting pump |  |
 | 026 | 1A | Bad Power Switch Array Status and Control Register value 2 before starting pump |  |
 | 027 | 1B | Bad LOADCNTH value when running pump |  |
-| 028 | 1C | Exceeded maximum Pod life of 80 hours |  |
+| 028 | 1C | Exceeded maximum Pod life of 80 hours | Pod expired |
 | 029 | 1D | Unexpected internal state command_1A_schedule_parse_routine_wrapper |  |
 | 030 | 1E | Unexpected commissioned state in status and control register upon reset |  |
 | 031 | 1F | Sum mismatch for word_129 table |  |
@@ -98,7 +92,7 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 049 | 31 | Incorrect pod state for command or error during insulin command setup |  |
 | 050 | 32 | Bad value during startup testing |  |
 | 051 | 33 | Connected Pod command timeout |  |
-| 052 | 34 | Reset from unknown cause |  |
+| 052 | 34 | Reset from unknown cause | static electricity |
 | 053 | 35 |  |  |
 | 054 | 36 | Flash initialization error |  |
 | 055 | 37 |  |  |
@@ -110,12 +104,12 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 061 | 3D | Problem with pump anchor |  |
 | 062 | 3E | Flash initialization or write error |  |
 | 063 | 3F |  |  |
-| 064 | 40 | validate_encoder_count too high |  |
+| 064 | 40 | validate_encoder_count too high | interruption in the flow of insulin |
 | 065 | 41 | validate_encoder_count excessive variance |  |
-| 066 | 42 | validate_encoder_count too low |  |
+| 066 | 42 | validate_encoder_count too low | safety check, delivery problem inside the pod not on the site |
 | 067 | 43 | validate_encoder_count problem |  |
-| 068 | 44 | check_LOAD_voltage open wire 1 problem |  |
-| 069 | 45 | check_LOAD_voltage open wire 2 problem |  |
+| 068 | 44 | check_LOAD_voltage open wire 1 problem | unlabelled per tech support, insulin deliver stops |
+| 069 | 45 | check_LOAD_voltage open wire 2 problem | software or hardware failure in pod |
 | 070 | 46 | Problem with LOAD1/LOAD2 |  |
 | 071 | 47 | Problem with LOAD1/LOAD2 |  |
 | 072 | 48 | Bad timer calibration |  |
@@ -124,9 +118,9 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 075 | 4B | ICS trim too close to 0x1FF |  |
 | 076 | 4C | find_best_trim_value problem |  |
 | 077 | 4D | Bad set_TPM1_multi_cases value |  |
-| 078 | 4E | SAW trim error |  |
+| 078 | 4E | SAW trim error | safety check, delivery problem inside the pod not on the site |
 | 079 | 4F | Unexpected TXSCR2 RF Tranmission Error Flag set during reset |  |
-| 080 | 50 |  |  |
+| 080 | 50 |  | static electricity |
 | 081 | 51 | Bad check_SDIRH and byte_11F state before starting pump |  |
 | 082 | 52 | TXOK issue in process_input_buffer |  |
 | 083 | 53 | Wrong word_107 value during input message processing |  |
@@ -138,7 +132,7 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 089 | 59 | Error updating constants byte_37A table |  |
 | 090 | 5A | big_routine_1 too high for occlusion detection |  |
 | 091 | 5B | Load table corruption |  |
-| 092 | 5C | Prime open count too low |  |
+| 092 | 5C | Prime open count too low | problem with a safety check occurred |
 | 093 | 5D | Bad byte_109 value |  |
 | 094 | 5E | Write flash byte to disable flash security failed |  |
 | 095 | 5F | Two check_LOAD_voltage failures before starting pump |  |
@@ -148,11 +142,11 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 099 | 63 |  |  |
 | 100 | 64 |  |  |
 | 101 | 65 |  |  |
-| 102 | 66 | big_routine_1 excess timeouts 2 |  |
-| 103 | 67 | big_routine_1 excess timeouts 3 |  |
-| 104 | 68 | big_routine_1 pulse issue |  |
-| 105 | 69 | big_routine_1 bolus problem |  |
-| 106 | 6A | big_routine_1 above threshold |  |
+| 102 | 66 | big_routine_1 excess timeouts 2 | insulin delivery has stopped, change site |
+| 103 | 67 | big_routine_1 excess timeouts 3 | insulin delivery has stopped, change site |
+| 104 | 68 | big_routine_1 pulse issue | insulin delivery has stopped, change site |
+| 105 | 69 | big_routine_1 bolus problem | insulin delivery has stopped, change site |
+| 106 | 6A | big_routine_1 above threshold | insulin delivery has stopped, change site |
 | 107 | 6B |  |
 | 108 | 6C |  |
 | 109 | 6D |  |
