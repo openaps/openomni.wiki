@@ -40,8 +40,8 @@ Now, on the last 3 digits (YYY), it gets somewhat nebulous because Insulet tech 
 (the pod is not able to keep delivering, the error indicates a site issue, but that is not definite)
 
 The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault DDD in case when the fault was not for:
-* Pod expired
-* Empty reservoir
+* 028, Pod expired
+* 024, Empty reservoir
 * Occlusion fault
 
 |Pod Fault | Hex | Description |
