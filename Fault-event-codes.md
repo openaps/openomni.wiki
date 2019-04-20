@@ -31,14 +31,16 @@ So 17, 19, or 11 tells you the general type of error.
 
 Now, on the last 3 digits (YYY), it gets somewhat nebulous because Insulet tech support is not part of the Insulet company, it is outsourced. In the PDM column is a list gathered how to explain the error from previous discussions with tech support reps.
 
-The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault DDD in case when the fault was not for not Pod related issues like:
+The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault
+
+Normal pod use can still give these 3 internal pod faults, which are not eligible for a replacement Pod:
 * 028, Pod expired
 * 024, Empty reservoir
 * 000, Occlusion fault
 
 In other cases you can use the PDM description below or just call it a Pod Error.
 
-|Pod Fault | Hex | Firmware discovery | PDM description |
+|Internal Pod Fault | Hex | Firmware discovery | PDM description |
 | ---| ----- | --------------- | ----------- |
 | 000 | 00 | | Occlusion |
 | 001 | 01 | Flash erase failed |  |
