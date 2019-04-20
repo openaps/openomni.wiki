@@ -1,4 +1,4 @@
-# Fault event error codes
+# Fault event codes
 
 Fault events are non-recoverable fatal errors that result in a screeching faulted Pod.
 
