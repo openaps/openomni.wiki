@@ -58,7 +58,7 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 017 | 11 | Corruption in byte_866 |  |
 | 018 | 12 | Reset due to LVD | static electricity |
 | 019 | 13 | Message length too long |  |
-| 020 | 14 | Problem in big_routine_3 |  |
+| 020 | 14 | Problem in big_routine_3 | Occlusion detected |
 | 021 | 15 | Corruption in word_129 table/word_86A/dword_86E |  |
 | 022 | 16 | Corruption in byte_868 | Safety check, insulin delivery stopped |  |
 | 023 | 17 | Corruption in a validated table |  |
@@ -128,7 +128,7 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 | 087 | 57 | Corrupt constants table at byte_37A[] or flash byte_4036[] |  |
 | 088 | 58 | Bad argument to update_37A_table |  |
 | 089 | 59 | Error updating constants byte_37A table |  |
-| 090 | 5A | big_routine_1 too high for occlusion detection |  |
+| 090 | 5A | big_routine_1 too high for occlusion detection | Occlusion detected |
 | 091 | 5B | Load table corruption |  |
 | 092 | 5C | Prime open count too low | problem with a safety check occurred |
 | 093 | 5D | Bad byte_109 value |  |
