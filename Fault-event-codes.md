@@ -42,10 +42,11 @@ Now, on the last 3 digits (YYY), it gets somewhat nebulous because Insulet tech 
 The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal pod fault DDD in case when the fault was not for:
 * 028, Pod expired
 * 024, Empty reservoir
-* Occlusion fault
+* 000, Occlusion fault
 
 |Pod Fault | Hex | Description |
 | ---| ----- | --------------- |
+| 000 | 00 | Occlusion |
 | 001 | 01 | Flash erase failed |
 | 002 | 02 | Flash store failed |
 | 003 | 03 | Basal subcommand table corruption |
