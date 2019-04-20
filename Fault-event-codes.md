@@ -104,7 +104,7 @@ In other cases you can use the PDM description below or just call it a Pod Error
 | 061 | 3D | Problem with pump anchor |  |
 | 062 | 3E | Flash initialization or write error |  |
 | 063 | 3F |  |  |
-| 064 | 40 | validate_encoder_count too high | interruption in the flow of insulin |
+| 064 | 40 | validate_encoder_count too high, mostly caused by low battery state after 3 days | interruption in the flow of insulin |
 | 065 | 41 | validate_encoder_count excessive variance |  |
 | 066 | 42 | validate_encoder_count too low | safety check, delivery problem inside the pod not on the site |
 | 067 | 43 | validate_encoder_count problem |  |
