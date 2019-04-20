@@ -38,7 +38,7 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 
 In other cases you can use the PDM description below or just call it a Pod Error.
 
-|Pod Fault | Hex | Firmware | PDM description |
+|Pod Fault | Hex | Firmware discovery | PDM description |
 | ---| ----- | --------------- | ----------- |
 | 000 | 00 | | Occlusion |
 | 001 | 01 | Flash erase failed |  |
