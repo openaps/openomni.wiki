@@ -113,7 +113,7 @@ In other cases you can use the PDM description below or just call it a Pod Error
 | 070 | 46 | Problem with LOAD1/LOAD2 |  |
 | 071 | 47 | Problem with LOAD1/LOAD2 |  |
 | 072 | 48 | Bad timer calibration |  |
-| 073 | 49 | Bad timer values | COP timer ratio bad |  |
+| 073 | 49 | Bad timer values, COP timer ratio bad |  |
 | 074 | 4A | Bad timer values |  |
 | 075 | 4B | ICS trim too close to 0x1FF |  |
 | 076 | 4C | find_best_trim_value problem |  |
