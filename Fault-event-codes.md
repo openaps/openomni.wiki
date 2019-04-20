@@ -35,7 +35,8 @@ The digit YYY decimal value should for non-PDM faults be the same values as disp
 * 028, Pod expired
 * 024, Empty reservoir
 * 000, Occlusion fault
-In other cases you can use the PDM description or just call it a Pod Error.
+
+In other cases you can use the PDM description below or just call it a Pod Error.
 
 |Pod Fault | Hex | Firmware | PDM description |
 | ---| ----- | --------------- | ----------- |
