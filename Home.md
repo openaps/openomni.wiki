@@ -2,7 +2,9 @@
 Welcome to the openomni wiki! 
 Here we describe how the Omnipod and PDM communicate with each other. 
 
-Because of the pod's safety mechanism of erring out when it gets direction from two devices, we have to completely replicate the PDM. Sending a single basal will not be enough. It's the initialization, setting the programs, etc. And we have to have the ability to set up at least some of the basic profiles in whatever application we choose to program the pod so that it can have the normal basals in addition to all the temporary changes. Read further if you want to help decode the messages to be able to write device drivers for use with OpenAPS, LoopKit or AndroidAPS in combination with an Omnipod!
+Because of the pod's safety mechanism of erring out when it gets direction from two devices, we have to completely replicate the PDM. Sending a single basal will not be enough. It's the initialization, setting the programs, etc. And we have to have the ability to set up at least some of the basic profiles in whatever application we choose to program the pod so that it can have the normal basals in addition to all the temporary changes. Read further if you want to help writing device drivers for use with OpenAPS or AndroidAPS in combination with an Omnipod! 
+
+We have a [test branch](https://github.com/LoopKit/Loop/tree/omnipod-testing) publicly available to use the Omnipod with Loop using a [Rileylink](https://getrileylink.org)!
 
 ## How to read PDM/POD messages
 We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat), but when we needed extra data from the sub messages which were being send, we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
@@ -26,10 +28,10 @@ Please add pages using [this convention](How-to-add-a-new-packet-Page) containin
  
 **[Packet-Captures](Packet-Captures)**
 
-We currently focus on failures with the Pod. So if you can help record these types that would be great! We need the times and all the time slots/Units to see what's happening.
+We are still focussing on failures with the Pod. So if you can help record these types that would be great!
 
 ## Roadmap
 We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [RileyLink for AndroidAPS](https://github.com/andyrozman/RileyLinkAAPS) Android device driver
-3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/dev) Swift device driver for use with [LoopKit](https://loopkit.github.io/loopdocs/setup/requirements/rileylink/)
+3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/omnipod-testing) for further refinement
