@@ -15,8 +15,8 @@ Message decoding
 * [RTLSDR dongle sniffer](https://github.com/openaps/openomni/tree/master/rtlomni)
 
 Device driver development
-* [rileylink_ios/Loop](https://github.com/ps2/rileylink_ios/tree/dev)
-* [rileylink_android/AAPS](https://github.com/ktomy/RileyLinkAAPS)
+* [rileylink_ios/Loop](https://github.com/ps2/rileylink_ios/tree/omnipod-testing)
+* [rileylink_android/AAPS](https://github.com/andyrozman/RileyLinkAAPS/tree/dev_omnipod)
 * [rtlomni](https://github.com/F5OEO/rtlomni)
 
 Hardware
