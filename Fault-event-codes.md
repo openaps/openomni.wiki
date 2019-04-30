@@ -4,8 +4,7 @@ Fault events are non-recoverable fatal errors that result in a faulted ("screech
 ### Important sidenote:
 Pods always perform safety checks and if a potential problem is found, the pod will enter a fault state where all insulin delivery is halted and the Pod emits a continuous tone (i.e., it "screams") until the Pod is successfully deactivated or a paper clip or other similar item is used to press down on the manual alarm shut-off port found by peeling back the adhesive pad from the bottom of the Pod at the square end to the right of the fill port.
 
-_During our extensive tests after getting every command properly working, we had many failures on the third day due to a particular class of additional safety checks that are more likely to occur with lower battery levels. For these checks involving a suspected fault condition, the Pod needs to deliver a pulse within 30 minutes or else the Pod will fault. This was mostly due to the much higher number of commands we are issuing to the Pod that increase the odds for these conditions to occur (typically lower battery levels along with periods of decreased temp basal rates). To solve this a new Pod starts with a Configure Delivery Flags command that ignores ONLY these checks which use a 30 minute recovery pulse. These are the 096-106 errors which we had mostly near the end of development of the Loop testing._
-
+_During Loop testing, there were a number of failures on the third day due to a particular class of additional safety checks that are more likely to occur with lower battery levels. For these checks involving a suspected fault condition, the Pod needs to deliver a pulse within 30 minutes or else the Pod will fault. This was mostly due to the much higher number of commands we are issuing to the Pod that increase the odds for these conditions to occur (typically lower battery levels along with periods of decreased temp basal rates). To solve this a new Pod starts with a Configure Delivery Flags command that ignores ONLY these checks which use a 30 minute recovery pulse. These are the 096-106 errors which we had mostly near the end of development of the Loop testing._
 
 All fault event codes that have been found in the Pod's firmware are also located here which are used in the _Loop Report_ created by doing an _Issue Report_ when a Pod faults:
 
@@ -21,17 +20,16 @@ Omnipod alarm codes on the PDM are displayed under Alarm History. The alarm numb
 
 The only numbers that matter are the first 2 (XX) and the last 3 (YYY). The middle two sets of numbers are something internal to Insulet and they don’t seem to have anything to do with actually identifying the failure.
 
-There are only 3 different prefixes (XX) used at the beginning:
+There are only 3 different prefixes (XX) used at the beginning telling the general type of error.
 
 * 17 - Occlusion
 * 19 - Pod error
 * 11 - PDM error
 
-So 17, 19, or 11 tells the general type of error.
+The last 3 digits (YYY) are somewhat nebulous because Insulet tech support is not part of the Insulet company, it is outsourced. There is a very unofficial list that was derived on how to explain errors from previous discussions with tech support reps listed in the table below. The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal Pod faults.
 
-On the last 3 digits (YYY) it gets somewhat nebulous because Insulet tech support is not part of the Insulet company, it is outsourced. There is a very unofficial list that was derived on how to explain errors from previous discussions with tech support reps listed in the table below. The digit YYY decimal value should for non-PDM faults be the same values as displayed in the current Replace Pod screen for Internal Pod faults.
+Normal Pod use can result in these 3 internal Pod faults.
 
-Normal Pod use can result in these 3 internal Pod faults which are:
 * Pod expired: 028
 * Empty reservoir: 024
 * Occlusion detected: 020, 090, 096, 097, 098, 102, 103, 104, 105, 106
