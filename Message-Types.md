@@ -1,5 +1,5 @@
 ### Main/Sub Commands
-Messages can have multiple commands in them.  Each command starts with a single byte indicating the type of command: `0x1E` for example, followed by a byte indicating the length of the command.
+Messages can have multiple commands in them. Each command with a single byte indicating the type of command: `0x1E` for example, followed by a byte indicating the length of the command, except the `0x1D` status response which has no message length.
 
 ### Type
 For status request, you can request different types of pod information, each of which have their own set of returning bytes.
