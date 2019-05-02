@@ -10,7 +10,9 @@ The set insulin schedule uses 3 different table numbers (shown in the type colum
 Because we started with the implementation of these commands to be used as a omnipod pump manager framework in [Loop](https://www.loopdocs.org) first, we added links to the files used for each command to aid other developers to see how a first working example is implemented to guide development for other platforms or programming languages. Development of earlier code like [commands.py](https://github.com/openaps/openomni/blob/master/rfcatomni/openomni/commands.py) or [rtlomni](https://github.com/F5OEO/rtlomni) were stopped halfway during our development, so they are still missing a lot of parts.
 
 ### Model
-Some commands also implements a specific model. This can be function to set a hex code or a list with a fixed set of values to create fault descriptions, a basal entry in the application.
+If you scroll the table to the left, you will see this last column. 
+
+Some commands also implements a specific model. A model can be function to set a hex code or a list with a fixed set of values to create fault descriptions, a basal entry in the application.
 
 | Main Cmd | Extra Cmd | Type Cmd | Type | Wiki page | [Rileylink_ios](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit)| Model | 
 | -------- | --------- | -------- | ---- | --------- | ----------------------------------------------------------------------------------| ----- | 
