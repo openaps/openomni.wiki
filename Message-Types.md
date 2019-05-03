@@ -29,7 +29,7 @@ Some commands also implements a specific model. A model can be function to set a
 | `0x02` | `0x46` | | [Type 46](https://github.com/openaps/openomni/wiki/Command-02-Pod-Information-Response#type-46) | [PodInfoResetStatus](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/PodInfoResetStatus.swift) | |
 | `0x02` | `0x50` | | [Type 50](https://github.com/openaps/openomni/wiki/Command-02-Pod-Information-Response#type-50) | [PodInfoFlashLogRecent](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/PodInfoFlashLogRecent.swift) | |
 | `0x02` | `0x51` | | [Type 51](https://github.com/openaps/openomni/wiki/Command-02-Pod-Information-Response#type-50) | [PodInfoFlashLogRecent](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/PodInfoFlashLogRecent.swift) | |
-| `0x06` | Response if there is a nonce resync request or error | | [Bad Nonce Error](Command-06-Error-response-bad-nonce) | [ErrorResponse](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/ErrorResponse.swift) | |
+| `0x06` | | On nonce resync request or error | [Bad Nonce Error](Command-06-Error-response-bad-nonce) | [ErrorResponse](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/ErrorResponse.swift) | |
 
 
 ## Send Commands
