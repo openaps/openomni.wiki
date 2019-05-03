@@ -33,21 +33,21 @@ Some commands also implements a specific model. A model can be function to set a
 
 
 ## Send Commands
-| Main Cmd | Extra Cmd | Wiki page | [Rileylink_ios](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit)| Model | 
-| -------- | ---- |  --------- | -------------------------------------------------------------------------------------| ----- | 
-| `0x03` | | [Setup Pod](Command-03-Setup-Pod) | [ConfigurePodCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/ConfigurePodCommand.swift) | |
-| `0x07` | | [Assign ID](Command-07-Assign-ID) | [AssignAddressCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/AssignAddressCommand.swift) |
-| `0x08` | | [Configure Delivery Flags](Command-08-Configure-Delivery-Flags) | [FaultConfigCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/FaultConfigCommand.swift)| |
-| `0x0E` | | [Get Status](Command-0E-Status-Request) | [GetStatusCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/GetStatusCommand.swift) | |
-| `0x11` | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | [AcknowledgeAlertCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/AcknowledgeAlertCommand.swift) | [AlertSlot](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/AlertSlot.swift) |
+| Main Cmd | Type | Extra Cmd | Wiki page | [Rileylink_ios](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit)| Model | 
+| -------- | ---- | --------- |  --------- | -------------------------------------------------------------------------------------| ----- | 
+| `0x03` | | | [Setup Pod](Command-03-Setup-Pod) | [ConfigurePodCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/ConfigurePodCommand.swift) | |
+| `0x07` | | | [Assign ID](Command-07-Assign-ID) | [AssignAddressCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/AssignAddressCommand.swift) |
+| `0x08` | | | [Configure Delivery Flags](Command-08-Configure-Delivery-Flags) | [FaultConfigCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/FaultConfigCommand.swift)| |
+| `0x0E` | `0x00` `0x01` `0x02` `0x03` `0x05` `0x06` `0x46` `0x50` `0x51` | |[Get Status](Command-0E-Status-Request) | [GetStatusCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/GetStatusCommand.swift) | |
+| `0x11` | | | [Acknowledge Alerts](Command-11-Acknowledge-Alerts) | [AcknowledgeAlertCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/AcknowledgeAlertCommand.swift) | [AlertSlot](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/AlertSlot.swift) |
 | `0x19` | | [Configure Alerts](Command-19-Configure-Alerts) | [ConfigureAlertsCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/ConfigureAlertsCommand.swift) | [AlertSlot](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/AlertSlot.swift) |
-| `0x1A` | `common` | [Insulin Schedule](Command-1A-Insulin-Schedule)|[SetInsulinScheduleCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/SetInsulinScheduleCommand.swift) | |
-| `0x1A` | `0x00` | [Basal](Command-1A-Table-0) | | [BasalSchedule](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalSchedule.swift), [BasalDeliveryTable](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalDeliveryTable.swift) |
-| `0x1A` | `0x13` | [Basal Extra](Command-13-Extra-Basal) | [BasalScheduleExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/BasalScheduleExtraCommand.swift) | |
-| `0x1A` | `0x01` | [Temp Basal](Command-1A-Table-1) | | [BasalDeliveryTable](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalDeliveryTable.swift) |
-| `0x1A` | `0x16`  | [Temp Basal Extra](Command-16-Temp-Basal) | [TempBasalExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/TempBasalExtraCommand.swift)| | |
-| `0x1A` | `0x02` | [Bolus](Command-1A-Table-2) | | |
-| `0x1A` | `0x17` | | [Bolus Extra](Command-17-Bolus-extra) | [BolusExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/BolusExtraCommand.swift) | |
+| `0x1A` | | `common` | [Insulin Schedule](Command-1A-Insulin-Schedule)|[SetInsulinScheduleCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/SetInsulinScheduleCommand.swift) | |
+| `0x1A` | `0x00` | | [Basal](Command-1A-Table-0) | | [BasalSchedule](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalSchedule.swift), [BasalDeliveryTable](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalDeliveryTable.swift) |
+| `0x1A` | | `0x13` | [Basal Extra](Command-13-Extra-Basal) | [BasalScheduleExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/BasalScheduleExtraCommand.swift) | |
+| `0x1A` | `0x01`| | [Temp Basal](Command-1A-Table-1) | | [BasalDeliveryTable](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/BasalDeliveryTable.swift) |
+| `0x1A` | |`0x16`  | [Temp Basal Extra](Command-16-Temp-Basal) | [TempBasalExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/TempBasalExtraCommand.swift)| | |
+| `0x1A` | `0x02` | |[Bolus](Command-1A-Table-2) | | |
+| `0x1A` | | `0x17` | [Bolus Extra](Command-17-Bolus-extra) | [BolusExtraCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/BolusExtraCommand.swift) | |
 | `0x1C` | | | [Deactivate Pod](Command-1C-Deactivate-Pod) | [DeactivatePodCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/DeactivatePodCommand.swift) | |
 | `0x1E` | | | [Diagnose Pod](Command-1E-Diagnose-Pod) | Not implemented | |
 | `0x1F` | | | [Cancel Delivery](Command-1F-Cancel-Request) | [CancelDeliveryCommand](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift) | [AlertSlot](https://github.com/ps2/rileylink_ios/blob/omnipod-testing/OmniKit/Model/AlertSlot.swift) |
