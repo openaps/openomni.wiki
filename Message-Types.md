@@ -7,8 +7,6 @@ For status request, you can request different types of pod information, each of 
 The set insulin schedule uses 3 different table numbers (shown in the type column) and the extra command.
 
 ### Model
-If you scroll the table to the left, you will see this last column. 
-
 Some commands also implements a specific model. A model can be function to set a hex code or a list with a fixed set of values to create fault descriptions, a basal entry in the application.
 
 ### Example Code
