@@ -1,23 +1,23 @@
-# 06 Bad Nonce Error Response
+# 06 Error Response
 
-A Pod 06 response typically indicates the PDM sent a bad nonce.
-The PDM seems to intentionally sends a fake nonce each time it awakes,
-but this can also happen for a command using a nonce which is sent
-after an earlier command using a nonce is not received by the Pod.
-The PDM and Pod will both start a new nonce sequence to get back
-in sync and the PDM will then retry the request with a new nonce.
+A Pod 06 Response is returned for any non-fatal command error.
+The most typical error response is for a bad nonce which can happen
+for any command using a nonce which is sent after an earlier command
+using a nonce was not received by the Pod because it was out of range.
+For a bad nonce error, the PDM and Pod will start a new nonce sequence to get back
+in sync and the PDM can then retry the request with a new nonce.
 
 ```
 06 03 EE WWWW
 ```
  * `06` (1 byte): *mtype* of this response is `06`
  * `03` (1 byte): *mlen* for this response is always `03`
- * `EE` (1 byte): error code, typically $14 for bad nonce; other values indicate a fault event
+ * `EE` (1 byte): error code, typically $14 for bad nonce; other values indicate some other non-fatal command error
  * `WWWW` (2 bytes): interpretation depends on `EE` value
    * if `EE` == $14: encoded value with encoded sync word for new nonce sequence (typical)
    * if `EE` != $14: logged event byte followed by a [[Pod Progress State]] byte (0..$F)
 
-For the `EE` == $14 case, `WWWW` is a word value encoded with formula:
+For the `EE` == $14 bad nonce case, `WWWW` is a word value encoded with formula:
 ```
 (LSB Word of FailedNonce + crc16_table[MessageSequenceNum] + (LSB word)Lot + (LSB word)TID) ^ NewSeed
 ```
@@ -40,6 +40,6 @@ Taken from
 ```
 In this example,
 the first attempted Pod deactivate command from the PDM generates
-the 06 bad nonce response from the Pod with a `WWWW` value of `$af95`
+the 06 error for a bad nonce from the Pod with a `WWWW` value of `$af95`
 which the PDM uses to re-seed its nonce calculation.
 The PDM then resubmits the Pod deactivate command using the new nonce.
