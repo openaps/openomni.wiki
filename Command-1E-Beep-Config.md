@@ -1,46 +1,64 @@
-# 0x1E Diagnose Pod Command
+# 0x1E Beep Config Command
 
-Command 0x1E is a reminder configuration and also tests the alarms from the Pod.
+Command 0x1E is used to set beep configurations for completion & interval reminder beeps as well as to set up an optional immediate test beep. The 0x1E beep config command will be used for the following PDM operations:
+ * Settings->System settings->Alerts/Reminders->Confirmation reminder
+ * Settings->System settings->Alerts/Reminders->Program reminder
+ * Settings->Diagnostics->Check alarms
 
-On the PDM you issue this command by going to:
- * settings->system settings->signals/reminders->confirmation reminder on PDM
- * settings->system settings->signals/reminders->program reminder
- * settings->diagnostic->check alarms
-
-The $1e Diagnose Pod Command has the following format:
+The $1E Beep Configure Command has the following format:
 
 ```
 1e 04 AABBCCDD
 ```
- * `1e` (1 byte): mtype of Diagnose Pod Command is $1e
+ * `1e` (1 byte): mtype of Beep Configure Command is $1E
  * `04` (1 byte): length (fixed)
  * `AABBCCDD` (4 bytes)
 
-The lower 4 bits of `AA` are the type of beep:
- * `02` : BipBeep BipBeep  BipBeep BipBeep
- * `0e` : Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeep  
- * `0f` : Beep Beep (on PDM)
+The `AA` byte is a test beep to be sounded immediately.
+* `$00` No sound
+* `$01` _BeepBeepBeepBeep_
+* `$02` _BipBeep BipBeep BipBeep BipBeep_
+* `$03` _BipBip_
+* `$04` _Beep_
+* `$05` _BeepBeepBeep_
+* `$06` _Beeeeeep_
+* `$07` _BipBipBip BipBipBip_
+* `$08` _BeeepBeeep_
+* `$0B` _BeepBeep_
+* `$0C` _Beeep_
+* `$0D` _BipBeeeeep_
+* `$0E` Continuous beep for 5 seconds if Pod is suspended, else Error Response 6, code 7
+* `$0F` No sound
+Other values for `AA` will return an Error Response 06 with error code 7.
 
 The `BB` byte corresponds to the `BO` Beep-Options-byte & ~0x80 (i.e., `0crrrrrr`)
-in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand.
+in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand and can be used to set or clear the completion and interval beeps for any in-progress basal program.
 
 The `CC` byte corresponds to the `BO` Beep-Options-byte & ~0x80 (i.e., `0crrrrrr`)
-in the [[$16 Temp Basal|Command-16-Temp-Basal]] subcommand.
+in the [[$16 Temp Basal|Command-16-Temp-Basal]] subcommand and
+can be used to set or clear the completion and interval beeps for any in-progress temporary basal.
 
 The `DD` byte corresponds to the `BO` Beep-Option-byte & ~0x80 (i.e., `0crrrrrr`)
-in the [[$17 Bolus Extra|Command-17-Bolus-extra]] subcommand.
-
+in the [[$17 Bolus Extra|Command-17-Bolus-extra]] subcommand and
+can be used to set or clear the completion and interval beeps for any in-progress immediate or extended bolus.
 
 ### Some observed value are:
 
-* `1e 04 02407c7c`
-* `1e 04 0e407c7c`
-* `1e 04 02404040` Test replace pod sound (beep beep beep beep)
-* `1e 04 0e404040` Test faulty pod (beeeeeeeep)
-* `1e 04 0f404040` Confirmation reminder on PDM on
-* `1e 04 0f400000` Confirmation reminder on PDM off
-* `1e 04 0f403c3c` Program reminder on
-* `1e 04 0f400000` Program reminder off
+#### Check alarms when both Confidence reminders and Program reminders are On
+* `1e 04 02407c7c` _BipBeep BipBeep BipBeep BipBeep_
+* `1e 04 0e407c7c` Continuous beep for 5 seconds
+
+#### Check alarms when Confidence reminders are On and Program reminders are Off
+* `1e 04 02404040` _BipBeep BipBeep BipBeep BipBeep_
+* `1e 04 0e404040` Continuous beep for 5 seconds
+
+#### Switching Confirmation reminders settings
+* `1e 04 0f404040` Confirmation reminders switched to On
+* `1e 04 0f400000` Confirmation reminders switched to Off
+
+#### Switching Program reminders settings
+* `1e 04 0f403c3c` Program reminders switched to On (sets a $3c=60 minute beep interval for any in progress temp basal and extended bolus)
+* `1e 04 0f400000` Program reminders switched to Off (sets all beep intervals to 0)
 
 ## Program reminder on/off with new pod
 ```
@@ -88,7 +106,7 @@ On
 
 
 ## Test alarms
-### Replace sound
+### Replace sound (beep type 2)
 ```
 2018-06-16T23:13:47.371034 ID1:1f05e70a PTYPE:PDM SEQ:26 ID2:1f05e70a B9:28 BLEN:6 BODY:1e040240404001ea CRC:03
 2018-06-16T23:13:47.492896 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d0800215000000057ff00aa CRC:12
@@ -99,7 +117,7 @@ On
 2018-06-16T23:13:47.492896 ID1:1f05e70a PTYPE:POD SEQ:27 ID2:1f05e70a B9:2c BLEN:10 BODY:1d0800215000000057ff00aa CRC:12
 2018-06-16T23:13:47.493569 ID1:1f05e70a PTYPE:ACK SEQ:28 ID2:1f05e70a CRC:14
 ```
-### Flatline sound
+### Flatline sound (beep type 6)
 ```
 2018-06-16T23:12:03.155785 ID1:1f05e70a PTYPE:PDM SEQ:23 ID2:1f05e70a B9:20 BLEN:6 BODY:1e040e40404000f8 CRC:16
 2018-06-16T23:12:03.190095 ID1:1f05e70a PTYPE:POD SEQ:24 ID2:1f05e70a B9:24 BLEN:10 BODY:1d0800214000000053ff835a CRC:6a
