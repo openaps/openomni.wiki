@@ -29,6 +29,7 @@ The `AA` byte is a test beep to be sounded immediately.
 * `$0D` _BipBeeeeep_
 * `$0E` Continuous beep for 5 seconds if Pod is suspended, else Error Response 6, code 7
 * `$0F` No sound
+
 Other values for `AA` will return an Error Response 06 with error code 7.
 
 The `BB` byte corresponds to the `BO` Beep-Options-byte & ~0x80 (i.e., `0crrrrrr`)
