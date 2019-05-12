@@ -1,4 +1,4 @@
-# 0x1E Beep Config Command
+# 0x1E Beep Configure Command
 
 Command 0x1E is used to set beep configurations for completion & interval reminder beeps as well as to set up an optional immediate test beep. The 0x1E beep config command will be used for the following PDM operations:
  * Settings->System settings->Alerts/Reminders->Confirmation reminder
