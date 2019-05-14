@@ -8,6 +8,7 @@ Command 0x1E is used to set beep configurations for completion & interval remind
 The $1E Beep Configure Command has the following format:
 
 ```
+OFF 1  2 3 4 5
 1e 04 AABBCCDD
 ```
  * `1e` (1 byte): mtype of Beep Configure Command is $1E
