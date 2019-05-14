@@ -5,8 +5,8 @@ The only parameter is this command is a single byte
 that contains the type of status to be returned.
 The command format is as follows:
 ```
+OFF 1  2
 Oe 01 TT
-0e 01 00
 ```
  * byte `0e`: *mtype* of `0e`
  * byte `01`: *length*, fixed 1-byte command length
