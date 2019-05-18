@@ -57,7 +57,9 @@ In this example a 2 hour suspend is being deactivated after 2:30 hours
 
 ## Type 2
 
-The type 2 response provides information on a fault event.
+The type 2 Pod information response provides information on a fault event.
+This response can be returned by the Pod for any command on a Pod fault (a Pod screamer)
+or can be explicitly requested with a Type 2 [[Command 0E Status Request]].
 ```
 OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
