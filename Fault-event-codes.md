@@ -90,7 +90,7 @@ In other cases you can use the description derived from Insulet tech support or 
 | 049 | 0x31 | Incorrect pod state for command or error during insulin command setup |  |
 | 050 | 0x32 | Bad value during startup testing |  |
 | 051 | 0x33 | Connected Pod command timeout |  |
-| 052 | 0x34 | Reset from unknown cause, more likely on 3rd of use due to low batteries | Static electricity |
+| 052 | 0x34 | Reset from unknown cause, more likely on 3rd day of use due to low batteries | Static electricity |
 | 053 | 0x35 |  |  |
 | 054 | 0x36 | Flash initialization error |  |
 | 055 | 0x37 |  |  |
