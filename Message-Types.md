@@ -36,7 +36,7 @@ Links are provided to the `dev` branch source files for various commands, respon
 | [`0x1A` Bolus](Command-1A-Table-2) | `2` | `Response from 0x17 Bolus Extra` | [SetInsulinScheduleCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/SetInsulinScheduleCommand.swift) |
 | [ `0x17` Bolus Extra](Command-17-Bolus-extra) | | [`0x1D` Pod Status Response](Command-1D-Status-response)  |  [BolusExtraCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/BolusExtraCommand.swift) |
 | [ `0x1C` Deactivate Pod](Command-1C-Deactivate-Pod) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [DeactivatePodCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/DeactivatePodCommand.swift) |
-| [`0x1E` Set Beep Options](Command-1E-Diagnose-Pod) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [SetBeepOpionsCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/SetBeepOptionsCommand.swift) |
+| [`0x1E` Set Beep Options](Command-1E-Beep-Configure) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [SetBeepOpionsCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/SetBeepOptionsCommand.swift) |
 | [`0x1F` Cancel Delivery](Command-1F-Cancel-Request) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [CancelDeliveryCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift), [AlertSlot.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/Model/AlertSlot.swift) |
 
 ## Responses (from Pod)
