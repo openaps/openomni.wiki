@@ -1,4 +1,4 @@
-# 0x1E Beep Configure Command
+# 0x1E Beep Config Command
 
 Command 0x1E is used to set beep configurations for completion & interval reminder beeps as well as to set up an optional immediate test beep. The 0x1E beep config command will be used for the following PDM operations:
  * Settings->System settings->Alerts/Reminders->Confirmation reminder
@@ -8,7 +8,6 @@ Command 0x1E is used to set beep configurations for completion & interval remind
 The $1E Beep Configure Command has the following format:
 
 ```
-OFF 1  2 3 4 5
 1e 04 AABBCCDD
 ```
  * `1e` (1 byte): mtype of Beep Configure Command is $1E
@@ -16,7 +15,6 @@ OFF 1  2 3 4 5
  * `AABBCCDD` (4 bytes)
 
 The `AA` byte is a test beep to be sounded immediately.
-* `$00` No sound
 * `$01` _BeepBeepBeepBeep_
 * `$02` _BipBeep BipBeep BipBeep BipBeep_
 * `$03` _BipBip_
@@ -28,10 +26,14 @@ The `AA` byte is a test beep to be sounded immediately.
 * `$0B` _BeepBeep_
 * `$0C` _Beeep_
 * `$0D` _BipBeeeeep_
-* `$0E` Continuous beep for 5 seconds if Pod is suspended, else Error Response 6, code 7
-* `$0F` No sound
+* `$0E` Continuous beep for 5 seconds if Pod is suspended
+* `$0F` No beep (silent)
 
-Other values for `AA` will return an Error Response 06 with error code 7.
+Other values for `AA` return an Error Response 6, code 7.
+Note that the values `1` to `8` for the beep byte `AA` are the same as those used in the beep nibble of
+[0x19 Configure Alerts Command](Command-19-Configure-Alerts.md) and
+[0x1F Cancel Commmand](Command-1F-Cancel-Request),
+but in these commands `0` is used for no beep and values `9` thru `$F` can fault the Pod.
 
 The `BB` byte corresponds to the `BO` Beep-Options-byte & ~0x80 (i.e., `0crrrrrr`)
 in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand and can be used to set or clear the completion and interval beeps for any in-progress basal program.
