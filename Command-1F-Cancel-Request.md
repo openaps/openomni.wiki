@@ -10,14 +10,16 @@ OFF 1  2 3 4 5  6
  * `05` (1 byte): The cancel command always has a fixed length of `05`
  * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
  * `AX` (1 byte): Command byte of the form `aaaa0bcd`:
-   * The `aaaa` (`A`) nibble in the range of (0..8)
-   and is the type of the Pod alarm/beep type to sound.
-   An `aaaa` value of 0 is no alarm,
-   while other values create different types of beeps,
-   2 is used for generate two quick beeps, and
-   6 is used by the PDM when cancelling a temporary basal or
-   a bolus and generates one longer beep.
-   Values of `A` larger than 8 are out of range and can lock up a Pod with a constant beep.
+   * The `aaaa` (`A`) nibble in the range of (0..8) is a beep type value from 0 (silent) to 8 as given in [[Beep types|All-possible-Pod-Beeps-recordings-(Lytrix)]]. Values of `A` larger than 8 are out of range and can fault the Pod.
+     * 0 - No Sound
+     * 1 - _BeepBeepBeepBeep_
+     * 2 - _BipBeep BipBeep  BipBeep BipBeep_
+     * 3 - _BipBip_
+     * 4 - _Beep_
+     * 5 - _BeepBeepBeep_
+     * 6 - _Beeeeeep_
+     * 7 - _BipBipBip BipBipBip_
+     * 8 - _BeeepBeeep_
    * The `b` ($04) bit being set will cancel any ongoing bolus
    and will turn off the `RR` reminder variables set
    from the [[$17 Bolus Extra|Command-17-Bolus-extra]] command.
@@ -28,10 +30,16 @@ OFF 1  2 3 4 5  6
    and will turn off the `RR` reminder variables set
    from the [[$13 Basal Schedule|Command-13-Extra-Basal]] command.
 
-The Pod responds to the `$1F` command with a `$1D` status message.
+The Pod responds to the `$1F` cancel command with a `$1D` status message.
+At least one insulin delivery type bits of `b`, `c` or `d` must be specified.
+If more than one of the `b`, `c` and `d` bits are specified
+with a non zero (i.e., non silent) value for `A`,
+then the specified beep sequence will play for each insulin delivery type being cancelled.
+(e.g., an `AX` value of `$67` will emit a type 6 beep three times,
+an `AX` value of `$43` will emit a type 4 beep two times, etc).
 
 ## Cancel Temp Basal
-An important use of the `$1F` command is to cancel a temp basal.
+An important use of the `$1F` cancel command for closed loop use is to cancel a temporary basal rate.
 
 An example from [[Temp Basal Packets]]:
 ```
@@ -41,7 +49,7 @@ An example from [[Temp Basal Packets]]:
 The `AX` value of `$62` has an `aaaa` nibble value of 6
 which will cause the Pod to emit a a single longer beep.
 The `c` ($02) bit being set cancels the in-progress temporary basal
-and clears any associated Confidence and Program Reminders.
+and clears any associated completion beep and Program Reminders.
 
 An example cancel temporary basal sequence:
 ```
@@ -60,7 +68,7 @@ A cancel is also done as part of a
 ```
 The `AX` value of `$07` will cancel any ongoing
 bolus, temporary basal, and basal program in effect
-and clears any associated Confidence and Program Reminders.
+and clears any associated completion beep and Program Reminders.
 
 
 ## Suspend
@@ -78,13 +86,13 @@ the Cancel Command `AX` value of `$03` won't sound a beep with an
 `A` nibble value of 0
 while the `c` ($02) and `d` ($01) bits being set will cancel
 the current temporary basal and basal programs
-and clears any associated Confidence and Program Reminders.
+and clears any associated completion beeps and Program Reminders.
 The subsequent [[Command 19 Configure Alerts]] then sets the Suspend related beeps.
 
 
 ## Cancel Insulin Delivery
-Yet, another `$1F` command variation is to cancel certain amount
-and then cancel half way through.
+Yet, another `$1F` command variation is to
+cancel a bolus operation before it is finished.
 The PDM reports the partially delivered amount.
 ```
 2017-11-17T15:07:17.702593 ID1:1f068f54 PTYPE:PDM SEQ:17 ID2:1f068f54 B9:08 BLEN:7 BODY:1f053b9a70286401c0 CRC:2c
@@ -100,7 +108,7 @@ In this cancel bolus example,
 the `$1F` command `AX` value is `64`.
 The `aaaa` nibble value will generate one longer beep
 and the `b` ($04) bit being set specifies to cancel the bolus
-and clears any associated Confidence and Program Reminders.
+and clears any associated completion beep and Program Reminders.
 
 
 ## Restrictions
