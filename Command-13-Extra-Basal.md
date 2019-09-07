@@ -175,7 +175,7 @@ ZZZZZZZZ $01312d00 => 20,000,000 uS per 1/10 pulse or 200 sec/pulse
 napp of $3009 [4 half hours at 9 pulses per half hour or 2 hours at 0.9 U/h]
 
 YYYY     $06a4 => 1700 / 10 = 170 total pulses
-ZZZZZZZZ $01432096 => 121,176,470 uS per 1/10 pulse or 211.76470 sec/pulse
+ZZZZZZZZ $01432096 => 221,176,470 uS per 1/10 pulse or 211.76470 sec/pulse
 211.76470 sec/pulse x 170 total pulses = ~36,0000 total seconds or ~10 hours which corresponds to the adjacent
 napp of $f808 [16 half hours at 8.5 pulses per half hour or 8 hours at 0.85 U/h] and the
 napp of $3808 [4 half hours at 8.5 pulses per half hour or 2 hours at 0.85 U/h]
