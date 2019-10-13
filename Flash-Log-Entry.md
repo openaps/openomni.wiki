@@ -12,7 +12,7 @@ The 32-bit flash log entries have the following form:
 ```
 eeeeee0a pppliiib cccccccc degggggg
 ```
- * `eeeeee0b`
+ * `eeeeee0a`
    * `eeeeee` = 6-bit encoder count (byte_71 & 0x3F)
    * `a` 1-bit pump driving flag, LOAD1=0 or LOAD2=1 (byte_11E & 1)
  * `pppliiib`
