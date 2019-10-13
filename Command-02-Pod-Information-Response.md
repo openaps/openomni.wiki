@@ -185,18 +185,17 @@ and thus `LL` will always be $7c.
 
 ## Type 50
 
-Pod information response type $50 dumps data from the flash log at $4200.
-These entries appear to be densely packed information about the pump state during each pulse event that are not understood at this time.
-Type $50 dumps the last 50 entries from the log
-(or less, depending on log length).
+Pod information response type $50 dumps the last fifty 32-bit entries from the flash log at $4200.
+These entries have information for each pulse delivered as described in [[Flash Log Entry]].
+These fifty flash log entries corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
 OFF 1  2  3 4  5 6 7 8
 02 LL 50 IIII XXXXXXXX ...
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* is 4N+3 where N is the number of entries in the response.
+* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of dword flash log entries in the response
 * `50` (1 byte) [$2]: *type* of this status format is $50
-* `IIII` (2 bytes) [$3:$4]: index of last dword log entry
+* `IIII` (2 bytes) [$3:$4]: index of last dword log entry returned (should be the total \# of pulses delivered)
 * `XXXXXXXX`... (4N bytes) [$5:--]: N dwords log entries
 
 [[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
@@ -208,17 +207,19 @@ OFF 1  2  3 4  5 6 7 8
 
 ## Type 51
 
-Pod information response type $51 is similar to type $50,
-except it dumps (up to) 50 entries
-before the last 50 (decimal) dumped by type $50.
+Pod information response type $51 is similar to Type $50,
+except it returns (up to) fifty 32-bit flash log entries as described in [[Flash Log Entry]].
+before the last fifty entries returned by Type 50.
+If the typical fifty flash log entries are returned (2.5U of insulin delivery),
+this corresponds the info for the last 5U to 2.5U of insulin delivered.
 ```
 OFF 1  2  3 4  5 6 7 8
 02 LL 51 NNNN XXXXXXXX ...
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* is 4N+3 where N is the number of dword entries in the response.
+* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of dword flash log entries in the response
 * `51` (1 byte) [$2]: *type* of this status format is $51
-* `NNNN` (2 bytes) [$3:$4]: the number of dword log entries
+* `NNNN` (2 bytes) [$3:$4]: the number of dword log entries returned (normally `0032` = 50)
 * `XXXXXXXX` (4N bytes) [$5:--]: N dwords log entries
 
 [[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
