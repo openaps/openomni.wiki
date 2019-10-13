@@ -4,11 +4,12 @@ Communications
 * [[Protocol]]
 * [Radio Frequencies](RF-Modulation)
 * [Packet Exchange](https://github.com/openaps/openomni/tree/master/analysis/packets)
-* [Message Structure](Message-Structure)
-* [Message Types](Message-Types)
+* [[Message Structure]]
+* [[Message Types]]
 * [Message Checksum](Message-Body-Checksum)
 * [[Nonce]]
 * [Fault Event Codes](Fault-event-codes)
+* [[Flash Log Entry]]
 
 Message decoding
 * [Packet-Captures](Packet-Captures)
