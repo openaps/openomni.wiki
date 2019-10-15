@@ -14,7 +14,7 @@ https://github.com/itsmojo/rileylink_ios/wiki.
 
 The 32-bit (dword) flash log entries have the following form:
 ```
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee0a`
    * `eeeeee` = 6-bit encoder count (byte_71 & 0x3F)
@@ -28,7 +28,7 @@ eeeeee0a pppliiib cccccccc degggggg
    * `cccccccc` = w0 / 2 (if `ppp` != 0) or 0
  * `degggggg`
    * `d` = 1-bit last analog comparator read (byte_27B & 1)
-   * `e` = 1-bit flag for validate_encoder_count() $4n fault with Tab5[0x10] == 0 (byte_B96 & 1)
+   * `f` = 1-bit fault flag for validate_encoder_count() $4n fault with Tab5[0x10] == 0 (byte_B96 & 1)
    * `gggggg` = signed 6-bit last encoder value computed (last value from byte_BE3[] & 0x3F), 0 is nominal value
 
 byte_280 is incremented on each 1/8 of a second tick during an immediate bolus
@@ -84,7 +84,7 @@ The 50 dword flash log entries from slots 187 to 236 returned are as follows:
 Detailed analysis for the last flash log entry (slot 236) which was `51213e00`.
 ```
 01010001 00100001 00111110 00000000
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = 0x14 = 20, encoder count (byte_71)
  * `a` = 1, LOAD2 (byte_11E)
@@ -94,7 +94,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = 0x3e = 62 (2 x w0 calculation)
  * `d` = 0, last analog comparator read value (byte_27B)
- * `e` = 0, no $4n fault with Tab5[0x10] == 0 (byte_B96)
+ * `f` = 0, no $4n fault with Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = 0, last normalized encoder count (from byte_BE3[])
 
 Since `cccccccc` = 62 and `b` = 1, w0 was 62 x 2 + 1 = 125 and `LOADCNT` was (125 * 1000) / 976 = 128.
@@ -125,7 +125,7 @@ The fifty dword flash log entries from slots 137 to 186 returned are as follows:
 Detailed analysis for the first flash log entry (slot 137) which was `5421223f`.
 ```
 01010100 00100001 00100010 00111111
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = 0x15 = 21, encoder count (byte_71)
  * `a` = 1, LOAD2 (byte_11E)
@@ -135,7 +135,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = 0x21 = 33 (2 x w0 calculation)
  * `d` = 0, last analog comparator read value (byte_27B)
- * `e` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
+ * `f` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = 0x3F = (a 6-bit signed value) = -1, last normalized encoder count (from byte_BE3[])
 
 Since `cccccccc` = 33 and `b` = 1, w0 was 33 x 2 + 1 = 67 and `LOADCNT` was (67 * 1000) / 976 = 68.
@@ -165,7 +165,7 @@ the beginning of a second consecutive 30U bolus after 72 hours of Pod use.
 Detailed analysis for the last flash log entry (slot 2753) which was `7c73bc40`:
 ```
 01111100 01110011 10111100 01000000
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = `011111` = 0x1F = 31, encoder count (byte_71)
  * `a` = 0, LOAD1 (byte_11E)
@@ -175,7 +175,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
  * `d` = 0, last analog comparator read value (byte_27B)
- * `e` = 1, a 0x4x fault when Tab5[0x10] == 0 (byte_B96)
+ * `f` = 1, a 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
 w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 386.
@@ -184,7 +184,7 @@ Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 w
 Detailed analysis for the first entry returned in last 50 entries (slot 2704) which was `1d73bc80`:
 ```
 00011101 01110011 10111100 10000000
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = `000111` = 7, encoder count (byte_71)
  * `a` = 1, LOAD2 (byte_11E)
@@ -194,7 +194,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
  * `d` = 0, last analog comparator read value (byte_27B)
- * `e` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
+ * `f` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
 w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
@@ -218,7 +218,7 @@ Detailed analysis for the last flash log entry returned in this call
 (slot 2703, 51st from last entry) which was `1873bc80`:
 ```
 00011000 01110011 10111100 10000000
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = `000110` = 6, encoder count (byte_71)
  * `a` = 0, LOAD1 (byte_11E)
@@ -228,7 +228,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
  * `d` = 1, last analog comparator read value (byte_27B)
- * `e` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
+ * `f` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
 w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
@@ -238,7 +238,7 @@ Detailed analysis for the first flash log entry returned in this call
 (slot 2654, 100th from last entry) which was `1d73bc82`:
 ```
 00011101 01110011 10111100 10000010
-eeeeee0a pppliiib cccccccc degggggg
+eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee` = `000111` = 7, encoder count (byte_71)
  * `a` = 1, LOAD2 (byte_11E)
@@ -248,7 +248,7 @@ eeeeee0a pppliiib cccccccc degggggg
  * `b` = 1, low bit of the w0 calculation
  * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
  * `d` = 1, last analog comparator read value (byte_27B)
- * `e` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
+ * `f` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
  * `gggggg` = `000010` = 2, last normalized encoder count (from byte_BE3[])
 
 w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
