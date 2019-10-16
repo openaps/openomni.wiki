@@ -312,7 +312,8 @@ NNNN=$00ec = 236 pulses delivered
 ```
 
 
-Simplified MessageLog entries with selected comments from a Loop Report after a $40 fault
+Simplified MessageLog entries with selected comments from a Loop `Issue Report`
+after an induced $40 fault 
 during the start of second consecutive 30U bolus after 72 hours:
 ```
 2019-10-11 23:43:17 send    1f04145f181f 1a0e61a1b09402015a01258002580258170dc0177000030d40000000000000 // start of second consecutive 30U bolus
