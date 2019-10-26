@@ -1,20 +1,33 @@
 # 02 Pod Information Response
 
 The 02 response provides Pod information,
-typically responding to a [[Command 0E Status Request]].
+typically responding to a
+[[$0E Status Request|Command-0E-Status-Request]].
 There are multiple types of 02 responses,
 selected by the third byte (the first data byte)
 of the 0xE request.
-This type is echoed in the third byte
+Except for the type 0 request,
+this type is echoed in the third byte
 (the first data byte) of the 02 response.
-
 
 ## Type 0
 
-The most common Pod information response to a $0E status request command is type 0.
-This request returns a [[Command 1D Status response]],
-unless there is a fault event.
-For fault events a 02 response type 2 (below) is returned.
+The most typical [[$0E status request|Command-0E-Status-Request]] command is type 0
+which returns a generic non-fault response described in [[$1D Status Response|Command-1D-Status-response]].
+The Pod information response type 0 (AKA [[$1D Status Response|Command-1D-Status-response]])
+is also the non-fault response for the following commands as outlined in [[Message Types]]:
+[[$08|Command-08-Configure-Delivery-Flags]],
+[[$11|Command-11-Acknowledge-Alerts]],
+[[$19|Command-19-Configure-Alerts]],
+[[$1A|Command-1A-Insulin-Schedule]]
+(from the
+[[$13|Command-13-Extra-Basal]],
+[[$16|Command-16-Temp-Basal]] &
+[[$17|Command-17-Bolus-extra]] sub-commands),
+[[$1C|Command-1C-Deactivate-Pod]],
+[[$1E|Command-1E-Beep-Configure]]
+and
+[[$1F|Command-1F-Cancel-Request]].
 
 
 ## Type 1
@@ -59,7 +72,7 @@ In this example a 2 hour suspend is being deactivated after 2:30 hours
 
 The type 2 Pod information response provides information on a fault event.
 This response can be returned by the Pod for any command on a Pod fault (a Pod screamer)
-or can be explicitly requested with a Type 2 [[Command 0E Status Request]].
+or it can be explicitly requested anytime using a Type 2 [[Command 0E Status Request]].
 ```
 OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
@@ -73,12 +86,12 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 2: Temp basal active, exclusive of 1 bit
   * 4: Immediate bolus active, exclusive of 8 bit
   * 8: Extended bolus active, exclusive of 4 bit  
-* `LLLL` (2 bytes) [$5:$6]: 0.05U insulin pulses not delivered
+* `LLLL` (2 bytes) [$5:$6]: # of 0.05U bolus pulses not delivered
 * `MM` (1 byte) [$7]: message sequence number (saved B9>>2)
-* `NNNN` (1 bytes) [$8:$9]: total # of pulses delivered
+* `NNNN` (1 bytes) [$8:$9]: total # of pulses delivered during life of Pod
 * `PP` (1 byte) [$A]: original logged fault event, if any
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
-* `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining if <= 50U or $3ff if > 50U
+* `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining in reservoir if <= 50U or $3ff if > 50U
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
 * `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
 (1 << alert \#)
@@ -170,7 +183,7 @@ OFF 1  2  3  4  5
 * `NN` (1 byte) [$4]: \# of bytes from flash storage
 * `XX`... (`NN` bytes) [$5:$7D]: data from flash memory starting at $4000
 
-The \# of bytes returned for this response type is always $79 for the reference Pod
+The \# of bytes returned for this response type is always $79 for the reference firmware version 2.7.0
 and thus `LL` will always be $7c.
 ```
 02 LL 46 00 NN XX ...
