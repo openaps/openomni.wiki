@@ -23,7 +23,7 @@ The $1D status response has the following form:
    * `0000` 4 zero bits
    * `ppppppppppppp` 13 bits, Total 0.05U insulin pulses
    * `ssss` 4 bits, message sequence number (saved B9>>2)
-   * `nnn nnnn nnnn` 11 bits, 0.05U Insulin pulses not delivered if cancelled by user
+   * `nnn nnnn nnnn` 11 bits, 0.05U bolus insulin pulses not yet delivered
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
    * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
