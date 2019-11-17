@@ -26,7 +26,7 @@ eeeeee0a pppliiib cccccccc dfgggggg
    * `b` = w0 & 1 (low bit of the w0 calculation)
  * `cccccccc`
    * `cccccccc` = w0 / 2 (if `ppp` != 0) or 0
- * `degggggg`
+ * `dfgggggg`
    * `d` = 1-bit last analog comparator read (byte_27B & 1)
    * `f` = 1-bit fault flag for validate_encoder_count() $4n fault with Tab5[0x10] == 0 (byte_B96 & 1)
    * `gggggg` = signed 6-bit last encoder value computed (last value from byte_BE3[] & 0x3F), 0 is nominal value
