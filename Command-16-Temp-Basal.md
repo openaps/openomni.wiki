@@ -413,5 +413,8 @@ Many fixed rate temporary basal for 1/2 hour examples can found
 
 ## Restrictions
 
-This $16 subcommand for temporary basal can only be used when the current [[Pod Progress State]]
+The $16 subcommand for temporary basal can only be used when the current [[Pod Progress State]]
 is between 8 and 12 and no temporary bolus is currently active.
+The $16 subcommand must always appear directly after the
+[[$1A Command for Table 1|Command-1A-Table-1]] (Temporary Basal Schedule)
+and cannot be combined with any other commands in the same message.
