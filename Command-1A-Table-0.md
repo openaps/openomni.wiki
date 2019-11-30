@@ -529,6 +529,8 @@ Most of the data for the above example basal schedules were taken from
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 0 (Basal Schedule) is restricted are those of the accompanying [[$13 Basal Schedule|Command-13-Extra-Basal#Restrictions]] subcommand.
-The $1A Command for Table 0 (Basal Schedule) and accompanying [[$13 Basal Schedule|Command-13-Extra-Basal]]
-subcommand must occur together and cannot be combined with any other commands in the same message.
+The restrictions for use of the $1A Command for Table 0 (Basal Schedule) are those of the accompanying
+[[$13 Basal Schedule|Command-13-Extra-Basal#Restrictions]] subcommand.
+The $13 subcommand must always appear directly after the
+[[$1A Command for Table 0|Command-1A-Table-0]] (Basal Schedule)
+and cannot be combined with any other commands in the same message.
