@@ -40,3 +40,12 @@ The basic commands that require use of the nonce are:
 
 The nonce is always the four bytes of the command immediately after
 the mtype and length bytes for the commands that require its use.
+
+## Implementation Notes
+A message to the Pod can consist of one or more commands.
+In general nonce related commands can be combined into a single message
+(using the same nonce value for all of the nonce commands) along with non-nonce commands.
+The [0x1A Insulin Schedule](Command-1A-Insulin-Schedule) command is unique and must always
+must occur in pair with its subsequent follow on subcommand in a single message without any additional commands.
+On a bad nonce response, all the nonce commands in the original message should be
+updated to use the new recalculated nonce value before retransmission of the message.
