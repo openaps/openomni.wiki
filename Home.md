@@ -1,37 +1,42 @@
 # Openomni Wiki
+
 Welcome to the openomni wiki! 
-Here we describe how the Omnipod and PDM communicate with each other. 
+Here we describe how the Eros Omnipod (the previous Omnipod before the bluetooth enabled Omnipod DASH) and PDM communicate with each other. 
+Because of the Pod is designed to be controlled by a single controller, we have to completely replace the PDM to use it for DIY closed loop.
+Read further if you want to help writing device drivers for use with OpenAPS or AndroidAPS in combination with an Omnipod Eros!
 
-Because of the pod's safety mechanism of erring out when it gets direction from two devices, we have to completely replicate the PDM. Sending a single basal will not be enough. It's the initialization, setting the programs, etc. And we have to have the ability to set up at least some of the basic profiles in whatever application we choose to program the pod so that it can have the normal basals in addition to all the temporary changes. Read further if you want to help writing device drivers for use with OpenAPS or AndroidAPS in combination with an Omnipod! 
+The original [test branch](https://github.com/LoopKit/Loop/tree/omnipod-testing) of Loop was released for public testing in April 2019
+to use the Omnipod with Loop using a [Rileylink](https://getrileylink.org).
+There have been several fixes and improvements since this testing release was originally released.
+At this time for Loop Omnipod test use,
+it is currently recommended to use the [dev branch](https://github.com/LoopKit/Loop/tree/dev).
 
-We have a [test branch](https://github.com/LoopKit/Loop/tree/omnipod-testing) publicly available to use the Omnipod with Loop using a [Rileylink](https://getrileylink.org)!
+## PDM/Pod Communication Decode
 
-## How to read PDM/POD messages
-We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat), but when we needed extra data from the sub messages which were being send, we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
+We first started decoding with this Python [openomni RFcat reader](https://github.com/openaps/openomni/blob/master/openomni/bin/omni_listen_rfcat),
+but when we needed extra data from the sub messages which were being send,
+we switched to a more detailed C program running on Linux to sniff RF packets using a much cheaper RTLSDR dongle.
 
-Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlomni
+Run Linux or create a Virtual Machine with Linux using Virtualbox or Parallels and go to this repo to install the software: https://github.com/ps2/rtlomni.
 
-For the previously used openomni setup you can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni). or for a windows machine this install guide: [[Alternate installation instructions for using RFcat]]
+For the previously used openomni setup you can follow the readme guide on OSX computers on the [main page](https://github.com/openaps/openomni)
+or for a Windows machine this install guide: [[Alternate installation instructions for using RFcat]].
 
 ## Communications
 
-* The protocol is described top-to-bottom at **[Protocol](Protocol)**.
-* Communications between PDM and pod are sent over **[radio frequencies](RF-Modulation)**.
-* The lowest level of information exchange is **[packet exchange](https://github.com/openaps/openomni/tree/master/packets)**.
-* Packets are assembled into a specific **[message structure](Message-Structure)**.
-* We've managed to get the CRC and Nonce decoded to establish a proper communication between the PDM and POD.
-* We are currently working on understanding the different **[Message Types](Message-Types)**.
+* The protocol is described top-to-bottom in **[[Protocol|Protocol]]**.
+* Communications between PDM and Pod are sent over **[[radio frequencies|RF-Modulation]]**.
+* The lowest level of information exchange is
+**[Packet Exchange](https://github.com/openaps/openomni/tree/master/analysis/packets)**.
+* Packets are assembled into a specific **[[Message Structure|Message-Structure]]**.
+* Messages to the Pod consist of one or more **[[Commands|Message-Types#Commands]]**. 
+* Messages from the Pod consist of a single **[[Response|Message-Types#Responses]]**. 
 
-## How to help
-
-Please add pages using [this convention](How-to-add-a-new-packet-Page) containing packet captures, along with what you were doing to cause the packet exchange. For example, if it's a temp basal command, describe the % change and duration you selected in the UI, and then add your capture here:
- 
-**[Packet-Captures](Packet-Captures)**
-
-We are still focussing on failures with the Pod. So if you can help record these types that would be great!
+We are currently refining and getting a better understanding on how to best control the Eros Pod with DIY Loop and other closed loop DIY software.
 
 ## Roadmap
-We also need help in development of 3 types of device drivers to integrate in the 3 main solutions currently available:
+
+Help is currently needed for 3 types of device drivers to integrate in the 3 DIY closed loop solutions:
 1. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
 2. [RileyLink for AndroidAPS](https://github.com/andyrozman/RileyLinkAAPS) Android device driver
-3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/omnipod-testing) for further refinement
+3. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/dev) for further refinement
