@@ -1,18 +1,19 @@
-# Flash Log Entry
+# Pulse Log Entry
 
 The Omnipod maintains a log in flash memory of 32-bit entries
 for each pulse delivery event during its operation.
 During normal use with a PDM,
-up to 100 of these flash log entries (i.e., the last 5.0U of delivered)
+up to 100 of these pulse log entries (i.e., the last 5.0U of delivered)
 are read out by the PDM during Pod deactivation using the
 [Status Request](Command-0E-Status-Request) Type 50 and Type 51 which will return the
 [02 Response, Type 50](Command-02-Pod-Information-Response#Type-50) and
 [02 Response, Type 51](Command-02-Pod-Information-Response#Type-51) respectively.
-At this time there is no UI to read these flash log entries in Loop `dev`.
-However a `Read Flash Log` command can be found in the private rileylink_ios branch found here:
-https://github.com/itsmojo/rileylink_ios/wiki.
+The [Omnikit Command Tester](https://omnikit-commands-tester.herokuapp.com)
+is currently being updated to display the results of these commands manually
+captured in the newer version of Loop using a new `Read Pulse Log` command.
 
-The 32-bit (dword) flash log entries have the following form:
+
+The 32-bit (dword) pulse log entries have the following form:
 ```
 eeeeee0a pppliiib cccccccc dfgggggg
 ```
@@ -32,7 +33,7 @@ eeeeee0a pppliiib cccccccc dfgggggg
    * `gggggg` = signed 6-bit last encoder value computed (last value from byte_BE3[] & 0x3F), 0 is nominal value
 
 byte_280 is incremented on each 1/8 of a second tick during an immediate bolus
-and then reset to 0 when the pulse is delivered and the flash log entry created.
+and then reset to 0 when the pulse is delivered and the pulse log entry created.
 Since `iii` is byte_280/2, each higher value represents a quarter of a second and
 since `iii` is a 3-bit value, it can represents between 0 and < 2 seconds
 (which is the timing between pulses when delivering an immediate bolus).
@@ -55,10 +56,10 @@ The last 10 counts are stored in byte_BE3[].
 
 ## Example #1 $6a basal fault with PDM
 
-The Pod flash logs reads are the largest messages returned from the Pod.
+The Pod pulse logs reads are the largest messages returned from the Pod.
 Many of the capture logs are missing one of of the CON packets for these messages
-and thus do not have the full 50 32-bit flash log entries.
-This analysis of the PDM request for the Pod flash log entries at Pod shutdown was taken from
+and thus do not have the full 50 32-bit pulse log entries.
+This analysis of the PDM request for the Pod pulse log entries at Pod shutdown was taken from
 [0.05 Insulin not delivered with deactivation](0.05-Insulin-not-delivered-with-deactivation-(Lytrix))
 after a $6a fault had occurred:
 
@@ -72,7 +73,7 @@ OFF 1  2  3 4  5 6 7 8
 * `LL` = 0xcb or 205 (4N+5), N = 50
 * `IIII` = 0x00ec = 236, the index of last dword log entry (# of pulses delivered)
 
-The 50 dword flash log entries from slots 187 to 236 returned are as follows:
+The 50 dword pulse log entries from slots 187 to 236 returned are as follows:
 ```
 50203301 55213e81 58213381 5d203d81 002032bf 05203ebf 082132bf 0d213fbf 102033bf 15213dbf
 182033bf 1d203bbf 202132bf 25213d3f 2821333f 2d213d3f 3021343f 35213d3f 3820333f 3d203e3f
@@ -81,7 +82,7 @@ The 50 dword flash log entries from slots 187 to 236 returned are as follows:
 2c203700 31213c00 34213600 39203e00 3c203700 41213e00 44213600 49203e00 4c203600 51213e00
 ```
 
-Detailed analysis for the last flash log entry (slot 236) which was `51213e00`.
+Detailed analysis for the last pulse log entry (slot 236) which was `51213e00`.
 ```
 01010001 00100001 00111110 00000000
 eeeeee0a pppliiib cccccccc dfgggggg
@@ -111,9 +112,9 @@ OFF 1  2  3 4  5 6 7 8
 * `NNNN` = 0x0032 = 50, number of dword log entries returned
 
 Note that `NNNN` will always be `0032` for a Type 51 Pod Information read
-after the Pod has delivered 5.0U since the flash log will then have at least 100 entries.
+after the Pod has delivered 5.0U since the pulse log will then have at least 100 entries.
 
-The fifty dword flash log entries from slots 137 to 186 returned are as follows:
+The fifty dword pulse log entries from slots 137 to 186 returned are as follows:
 ```
 5421223f 592129bf 5c2023bf 612129bf 00202380 05202980 08202380 0d212c80 10202580 15202f80
 18212680 1d213080 20202880 25203180 28202a00 2d203600 30212b00 35213700 38202d00 3d213800
@@ -122,7 +123,7 @@ The fifty dword flash log entries from slots 137 to 186 returned are as follows:
 28203101 2d213901 30213101 35203901 38213001 3d203b01 40213001 45213b01 48203201 4d203c01
 ```
 
-Detailed analysis for the first flash log entry (slot 137) which was `5421223f`.
+Detailed analysis for the first pulse log entry (slot 137) which was `5421223f`.
 ```
 01010100 00100001 00100010 00111111
 eeeeee0a pppliiib cccccccc dfgggggg
@@ -144,7 +145,7 @@ Since the last normalized encoder count (byte_71 - 25) was -1, the last byte_71 
 
 ## Example #2 $40 bolus fault with Loop
 
-This analysis is for the results of a Loop `Read Flash Log` command from
+This analysis is for the results of a Loop `Read Pulse Log` command from
 https://github.com/itsmojo/rileylink_ios/wiki
 being manually run after an induced $40 fault which occurred during
 the beginning of a second consecutive 30U bolus after 72 hours of Pod use.
@@ -162,7 +163,7 @@ the beginning of a second consecutive 30U bolus after 72 hours of Pod use.
 3173bc00 3473bc00 3973bc00 3c738d00 4173bc00 4473bc00 4973bc00 4c739400 5173bc00 54728b00
 5973bc00 5c728b00 6171bc00 64307a00 6974be00 6c73bc00 7173bc00 7473bc00 7973bc00 7c73bc40
 ```
-Detailed analysis for the last flash log entry (slot 2753) which was `7c73bc40`:
+Detailed analysis for the last pulse log entry (slot 2753) which was `7c73bc40`:
 ```
 01111100 01110011 10111100 01000000
 eeeeee0a pppliiib cccccccc dfgggggg
@@ -214,7 +215,7 @@ Entries 2654..2703:
 3173bc00 3473bc00 3973bc00 3c73bc00 4173bc00 4473bc00 4973bc00 4c73bc00 5173bc00 5473bc00
 5973bc80 5c73bc80 6173bc80 0073bc80 0572bc80 0873bc80 0d73bc80 1053bc80 1573bc80 1873bc80
 ```
-Detailed analysis for the last flash log entry returned in this call
+Detailed analysis for the last pulse log entry returned in this call
 (slot 2703, 51st from last entry) which was `1873bc80`:
 ```
 00011000 01110011 10111100 10000000
@@ -234,7 +235,7 @@ eeeeee0a pppliiib cccccccc dfgggggg
 w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
-Detailed analysis for the first flash log entry returned in this call
+Detailed analysis for the first pulse log entry returned in this call
 (slot 2654, 100th from last entry) which was `1d73bc82`:
 ```
 00011101 01110011 10111100 10000010
@@ -308,7 +309,7 @@ PP=$6a fault, RRRR=$03ff or >= 50U remaining,
 LLLL=$0001 or 0.05U not delivered (basal pulse failure),
 SSSS=$026b = 619 min or 10h19m,
 NNNN=$00ec = 236 pulses delivered
-236 == # of flash log entries returned in type 50 flash log read return
+236 == # of pulse log entries returned in type 50 pulse log read return
 ```
 
 
@@ -322,9 +323,9 @@ during the start of second consecutive 30U bolus after 72 hours:
 2019-10-11 23:43:23 receive 1f04145f240a 1d69055e42570043bfd9 // Some time around 23:44:00 the Pod faults
 2019-10-11 23:44:09 send    1f04145f2807 1f0501f8fb5700 // manual `Read Pod Status` (to fetch fault info)
 2019-10-11 23:44:10 receive 1f04145f2c18 0216020d000252080ac14010ef03d410ef000019b709030d // $40 fault information returned (see below)
-2019-10-11 23:44:27 send    1f04145f3003 0e0150 // manual `Read Flash Log` (manually run to fetch flash log)
+2019-10-11 23:44:27 send    1f04145f3003 0e0150 // manual `Read Pulse Log` (manually run to fetch pulse log)
 2019-10-11 23:44:33 receive 1f04145f34cd 02cb500ac11d73bc802073bc002573bc002873bc002d73bc003073bc003573bc003873bc003d73bc004073bc004573bc004873bc004d73bc005073bc005573bc005873bc805d73bc806073bc800173bc800473bc800973bc800c73bc801173bc801472bd801973bc801c73bc002173bc002473bc002972bd002c738d003173bc003473bc003973bc003c738d004173bc004473bc004973bc004c7394005173bc0054728b005973bc005c728b006171bc0064307a006974be006c73bc007173bc007473bc007973bc007c73bc40
-2019-10-11 23:44:34 send    1f04145f3803 0e0151 // type $51 pod info request as part of `Read Flash Log`
+2019-10-11 23:44:34 send    1f04145f3803 0e0151 // type $51 pod info request as part of `Read Pulse Log`
 2019-10-11 23:44:40 receive 1f04145f3ccd 02cb5100321d73bc822073bc022573bc022873bc022d73bc023073bc023573bc023873bc023d73bc024073bc024573bc024853bc024d73bc025073bc025573bc025873bc825d73bc826073bc820173bc800473bc800973bc800c73bc801173bc801473bc801973bc801c73bc802173bc802473bc002973bc002c53bc003173bc003473bc003973bc003c73bc004173bc004473bc004973bc004c73bc005173bc005473bc005973bc805c73bc806173bc800073bc800572bc800873bc800d73bc801053bc801573bc801873bc80
 
 $40 Fault Information returned at 2019-10-11 23:44:10:
@@ -334,5 +335,5 @@ PP=$40 fault, RRRR=$03d4 = 980 pulses remaining (49.0U) in reservoir
 LLLL=$0252=594 pulses or 29.7U not delivered
 SSSS=$10ef = 4335 min or 72h15m
 NNNN=$ac1 = 2753 pulses or 137.65U delivered
-2753 pulses == # of flash log entries returned in type 50 flash log read return
+2753 pulses == # of pulse log entries returned in type 50 pulse log read return
 ```
