@@ -10,7 +10,7 @@ Each command received from the Pod will generate a response. Once a Pod is succe
 ### OmniKit Implementation
 Links are provided to the `dev` branch source files for various commands, responses and support routines in the OmniKit implementation of [Loop](https://www.loopdocs.org) as a reference and to aid developers for other platforms. Development of earlier code like [commands.py](https://github.com/openaps/openomni/blob/master/rfcatomni/openomni/commands.py) or [rtlomni](https://github.com/F5OEO/rtlomni) were never completed and links for selected portions are no longer being provided here until someone steps up to finish these efforts.
 
-## Commands (to Pod)
+## Commands
 
 | Command # | Type | Normal Response | OmniKit Implementation |
 | --------------- | ---- | ----------- | ---------------------------------------------- |
@@ -39,7 +39,7 @@ Links are provided to the `dev` branch source files for various commands, respon
 | [`0x1E` Set Beep Options](Command-1E-Beep-Configure) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [SetBeepOpionsCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/SetBeepOptionsCommand.swift) |
 | [`0x1F` Cancel Delivery](Command-1F-Cancel-Request) | | [`0x1D` Pod Status Response](Command-1D-Status-response) | [CancelDeliveryCommand.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/MessageTransport/MessageBlocks/CancelDeliveryCommand.swift), [AlertSlot.swift](https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/Model/AlertSlot.swift) |
 
-## Responses (from Pod)
+## Responses
 
 | Response # | Type | Notes | OmniKit Implementation |
 | ------------- | ----- | ------------ | --------------------------------------------------------- |
