@@ -9,7 +9,7 @@ Communications
 * [Message Checksum](Message-Body-Checksum)
 * [[Nonce]]
 * [Fault Event Codes](Fault-event-codes)
-* [[Flash Log Entry]]
+* [[Pulse Log Entry]]
 
 Message decoding
 * [Packet-Captures](Packet-Captures)
