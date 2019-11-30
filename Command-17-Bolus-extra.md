@@ -326,5 +326,8 @@ The `ZZZZZZZZ` value of `0187ae6e` = 25,668,230/100,000 =
 
 ## Restrictions
 
-This $17 subcommand for bolus can only be used when the current [[Pod Progress State]]
+The $17 subcommand for bolus can only be used when the current [[Pod Progress State]]
 is 3, 6 or between 8 and 12 and no bolus (ether immediate or extended) is currently active.
+The $17 subcommand must always appear directly after the
+[[$1A Command for Table 2|Command-1A-Table-2]] (Bolus)
+and cannot be combined with any other commands in the same message.
