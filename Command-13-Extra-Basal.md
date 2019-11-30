@@ -199,4 +199,8 @@ napp of $700b [8 half hours at 11 pulses per half hour or 4 hours at 1.1 U/h]
 
 ## Restrictions
 
-This $13 subcommand to set basal schedule can only be used when the current [[Pod Progress State]] is 5, 6 or between 8 and 12.
+The $13 subcommand to set the basal schedule can only be used when the current
+[[Pod Progress State]] is 5, 6 or between 8 and 12.
+The $13 subcommand must always appear directly after the
+[[$1A Command for Table 0|Command-1A-Table-0]] (Basal Schedule)
+and cannot be combined with any other commands in the same message.
