@@ -651,5 +651,7 @@ Various 12 hour high temp basal rates results:
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 1: Temporary Basal is restricted are
+The conditions for when use of a $1A Command for Table 1 (Temporary Basal) is restricted are
 those of the accompanying [[$16 Temp Basal|Command-16-Temp-Basal#Restrictions]] subcommand.
+The $1A Command for Table 1 (Temporary Basal) and its accompanying [[$16 Temp Basal|Command-16-Temp-Basal]]
+subcommand must occur together and cannot be combined with any other commands in the same message.
