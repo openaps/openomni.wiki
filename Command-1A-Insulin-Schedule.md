@@ -1,6 +1,6 @@
 # 0x1A Command: Insulin Schedules for Basal Patterns, Temp Basals and Boluses
 
-Several important messages include the "1A" command,
+Several important messages include the `$1A` command,
 which gives an insulin schedule based on the number of 0.05U pulses
 over 30 minute periods for all the various insulin delivery related commands:
 basal patterns, temp basals and boluses.
@@ -240,9 +240,11 @@ An element value of $6802 generates a 7 entry insulin schedule table of
 
 ## Restrictions
 
-The conditions for when use of a $1A Insulin Schedule Command is restricted are those of the accommanying 
+The conditions for when use of a $1A Insulin Schedule Command is restricted are those of the accompanying 
 [$13 Basal Schedule](Command-13-Extra-Basal#Restrictions) for basal schedule (*TableNum* = 0),
 [$16 Temp Basal](Command-16-Temp-Basal#Restrictions) for temp basal (*TableNum* = 1),
 or
 [$17 Bolus Extra](Command-17-Bolus-extra#Restrictions) for bolus (*TableNum* = 2)
 subcommand restrictions.
+The $1A Insulin Schedule Command and its subsequent subcommand must always occur together and
+cannot be combined with any other commands in the same message.
