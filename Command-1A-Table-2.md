@@ -268,7 +268,8 @@ the default 2 seconds between boluses that the Pod uses for normal immediate bol
 
 ## Restrictions
 
-The conditions for when use of a $1A Command for Table 2 (Bolus) is restricted are those of the accompanying 
-[$17 Bolus Extra](Command-17-Bolus-extra#Restrictions) subcommand.
-The $17 subcommand must always appear directly after the [[$1A Command for Table 2|Command-1A-Table-2]] (Bolus)
+The restrictions for use of the $1A Command for Table 2 (Bolus) are those of the accompanying
+[[$17 Bolus Extra|Command-17-Bolus-extra#Restrictions]] subcommand.
+The $17 subcommand must always appear directly after the
+[[$1A Command for Table 2|Command-1A-Table-2]] (Bolus)
 and cannot be combined with any other commands in the same message.
