@@ -10,7 +10,7 @@ are read out by the PDM during Pod deactivation using the
 [02 Response, Type 51](Command-02-Pod-Information-Response#Type-51) respectively.
 The [Omnikit Command Tester](https://omnikit-commands-tester.herokuapp.com)
 is currently being updated to display the results of these commands manually
-captured in the newer version of Loop using a new `Read Pulse Log` command.
+captured in newer versions of Loop having the `Read Pulse Log` command.
 
 
 The 32-bit (dword) pulse log entries have the following form:
@@ -24,9 +24,9 @@ eeeeee0a pppliiib cccccccc dfgggggg
    * `ppp` = 3-bit pulse mode: 0=None, 1=basal, 2=temp basal, 3=bolus, 4=extended bolus (byte_35F & 7)
    * `l` = 1-bit low reservoir signal value ((PTBD & 8) != 0)
    * `iii` = 3-bit immediate bolus tick counter / 2 ((byte_280/2) & 7)
-   * `b` = w0 & 1 (low bit of the w0 calculation)
+   * `b` = LoadCountVal & 1 (i.e., the low bit of the LoadCountVal)
  * `cccccccc`
-   * `cccccccc` = w0 / 2 (if `ppp` != 0) or 0
+   * `cccccccc` = LoadCountVal / 2 (if `ppp` != 0) or 0
  * `dfgggggg`
    * `d` = 1-bit last analog comparator read (byte_27B & 1)
    * `f` = 1-bit fault flag for validate_encoder_count() $4n fault with Tab5[0x10] == 0 (byte_B96 & 1)
@@ -38,7 +38,11 @@ Since `iii` is byte_280/2, each higher value represents a quarter of a second an
 since `iii` is a 3-bit value, it can represents between 0 and < 2 seconds
 (which is the timing between pulses when delivering an immediate bolus).
 
-w0 = (((`LOADCNT` & 0x1FF) * 1000) / 976); if w0 >= 488 w0++
+LoadCountVal is a 9-bit adjusted & rounded load count value as given by the following calculation
+which essentially adjusts `LOADCNT` up by 2.45% and then rounds up the result.
+```
+LoadCountCal = (((LOADCNT & 0x1FF) * 1000) + 488) / 976
+```
 
 byte_B96 is set in main_loop_control_pump() on a Pod fault where validate_encoder_count()
 returns a error which is not a 0x40 error with a non-zero Tab5[0x10].
@@ -92,13 +96,13 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = 1, pulse mode = basal (byte_35F)
  * `l` = 0, no low reservoir signal, ((PTBD & 8) == 0)
  * `iii` = 0, no immediate bolus tick counter active (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = 0x3e = 62 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = 0x3e = 62, LoadCountVal / 2
  * `d` = 0, last analog comparator read value (byte_27B)
  * `f` = 0, no $4n fault with Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = 0, last normalized encoder count (from byte_BE3[])
 
-Since `cccccccc` = 62 and `b` = 1, w0 was 62 x 2 + 1 = 125 and `LOADCNT` was (125 * 1000) / 976 = 128.
+Since `cccccccc` = 62 and `b` = 1, `LoadCountVal` was 62 x 2 + 1 = 125 and `LOADCNT` was (125 * 976) / 1000 = 122.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
 ### Pod Information Response Type 51
@@ -133,20 +137,19 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = 1, pulse mode = basal (byte_35F)
  * `l` = 0, no low reservoir signal, ((PTBD & 8) == 0)
  * `iii` = 0, no immediate bolus tick counter active (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = 0x21 = 33 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = 0x21 = 33, LoadCountVal / 2
  * `d` = 0, last analog comparator read value (byte_27B)
  * `f` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = 0x3F = (a 6-bit signed value) = -1, last normalized encoder count (from byte_BE3[])
 
-Since `cccccccc` = 33 and `b` = 1, w0 was 33 x 2 + 1 = 67 and `LOADCNT` was (67 * 1000) / 976 = 68.
+Since `cccccccc` = 33 and `b` = 1, `LoadCountVal` was 33 x 2 + 1 = 67 and `LOADCNT` was (67 * 976) / 1000 = 65.
 Since the last normalized encoder count (byte_71 - 25) was -1, the last byte_71 would have been 24.
 
 
 ## Example #2 $40 bolus fault with Loop
 
-This analysis is for the results of a Loop `Read Pulse Log` command from
-https://github.com/itsmojo/rileylink_ios/wiki
+This analysis is for the results of a Loop `Read Pulse Log` command
 being manually run after an induced $40 fault which occurred during
 the beginning of a second consecutive 30U bolus after 72 hours of Pod use.
 
@@ -173,13 +176,13 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = `011` = 3, pulse mode = bolus (byte_35F)
  * `l` = 1, low reservoir signal, ((PTBD & 8) != 0)
  * `iii` = 1, immediate bolus tick counter, 1/4 second has passed for this pulse (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = `10111100` = 0xbc = 188, LoadCountVal / 2
  * `d` = 0, last analog comparator read value (byte_27B)
  * `f` = 1, a 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
-w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 386.
+LoadCountVal = 188 x 2 + 1 = 377 and `LOADCNT` = 368.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
 Detailed analysis for the first entry returned in last 50 entries (slot 2704) which was `1d73bc80`:
@@ -192,13 +195,13 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = `011` = 3, pulse mode = bolus (byte_35F)
  * `l` = 1, low reservoir signal, ((PTBD & 8) != 0)
  * `iii` = 1, immediate bolus tick counter, 1/4 second has passed for this pulse (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = `10111100` = 0xbc = 188, LoadCountVal / 2
  * `d` = 0, last analog comparator read value (byte_27B)
  * `f` = 0, no 0x4x fault when Tab5[0x10] == 0 (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
-w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
+LoadCountVal = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 976 / 1000 = 368.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
 
@@ -226,13 +229,13 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = `011` = 3, pulse mode = bolus (byte_35F)
  * `l` = 1, low reservoir signal, ((PTBD & 8) != 0)
  * `iii` = 1, immediate bolus tick counter, 1/4 second has passed for this pulse (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = `10111100` = 0xbc = 188, LoadCountVal / 2
  * `d` = 1, last analog comparator read value (byte_27B)
  * `f` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
  * `gggggg` = `000000` = 0, last normalized encoder count (from byte_BE3[])
 
-w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
+LoadCountVal = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 368.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
 Detailed analysis for the first pulse log entry returned in this call
@@ -246,13 +249,13 @@ eeeeee0a pppliiib cccccccc dfgggggg
  * `ppp` = 3, pulse mode = bolus (byte_35F)
  * `l` = 1, low reservoir signal, ((PTBD & 8) != 0)
  * `iii` = 1, immediate bolus tick counter, 1/4 second has passed for this pulse (byte_280/2)
- * `b` = 1, low bit of the w0 calculation
- * `cccccccc` = `10111100` = 0xbc = 188 (2 x w0 calculation)
+ * `b` = 1, LoadCountVal & 1
+ * `cccccccc` = `10111100` = 0xbc = 188, LoadCountVal / 2
  * `d` = 1, last analog comparator read value (byte_27B)
  * `f` = 0, no a 0x4x fault when Tab5[0x10] (byte_B96)
  * `gggggg` = `000010` = 2, last normalized encoder count (from byte_BE3[])
 
-w0 = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 386.
+LoadCountVal = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 1000 / 976 = 368.
 Since the last normalized encoder count (byte_71 - 25) was 2, the last and last byte_71 was 27.
 
 
