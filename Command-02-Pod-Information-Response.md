@@ -198,7 +198,7 @@ and thus `LL` will always be $7c.
 
 ## Type 50
 
-Pod information response type $50 dumps the last fifty 32-bit entries from the pulse log stored starting at $4200.
+Pod information response type $50 dumps the last fifty dword pulse log entries stored starting at $4200.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 These fifty pulse log entries corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
@@ -221,9 +221,9 @@ OFF 1  2  3 4  5 6 7 8
 ## Type 51
 
 Pod information response type $51 is similar to Type $50,
-except it returns (up to) fifty 32-bit pulse log entries as described in [[Pulse Log Entry]].
+except it returns (up to) fifty dword pulse log entries as described in [[Pulse Log Entry]]
 before the last fifty entries returned by Type 50.
-If the typical fifty pulse log entries are returned (2.5U of insulin delivery),
+If the typical fifty pulse log entries are returned (i.e., 2.5U of insulin delivery),
 this corresponds the info for the last 5U to 2.5U of insulin delivered.
 ```
 OFF 1  2  3 4  5 6 7 8
