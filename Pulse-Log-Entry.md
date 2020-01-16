@@ -18,19 +18,19 @@ The 32-bit (dword) pulse log entries have the following form:
 eeeeee0a pppliiib cccccccc dfgggggg
 ```
  * `eeeeee0a`
-   * `eeeeee` = 6-bit encoder count (byte_71 & 0x3F)
+   * `eeeeee` = 6-bit unsigned encoder count (byte_71 & 0x3F)
    * `a` 1-bit pump driving flag, LOAD1=0 or LOAD2=1 (byte_11E & 1)
  * `pppliiib`
-   * `ppp` = 3-bit pulse mode: 0=None, 1=basal, 2=temp basal, 3=bolus, 4=extended bolus (byte_35F & 7)
+   * `ppp` = 3-bit pulse mode: `000`=None, `001`=basal, `010`=temp basal, `011`=bolus, `100`=extended bolus (byte_35F & 7)
    * `l` = 1-bit low reservoir signal value ((PTBD & 8) != 0)
-   * `iii` = 3-bit immediate bolus tick counter / 2 ((byte_280/2) & 7)
+   * `iii` = 3-bit unsigned immediate bolus tick counter / 2 ((byte_280/2) & 7)
    * `b` = LoadCountVal & 1 (i.e., the low bit of the LoadCountVal)
  * `cccccccc`
    * `cccccccc` = LoadCountVal / 2 (if `ppp` != 0) or 0
  * `dfgggggg`
    * `d` = 1-bit last analog comparator read (byte_27B & 1)
    * `f` = 1-bit fault flag for validate_encoder_count() $4n fault with Tab5[0x10] == 0 (byte_B96 & 1)
-   * `gggggg` = signed 6-bit last encoder value computed (last value from byte_BE3[] & 0x3F), 0 is nominal value
+   * `gggggg` = signed 6-bit last computed encoder value (last value from byte_BE3[] & 0x3F), 0 is nominal value
 
 byte_280 is incremented on each 1/8 of a second tick during an immediate bolus
 and then reset to 0 when the pulse is delivered and the pulse log entry created.
@@ -38,8 +38,8 @@ Since `iii` is byte_280/2, each higher value represents a quarter of a second an
 since `iii` is a 3-bit value, it can represents between 0 and < 2 seconds
 (which is the timing between pulses when delivering an immediate bolus).
 
-LoadCountVal is a 9-bit adjusted & rounded load count value as given by the following calculation
-which essentially adjusts `LOADCNT` up by 2.45% and then rounds up the result.
+LoadCountVal is an unsigned 9-bit adjusted & rounded load count value as given by the following calculation
+which essentially adjusts `LOADCNT` up by 2.45% and rounds up the result.
 ```
 LoadCountCal = (((LOADCNT & 0x1FF) * 1000) + 488) / 976
 ```
@@ -52,7 +52,8 @@ Possible validate_encoder_count() errors:
 * $42 - count too low (< 20)
 * $43 - other error
 
-byte_BE3[10] is an array of 10 bytes which is indexed by byte_73. byte_73 is updated atomically and has a shadow verifier value.
+byte_BE3[10] is an array of 10 bytes which is indexed by byte_73.
+byte_73 is updated atomically and has a shadow verifier value.
 All of byte_BE3[] and byte_73 are summed and its complementary value saved in word_BED and used as for verification.
 byte_BE3[] is updated with byte_71 - 25 in validate_encoder_count() (nominally the encoder count should be 25).
 The last 10 counts are stored in byte_BE3[].
