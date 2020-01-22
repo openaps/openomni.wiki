@@ -86,9 +86,9 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 2: Temp basal active, exclusive of 1 bit
   * 4: Immediate bolus active, exclusive of 8 bit
   * 8: Extended bolus active, exclusive of 4 bit  
-* `LLLL` (2 bytes) [$5:$6]: # of 0.05U total immediate and extended bolus insulin pulses not delivered in the last bolus
+* `LLLL` (2 bytes) [$5:$6]: total # of immediate and extended 0.05U bolus pulses not delivered in the last bolus operation
 * `MM` (1 byte) [$7]: message sequence number (saved B9>>2)
-* `NNNN` (1 bytes) [$8:$9]: total # of pulses delivered during life of Pod
+* `NNNN` (1 bytes) [$8:$9]: total # of 0.05U pulses delivered during life of Pod
 * `PP` (1 byte) [$A]: original logged fault event, if any
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
 * `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining in reservoir if <= 50U or $3ff if > 50U
