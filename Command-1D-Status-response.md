@@ -21,9 +21,9 @@ The $1D status response has the following form:
    * 4-bit `eeee` nibble is the [[Pod Progress State]] value (`0` thru to `F`)
  * `0PPPSNNN` dword = `0000 pppp pppp pppp psss snnn nnnn nnnn`
    * `0000` 4 zero bits
-   * `ppppppppppppp` 13 bits, Total 0.05U insulin pulses delivered by Pod
+   * `ppppppppppppp` 13 bits, total # of 0.05U insulin pulses delivered by Pod
    * `ssss` 4 bits, message sequence number (saved B9>>2)
-   * `nnn nnnn nnnn` 11 bits, 0.05U total immediate and extended bolus insulin pulses not (yet) delivered in the last bolus
+   * `nnn nnnn nnnn` 11 bits, # total immediate and extended 0.05U bolus insulin pulses not (yet) delivered in the last bolus operation
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
    * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
