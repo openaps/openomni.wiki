@@ -10,6 +10,7 @@ Except for the type 0 request,
 this type is echoed in the third byte
 (the first data byte) of the 02 response.
 
+
 ## Type 0
 
 The most typical [[$0E status request|Command-0E-Status-Request]] command is type 0
@@ -68,6 +69,7 @@ none of alerts 0 through 7 are active.
 ```
 In this example a 2 hour suspend is being deactivated after 2:30 hours
 
+
 ## Type 2
 
 The type 2 Pod information response provides information on a fault event.
@@ -120,11 +122,12 @@ this bit mask is the same as the `aaaaaaaaa` bits in the
 
 ## Type 3
 
-This response returns contents of an internal data from $4200,
-similar to types $50 & $51.
-Returns up to the last 60 dwords of data.
+This response returns dword pulse log entries from $4200 and is similar to type $50 & $51.
+These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
+Returns up to the last sixty pulse log entries.
 The actual number of dwords of data returned (N) must be
 inferred from the value of command length `LL`.
+Sixty pulse log entries would correspond to the last 60 x 0.05U/pulse = 3.0U of insulin delivery.
 ```
 OFF 1  2  3  4 5  6 7  8  9 10
 02 LL 03 PP QQQQ SSSS 04 3c XXXXXXXX ...
@@ -135,8 +138,8 @@ OFF 1  2  3  4 5  6 7  8  9 10
 * `PP` (1 byte) [$3]: logged fault event, if any
 * `QQQQ` (2 bytes) [$4:$5]: fault event time in minutes since Pod activation
 * `SSSS` (2 bytes) [$6:$7]: minutes since Pod activation
-* `04` (1 byte) [$8]: always `04` (size of data chunk size?)
-* `3c` (1 byte) [$9]: always `$3c` = 60 (max # of dword data chunks?)
+* `04` (1 byte) [$8]: always `04` (size of data chunk size)
+* `3c` (1 byte) [$9]: always `$3c` = 60 (max # of dword data chunks)
 * `XXXXXXXX`... (4N bytes) [$A:--]: logged data
 
 
@@ -155,45 +158,6 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 * `QQQQ` (2 bytes) [$4:$5]: fault event time in minutes since Pod activation
 * `00000000 00000000` (8 bytes) [$6:$D] : always 0
 * `MMDDYYHHMM` (5 bytes) [$E:$12]: Pod initialization time: month, day, years since 2000, hour, minute
-
-
-## Type 6
-Pod information response type 6 returns a fixed hardcoded set
-of bytes built up by OR'ing in each bit.
-Perhaps this type was used for testing purposes.
-The fixed response for type 6 request for firmware version 2.7.0 is as follows:
-```
-OFF 1  2  3  4  5  6
-02 05 06 01 00 3F A8
-```
-
-
-## Type 46
-
-Pod information type $46 dumps low flash variables starting at $4000
-which includes Pod state, initialization time, faults, etc.
-```
-OFF 1  2  3  4  5
-02 LL 46 00 NN XX ...
-```
-* `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* of response type $46 (N+3 where N is the number of byte returned from flash storage)
-* `46` (1 byte) [$2]: *type* of this status format is $46
-* `00` (1 byte) [$3]: Always 0
-* `NN` (1 byte) [$4]: \# of bytes from flash storage
-* `XX`... (`NN` bytes) [$5:$7D]: data from flash memory starting at $4000
-
-The \# of bytes returned for this response type is always $79 for the reference firmware version 2.7.0
-and thus `LL` will always be $7c.
-```
-02 LL 46 00 NN XX ...
-02 7c 46 00 79 XX ...
-```
-[[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
-```
-02 LL 46 00 DD XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX ...
-02 7c 46 00 79 1f 00 ee 84 1f 00 ee 84 ff 00 ff 00 ff ff ff ff ff ff 00 00 ...
-```
 
 
 ## Type 50
