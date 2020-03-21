@@ -14,10 +14,8 @@ Oe 01 TT
    * `$00` [[1D Status Response|Command-1D-Status-response]] - Request standard status
    * `$01` [[02 Response, Type 1|Command-02-Pod-Information-Response#Type-1]] - expired alert status
    * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - fault event information
-   * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - contents of data log
+   * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - dumps up to 60 entries from the pulse log
    * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - fault information with Pod initialization time
-   * `$06` [[02 Response, Type 6|Command-02-Pod-Information-Response#Type-6]] - hardcoded values
-   * `$46` [[02 Response, Type 46|Command-02-Pod-Information-Response#Type-46]] - flash variables including state, initialization time, any faults
    * `$50` [[02 Response, Type 50|Command-02-Pod-Information-Response#Type-50]] - dumps up to 50 entries data from the pulse log
    * `$51` [[02 Response, Type 51|Command-02-Pod-Information-Response#Type-51]] - like Type $50, but dumps entries before the last 50
 
