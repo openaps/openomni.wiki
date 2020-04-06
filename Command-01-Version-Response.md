@@ -13,14 +13,14 @@ The Response 01 message with *mlen* $15 is returned from
 [[07 Command|Command-07-Assign-ID]] and has the following format:
 ```
 OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
-01 15 MXMYMZ IXIYZI 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `15` (1 byte) [1]: *mlen* of $15 is this format (the [[07 Command|Command-07-Assign-ID]] response)
 * `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
 * `02` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
-* `0J` (1 byte) [9]: [[Pod Progress State]] value between 0 and $F
+* `0J` (1 byte) [9]: [[Pod Progress State]] value, should be 02 for this response
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
 * `GS` (1 byte) [$12]: `ggssssss` where `gg` = two bits of receiver gain, `ssssss` = 6 bits of rssi value
@@ -37,7 +37,7 @@ Taken from [[Pairing 03]]:
 * Pod progress = 2 (Tank fill completed)
 * Lot = `$0000a377` = L41847
 * TID = `$0003ab37` = 240439
-* GS = $9f: Receiver Low Gain = 2, RSSI = $1f
+* GS = $9f: Receiver Low Gain = 2, RSSI = $1f (31)
 * Pod connection ID (address) = `$1f00ee87`
 
 ### Example #2 for Command 07 response (mlen $15)
@@ -51,12 +51,12 @@ Taken from [[Pod setup with known Lot and TID]]:
 * Pod progress = 2 (Tank fill completed)
 * Lot = `$0000a640` = L42560
 * TID = `$00087c27` = 556071
-* GS = $9c: Receiver Low Gain = 2, RSSI = $1c
+* GS = $9c: Receiver Low Gain = 2, RSSI = $1c (28)
 * Connection ID (Pod address) = `$1f08ced2`
 
 Because this format 01 Response is used to reply to
-[[07 Command|Command-07-Assign-ID]],
-which used as part of a fixed sequence when activating a new Pod,
+[[07 Command|Command-07-Assign-ID]]
+that is used as part of a fixed sequence when activating a new Pod,
 the Pod progress byte `0J`
 should always be `02` (Tank fill completed) for this response format.
 
@@ -75,7 +75,7 @@ OFF 1  2 3 4 5 6 7 8  91011 121314 15 16 17181920 21222324 25262728
 * `MXMYMZ` (3 bytes) [9:$B]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [$C:$E]: PI IX.IY.IZ
 * `02` (1 byte) [$F]: always 2 (for PM == PI == 2.7.0)
-* `0J` (1 byte) [9]: [[Pod Progress State]] value between 0 and $F
+* `0J` (1 byte) [9]: [[Pod Progress State]], should be 03 for this response
 * `LLLLLLLL` (4 bytes) [$11:$14]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$15:$18]: Pod TID
 * `IIIIIIII` (4 bytes) [$19:$1C]: Connection ID (Pod address)
@@ -95,7 +95,8 @@ Taken from [[Pod setup with known Lot and TID]]:
 * TID = `$0003ab37` = 240439
 * Pod address = `$1f00ee87`
 
-There is actually no additional information contained
+Other than the GS byte,
+there is no additional information contained
 in this format 01 Command with mlen $1b
 for a [[03 Command|Command-03-Setup-Pod]] response
 than there is for the 01 Command format with mlen $15
@@ -104,7 +105,7 @@ since the unknown byte sequence of `13881008340a50`
 is fixed value (at least for PM == PI == 2.7.0).
 
 Because this format 01 Response is used as a response to a
-[[03 Command|Command-03-Setup-Pod]],
-which used as part of a fixed sequence when activating a new Pod,
+[[03 Command|Command-03-Setup-Pod]]
+that is used as part of a fixed sequence when activating a new Pod,
 the Pod progress byte `0J`
 should always be `03` (Pairing success) for this response format.
