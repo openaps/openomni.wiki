@@ -14,7 +14,7 @@ and
 
   * 0: Initial value
   * 1: Tank power activated
-  * 2: Tank fill completed
+  * 2: Tank filled & activation alert set
   * 3: Pairing success
   * 4: Purging
   * 5: Ready for injection
