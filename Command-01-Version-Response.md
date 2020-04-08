@@ -20,7 +20,7 @@ OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
 * `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
 * `02` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
-* `0J` (1 byte) [9]: [[Pod Progress State]] value, should be 02 for this response
+* `0J` (1 byte) [9]: [[Pod Progress State]], typically 02, but possibly 01, for this response
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
 * `GS` (1 byte) [$12]: `ggssssss` where `gg` = two bits of receiver gain, `ssssss` = 6 bits of rssi value
