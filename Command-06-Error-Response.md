@@ -12,7 +12,7 @@ in sync and the PDM can then retry the request with a new nonce.
 ```
  * `06` (1 byte): *mtype* of this response is `06`
  * `03` (1 byte): *mlen* for this response is always `03`
- * `EE` (1 byte): error code, typically $14 for bad nonce; other values indicate some other non-fatal command error
+ * `EE` (1 byte): error code, typically $14 for a retryable bad nonce error; other values indicate some other non-retryable command error
  * `WWWW` (2 bytes): interpretation depends on `EE` value
    * if `EE` == $14: encoded value with encoded sync word for new nonce sequence (typical)
    * if `EE` != $14: logged event byte followed by a [[Pod Progress State]] byte (0..$F)
