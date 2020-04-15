@@ -13,20 +13,20 @@ and
 [[1D Status Response|Command-1D-Status-response]].
 
   * 0: Initial value
-  * 1: Tank power activated
-  * 2: Tank filled & activation alert set
-  * 3: Pairing success
-  * 4: Purging
-  * 5: Ready for injection
-  * 6: Injection done
-  * 7: Priming cannula
+  * 1: Memory initialized
+  * 2: Pairing reminder initialized
+  * 3: Pairing completed
+  * 4: Priming
+  * 5: Priming completed
+  * 6: Basal initialized
+  * 7: Inserting cannula
   * 8: Running with > 50U in reservoir
   * 9: Running with <= 50U in reservoir
-  * 10: Not used (except for possible debug use)
-  * 11: Not used (except for possible debug use)
-  * 12: Not used (except for possible debug use)
+  * 10: Not used
+  * 11: Not used
+  * 12: Not used
   * 13: Fault event occurred, shutting down
-  * 14: Failed to initialize in time, shutting down
+  * 14: Initialization time exceeded, shutting down
   * 15: Pod inactive
 
 A Pod will pass through states 1 thru 7
