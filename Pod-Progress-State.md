@@ -14,27 +14,27 @@ and
 
   * 0: Initial value
   * 1: Memory initialized
-  * 2: Pairing reminder initialized
+  * 2: Reminder initialized
   * 3: Pairing completed
   * 4: Priming
   * 5: Priming completed
   * 6: Basal initialized
   * 7: Inserting cannula
-  * 8: Running with > 50U in reservoir
-  * 9: Running with <= 50U in reservoir
+  * 8: Running with > 50U (normal)
+  * 9: Running with <= 50U (low reservoir mode)
   * 10: Not used
   * 11: Not used
   * 12: Not used
-  * 13: Fault event occurred, shutting down
-  * 14: Initialization time exceeded, shutting down
+  * 13: Fault event
+  * 14: Activation time exceeded
   * 15: Pod inactive
 
 A Pod will pass through states 1 thru 7
-during the Pod initialization process and then will be in state 8.
-The vast majority of a typical Pod's active lifetime is spent
-in states 8 and perhaps 9.
+during the Pod activation process and then will be in state 8 for normal use.
+The vast majority of a typical Pod's active lifetime is spent in states 8 and
+perhaps 9 if the reservoir drops to 50 U.
 
 For many commands,
 the Pod must be at one of the correct Pod Progress States for that command
 or the command will fail or the Pod will fail,
-typically with a $31 fault.
+typically with a 049 (0x31) fault.
