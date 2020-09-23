@@ -70,4 +70,5 @@ and `$00097c27` = 621607 respectively.
 
 ## Restrictions
 
-This command can only be used when the current [[Pod Progress State]] is 2 (Tank fill complete).
+This command can only be successfully used when the current [[Pod Progress State]] is 2 (Reminder initialized)
+after an [[Command 07 Assign ID]] has been successfully run.
