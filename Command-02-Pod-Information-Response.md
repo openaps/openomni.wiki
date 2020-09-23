@@ -72,9 +72,10 @@ In this example a 2 hour suspend is being deactivated after 2:30 hours
 
 ## Type 2
 
-The type 2 Pod information response provides information on a fault event.
-This response can be returned by the Pod for any command on a Pod fault (a Pod screamer)
-or it can be explicitly requested anytime using a Type 2 [[Command 0E Status Request]].
+The type 2 Pod information response provides a more detailed status than the standard
+[[$1D Status Response|Command-1D-Status-response]].
+This response can be explicitly requested anytime using a Type 2 [[Command 0E Status Request]]
+or it can be returned by the Pod for any command on a Pod fault (screamer).
 ```
 OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
@@ -82,7 +83,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `16` (1 byte) [$1]: *mlen* of a type 2 response is always $16
 * `02` (1 byte) [$2]: *type* of this status format is 2
-* `0J` (1 byte) [$3]: Current [[Pod Progress|Pod-Progress-State]] value (`00` thru `0F`)
+* `0J` (1 byte) [$3]: current [[Pod Progress|Pod-Progress-State]] value (`00` thru `0F`)
 * `0K` (1 byte) [$4]: bit mask for active insulin delivery
   * 1: Basal active, exclusive of 2 bit
   * 2: Temp basal active, exclusive of 1 bit
@@ -105,10 +106,10 @@ this bit mask is the same as the `aaaaaaaaa` bits in the
    * `a`: insulin state table corruption found during error logging
    * `bb`: internal 2-bit variable set and manipulated in main loop routines
    * `c`: immediate bolus in progress during error
-   * `dddd`: [[Pod progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
+   * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
 * `WW` (1 byte): [$14] bits `aabbbbbb`
-   * `aa`: receiver low gain
-   * `bbbbbb`: radio RSSI
+   * `aa`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
+   * `bbbbbb`: Pod's current Received Signal Strength Indictor (RSSI) value, observed maximum & minimum values of 61 & 8
 * `0X` (1 byte): [$15] [[Pod progress|Pod-Progress-State]] at time of first logged fault event
 * `YYYY` (2 bytes): [$16:$17] unknown
 
@@ -122,10 +123,10 @@ this bit mask is the same as the `aaaaaaaaa` bits in the
 
 ## Type 3
 
-This response returns dword pulse log entries from $4200 and is similar to type $50 & $51.
+This response returns 32-bit pulse log entries saved and is a variation on types $50 & $51.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 Returns up to the last sixty pulse log entries.
-The actual number of dwords of data returned (N) must be
+The actual number of 32-bit entires returned (N) must be
 inferred from the value of command length `LL`.
 Sixty pulse log entries would correspond to the last 60 x 0.05U/pulse = 3.0U of insulin delivery.
 ```
@@ -145,7 +146,7 @@ OFF 1  2  3  4 5  6 7  8  9 10
 
 ## Type 5
 
-Pod information type 5 returns information on a fault along with the Pod's initialization time.
+Pod information type 5 returns basic information on a fault and the Pod's initialization time.
 
 ```
 OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
@@ -162,7 +163,7 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 
 ## Type 50
 
-Pod information response type $50 dumps the last fifty dword pulse log entries stored starting at $4200.
+Pod information response type $50 returns the last fifty 32-bit pulse log entries stored in the Pod's flash memory.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 These fifty pulse log entries corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
@@ -185,10 +186,10 @@ OFF 1  2  3 4  5 6 7 8
 ## Type 51
 
 Pod information response type $51 is similar to Type $50,
-except it returns (up to) fifty dword pulse log entries as described in [[Pulse Log Entry]]
+except it returns (up to) fifty 32-bit pulse log entries as described in [[Pulse Log Entry]]
 before the last fifty entries returned by Type 50.
 If the typical fifty pulse log entries are returned (i.e., 2.5U of insulin delivery),
-this corresponds the info for the last 5U to 2.5U of insulin delivered.
+this corresponds the pulse log entries for the last 5U to 2.5U of insulin delivered.
 ```
 OFF 1  2  3 4  5 6 7 8
 02 LL 51 NNNN XXXXXXXX ...
