@@ -11,15 +11,16 @@ Oe 01 TT
  * byte `0e`: *mtype* of `0e`
  * byte `01`: *length*, fixed 1-byte command length
  * byte `TT`: request type
-   * `$00` [[1D Status Response|Command-1D-Status-response]] - Request standard status
-   * `$01` [[02 Response, Type 1|Command-02-Pod-Information-Response#Type-1]] - expired alert status
-   * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - fault event information
-   * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - dumps up to 60 entries from the pulse log
-   * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - fault information with Pod initialization time
-   * `$50` [[02 Response, Type 50|Command-02-Pod-Information-Response#Type-50]] - dumps up to 50 entries data from the pulse log
-   * `$51` [[02 Response, Type 51|Command-02-Pod-Information-Response#Type-51]] - like Type $50, but dumps entries before the last 50
+   * `$00` [[1D Status Response|Command-1D-Status-response]] - standard status response
+   * `$01` [[02 Response, Type 1|Command-02-Pod-Information-Response#Type-1]] - unacknowledged alert status
+   * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - detailed (fault) status
+   * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - up to the last 60 pulse log entries and other info
+   * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - various information including the Pod initialization time
+   * `$50` [[02 Response, Type 50|Command-02-Pod-Information-Response#Type-50]] - the last 50 pulse log entries
+   * `$51` [[02 Response, Type 51|Command-02-Pod-Information-Response#Type-51]] - like Type $50, but up to the last 50 entries before the last 50 entries
 
 The usual PDM status request for type 0 yields a [[Command-1D-Status-response]] response from the Pod.
+This is the same response that the pod returns for all for non-fault & non-error commands after pairing.
 All of the other $0e command type requests will generate a [[Command-02-Pod-Information-Response]]
 from the Pod of varying different formats depending on the request type.
 
@@ -50,3 +51,7 @@ More Examples can be found here:
 ## Restrictions
 
 This command can only be used when the current [[Pod Progress State]] is between 3 and 14.
+
+This command can be successfully used on a faulted (screaming) pod,
+but request type 0 will return a [[Type 2, Pod Info 02 Response|Command-02-Pod-Information-Response#Type-2]]
+on the faulted pod while all other request types will return the requested [[Command-02-Pod-Information-Response]] information.
