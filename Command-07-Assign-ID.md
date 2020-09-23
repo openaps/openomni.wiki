@@ -59,3 +59,8 @@ The Pod returns the 32-bit ID in `IIIIIIII` as well
 as the Pod's version information,
 its Lot, its TID, its radio parameters, etc as described in
 [[01 Version Response|Command-01-Version-response]].
+
+
+## Restrictions
+
+This command can only be used when the Pod's ID has not been setup up be a successful [[03 Command|Command-03-Setup-Pod]].
