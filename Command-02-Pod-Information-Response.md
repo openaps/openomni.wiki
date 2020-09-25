@@ -75,7 +75,7 @@ In this example a 2 hour suspend is being deactivated after 2:30 hours
 The type 2 Pod information response provides a more detailed status than the standard
 [[$1D Status Response|Command-1D-Status-response]].
 This response can be explicitly requested anytime using a Type 2 [[Command 0E Status Request]]
-or it can be returned by the Pod for any command on a Pod fault (screamer).
+or it can be returned on a Pod fault (screamer) for any command that normally returns a [[$1D Status Response|Command-1D-Status-response]].
 ```
 OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
@@ -95,7 +95,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `PP` (1 byte) [$A]: original logged fault event, if any
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
 * `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining in reservoir if <= 50U or $3ff if > 50U
-* `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
+* `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation (stops at 80 hr x 60 min/hr = 4800)
 * `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
 (1 << alert \#)
 from the [[$19 Command|Command-19-Configure-Alerts]],
@@ -123,25 +123,24 @@ this bit mask is the same as the `aaaaaaaaa` bits in the
 
 ## Type 3
 
-This response returns 32-bit pulse log entries saved and is a variation on types $50 & $51.
+This response returns up to sixty of the last (32-bit pulse log entries)[Pulse-Log-Entry] plus some additional information.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
-Returns up to the last sixty pulse log entries.
-The actual number of 32-bit entires returned (N) must be
-inferred from the value of command length `LL`.
+The actual number of 32-bit pulse log entries returned (N)
+must be inferred from the value of command length `LL`.
 Sixty pulse log entries would correspond to the last 60 x 0.05U/pulse = 3.0U of insulin delivery.
 ```
 OFF 1  2  3  4 5  6 7  8  9 10
 02 LL 03 PP QQQQ SSSS 04 3c XXXXXXXX ...
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* of a type 3 response is 4N+8 where N is the number of dword entries
+* `LL` (1 byte) [$1]: *mlen* of a type 3 response is 4N+8 where N is the number of [[32-bit pulse log entries|Pulse-Log-Entry]]
 * `03` (1 byte) [$2]: *type* of this status format is 3
-* `PP` (1 byte) [$3]: logged fault event, if any
+* `PP` (1 byte) [$3]: logged fault event code, if any
 * `QQQQ` (2 bytes) [$4:$5]: fault event time in minutes since Pod activation
-* `SSSS` (2 bytes) [$6:$7]: minutes since Pod activation
-* `04` (1 byte) [$8]: always `04` (size of data chunk size)
-* `3c` (1 byte) [$9]: always `$3c` = 60 (max # of dword data chunks)
-* `XXXXXXXX`... (4N bytes) [$A:--]: logged data
+* `SSSS` (2 bytes) [$6:$7]: minutes since Pod activation  (stops at 80 hr x 60 min/hr = 4800)
+* `04` (1 byte) [$8]: always `04` (size of a [[32-bit pulse log entry|Pulse-Log-Entry]])
+* `3c` (1 byte) [$9]: always `$3c` = 60 (maximum number of [[32-bit pulse log entries|Pulse-Log-Entry]])
+* `XXXXXXXX`... (4N bytes) [$A:--]: [[32-bit pulse log|Pulse-Log-Entry]] data
 
 
 ## Type 5
@@ -163,7 +162,7 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 
 ## Type 50
 
-Pod information response type $50 returns the last fifty 32-bit pulse log entries stored in the Pod's flash memory.
+Pod information response type $50 returns the last fifty [[32-bit pulse log entries|Pulse-Log-Entry]] stored in the Pod's flash memory.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 These fifty pulse log entries corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
@@ -171,10 +170,10 @@ OFF 1  2  3 4  5 6 7 8
 02 LL 50 IIII XXXXXXXX ...
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of dword pulse log entries in the response
+* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of [[32-bit pulse log entries|Pulse-Log-Entry]] in the response
 * `50` (1 byte) [$2]: *type* of this status format is $50
-* `IIII` (2 bytes) [$3:$4]: index of last dword log entry returned (should be the total \# of pulses delivered)
-* `XXXXXXXX`... (4N bytes) [$5:--]: N dwords log entries
+* `IIII` (2 bytes) [$3:$4]: index of last [[32-bit pulse log entry|Pulse-Log-Entry]] returned (should be the total \# of pulses delivered)
+* `XXXXXXXX`... (4N bytes) [$5:--]: N [[32-bit pulse log entries|Pulse-Log-Entry]]
 
 [[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
 ```
@@ -195,10 +194,10 @@ OFF 1  2  3 4  5 6 7 8
 02 LL 51 NNNN XXXXXXXX ...
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
-* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of dword pulse log entries in the response
+* `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of [[32-bit pulse log entries|Pulse-Log-Entry]] pulse log entries in the response
 * `51` (1 byte) [$2]: *type* of this status format is $51
-* `NNNN` (2 bytes) [$3:$4]: the number of dword log entries returned (normally `0032` = 50)
-* `XXXXXXXX` (4N bytes) [$5:--]: N dwords log entries
+* `NNNN` (2 bytes) [$3:$4]: the number of [[32-bit pulse log entries|Pulse-Log-Entry]] returned (normally `0032` = 50)
+* `XXXXXXXX` (4N bytes) [$5:--]: N [[32-bit pulse log entries|Pulse-Log-Entry]]]
 
 [[Example|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
 ```
