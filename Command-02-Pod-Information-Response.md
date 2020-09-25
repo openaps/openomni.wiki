@@ -142,6 +142,12 @@ OFF 1  2  3  4 5  6 7  8  9 10
 * `3c` (1 byte) [$9]: always `$3c` = 60 (maximum number of [[32-bit pulse log entries|Pulse-Log-Entry]])
 * `XXXXXXXX`... (4N bytes) [$A:--]: [[32-bit pulse log|Pulse-Log-Entry]] data
 
+Example:
+```
+OFF 1  2  3  4 5  6 7  8  9 10
+02 LL 03 PP QQQQ SSSS 04 3c XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX ...
+02 f8 03 00 0000 0075 04 3c 54402600 59402d80 5c412480 61402d80 00412380 ...
+```
 
 ## Type 5
 
@@ -159,6 +165,12 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 * `00000000 00000000` (8 bytes) [$6:$D] : always 0
 * `MMDDYYHHMM` (5 bytes) [$E:$12]: Pod initialization time: month, day, years since 2000, hour, minute
 
+Example:
+```
+OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
+02 11 05 PP QQQQ 00000000 00000000 MMDDYYHHMM
+02 11 05 92 0001 00000000 00000000 091912170e
+```
 
 ## Type 50
 
