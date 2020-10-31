@@ -56,7 +56,7 @@ In other cases you can use the description derived from Insulet tech support or 
 | 015 | 0x0F | Reset due to illegal address |  |
 | 016 | 0x10 | Reset due to SAWCOP | Safety check, insulin delivery stopped |
 | 017 | 0x11 | Corruption in byte_866 |  |
-| 018 | 0x12 | Reset due to Low Voltage Detect | Static electricity |
+| 018 | 0x12 | Reset due to Low Voltage Detect, more likely on 3rd day of use due to low batteries | Static electricity |
 | 019 | 0x13 | Message length too long |  |
 | 020 | 0x14 | Problem in big_routine_3 | Occlusion detected |
 | 021 | 0x15 | Corruption in word_129 table/word_86A/dword_86E |  |
