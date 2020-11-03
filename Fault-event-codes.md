@@ -106,7 +106,7 @@ In other cases you can use the description derived from Insulet tech support or 
 | 065 | 0x41 | validate_encoder_count excessive variance |  |
 | 066 | 0x42 | validate_encoder_count too low | Safety check, delivery problem inside the Pod and not on the site |
 | 067 | 0x43 | validate_encoder_count problem |  |
-| 068 | 0x44 | check_LOAD_voltage open wire 1 problem | Unlabeled per tech support, insulin deliver stopped |
+| 068 | 0x44 | check_LOAD_voltage open wire 1 problem | Unlabeled per tech support, insulin delivery stopped |
 | 069 | 0x45 | check_LOAD_voltage open wire 2 problem | Software or hardware failure in Pod |
 | 070 | 0x46 | Problem with LOAD1/LOAD2 |  |
 | 071 | 0x47 | Problem with LOAD1/LOAD2 |  |
