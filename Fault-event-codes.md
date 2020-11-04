@@ -4,7 +4,7 @@ Fault events are non-recoverable fatal errors that result in a faulted ("screech
 ### Important sidenote:
 Pods always perform safety checks and if a potential problem is found, the pod will enter a fault state where all insulin delivery is halted and the Pod emits a continuous tone (i.e., it "screams") until the Pod is successfully deactivated or a paper clip or other similar item is used to press down on the manual alarm shut-off port found by peeling back the adhesive pad from the bottom of the Pod at the square end to the right of the fill port.
 
-_During Loop testing, there were a number of failures on the third day due to a particular class of additional safety checks that are more likely to occur with lower battery levels. For these checks involving a suspected fault condition, the Pod needs to deliver a pulse within 30 minutes or else the Pod will fault. This was mostly due to the much higher number of commands we are issuing to the Pod that increase the odds for these conditions to occur (typically lower battery levels along with periods of decreased temp basal rates). To solve this a new Pod starts with a Configure Delivery Flags command that ignores ONLY these checks which use a 30 minute recovery pulse. These are the 096-106 errors which we had mostly near the end of development of the Loop testing._
+_During Loop testing, there were a number of failures on the third day due to a particular class of additional pod safety checks. For these checks involving a questionable pod pulse state, the Pod needs to deliver a pulse within 30 minutes to clear this condition or else the Pod will fault. Closed loop use requires a higher number of commands (which increases pod battery load) and can invoke zero or reduced basal rates for extended periods which increases the odds for these conditions to occur. Loop uses a Configure Delivery Flags command to disable ONLY these checks involving this 30 minute recovery pulse. These are the 096-106 errors which we had mostly near the end of development of the Loop testing._
 
 All fault event codes that have been found in the Pod's firmware are also located here which are used in the _Loop Report_ created by doing an _Issue Report_ when a Pod faults:
 
@@ -34,7 +34,7 @@ Normal Pod use can result in these 3 internal Pod faults.
 * Empty reservoir: 024
 * Occlusion detected: 020, 090, 096, 097, 098, 102, 103, 104, 105, 106
 
-In other cases you can use the description derived from Insulet tech support or just call it a Pod Error.
+In other cases you can use the description derived from Insulet tech support or just call it a Pod error.
 
 |Internal Pod Fault | Hex | Pod Firmware Discovery | Derived Tech Support Description |
 | ---| ----- | --------------- | ----------- |
