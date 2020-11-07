@@ -109,7 +109,7 @@ this bit mask is the same as the `aaaaaaaaa` bits in the
    * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
 * `WW` (1 byte): [$14] bits `ggssssss` containing Pod radio information
    * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
-   * `ssssss`: Pod's current Received Signal Strength Indictor (RSSI) value, observed maximum & minimum values of 61 & 8
+   * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed maximum & minimum values of 61 & 8
 * `0X` (1 byte): [$15] [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no pod fault)
 * `YYYY` (2 bytes): [$16:$17] unknown
 
