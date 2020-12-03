@@ -12,8 +12,8 @@ OFF 1  2 3 4 5  6  7
 * `08` (1 byte) [0]: *mtype* value of `08` is the Configure Delivery Flags command
 * `06` (1 byte) [1]: *mlen* for this command is always `06`
 * `NNNNNNNN` (4 bytes) [2:5]: the *Nonce*, the 32-bit validator (random looking numbers)
-* `JJ` (1 byte) [6]: new Tab5[0x16] value, must be 0 or 1; Pod firmware 2.6.0 default value is 1
-* `KK` (1 byte) [7]: new Tab5[0x17] value, must be 0 or 1; Pod firmware 2.6.0 default value is 0
+* `JJ` (1 byte) [6]: new Tab5[0x16] value, must be 0 or 1; Pod firmware 2.7.0 default value is 1
+* `KK` (1 byte) [7]: new Tab5[0x17] value, must be 0 or 1; Pod firmware 2.7.0 default value is 0
 
 The `JJ` byte should be set to `00` to override the default Tab5[0x16] value of 1 which will
 disable the default handling for the $5A, $60, $61, $62, $66, $67, $68, $69, $6A pump conditions
