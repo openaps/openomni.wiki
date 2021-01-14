@@ -4,7 +4,7 @@ This response is sent by the Pod to the two pairing commands
 ([[07 Assign ID Command|Command-07-Assign-ID]] and [[03 Setup Pod Command|Command-03-Setup-Pod]])
 using during Pod startup and has two formats of different lengths for the two cases.
 
-## Command 07 response (*mlen* $15)
+## Command 07 Short Version Response (*mlen* $15)
 The 01 Version Response message with *mlen* of $15 is returned from the first pairing command
 [[07 Command|Command-07-Assign-ID]] and has the following format:
 ```
@@ -28,7 +28,7 @@ When pairing using a 433 MHz RileyLink it has been observed that when the report
 there is a significant increase in odds of 01 Version Response packets being dropped which can potentially
 lead to pairing difficulties &/or pods that won't get their radio ID register properly initialized.
 
-### Example #1 for Command 07 response (mlen $15)
+### Example #1 for Command 07 Short Version Response (mlen $15)
 Taken from [[Pairing 03]]:
 ```
 01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
@@ -42,7 +42,7 @@ Taken from [[Pairing 03]]:
 * GS = $9f: Receiver Low Gain = 2, RSSI = $1f (31)
 * Pod connection ID (address) = `$1f00ee87`
 
-### Example #2 for Command 07 response (mlen $15)
+### Example #2 for Command 07 Short Version Response (mlen $15)
 Taken from [[Pod setup with known Lot and TID]]:
 ```
 01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
@@ -62,7 +62,7 @@ that is used as the first step of activating a new Pod,
 the Pod progress byte `0J` must be less than `03` (Pairing completed) for this format
 and except in rare cases will always be `02` (Reminder initialized).
 
-## Command 03 response (*mlen* $1b)
+## Command 03 Long Version Response (*mlen* $1b)
 
 The 01 Version Response message with a *mlen* of $1b is returned from the
 Pod for the second pairing command [[03 Command|Command-03-Setup-Pod]].
@@ -82,7 +82,7 @@ OFF 1  2 3 4 5 6 7 8  91011 121314 15 16 17181920 21222324 25262728
 * `IIIIIIII` (4 bytes) [$19:$1C]: Connection ID (Pod address)
 
 
-### Example for Command 03 response (*mlen* $1b)
+### Example for Command 03 Long Version Response (*mlen* $1b)
 
 Taken from [[Pod setup with known Lot and TID]]:
 ```
