@@ -12,7 +12,7 @@ PDM Ref: AA-BBBCC-DDDEE-FFF
  * `EE`: 6-bit value, unknown meaning, very often 51
  * `FFF`: 8-bit value, Pod fault code # (000 to 151) or 000 for an occlusion.
 
-The 3-digit `FFF` values for type `19` Pod error faults are the same `Internal pod fault` value as displayed when running Loop's `Replace Pod screen` on a faulted pod.
+The 3-digit `FFF` values for type `19` Pod error faults are the same `Internal pod fault` value as displayed when running Loop's `Replace Pod` on a faulted pod.
 
 Normal Pod use can result in the following three different fault types that the PDM either won't generate a Ref # for (for *Pod expired* and *Empty reservoir*) or may generate a Ref # with an `FFF` value of `000` (for an occlusion).
 
