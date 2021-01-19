@@ -6,15 +6,15 @@ A Pod creates an 8-bit fault code on failure that is reported to the PDM or cont
 PDM Ref: AA-BBBCC-DDDEE-FFF
 ```
  * `AA`: `19` - Pod error, `17` - Occlusion, and `11` - PDM error
- * `BBB`: 8-bit value, unknown meaning, often 040 but other observed values include 000, 013, 049, 056.
- * `CC`: 7-bit value, # of hours Pod active to fault, values from 0 to 80 possible.
- * `DDD`: 8-bit value, unknown meaning, various different values seen from 009 to 149.
- * `EE`: 6-bit value, unknown meaning, very often 51
- * `FFF`: 8-bit value, Pod fault code # (000 to 151) or 000 for an occlusion.
+ * `BBB`: 8-bit value, unknown meaning, often 040 but other values seen (e.g., 005, 008, 013, 024 & 049) or 000 for an Occlusion.
+ * `CC`: 7-bit value, # of hours Pod active to fault, values from 00 to 80 possible.
+ * `DDD`: 8-bit value, unknown meaning, various different values seen from 002 to 149.
+ * `EE`: 6-bit value, unknown meaning, very often 51 but other values also seen (e.g., 26 & 39)
+ * `FFF`: 8-bit value, Pod fault code # (000 to 151) or 000 for an Occlusion.
 
 The 3-digit `FFF` values for type `19` Pod error faults are the same `Internal pod fault` value as displayed when running Loop's `Replace Pod` on a faulted pod.
 
-Normal Pod use can result in the following three different fault types that the PDM either won't generate a Ref # for (for *Pod expired* and *Empty reservoir*) or may generate a Ref # with an `FFF` value of `000` (for an occlusion).
+Normal Pod use can result in the following three different fault types that the PDM either won't generate a Ref # for (for *Pod expired* and *Empty reservoir*) or may generate a Ref # with an `FFF` value of `000` (for an Occlusion).
 
 * Pod expired: 028
 * Empty reservoir: 024
