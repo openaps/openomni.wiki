@@ -1,15 +1,15 @@
 Fault events are non-recoverable fatal errors that result in a faulted (AKA "screaming") Pod. Pods are continually performing a variety of safety checks and if a potential problem is found, the Pod will enter a fault state where all insulin delivery is halted and the Pod emits a continuous screeching tone (i.e., it becomes a "screamer") until the Pod is successfully deactivated or a paper clip or other similar item is used to press on the manual alarm shut-off port on the bottom of the Pod. The alarm shut-off port is on the opposite side of the fill port and can be found by peeling back the adhesive pad from the bottom of the Pod at the square end.
 
 ## Fault Codes and PDM Ref Numbers
-A Pod creates an 8-bit fault code on failure that is reported to the PDM or controlling app as a response to the next submitted command. The PDM incorporates this returned fault code # into a multi-part PDM Ref # that Insulet tech support typically requests for a failed Pod. These PDM Ref #'s are saved in the non-volatile PDM *Alarm history* and can be retrieved by examining the details for a *Pod alarm* failure. The PDM Ref # is a 15-digit decimal value broken into 4 sections by dashes which is actually composed of 6 different values as shown below.
+A Pod creates an 8-bit fault code on failure that is reported to the PDM or controlling app as a response to the next submitted command. The PDM incorporates this returned fault code # into a multi-part PDM Ref # that Insulet tech support typically requests for a failed Pod. These PDM Ref #'s are saved in the non-volatile PDM *Alarm history* and can be retrieved by examining the details for a *Pod alarm* failure. The PDM Ref # is a 15-digit decimal value broken into 4 sections by dashes which is actually composed of 6 different values as shown below. All fields are fixed width and zero padded.
 ```
 PDM Ref: AA-BBBCC-DDDEE-FFF
 ```
  * `AA`: `19` - Pod error, `17` - Occlusion, and `11` - PDM error
  * `BBB`: 8-bit value, unknown meaning, often 040 but other values seen (e.g., 005, 008, 013, 024 & 049) or 000 for an Occlusion.
- * `CC`: 7-bit value, # of hours Pod active to fault, values from 00 to 80 possible.
+ * `CC`: # of hours Pod active to fault, values from 00 to 80 possible.
  * `DDD`: 8-bit value, unknown meaning, various different values seen from 002 to 149.
- * `EE`: 6-bit value, unknown meaning, very often 51 but other values also seen (e.g., 26 & 39)
+ * `EE`: # of whole units of insulin left in reservoir or 51 if > 50U, values from 00 to 51 possible.
  * `FFF`: 8-bit value, Pod fault code # (000 to 151) or 000 for an Occlusion.
 
 The 3-digit `FFF` values for type `19` Pod error faults are the same `Internal pod fault` value as displayed when running Loop's `Replace Pod` on a faulted pod.
@@ -154,9 +154,9 @@ Any time a Pod faults and turns into a "screamer", the insulin delivery has stop
 
 If you decide to call Insulet tech support about a faulted Pod that Loop reports as an `Internal pod fault`, don't mention that you not using a PDM until Insulet tech support asks for the PDM Ref #. At that time simply say that you don't have it because you were using DIY Loop instead of a PDM, but that you can provide at least some parts of the PDM Ref #.
 ```
-PDM Ref: AA-...CC-.....-FFF
+PDM Ref: AA-...CC-...EE-FFF
 ```
-For a Loop Pod failure with a 3-digit `Internal pod fault`, the PDM Ref # `AA` value is `19` and the `FFF` value is the # as reported by Loop while for a reported Pod occlusion failure, the PDM Ref # `AA` value would typically be `17` with an `FFF` value of `000`. The `CC` value is the 2-digit zero padded # of hours of Pod life before the fault. The # of hours of Pod life can be computed as "(days x 24) + hours" using the info in `Active Time` line at the top of Loop's `Pod Setting` view at the time of the fault or from the `Fault Time` line if a `Read Pod Status` command was run.
+For a Loop Pod failure with a 3-digit `Internal pod fault`, the PDM Ref # `AA` value is `19` and the `FFF` value is the # as reported by Loop while for a reported Pod occlusion failure, the PDM Ref # `AA` value would typically be `17` with an `FFF` value of `000`. The `CC` value is the 2-digit zero padded # of hours of Pod life before the fault. The # of hours of Pod life can be computed as "(days x 24) + hours" using the info in `Active Time` line at the top of Loop's `Pod Setting` view at the time of the fault or from the `Fault Time` line in the `Read Pod Status` command output. The `EE` value is the zero padded # of whole units of insulin remaining in the reservoir or `51` if > 50. This value can be taken from the `Reservoir` line in the `Pod Settings` view or from the `Reservoir Level` line from the `Read Pod Status` command output. If this value is not known, just assume it's the typical `51` value.
 
 Insulet tech support is generally willing to offer a replacement for a faulted Pod even if it was being run with DIY Loop, but it is best not to ask for or expect this. As a courtesy, ask the Insulet tech support person if Insulet might what the faulted pod back for analysis by their engineers. This will help build good will between the Omnipod DIY community and Insulet Corporation in addition to potentially helping Insulet get a better understanding of potential problems occurring in the field due to things like manufacturing variations.
 
