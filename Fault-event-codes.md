@@ -6,11 +6,13 @@ A Pod creates an 8-bit fault code on failure that is reported to the PDM or cont
 PDM Ref: AA-BBBCC-DDDEE-FFF
 ```
  * `AA`: `19` - Pod error, `17` - Occlusion, and `11` - PDM error
- * `BBB`: 8-bit value, unknown meaning, often 040 but other values seen (e.g., 005, 008, 013, 024 & 049) or 000 for an Occlusion.
+ * `BBB`: The `VV` byte of a [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] or 000 for an Occlusion.
  * `CC`: # of hours Pod active to fault, values from 00 to 80 possible.
- * `DDD`: # of whole units of insulin delivered, values from 2 to 200 possible.
+ * `DDD`: # of whole units of insulin delivered (including those used priming and cannula insertion).
  * `EE`: # of whole units of insulin left in reservoir or 51 if > 50U, values from 00 to 51 possible.
- * `FFF`: 8-bit value, Pod fault code # (000 to 151) or 000 for an Occlusion.
+ * `FFF`: Pod fault event code # or 000 for an Occlusion.
+
+An `AA` value of `11` for a PDM error will be used if the Pod throws an 049 Pod Fault due to an incorrect command being issued by the controlling software.
 
 The 3-digit `FFF` values for type `19` Pod error faults are the same `Internal pod fault` value as displayed when running Loop's `Replace Pod` on a faulted pod.
 
@@ -18,9 +20,11 @@ Normal Pod use can result in the following three different fault types that the 
 
 * Pod expired: 028
 * Empty reservoir: 024
-* Occlusion detected: 020, 090, 096, 097, 098, 102, 103, 104, 105, 106
+* Occlusion detected: 020 [090, 096, 097, 098, 102, 103, 104, 105, 106]
 
 For other faults the PDM will create a Ref # including the 8-bit fault code as the final `FFF` section while the Loop app will display this fault code as an `Internal pod fault NNN` when deactivating the Pod.
+The PDM only displays "Occlusion detected" for an 020 Pod fault with an `AA-BBB` value of `17-000` and `FFF` of `000'.
+Loop has used an extended list of the 10 different possible fault codes listed above for an "Occlusion detected" message.
 
 ## Fault Code Values
 
@@ -110,20 +114,20 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 087 | 0x57 | Corrupt constants table at byte_37A[] or flash byte_4036[] |  |
 | 088 | 0x58 | Bad argument to update_37A_table |  |
 | 089 | 0x59 | Error updating constants byte_37A table |  |
-| 090 | 0x5A | big_routine_1 too high, occlusion detected | Occlusion |
+| 090 | 0x5A | big_routine_1 too high | possible occlusion |
 | 091 | 0x5B | Load table corruption |  |
 | 092 | 0x5C | Prime open count too low | Problem with a safety check occurred |
 | 093 | 0x5D | Bad byte_109 value |  |
 | 094 | 0x5E | Write flash byte to disable flash security failed |  |
 | 095 | 0x5F | Two check_LOAD_voltage failures before starting pump |  |
-| 096 | 0x60 | big_routine_1 startup problem 1, occlusion detected |  |
-| 097 | 0x61 | big_routine_1 startup problem 2, occlusion detected |  |
-| 098 | 0x62 | big_routine_1 excess timeouts 1, occlusion detected |  |
-| 102 | 0x66 | big_routine_1 excess timeouts 2, occlusion detected | Insulin delivery has stopped, change site |
-| 103 | 0x67 | big_routine_1 excess timeouts 3, occlusion detected | Insulin delivery has stopped, change site |
-| 104 | 0x68 | big_routine_1 pulse issue, occlusion detected | Insulin delivery has stopped, change site |
-| 105 | 0x69 | big_routine_1 bolus problem, occlusion detected | Insulin delivery has stopped, change site |
-| 106 | 0x6A | big_routine_1 above threshold, occlusion detected | Insulin delivery has stopped, change site |
+| 096 | 0x60 | big_routine_1 startup problem 1, possible occlusion |  |
+| 097 | 0x61 | big_routine_1 startup problem 2, possible occlusion |  |
+| 098 | 0x62 | big_routine_1 excess timeouts 1, possible occlusion |  |
+| 102 | 0x66 | big_routine_1 excess timeouts 2, possible occlusion | Insulin delivery has stopped, change site |
+| 103 | 0x67 | big_routine_1 excess timeouts 3, possible occlusion | Insulin delivery has stopped, change site |
+| 104 | 0x68 | big_routine_1 pulse issue, possible occlusion | Insulin delivery has stopped, change site |
+| 105 | 0x69 | big_routine_1 bolus problem, possible occlusion | Insulin delivery has stopped, change site |
+| 106 | 0x6A | big_routine_1 above threshold, possible occlusion | Insulin delivery has stopped, change site |
 | 128 | 0x80 | Basal under infusion |  |
 | 129 | 0x81 | Basal over infusion |  |
 | 130 | 0x82 | Temp basal under infusion |  |
@@ -154,9 +158,9 @@ Any time a Pod faults and turns into a "screamer", the insulin delivery has stop
 
 If you decide to call Insulet tech support about a faulted Pod that Loop reports as an `Internal pod fault`, don't mention that you not using a PDM until Insulet tech support asks for the PDM Ref #. At that time simply say that you don't have it because you were using DIY Loop instead of a PDM, but that you can provide at least some parts of the PDM Ref #.
 ```
-PDM Ref: AA-...CC-DDDEE-FFF
+PDM Ref: AA-BBBCC-DDDEE-FFF
 ```
-For a Loop Pod failure with a 3-digit `Internal pod fault`, the PDM Ref # `AA` value is `19` and the `FFF` value is the # as reported by Loop while for a reported Pod occlusion failure, the PDM Ref # `AA` value would typically be `17` with an `FFF` value of `000`. The `CC` value is the 2-digit zero padded # of hours of Pod life before the fault. The # of hours of Pod life can be computed as "(days x 24) + hours" using the info in `Active Time` line at the top of Loop's `Pod Setting` view at the time of the fault or from the `Fault Time` line in the `Read Pod Status` command output. The `DDD` value is the zero padded # of whole units of insulin delivered and can be calculated by taking the `Pulse Count` value in the `Read Pod Status` command output and dividing by 20 and truncating down the nearest integer. This `DDD` value can also be approximated by adding 2.8 to the `Insulin Delivered` value in the `Pod Settings` view and truncating down to the nearest integer. The `EE` value is the zero padded # of whole units of insulin remaining in the reservoir or `51` if > 50. This value can be taken from the `Reservoir` line in the `Pod Settings` view or from the `Reservoir Level` line from the `Read Pod Status` command output. If this value is not known, just assume it's the typical `51` value.
+For a Loop Pod failure with a 3-digit `Internal pod fault`, the PDM Ref # `AA` value is `19` and the `FFF` value is the # as reported by Loop while for a reported Pod occlusion failure (fault code 020), the PDM Ref # `AA` value would be `17` with an `BBB` & `FFF` value of `000`. If the `Internal pod fault` value is `049`, the PDM Ref # `AA` value would be `11` as this indicates a logic error in the controlling software and not a true pod fault. The `CC` value is the 2-digit zero padded # of hours of Pod life before the fault. The # of hours of Pod life can be computed as "(days x 24) + hours" using the info in `Active Time` line at the top of Loop's `Pod Setting` view at the time of the fault or from the `Fault Time` line in the `Read Pod Status` command output. The `DDD` value is the zero padded # of whole units of insulin delivered and can be calculated by taking the `Pulse Count` value in the `Read Pod Status` command output and dividing by 20 and truncating down the nearest integer. This `DDD` value can also be approximated by adding 2.8 to the `Insulin Delivered` value in the `Pod Settings` view and truncating down to the nearest integer. The `EE` value is the zero padded # of whole units of insulin remaining in the reservoir or `51` if > 50. This value can be taken from the `Reservoir` line in the `Pod Settings` view or from the `Reservoir Level` line from the `Read Pod Status` command output. If this value is not known, just assume it's the typical `51` value. The `BBB` value is 3-digit zero padded decimal value of the `VV` byte of the [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]]. To correctly obtain this value requires a detailed examination of the `Loop Report` Omnipod Device Communications Log. Until Loop is updated to print an official PDM style Ref #, it is suggested to just use a typical `BBB` value of `040` if no bolus was in progress or `056` if a bolus was in progress at the time of the fault. 
 
 Insulet tech support is generally willing to offer a replacement for a faulted Pod even if it was being run with DIY Loop, but it is best not to ask for or expect this. As a courtesy, ask the Insulet tech support person if Insulet might what the faulted pod back for analysis by their engineers. This will help build good will between the Omnipod DIY community and Insulet Corporation in addition to potentially helping Insulet get a better understanding of potential problems occurring in the field due to things like manufacturing variations.
 
