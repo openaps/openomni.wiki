@@ -9,20 +9,20 @@ The 01 Version Response message with *mlen* of $15 is returned from the first pa
 [[07 Command|Command-07-Assign-ID]] and has the following format:
 ```
 OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
-01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `15` (1 byte) [1]: *mlen* of $15 is this format (the [[07 Command|Command-07-Assign-ID]] response)
 * `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
-* `02` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
+* ``VV` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
 * `0J` (1 byte) [9]: [[Pod Progress State]], typically 02 (but possibly 01) for this shorter response
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
-* `GS` (1 byte): [$12]: bits `ggssssss` containing Pod radio information
+* `GS` (1 byte): [18]: bits `ggssssss` containing Pod radio information
    * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
    * `ssssss`: Pod's current Received Signal Strength Indictor (RSSI) value, observed maximum & minimum values of 61 & 8
-* `IIIIIIII` (4 bytes) [$13:$16]: ID (Pod address) as given in the [[07 Command|Command-07-Assign-ID]]
+* `IIIIIIII` (4 bytes) [19:22]: ID (Pod address) as given in the [[07 Command|Command-07-Assign-ID]]
 
 When pairing using a 433 MHz RileyLink it has been observed that when the reported RSSI value is too high or too low,
 there is a significant increase in odds of 01 Version Response packets being dropped which can potentially
@@ -31,30 +31,32 @@ lead to pairing difficulties &/or pods that won't get their radio ID register pr
 ### Example #1 for Command 07 response (mlen $15)
 Taken from [[Pairing 03]]:
 ```
-01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 01 15 020700 020700 02 02 0000a377 0003ab37 9f 1f00ee87
 ```
 * PM = 2.7.0
 * PI = 2.7.0
-* Pod progress = 2 (Reminder initialized)
+* VV = 2
+* 0J = 2 (Reminder initialized [[Pod Progress State]])
 * Lot = `$0000a377` = L41847
 * TID = `$0003ab37` = 240439
 * GS = $9f: Receiver Low Gain = 2, RSSI = $1f (31)
-* Pod connection ID (address) = `$1f00ee87`
+* IIIIIIII = `$1f00ee87` Assigned connection ID (address)
 
 ### Example #2 for Command 07 response (mlen $15)
 Taken from [[Pod setup with known Lot and TID]]:
 ```
-01 15 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 01 15 020700 020700 02 02 0000a640 00097c27 9c 1f08ced2
 ```
 * PM = 2.7.0
 * PI = 2.7.0
-* Pod progress = 2 (Reminder initialized)
+* VV = 2
+* 0J = 2 (Reminder initialized [[Pod Progress State]])
 * Lot = `$0000a640` = L42560
 * TID = `$00087c27` = 556071
 * GS = $9c: Receiver Low Gain = 2, RSSI = $1c (28)
-* Connection ID (Pod address) = `$1f08ced2`
+* IIIIIIII = `$1f08ced2` Assigned connection ID (address)
 
 Because this format 01 Response is used to reply to
 [[07 Command|Command-07-Assign-ID]]
@@ -79,13 +81,13 @@ OFF 1  2 3  4  5  6  7  8  91011 121314 15 16 17181920 21222324 25262728
 * `PP` (1 byte) [6]: (always $34 for 2.7.0), # of Prime Pulses (52 pulses * 0.05U/pulse = 2.6U)
 * `SP` (1 byte) [7]: (always $0A for 2.7.0), # of Sub-Pulses per pulse
 * `PL` (1 byte) [8]: (always $50 for 2.7.0), # of hours maximum Pod Life (80 hours)
-* `MXMYMZ` (3 bytes) [9:$B]: PM MX.MY.MZ
-* `IXIYIZ` (3 bytes) [$C:$E]: PI IX.IY.IZ
-* `VV` `02` (1 byte) [$F]: (always $02 for 2.7.0), checked if == 2 for alternate handling by PDM when pod firmware version is 2.6.0
-* `0J` (1 byte) [9]: [[Pod Progress State]], should always be `03` for this response
-* `LLLLLLLL` (4 bytes) [$11:$14]: Pod Lot
-* `TTTTTTTT` (4 bytes) [$15:$18]: Pod TID
-* `IIIIIIII` (4 bytes) [$19:$1C]: Assigned Connection ID (Pod address)
+* `MXMYMZ` (3 bytes) [9:11]: PM MX.MY.MZ
+* `IXIYIZ` (3 bytes) [12:14]: PI IX.IY.IZ
+* `VV` `02` (1 byte) [15]: (always $02 for 2.7.0), checked if == 2 for alternate handling by PDM when pod firmware version is 2.6.0
+* `0J` (1 byte) [16]: [[Pod Progress State]], should always be `03` for this response
+* `LLLLLLLL` (4 bytes) [17:20]: Pod Lot
+* `TTTTTTTT` (4 bytes) [21:24]: Pod TID
+* `IIIIIIII` (4 bytes) [25:28]: Assigned Connection ID (Pod address)
 
 ### Notes
 
@@ -114,10 +116,10 @@ Taken from [[Pod setup with known Lot and TID]]:
 * PM = 2.7.0
 * PI = 2.7.0
 * VV = 2
-* Pod progress = 3 (Pairing completed)
+* 0J = 3 (Pairing completed [[Pod Progress State]])
 * Lot = `$0000a377` = L41847
 * TID = `$0003ab37` = 240439
-* Pod address = `$1f00ee87`
+* IIIIIIII = `$1f00ee87` Assigned connection ID (address)
 
 Because this format 01 Response is used as a response to a
 [[03 Command|Command-03-Setup-Pod]]
@@ -141,12 +143,13 @@ but has a fixed byte 7 sequence (for at least pod firmware 2.7.0)
 of previously unknown meaning that makes this version response span a packet.
 The pod's radio configuration is not actually fully completed
 until the after this longer response has been successfully acknowledged.
-This 7-byte constant sequence of `$13881008340a50` for pod firmware 2.7.0
-is now known to have a number of basic pod configuration parameters.
+
+The fixed 7-byte sequence (of `$13881008340a50` for pod firmware 2.7.0) in the longer format
+is now known to have a number of basic pod configuration constants.
 The controlling DIY software can simply verify that the
 returned values match the expected constants
 since it's unlikely that there will be some future Eros pod with
-a major firmware revision returning anything other than `$13881008340a50`.
+a major firmware revision returning anything other than pod firmware values of `$13881008340a50`.
 In the more general case,
 the controlling DIY software should use these returned constant values
 in place of using various hardcoded constant values.
