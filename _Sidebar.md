@@ -8,7 +8,8 @@ Communications
 * [[Message Types]]
 * [Message Checksum](Message-Body-Checksum)
 * [[Nonce]]
-* [Fault Event Codes](Fault-event-codes)
+* [[Fault Event Codes]]
+* [[PDM Ref Codes]]
 * [[Pulse Log Entry]]
 
 Message decoding
