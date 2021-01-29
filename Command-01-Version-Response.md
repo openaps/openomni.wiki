@@ -70,16 +70,16 @@ The 01 Version Response message with a *mlen* of $1b is returned from the
 Pod for the second pairing command [[03 Command|Command-03-Setup-Pod]].
 ```
 OFF 1  2 3  4  5  6  7  8  91011 121314 15 16 17181920 21222324 25262728
-01 1b UUUU IB PB PP SP PL MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT IIIIIIII
+01 1b UUUU IB PB PP CP PL MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT IIIIIIII
 01 1b 1388 10 08 34 0A 50 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT IIIIIIII (always for PM = PI = 2.7.0)
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `1b` (1 byte) [1]: *mlen* of $1b is this format (the [[03 Command|Command-03-Setup-Pod]] response)
-* `UUUU` (2 bytes) [2:3]: (always $1388 = 5000 for 2.7.0), # of micro Units per tenth pulse (sub-pulse) for U100 insulin
+* `UUUU` (2 bytes) [2:3]: (always $1388 = 5000 for 2.7.0), # of micro Units per tenth pulse for U100 insulin
 * `IB` (1 byte) [4]: (always $10 for 2.7.0), # of 125 mS per pulse timing for Immediate Bolus
-* `PB` (1 byte) [5]: (always $08 for 2.7.0), # of 125 mS per pulse timing for Prime or cannula insertion Boluses
-* `PP` (1 byte) [6]: (always $34 for 2.7.0), # of Prime Pulses (52 pulses * 0.05U/pulse = 2.6U)
-* `SP` (1 byte) [7]: (always $0A for 2.7.0), # of Sub-Pulses per pulse
+* `PB` (1 byte) [5]: (always $08 for 2.7.0), # of 125 mS per pulse timing for Prime or Cannula Insertion Boluses
+* `PP` (1 byte) [6]: (always $34 for 2.7.0), # of Prime Pulses (52 pulses x 0.05U/pulse = 2.6U priming bolus)
+* `CP` (1 byte) [7]: (always $0A for 2.7.0), # of Cannula insertion Pulses (10 pulses x 0.05U/pulse = 0.5U cannula insertion bolus)
 * `PL` (1 byte) [8]: (always $50 for 2.7.0), # of hours maximum Pod Life (80 hours)
 * `MXMYMZ` (3 bytes) [9:11]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [12:14]: PI IX.IY.IZ
@@ -151,5 +151,5 @@ returned values match the expected constants
 since it's unlikely that there will be some future Eros pod with
 a major firmware revision returning anything other than pod firmware values of `$13881008340a50`.
 In the more general case,
-the controlling DIY software should use these returned constant values
-in place of using various hardcoded constant values.
+the controlling DIY software should verify that `UUUU` value is the expected value
+and then use the other returned values in place of using various hardcoded constant values in most places.
