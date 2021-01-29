@@ -64,7 +64,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 For Occlusion faults (Ref code `TT` field == `17`), the `VVV` and `FFF` fields are always reported as `000`.
 
 ### 049 Fault Code Handling
-If a Pod fails with an [[fault code|Fault-event-codes]] of `049`, a special fixed Ref code format of `TT-XXX-YYYY-FFFFF` is used with an `TT` type field value of `11` to indicate a PDM failure. This is because this particular Pod fault is actually caused by the controlling software issuing a Pod command incorrectly (e.g., issuing a temporary basal rate without cancelling an already in progress temporary basal rate) and so it reported as a PDM failure using a different Ref code type and format. For an `049` Pod fault, the PDM Ref Code will always be `11-144-0018-00049`.
+If a Pod fails with an [[fault code|Fault-event-codes]] of `049`, a special fixed Ref code format of `TT-XXX-YYYY-FFFFF` is used with an `TT` type field value of `11` to indicate a PDM failure. This is because this particular Pod fault is actually caused by the controlling software issuing a Pod command incorrectly (e.g., issuing a temporary basal rate without cancelling an already in progress temporary basal rate) and so is reported as a PDM failure using a different Ref code type and format. For an `049` Pod fault, the PDM Ref Code will always be `11-144-0018-00049`.
 
 ## Note on Occlusion Reporting
 
