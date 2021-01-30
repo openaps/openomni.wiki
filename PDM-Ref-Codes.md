@@ -1,8 +1,8 @@
-## PDM Ref Codes
+# PDM Ref Codes
 When a Pod fails, it will emit a screeching sound (it becomes a "screamer") and creates an 8-bit [[fault event code|Fault-Event-Codes]] that is reported to the PDM or controlling app as part of a special detailed fault response to the next submitted command. The PDM incorporates this returned fault information into a multi-part PDM Ref code #. These PDM Ref #'s are saved in the PDM's non-volatile *Alarm history* and can be retrieved by examining the details for a *Pod alarm* failure. These Ref code #'s' encode various key pieces of information about the Pod at the time of the fault (e.g., # of hours active, amount of insulin used, amount of insulin left in the reservoir, whether a bolus was in progress, etc). Thus these Ref codes are a succinct (albeit in a previously obscure) way to encode the condition of a faulted Pod for Insulet. Hopefully in time, understanding Ref code #'s might also be a convenient way for Omnipod DIYers to concisely share Pod fault information as well.
 
 
-### Ref Code Encoding
+## Ref Code Encoding
 
 For all Pod faults values except `049`, the PDM Ref # is a 15-digit decimal value broken into 4 sections separated by dashes which is actually composed of 6 different decimal values as `Ref: TT-VVVHH-IIIRR-FFF`. All fields are fixed width zero padded decimal values.
  * `TT` (2 digits): Type of Ref: `19` for Pod error type or `17` for Occlusion fault type
@@ -25,7 +25,7 @@ The 2-digit `RR` field is the whole number of units of U100 insulin in the reser
 A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream. The derived meanings for the various values can be found in [[fault event codes]]. Except for a limited number of special cases for `Occlusion`, `Empty reservoir` or `Pod expired` Pod failures, these [[fault codes|Fault-event-codes]] are displayed as an `Internal pod fault` when running a `Replace Pod` on a faulted pod in Loop.
 
 
-#### Example #1 PDM Ref for Internal Pod Fault 092 During Pod Setup
+### Example #1 PDM Ref for Internal Pod Fault 092 During Pod Setup
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-00500-00251-092
@@ -38,7 +38,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `FFF` = `092` (0x5C), the Pod's [[fault code|Fault-event-codes]] was 092
 
 
-#### Example #2 PDM Ref for Internal Pod Fault 064 During a Bolus
+### Example #2 PDM Ref for Internal Pod Fault 064 During a Bolus
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-02404-01851-064
@@ -52,7 +52,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 The `VVV` value having its `0x10` bit set indicates that bolus was in progress at the time of the `040` Pod fault.
 
-#### Example #3 PDM Ref for Occlusion Detected Fault
+### Example #3 PDM Ref for Occlusion Detected Fault
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      17-00067-14926-000
@@ -81,7 +81,7 @@ The PDM will only report "Occlusion detected" for a [[fault code|Fault-event-cod
 
 Any time a Pod faults and turns into a "screamer", the insulin delivery has stopped and the Pod should be replaced as soon as possible. A faulted Pod will no longer respond to any commands except for [[Deactivate Pod|Command-1C-Deactivate-Pod]] (Loop's `Replace Pod` command) and a non-zero type [[Status Request|Command-0E-Status-Request]] (i.e., a current version of Loop's `Read Pod Status` and `Read Pulse Log` commands). It is always a good practice to do a `Read Pod Status` before deactivating the Pod for a number of reasons. If Loop hasn't yet seen the Pod fault, doing a `Read Pod Status` command allows Loop to capture and display the fault code value as well as other information about the Pod that can be used to derive most of the Ref code fields (screen capture the `Read Pod Status` output display). Next, do a `Read Pulse Log` command to capture diagnostic information about the recent pump activity. Finally, do a Loop `Issue Report` to save a copy of the Loop state including the information on the Pod fault, Omnipod communications and the recent pump activity. If the `Issue Report` is not done immediately, it can be still be performed in the next couple of days which should hopefully still have the fault information buried in the Omnipod communications log. If it is believed that Loop might have caused the Pod failure in some way, post the resulting `Loop Report` on *Zulip* as an attachment along with any relevant information about what was happening with the Pod at the time of the fault.
 
-### Deriving a PDM Ref Code
+## Deriving a PDM Ref Code
 
 It can be helpful to be able to provide Insulet tech support a PDM style Ref code on Pod faults for their internal tracking & diagnostic purposes. However a fault code of `049` is always due to the controlling software and never the Pod itself and thus should *never* be called into Insulet but instead reported only to the appropriate DIY support community.
 
