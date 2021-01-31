@@ -9,13 +9,13 @@ The 01 Version Response message with *mlen* of $15 is returned from the first pa
 [[07 Command|Command-07-Assign-ID]] and has the following format:
 ```
 OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
-01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ PI 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `15` (1 byte) [1]: *mlen* of $15 is this format (the [[07 Command|Command-07-Assign-ID]] response)
 * `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
-* ``VV` (1 byte) [8]: always 2 (at least for PM == PI == 2.7.0)
+* `PI` (1 byte) [8]: Product ID, always 2 for Eros (at least for PM == PI == 2.7.0)
 * `0J` (1 byte) [9]: [[Pod Progress State]], typically 02 (but possibly 01) for this shorter response
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
@@ -31,12 +31,12 @@ lead to pairing difficulties &/or pods that won't get their radio ID register pr
 ### Example #1 for Command 07 response (mlen $15)
 Taken from [[Pairing 03]]:
 ```
-01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ PI 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 01 15 020700 020700 02 02 0000a377 0003ab37 9f 1f00ee87
 ```
 * PM = 2.7.0
 * PI = 2.7.0
-* VV = 2
+* PI = 2
 * 0J = 2 (Reminder initialized [[Pod Progress State]])
 * Lot = `$0000a377` = L41847
 * TID = `$0003ab37` = 240439
@@ -46,12 +46,12 @@ Taken from [[Pairing 03]]:
 ### Example #2 for Command 07 response (mlen $15)
 Taken from [[Pod setup with known Lot and TID]]:
 ```
-01 15 MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT GS IIIIIIII
+01 15 MXMYMZ IXIYIZ PI 0J LLLLLLLL TTTTTTTT GS IIIIIIII
 01 15 020700 020700 02 02 0000a640 00097c27 9c 1f08ced2
 ```
 * PM = 2.7.0
 * PI = 2.7.0
-* VV = 2
+* PI = 2
 * 0J = 2 (Reminder initialized [[Pod Progress State]])
 * Lot = `$0000a640` = L42560
 * TID = `$00087c27` = 556071
@@ -70,7 +70,7 @@ The 01 Version Response message with a *mlen* of $1b is returned from the
 Pod for the second pairing command [[03 Command|Command-03-Setup-Pod]].
 ```
 OFF 1  2 3  4  5  6  7  8  91011 121314 15 16 17181920 21222324 25262728
-01 1b UUUU IB PB PP CP PL MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT IIIIIIII
+01 1b UUUU IB PB PP CP PL MXMYMZ IXIYIZ PI 0J LLLLLLLL TTTTTTTT IIIIIIII
 01 1b 1388 10 08 34 0A 50 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT IIIIIIII (always for PM = PI = 2.7.0)
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
@@ -83,7 +83,7 @@ OFF 1  2 3  4  5  6  7  8  91011 121314 15 16 17181920 21222324 25262728
 * `PL` (1 byte) [8]: (always $50 for 2.7.0), # of hours maximum Pod Life (80 hours)
 * `MXMYMZ` (3 bytes) [9:11]: PM MX.MY.MZ
 * `IXIYIZ` (3 bytes) [12:14]: PI IX.IY.IZ
-* `VV` `02` (1 byte) [15]: (always $02 for 2.7.0), checked if == 2 for alternate handling by PDM when pod firmware version is 2.6.0
+* `PI` `02` (1 byte) [15]: Product ID, always 2 for Eros (at least for PM == PI == 2.7.0)
 * `0J` (1 byte) [16]: [[Pod Progress State]], should always be `03` for this response
 * `LLLLLLLL` (4 bytes) [17:20]: Pod Lot
 * `TTTTTTTT` (4 bytes) [21:24]: Pod TID
@@ -104,7 +104,7 @@ else the nominal pod life will be set to `PL`-1 hours.
 
 Taken from [[Pod setup with known Lot and TID]]:
 ```
-01 1b UUUU IB PB PP SP PL MXMYMZ IXIYIZ VV 0J LLLLLLLL TTTTTTTT IIIIIIII
+01 1b UUUU IB PB PP SP PL MXMYMZ IXIYIZ PI 0J LLLLLLLL TTTTTTTT IIIIIIII
 01 1b 1388 10 08 34 0a 50 020700 020700 02 03 0000a377 0003ab37 1f00ee87
 ```
 * UUUU = `$1388` = 5000 micro-Units per sub-pulse (0.05U per pulse with U100 insulin)
@@ -115,7 +115,7 @@ Taken from [[Pod setup with known Lot and TID]]:
 * PL = `$50` = 80 hours maximum Pod Life
 * PM = 2.7.0
 * PI = 2.7.0
-* VV = 2
+* PI = 2
 * 0J = 3 (Pairing completed [[Pod Progress State]])
 * Lot = `$0000a377` = L41847
 * TID = `$0003ab37` = 240439
