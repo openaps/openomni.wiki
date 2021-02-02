@@ -20,7 +20,7 @@ when the user issues a suspend.
   [[$02 Pod Information Response Type 2|Command-02-Pod-Information-Response#Type-2]],
   active, unacknowledged alerts are returned as a bit mask (1 << alert \#).
   * The `a` ($0800) bit being set indicates that this alert is active.
-  * The `b` ($0400) bit being set indicates that this alert is for setting a low reservoir alert and a not time based alert.
+  * The `b` ($0400) bit being set indicates that this alert is for setting a low reservoir alert and not a time based alert.
   * The `c` ($0200) bit being set indicates that this alert is for the Auto-Off function.
   * `x xxxxxxxx` is a 9-bit value for the alert duration in minutes
 * `YYYY` (2 bytes): 14-bit alert value
