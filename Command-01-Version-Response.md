@@ -13,9 +13,9 @@ OFF 1  2 3 4  5 6 7  8  9 10111213 14151617 18 19202122
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `LL` (1 byte) [1]: *mlen* of $15 is this format (the [[07 Command|Command-07-Assign-ID]] response)
-* `MXMYMZ` (3 bytes) [2:4]: PM MX.MY.MZ
-* `IXIYIZ` (3 bytes) [5:7]: PI IX.IY.IZ
-* `ID` (1 byte) [8]: Product ID, always 2 for Eros (at least for PM == PI == 2.7.0)
+* `MXMYMZ` (3 bytes) [2:4]: pod firmware version expressed as major.minor.interim PM MX.MY.MZ
+* `IXIYIZ` (3 bytes) [5:7]: pod interface firmware expressed as major.minor.interim PI IX.IY.IZ
+* `ID` (1 byte) [8]: Product ID, always 2 for Eros? (for 2.7.0 always 2)
 * `0J` (1 byte) [9]: [[Pod Progress State]], typically 02 (but possibly 01) for this shorter response
 * `LLLLLLLL` (4 bytes) [$A:$D]: Pod Lot
 * `TTTTTTTT` (4 bytes) [$E:$11]: Pod TID
@@ -72,20 +72,20 @@ The 01 Version Response message with a *mlen* of $1b is returned from the
 Pod for the second pairing command [[03 Command|Command-03-Setup-Pod]].
 ```
 OFF 1  2 3  4  5  6  7  8  91011 121314 15 16 17181920 21222324 25262728
-01 LL MUTP EB EP PP CP PL MXMYMZ IXIYIZ ID 0J LLLLLLLL TTTTTTTT IIIIIIII
+01 LL VVVV BR PR PP CP PL MXMYMZ IXIYIZ ID 0J LLLLLLLL TTTTTTTT IIIIIIII
 01 1b 1388 10 08 34 0A 50 MXMYMZ IXIYIZ 02 0J LLLLLLLL TTTTTTTT IIIIIIII (always for PM = PI = 2.7.0)
 ```
 * `01` (1 byte) [0]: *mtype* value of 01 specifies the Version Response command
 * `1b` (1 byte) [1]: *mlen* of $1b is this format (the [[03 Command|Command-03-Setup-Pod]] response)
-* `MUTP` (2 bytes) [2:3]: (always $1388 = 5000 for 2.7.0), # of micro Units per tenth pulse for U100 insulin
-* `EB` (1 byte) [4]: (always $10 for 2.7.0), # of 125 mS per pulse timing for Immediate Bolus
-* `EP` (1 byte) [5]: (always $08 for 2.7.0), # of 125 mS per pulse timing for Prime or Cannula Insertion Boluses
-* `PP` (1 byte) [6]: (always $34 for 2.7.0), # of Prime Pulses (52 pulses x 0.05U/pulse = 2.6U priming bolus)
-* `CP` (1 byte) [7]: (always $0A for 2.7.0), # of Cannula insertion Pulses (10 pulses x 0.05U/pulse = 0.5U cannula insertion bolus)
-* `PL` (1 byte) [8]: (always $50 for 2.7.0), # of hours maximum Pod Life (80 hours)
-* `MXMYMZ` (3 bytes) [9:11]: PM MX.MY.MZ
-* `IXIYIZ` (3 bytes) [12:14]: PI IX.IY.IZ
-* `ID` `02` (1 byte) [15]: Product ID, always 2 for Eros (at least for PM == PI == 2.7.0)
+* `VVVV` (2 bytes) [2:3]: Volume of pulse in micro-units per tenth pulse for U100 insulin (for 2.7.0 always $1388 -> 5000/100,000 = 0.05U/pulse)
+* `BR` (1 byte) [4]: Basic pulse Rate in # of 125 mS per pulse (for 2.7.0 always $10 -> 16/8 = 2 secs/pulse)
+* `PR` (1 byte) [5]: Prime pulse Rate in # of 125 mS per pulse for Prime or Cannula Insertion Boluses (for 2.7.0 always $08 -> 8/8 = 1 sec/pulse)
+* `PP` (1 byte) [6]: # of Prime Pulses (for 2.7.0 always $34 -> 52 pulses x 0.05U/pulse = 2.6U priming bolus amount)
+* `CP` (1 byte) [7]: # of Cannula insertion Pulses (for 2.7.0 always $0A -> 10 pulses x 0.05U/pulse = 0.5U cannula insertion bolus amount)
+* `PL` (1 byte) [8]: # of hours maximum Pod Life (for 2.7.0 always $50 -> 80 hours)
+* `MXMYMZ` (3 bytes) [9:11]: pod firmware version expressed as major.minor.interim PM MX.MY.MZ
+* `IXIYIZ` (3 bytes) [12:14]: pod interface firmware expressed as major.minor.interim PI IX.IY.IZ
+* `ID` `02` (1 byte) [15]: Product ID, (for 2.7.0 always 2), perhaps 2 for all Eros pods
 * `0J` (1 byte) [16]: [[Pod Progress State]], should always be `03` for this response
 * `LLLLLLLL` (4 bytes) [17:20]: Pod Lot
 * `TTTTTTTT` (4 bytes) [21:24]: Pod TID
@@ -100,13 +100,13 @@ returned values match the expected constants
 since it's seems unlikely that there will be some future Eros pod with
 returning anything other than pod firmware values of `$13881008340a50`.
 In the most general case,
-the controlling DIY software should verify that `MUTP` value is the expected value of 5000 (0.05U U100 pulse size)
+the controlling DIY software should verify that pulse volume `VVVV` is the expected value of 5000 (i.e., 0.05U U100 pulse size)
 and then use the other returned values in place of using various hardcoded constant values in most places.
 
-The PDM will error out on a pod if it doesn't return an `MUTP` value of `$1388` = 5000
+The PDM will error out on a pod if it doesn't return an `VVVV` value of `$1388` = 5000
 (i.e., 0.05U per pulse for U100 insulin)
 and then uses the returned value in resulting insulin delivery calculations.
-The PDM also uses the returned `EB`, `EP`, `PP` and `CP` values
+The PDM also uses the returned `BR`, `PR`, `PP` and `CP` values
 for insulin delivery calculations without any checking.
 
 If `PL` is > 72, the PDM will set the nominal pod life to 72 hours,
@@ -116,13 +116,13 @@ else the nominal pod life will be set to `PL`-1 hours.
 
 Taken from [[Pod setup with known Lot and TID]]:
 ```
-01 LL MUTP EB EP PP CP PL MXMYMZ IXIYIZ ID 0J LLLLLLLL TTTTTTTT IIIIIIII
+01 LL VVVV BR PR PP CP PL MXMYMZ IXIYIZ ID 0J LLLLLLLL TTTTTTTT IIIIIIII
 01 1b 1388 10 08 34 0a 50 020700 020700 02 03 0000a377 0003ab37 1f00ee87
 ```
-* LL = $1b (longer response type for the [[03 Command|Command-03-Setup-Pod]])
-* MUTP = `$1388` = 5000 micro-Units U100 insulin per tenth pulse (i.e., 0.05U per pulse)
-* EB = `$10` = 16 eighth seconds per pulse timing = 2 seconds/pulse for boluses
-* EP = `$08` = 8 eighth seconds per pulse prime timing = 1 second/pulse for prime & cannula insertion boluses
+* LL = $1b = longer response type for the [[03 Command|Command-03-Setup-Pod]])
+* VVVV = `$1388` = pulse Volume of 5000 micro-units of U100 insulin per tenth pulse (i.e., 0.05U per pulse)
+* BR = `$10` = basic pulse rate of 16 eighth seconds per pulse = 2 seconds/pulse
+* PR = `$08` = priming pulse rate of 8 eighth seconds per pulse = 1 second/pulse for prime & cannula insertion boluses
 * PP = `$34` = 52 Prime Pulses needed, 52 * 0.05U/pulse = 2.6U prime bolus amount
 * CP = `$0a` = 10 Cannula insertion Pulses needed, 10 * 0.05U/pulse =  0.50 cannula insertion bolus amount
 * PL = `$50` = 80 hours maximum Pod Life
