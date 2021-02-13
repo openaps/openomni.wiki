@@ -22,37 +22,37 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 001 | 0x01 | Flash erase failed |  |
 | 002 | 0x02 | Flash store failed |  |
 | 003 | 0x03 | Basal subcommand table corruption |  |
-| 005 | 0x05 | Corruption in byte_720 |  |
-| 006 | 0x06 | Data corruption error in test_RTC_interrupt or BE3 pump table |  |
+| 005 | 0x05 | Basal step corruption |  |
+| 006 | 0x06 | RTC interrupt or pump table corruption |  |
 | 007 | 0x07 | RTC interrupt handler called with inconsistent state |  |
-| 008 | 0x08 | Bad value > 8 |  |
-| 010 | 0x0A | Corruption in byte_BF0 |  |
+| 008 | 0x08 | Bad beep value |  |
+| 010 | 0x0A | Temp basal step corruption |  |
 | 011 | 0x0B | Temp basal subcommand table corruption |  |
 | 013 | 0x0D | Reset due to COP |  |
 | 014 | 0x0E | Reset due to illegal opcode |  |
 | 015 | 0x0F | Reset due to illegal address |  |
 | 016 | 0x10 | Reset due to SAWCOP | Safety check |
-| 017 | 0x11 | Corruption in byte_866 |  |
+| 017 | 0x11 | Bolus step corruption |  |
 | 018 | 0x12 | Reset due to Low Voltage Detect, more likely on third day of use due to low batteries | Static electricity |
 | 019 | 0x13 | Message length too long |  |
-| 020 | 0x14 | Problem in big_routine_3 | Occlusion detected |
-| 021 | 0x15 | Corruption in word_129 table/word_86A/dword_86E |  |
-| 022 | 0x16 | Corruption in byte_868 | Safety check |  |
+| 020 | 0x14 | Occluded | Occlusion detected |
+| 021 | 0x15 | Bolus program corruption |  |
+| 022 | 0x16 | Corruption in bolus log | Safety check |  |
 | 023 | 0x17 | Corruption in a validated table |  |
-| 024 | 0x18 | Reservoir empty or exceeded maximum pulse delivery | Empty reservoir |
+| 024 | 0x18 | Reservoir empty (or exceeded maximum pulse delivery) | Empty reservoir |
 | 025 | 0x19 | Bad Power Switch Array Status and Control Register value 1 before starting pump |  |
 | 026 | 0x1A | Bad Power Switch Array Status and Control Register value 2 before starting pump |  |
-| 027 | 0x1B | Bad LOADCNTH value when running pump |  |
+| 027 | 0x1B | Bad value when running pump |  |
 | 028 | 0x1C | Exceeded maximum Pod life of 80 hours | Pod expired |
 | 029 | 0x1D | Unexpected internal state command_1A_schedule_parse_routine_wrapper |  |
-| 030 | 0x1E | Unexpected commissioned state in status and control register upon reset |  |
-| 031 | 0x1F | Sum mismatch for word_129 table |  |
+| 030 | 0x1E | Unexpected commissioned state upon reset |  |
+| 031 | 0x1F | Alerts table corruption |  |
 | 032 | 0x20 | Validate encoder count error when bolusing |  |
 | 033 | 0x21 | Bad timer variable state |  |
 | 034 | 0x22 | Unexpected RTC Modulo Register value during reset |  |
-| 035 | 0x23 | Problem in calibrate_timer_case_3 |  |
+| 035 | 0x23 | Calibrate timer problem |  |
 | 037 | 0x25 | RTC interrupt handler unexpectedly called |  |
-| 039 | 0x27 | Failed to set up 2 hour alert for tank fill operation |  |
+| 039 | 0x27 | Failed to set up alerts for tank fill operation |  |
 | 040 | 0x28 | Bad arg or state in update_insulin_variables, verify_and_start_pump or main_loop_control_pump |  |
 | 041 | 0x29 | Alert #0 auto-off timeout |  Auto-off |
 | 042 | 0x2A | Alert #1 auto-off timeout |  |
@@ -63,15 +63,15 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 047 | 0x2F | Alert #6 auto-off timeout |  |
 | 048 | 0x30 | Alert #7 auto-off timeout |  |
 | 049 | 0x31 | Incorrect pod state for command or error during insulin command setup |  |
-| 050 | 0x32 | Bad value during startup testing |  |
-| 051 | 0x33 | Connected Pod command timeout |  |
+| 050 | 0x32 | Bad COP value during startup testing |  |
+| 051 | 0x33 | Multi Command Timeout Fault |  |
 | 052 | 0x34 | Reset from unknown cause, more likely on third day of use due to low batteries | Static electricity |
 | 054 | 0x36 | Flash initialization error |  |
-| 056 | 0x38 | Unexpected byte_358 value |  |
+| 056 | 0x38 | Unexpected wire state |  |
 | 057 | 0x39 | Problem with LOAD1/LOAD2 |  |
-| 058 | 0x3A | A > 7 in message processing |  |
-| 059 | 0x3B | SAW reset testing fail |  |
-| 060 | 0x3C | 402D is 'Z' - test in progress |  |
+| 058 | 0x3A | Invalid value in message processing |  |
+| 059 | 0x3B | SAW reset testing failure |  |
+| 060 | 0x3C | MCP COP testing failure |  |
 | 061 | 0x3D | Problem with pump anchor |  |
 | 062 | 0x3E | Flash initialization or write error |  |
 | 064 | 0x40 | validate_encoder_count too high, possible occlusion, generally seen during bolus on 3rd day with depleted batteries | Interruption in the flow of insulin |
