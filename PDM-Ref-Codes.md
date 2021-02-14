@@ -35,7 +35,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `HH` = `00`, the Pod was active for 0 hours before faulting
 * `III` = `002`, the total insulin delivered before the fault was 2 U
 * `RR` = `51`, the reservoir level was > 50 U at the time of fault
-* `FFF` = `092` (0x5C), the Pod's [[fault code|Fault-event-codes]] was 092
+* `FFF` = `092` (0x5C), the Pod's [[fault code|Fault-event-codes]] was 092 (Prime open count too low)
 
 
 ### Example #2 PDM Ref for Internal Pod Fault 064 During a Bolus
@@ -48,7 +48,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `HH` = `04`, the Pod was active for 4 hours before faulting
 * `III` = `018`, the total insulin delivered before the fault was 18 U
 * `RR` = `51`, the reservoir level was > 50 U at the time of the fault
-* `FFF` = `064` (0x40), the Pod's [[fault code|Fault-event-codes]] was 040
+* `FFF` = `064` (0x40), the Pod's [[fault code|Fault-event-codes]] was 064 (Encoder count open count too high)
 
 The `VVV` value having its `0x10` bit set indicates that bolus was in progress at the time of the `040` Pod fault.
 
