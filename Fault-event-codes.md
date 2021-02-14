@@ -77,7 +77,7 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 060 | 0x3C | MCP COP testing failure |  |
 | 061 | 0x3D | Problem with step sensor pump anchor |  |
 | 062 | 0x3E | Flash initialization or write error |  |
-| 064 | 0x40 | Encoder count open count too high | Interruption in the flow of insulin, generally seen during bolus on 3rd day with depleted batteries, possible occlusion |
+| 064 | 0x40 | Encoder count open count too high | Probable pump issue, possible occlusion, often seen on 3rd day of use with Loop, especially during or immediately after a bolus |
 | 065 | 0x41 | Encoder count excessive variance |  |
 | 066 | 0x42 | Encoder count too low | Safety check, delivery problem inside the Pod and not on the site |
 | 067 | 0x43 | Encoder count problem |  |
