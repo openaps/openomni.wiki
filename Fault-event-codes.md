@@ -18,7 +18,7 @@ The known Pod fault codes are listed in the following table as both decimal and 
 
 | Internal Pod Fault | Hex Value| Pod Firmware Discovery | Additional Information |
 | ---| ----- | --------------- | ----------- |
-| 000 | 0x00 | Not used by Pod firmware for errors | Used for PDM alarm history for occlusions |
+| 000 | 0x00 | Not used by Pod firmware for errors | Used in alarm history for Occlusion [[PDM Ref Codes]] |
 | 001 | 0x01 | Flash erase failed |  |
 | 002 | 0x02 | Flash store failed |  |
 | 003 | 0x03 | Basal subcommand table corruption |  |
