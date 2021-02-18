@@ -109,14 +109,14 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 093 | 0x5D | Bad RF Carrier Detect Threshold |  |
 | 094 | 0x5E | Write flash byte to disable flash security failed |  |
 | 095 | 0x5F | Both wire 1 and wire 2 open before starting pump |  |
-| 096 | 0x60 | Timed pump check startup problem 1 | Possible occlusion |
-| 097 | 0x61 | Timed pump check startup problem 2 | Possible occlusion |
-| 098 | 0x62 | Timed pump check excess timeouts 1 | Possible occlusion |
-| 102 | 0x66 | Timed pump check excess timeouts 2 | Possible occlusion |
-| 103 | 0x67 | Timed pump check excess timeouts 3 | Possible occlusion |
-| 104 | 0x68 | Timed pump check pulse issue | Possible occlusion |
-| 105 | 0x69 | Timed pump check bolus problem | Possible occlusion |
-| 106 | 0x6A | Timed pump check above threshold | Possible occlusion |
+| 096 | 0x60 | Timed pump check startup problem 1 | Possible pump issue/occlusion |
+| 097 | 0x61 | Timed pump check startup problem 2 | Possible pump issue/occlusion |
+| 098 | 0x62 | Timed pump check excess timeouts 1 | Possible pump issue/occlusion |
+| 102 | 0x66 | Timed pump check excess timeouts 2 | Possible pump issue/occlusion |
+| 103 | 0x67 | Timed pump check excess timeouts 3 | Possible pump issue/occlusion |
+| 104 | 0x68 | Timed pump check pulse issue | Possible pump issue/occlusion |
+| 105 | 0x69 | Timed pump check bolus problem | Possible pump issue/occlusion |
+| 106 | 0x6A | Timed pump check above threshold | Possible pump issue/occlusion |
 | 128 | 0x80 | Basal under infusion |  |
 | 129 | 0x81 | Basal over infusion |  |
 | 130 | 0x82 | Temp basal under infusion |  |
