@@ -33,7 +33,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `19`, Pod fault Type failure
 * `VVV` = `005` = `0x05`, the lower nibble of `5` is a [[Pod progress|Pod-Progress-State]] of 5 (Priming completed)
 * `HH` = `00`, the Pod was active for 0 hours before faulting
-* `III` = `002`, the total insulin delivered before the fault was 2 U
+* `III` = `002`, the total insulin delivered before the fault was 2.? U
 * `RR` = `51`, the reservoir level was > 50 U at the time of fault
 * `FFF` = `092` (0x5C), the Pod's [[fault code|Fault-event-codes]] was 092 (Prime open count too low)
 
@@ -46,7 +46,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `19`, Pod fault Type failure
 * `VVV` = `024` = `0x18`, the lower nibble of `8` is a [[Pod progress|Pod-Progress-State]] of 8 (Running with > 50 U)
 * `HH` = `04`, the Pod was active for 4 hours before faulting
-* `III` = `018`, the total insulin delivered before the fault was 18 U
+* `III` = `018`, the total insulin delivered before the fault was 18.? U
 * `RR` = `51`, the reservoir level was > 50 U at the time of the fault
 * `FFF` = `064` (0x40), the Pod's [[fault code|Fault-event-codes]] was 064 (Encoder open count too high)
 
@@ -60,8 +60,8 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `17`, Occlusion detected Type failure
 * `VVV` = `000`
 * `HH` = `67`, the Pod was active for 67 hours before the occlusion fault
-* `III` = `149`, the total insulin delivered before the fault was 149 U
-* `RR` = `26`, the reservoir level was 26 U at the time of the fault
+* `III` = `149`, the total insulin delivered before the fault was 149.? U
+* `RR` = `26`, the reservoir level was 26.? U at the time of the fault
 * `FFF` = `000`
 
 For Occlusion faults (Ref code `TT` field == `17`), the `VVV` and `FFF` fields are always reported as `000`.
