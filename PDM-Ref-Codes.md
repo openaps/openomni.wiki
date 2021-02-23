@@ -12,7 +12,7 @@ For all Pod faults values except `049`, the PDM Ref # is a 15-digit decimal valu
  * `RR` (2 digits): # of units of insulin in reservoir or `51` if > 50U (`00` - `51`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `RRRR`/20
  * `FFF` (3 digits): Fault event code for `AA` == `19` or else `000`, `PP` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]]
 
-An `TT` value of `17` indicating an occlusion detected error will be used if the Pod fails with a [[fault code|Fault-event-codes]] of `020`. For all other [[fault codes|Fault-event-codes]] that generate a Ref code (besides `049` which is treated as a PDM failure), the `TT` value will be `19'.
+An `TT` value of `17` indicating an occlusion detected error will be used if the Pod fails with a [[fault code|Fault-event-codes]] of `020`. For all other [[fault codes|Fault-event-codes]] that generate a Ref code (besides `049` which is treated as a PDM failure), the `TT` value will be `19`.
 
 The 3-digit `VVV` decimal value is taken directly from the `VV` byte from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response. If a non-zero value, the low nibble of this byte value is actually the [[Pod Progress|Pod-Progress-State]] which is 0x8 for running with a reservoir level of > 50 U or 0x9 when running with <= 50U. The high nibble of this byte value contains various bits of information about internal pod state. Of particular note is that the 0x10 bit will be set if a bolus was in progress at the time of the fault.
 
@@ -33,7 +33,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `19`, Pod fault Type failure
 * `VVV` = `005` = `0x05`, the lower nibble of `5` is a [[Pod progress|Pod-Progress-State]] of 5 (Priming completed)
 * `HH` = `00`, the Pod was active for 0 hours before faulting
-* `III` = `002`, the total insulin delivered before the fault was 2.? U
+* `III` = `002`, the total insulin delivered before the fault was 2.x U
 * `RR` = `51`, the reservoir level was > 50 U at the time of fault
 * `FFF` = `092` (0x5C), the Pod's [[fault code|Fault-event-codes]] was 092 (Prime open count too low)
 
@@ -46,7 +46,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `19`, Pod fault Type failure
 * `VVV` = `024` = `0x18`, the lower nibble of `8` is a [[Pod progress|Pod-Progress-State]] of 8 (Running with > 50 U)
 * `HH` = `04`, the Pod was active for 4 hours before faulting
-* `III` = `018`, the total insulin delivered before the fault was 18.? U
+* `III` = `018`, the total insulin delivered before the fault was 18.x U
 * `RR` = `51`, the reservoir level was > 50 U at the time of the fault
 * `FFF` = `064` (0x40), the Pod's [[fault code|Fault-event-codes]] was 064 (Encoder open count too high)
 
@@ -60,8 +60,8 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `TT` = `17`, Occlusion detected Type failure
 * `VVV` = `000`
 * `HH` = `67`, the Pod was active for 67 hours before the occlusion fault
-* `III` = `149`, the total insulin delivered before the fault was 149.? U
-* `RR` = `26`, the reservoir level was 26.? U at the time of the fault
+* `III` = `149`, the total insulin delivered before the fault was 149.x U
+* `RR` = `26`, the reservoir level was 26.x U at the time of the fault
 * `FFF` = `000`
 
 For Occlusion faults (Ref code `TT` field == `17`), the `VVV` and `FFF` fields are always reported as `000`.
