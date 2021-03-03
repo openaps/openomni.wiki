@@ -5,12 +5,12 @@ When a Pod fails, it will emit a screeching sound (it becomes a "screamer") and 
 ## Ref Code Encoding
 
 For all Pod faults values except `049`, the PDM Ref # is a 15-digit decimal value broken into 4 sections separated by dashes which is actually composed of 6 different decimal values as `Ref: TT-VVVHH-IIIRR-FFF`. All fields are fixed width zero padded decimal values.
- * `TT` (2 digits): Type of Ref: `19` for Pod error type or `17` for Occlusion fault type
- * `VVV` (3 digits): `VV` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] with various flags & state for `AA` == `19` else `000`
+ * `TT` (2 digits): Type of Ref: `19` for Pod error type (for all [[fault codes|Fault-Event-Codes]] *except* `020` && `049`) or `17` for Occlusion fault ([[fault code|Fault-Event-Codes]] `020`)
+ * `VVV` (3 digits): `000` for `TT` == `17` or information not available or `VV` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] with various flags & state
  * `HH` (2 digits): # of hours Pod active at the time of the fault (`00` - `80`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `SSSS`/60
  * `III` (3 digits): # of units of insulin delivered (`000`-`200`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `NNNN`/20
  * `RR` (2 digits): # of units of insulin in reservoir or `51` if > 50U (`00` - `51`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `RRRR`/20
- * `FFF` (3 digits): Fault event code for `AA` == `19` or else `000`, `PP` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]]
+ * `FFF` (3 digits): `000` for `TT` == `17` else [[fault code|Fault-Event-Codes]], `PP` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]]
 
 An `TT` value of `17` indicating an occlusion detected error will be used if the Pod fails with a [[fault code|Fault-event-codes]] of `020`. For all other [[fault codes|Fault-event-codes]] that generate a Ref code (besides `049` which is treated as a PDM failure), the `TT` value will be `19`.
 
@@ -18,11 +18,11 @@ The 3-digit `VVV` decimal value is taken directly from the `VV` byte from the [[
 
 The 2-digit `HH` field is the whole number of hours that the Pod was active before it faulted. This value is obtained by taking the `SSSS` word from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response and dividing by 60.
 
-The 3-digit `III` field is the whole number of units of U100 insulin that the Pod delivered before it faulted. This value is obtained by taking the `NNNN` word from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response and dividing by 20 (the number of pulses in a unit of U100 insulin). This value includes the pulses used for priming and cannula insertion which typically amount to an additional 2.75U to 2.85U which is not included in Loop's displayed `Pod Settings` *Insulin Delivered* value.
+The 3-digit `III` field is the whole number of units of U100 insulin that the Pod delivered before it faulted. This value is obtained by taking the `NNNN` word from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response and dividing by 20 (the number of pulses in a unit of U100 insulin). This value includes the pulses used for priming and cannula insertion which typically amount to an additional 2.75U to 2.85U which is not included in Loop's `Pod Settings` *Insulin Delivered* value but is included in the `Read Pod Status` raw *Pulse Count* value.
 
 The 2-digit `RR` field is the whole number of units of U100 insulin in the reservoir at the time of the fault. If the reservoir has more than 50 U left, then a value of `51` is used. This value can be obtained by taking the `RRRR` word from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response and simply dividing by 20 (the number of pulses in a unit of U100 insulin). This works even for the > 50U where the Pod's uses a special `RRRR` value of `0x03FF` (1023) which still results in an `RR` of `51` when divided by 20.
 
-A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream. The derived meanings for the various values can be found in [[fault event codes]]. Except for a limited number of special cases for `Occlusion`, `Empty reservoir` or `Pod expired` Pod failures, these [[fault codes|Fault-event-codes]] are displayed as an `Internal pod fault` when running a `Replace Pod` on a faulted pod in Loop.
+A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream. The derived meanings for the various values can be found in [[fault event codes]]. Except for a limited number of special cases for `Occlusion`, `Empty reservoir` or `Pod expired` Pod failures, these [[fault codes|Fault-event-codes]] are displayed as an `Internal pod fault` when executing `Replace Pod` on a faulted pod in Loop.
 
 
 ### Example #1 PDM Ref for Internal Pod Fault 092 During Pod Setup
