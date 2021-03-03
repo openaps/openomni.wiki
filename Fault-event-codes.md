@@ -32,7 +32,7 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 013 | 0x0D | Reset due to COP |  |
 | 014 | 0x0E | Reset due to illegal opcode |  |
 | 015 | 0x0F | Reset due to illegal address |  |
-| 016 | 0x10 | Reset due to SAWCOP | Safety check |
+| 016 | 0x10 | Reset due to SAWCOP | Safety check, Computer Operating Properly reset; CPU taking too long for some operation |
 | 017 | 0x11 | Bolus step corruption |  |
 | 018 | 0x12 | Reset due to Low Voltage Detect | More likely on third day of use due to low batteries and/or static electricity |
 | 019 | 0x13 | Message length too long |  |
@@ -55,14 +55,14 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 037 | 0x25 | Tick interrupt handler unexpectedly called |  |
 | 039 | 0x27 | Failed to set up alerts for tank fill operation |  |
 | 040 | 0x28 | Bad arg or state |  |
-| 041 | 0x29 | Alert #0 auto-off timeout | Auto-off |
-| 042 | 0x2A | Alert #1 auto-off timeout |  |
-| 043 | 0x2B | Alert #2 auto-off timeout |  |
-| 044 | 0x2C | Alert #3 auto-off timeout |  |
-| 045 | 0x2D | Alert #4 auto-off timeout |  |
-| 046 | 0x2E | Alert #5 auto-off timeout |  |
-| 047 | 0x2F | Alert #6 auto-off timeout |  |
-| 048 | 0x30 | Alert #7 auto-off timeout |  |
+| 041 | 0x29 | Alert #0 auto-off timeout | Auto-off, not used by Loop app |
+| 042 | 0x2A | Alert #1 auto-off timeout | Not used |
+| 043 | 0x2B | Alert #2 auto-off timeout | Not used |
+| 044 | 0x2C | Alert #3 auto-off timeout | Not used |
+| 045 | 0x2D | Alert #4 auto-off timeout | Not used |
+| 046 | 0x2E | Alert #5 auto-off timeout | Not used |
+| 047 | 0x2F | Alert #6 auto-off timeout | Not used |
+| 048 | 0x30 | Alert #7 auto-off timeout | Not used |
 | 049 | 0x31 | Incorrect pod state for command |  |
 | 050 | 0x32 | Bad COP value during startup testing |  |
 | 051 | 0x33 | Multi Command Timeout Fault |  |
@@ -143,4 +143,4 @@ The known Pod fault codes are listed in the following table as both decimal and 
 
 ### Note on Loop Pod Faults
 
-During early Omnipod Loop testing, there were a number of failures on the third day due to a particular class of additional Pod safety checks. For these checks involving a questionable Pod pulse state, the Pod needs to deliver a pulse within the next 30 minutes to possibly clear this condition or else the Pod will fault. Closed loop use requires a higher number of commands and can use zero or reduced basal rates for extended periods which increases the odds for these conditions to occur. The Loop app uses a *Configure Delivery Flags* command to disable these particular checks involving the 30 minute recovery window which effectively inhibits the 096-106 Pos faults (all the timed pump check failures) from ever occurring.
+During early Omnipod Loop testing, there were a number of failures on the third day due to a particular class of additional Pod safety checks. For these checks involving a questionable Pod pulse state, the Pod needs to deliver a pulse within the next 30 minutes to possibly clear this condition or else the Pod will fault. Closed loop use requires a higher number of commands and can use zero or reduced basal rates for extended periods which increases the odds for these conditions to occur. The Loop app uses a *Configure Delivery Flags* command to disable these particular checks involving the 30 minute recovery window which effectively inhibits the 096-106 Pod faults (all the timed pump check failures) from ever occurring.
