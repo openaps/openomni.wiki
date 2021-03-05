@@ -126,7 +126,7 @@ Extracting the hex bytes starting with `021602` and breaking it into sections as
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
 02 16 02 0d 00 0002 09 0a28 40 11b8 014c 11be 00 00 19 9d 09 030d
 ```
-The actual fault code is the `PP` field which was 0x40 or `064` which matches the reported `Internal pod fault` value. The other relevant fields from this fault response needed to derive the PDM Ref Code are `NNNN` (0a28), `SSSS` (11be), `RRRR` (014c) and `VV` (19).
+The actual fault code is the `PP` field which was 0x40 or `064` which matches the reported `Internal pod fault` value. The other relevant fields from this fault response needed to derive the PDM Ref # of the form `TT-VVVHH-IIIRR-FFF` are `NNNN` (0a28), `SSSS` (11be), `RRRR` (014c) and `VV` (19).
 
  * `TT` = `19` (a `064` fault is not an occlusion or `049` fault)
  * `VVV` = `VV` = 0x19 = `025`
@@ -135,4 +135,4 @@ The actual fault code is the `PP` field which was 0x40 or `064` which matches th
  * `RR` = `RRRR`/20 = 0x014c/20 = 332/20 = `16`
  * `FFF` = `PP` = 0x40 = `064`
 
- Thus the PDM Ref Code # `TT-VVVHH-IIIRR-FFF` for this `064`  fault is `19-02575-13016-064`.
+Thus the PDM Ref Code # for this Pod fault is `19-02575-13016-064`.
