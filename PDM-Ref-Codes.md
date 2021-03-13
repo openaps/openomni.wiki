@@ -82,17 +82,17 @@ Ref: TT-VVVHH-IIIRR-FFF
 For Occlusion faults (Ref code `TT` field == `17`), the `VVV` and `FFF` fields are always reported as `000`.
 
 #### Example 4: PDM Ref # for a Reset Type Fault
-In this example, the Pod failed with an Internal Pod Fault `016` which is a reset type fault type. For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir. 
+In this example, the Pod failed with an Internal Pod Fault `016` which is a reset type fault type. For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir and thus the PDM Ref code will be of the form `19-VVV00-00051-FFF`.
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-13700-00051-016
 ```
 * `TT` = `19`, Pod fault Type failure
 * `VVV` = `137` = 0x89, [[Pod progress|Pod-Progress-State]] state of 9 (low reservoir)
-* `HH` = `00`, initial default value since `FFF` was a reset type fault
-* `III` = `000`, initial default value since `FFF` was a reset type fault
-* `RR` = `51`, initial default value since `FFF` was a reset type fault
-* `FFF` = `016` = 0x10, the Pod's [[fault code|Fault-event-codes]] was a reset type fault of 016 (*Reset* due to SAWCOP)
+* `HH` = `00`, initial default `HH` value since `016` is a reset type fault
+* `III` = `000`, initial default `III` value since `016` is a reset type fault
+* `RR` = `51`, initial default `RR` value since `016` is a reset type fault
+* `FFF` = `016` = 0x10, the Pod's [[fault code|Fault-event-codes]] was a reset type fault of `016` (Reset due to SAWCOP)
 
 ## When You Get a Pod Fault
 
@@ -126,13 +126,13 @@ Extracting the hex bytes starting with `021602` and breaking it into sections as
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
 02 16 02 0d 00 0002 09 0a28 40 11b8 014c 11be 00 00 19 9d 09 030d
 ```
-The actual fault code is the `PP` field which was 0x40 or `064` which matches the reported `Internal pod fault` value. The other relevant fields from this fault response needed to derive the PDM Ref # of the form `TT-VVVHH-IIIRR-FFF` are `NNNN` (0a28), `SSSS` (11be), `RRRR` (014c) and `VV` (19).
+The actual fault code is the `PP` field which `40` (0x40) or `064` which matches the reported 3-digit decimal `Internal pod fault` value. The other relevant fields from this fault response needed to derive the PDM Ref # of the form `TT-VVVHH-IIIRR-FFF` are `VV` (`19`), `SSSS` (`11be`), `NNNN` (`0a28`) and `RRRR` (`014c`).
 
- * `TT` = `19` (a `064` fault is not an occlusion or `049` fault)
- * `VVV` = `VV` = 0x19 = `025`
+ * `TT` = `19` (Ref Type `19` since an `064` fault is not an occlusion or an `049` fault)
+ * `VVV` = `VV` = 0x19 or `025` as a 3-digit decimal value
  * `HH` = `SSSS`/60 = 0x11be/60 = 4542/60 = `75`
  * `III` = `NNNN`/20 = 0x0a28/20 = 2600/20 = `130`
  * `RR` = `RRRR`/20 = 0x014c/20 = 332/20 = `16`
- * `FFF` = `PP` = 0x40 = `064`
+ * `FFF` = `PP` = 0x40 or `064` as a 3-digit decimal value
 
-Thus the PDM Ref Code # for this Pod fault is `19-02575-13016-064`.
+Thus the PDM Ref Code # for this Pod fault would be `19-02575-13016-064`.
