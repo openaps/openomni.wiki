@@ -12,18 +12,18 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 
 
 
-### [1D Status request/response](Command-1D-Status-response)
+### [0x1D Status request/response](Command-1D-Status-response)
 * [[Status Packets]]
 * [[Confirm]]
 * [[Pod Status Request (Wedding)]]
-* [[Status packets. Reservoir level 40U]]
-* [[Status-packets-33U-left-in-reservoir]]
-* [[Status-Response-1D-long-run-(Lytrix)]]
+* [Status packets 40U in reservoir](Status-packets-40U-in-reservoir)
+* [Status packets 33U left in reservoir](Status-packets-33U-left-in-reservoir)
+* [Status Response 1D long run (Lytrix)](Status-Response-1D-long-run-(Lytrix))
 * [[Status Response with bit for event 0x14 (omni-flo)]]
 * [[Status Response Expired Pod with >50U running on rileylink (Lytrix)]]
 
 
-### [Assign ID](Command-07-Assign-ID) / [Setup Pod](Command-03-Setup-Pod)
+### [07 Assign ID](Command-07-Assign-ID) / [03 Setup Pod](Command-03-Setup-Pod)
 
 
 * [[All Pairing steps]]
@@ -37,7 +37,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 * [[Raw capture pairing with RFcat (Lytrix)]]
 * [[Pairing (ajs)]]
 
-### [1A Insulin Schedule](Command-1A-Insulin-Schedule)
+### [0x1A Insulin Schedule](Command-1A-Insulin-Schedule)
 
 Basal schedules
 * [[Basal-Schedule-captures]]
@@ -98,7 +98,7 @@ Extended Bolus
 * [[Bolus with extended delivery (Lytrix)]]
 * [[Bolus with active extended bolus (Lytrix)]]
 
-Type 6a errors
+Type 0x6a errors
 * [[Evaluating 6a Failure with long status response error]]
 * [[PDM-Message-Sequence-Testing]]
 * [[PDM-status-response-Testing]]
@@ -106,12 +106,12 @@ Type 6a errors
 * [[62 Fault after repetitive get status after 1 day 19 hours]]
 * [[B9 A-bit set/unset examples basal schedule]]
 
-Type 93 error tests
+Type 0x93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
 
 
-### [1F Cancel Request](Command-1F-Cancel-Request)
+### [0x1F Cancel Request](Command-1F-Cancel-Request)
 * [[Suspend-delivery-for-time-change,-resume-delivery-(danevans-dexdan)]]
 * [[Cancel Bolus with Temp Basal active (Lytrix)]]
 * [[Cancel Temp Basal (Lytrix)]]
@@ -123,7 +123,7 @@ Type 93 error tests
 * [[Suspend Resume Captures (ps2)]]
 * [[Resume insulin delivery packets]]
 
-### [1C Change/Deactivate POD](Command-1C-Deactivate-POD)
+### [0x1C Change/Deactivate POD](Command-1C-Deactivate-POD)
 * [[Change Pod now packets]]
 * [[Change and activate new Pod packets (yeagerm)]]
 * [[Change and activate new pod 2 (yeagerm)]]
@@ -151,7 +151,7 @@ Type 93 error tests
 * [[Set Pod Expiration Alert (Lytrix)]]
 * [[Confirmation reminder on/off (Lytrix)]]
 
-### [19 Configure Alerts](Command-19-Configure-Alerts)
+### [0x19 Configure Alerts](Command-19-Configure-Alerts)
 * [[All-0x19-commands]]
 * [[Set Low Reservoir Alert (Lytrix)]]
 * [[Set Pod Expiration Alert (Lytrix)]]
