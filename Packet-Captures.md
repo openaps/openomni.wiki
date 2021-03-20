@@ -39,7 +39,7 @@ First time adding a package? Read this how to contribute: [[How-to-add-a-new-pac
 
 ### [0x1A Insulin Schedule](Command-1A-Insulin-Schedule)
 
-Basal schedules
+#### Basal schedules
 * [[Basal-Schedule-captures]]
 * [[Set Basal schedule with 24 time slots (Lytrix)]]
 * [[Differences between PDM and RL with multiple entries (AJsCGM and Lytrix)]]
@@ -55,7 +55,7 @@ Basal schedules
 * [[1.55U/h 0.5h segment and 1.50U/h segment, moving from the first to the last half hour (Lytrix)]]
 * [[1.55U/h 1.0h segment and 1.50U/h segment, moving from the first to the last half hour (Lytrix)]]
 
-Temp Basal
+#### Temp Basal
 * [[All Temp basal units for 0.5h]]
 * [[All Temp basal units for 0.5h PDM vs OmniKit]]
 
@@ -79,7 +79,7 @@ Temp Basal
 * [[Temp basal 2.05 0.5H (Lytrix)]]
 * [[Temp Basal 0.05 8.5hours (Lytrix)]]
 
-Bolus
+#### Bolus
 * [[All Immediate Bolus Commands]]
 
 * [[All bolus commands from 0.05-1.65 (Lytrix)]]
@@ -92,13 +92,13 @@ Bolus
 * [[Status updates while Bolusing (Lytrix)]]
 * [[Bolus with cancel (csholmq)]]
 
-Extended Bolus
+#### Extended Bolus
 * [[Extended Bolus examples (Lytrix)]]
 * [[Bolus extended with superimposed immediate bolus (csholmq)]]
 * [[Bolus with extended delivery (Lytrix)]]
 * [[Bolus with active extended bolus (Lytrix)]]
 
-Type 0x6a errors
+### Type 0x6a errors
 * [[Evaluating 6a Failure with long status response error]]
 * [[PDM-Message-Sequence-Testing]]
 * [[PDM-status-response-Testing]]
@@ -106,7 +106,7 @@ Type 0x6a errors
 * [[62 Fault after repetitive get status after 1 day 19 hours]]
 * [[B9 A-bit set/unset examples basal schedule]]
 
-Type 0x93 error tests
+### Type 0x93 error tests
 * [[Pairing Temp Basal + 2x bolus (Lytrix)]]
 * [[Repetitive multiple TempBasals and Bolus actions (Lytrix)]]
 
