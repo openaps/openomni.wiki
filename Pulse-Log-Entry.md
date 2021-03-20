@@ -59,14 +59,14 @@ byte_BE3[] is updated with byte_71 - 25 in validate_encoder_count() (nominally t
 The last 10 counts are stored in byte_BE3[].
 
 
-## Example #1 $6a basal fault with PDM
+## Example #1 0x6a basal fault with PDM
 
 The Pod pulse logs reads are the largest messages returned from the Pod.
 Many of the capture logs are missing one of of the CON packets for these messages
 and thus do not have the full 50 32-bit pulse log entries.
 This analysis of the PDM request for the Pod pulse log entries at Pod shutdown was taken from
 [0.05 Insulin not delivered with deactivation](0.05-Insulin-not-delivered-with-deactivation-(Lytrix))
-after a $6a fault had occurred:
+after a 0x6a fault had occurred:
 
 
 ### Pod Information Response Type 50
@@ -148,7 +148,7 @@ Since `cccccccc` = 33 and `b` = 1, `LoadCountVal` was 33 x 2 + 1 = 67 and `LOADC
 Since the last normalized encoder count (byte_71 - 25) was -1, the last byte_71 would have been 24.
 
 
-## Example #2 $40 bolus fault with Loop
+## Example #2 0x40 bolus fault with Loop
 
 This analysis is for the results of a Loop `Read Pulse Log` command
 being manually run after an induced $40 fault which occurred during
@@ -306,7 +306,7 @@ Raw data from [0.05 Insulin not delivered with deactivation](0.05-Insulin-not-de
 2018-10-07T06:48:27.843 ID1:1f05e70a PTYPE:PDM SEQ:10 ID2:1f05e70a B9:08 BLEN:6 BODY:1c04300820eb8117 CRC:fb
 2018-10-07T06:48:27.942 ID1:1f05e70a PTYPE:POD SEQ:11 ID2:1f05e70a B9:0c BLEN:24 BODY:0216020f0000010200ec6a026803ff026b000028a708202301 CRC:a2
 
-$6a Fault Information returned at 2018-10-07T06:48:27.942:
+0x6a Fault Information returned at 2018-10-07T06:48:27.942:
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
 02 16 02 0f 00 0001 02 00ec 6a 0268 03ff 026b 00 00 28 a7 08 2023
 PP=$6a fault, RRRR=$03ff or >= 50U remaining,
@@ -318,8 +318,7 @@ NNNN=$00ec = 236 pulses delivered
 
 
 Simplified MessageLog entries with selected comments from a Loop `Issue Report`
-after an induced $40 fault 
-during the start of second consecutive 30U bolus after 72 hours:
+after an induced 0x40 fault during the start of second consecutive 30U bolus after 72 hours:
 ```
 2019-10-11 23:43:17 send    1f04145f181f 1a0e61a1b09402015a01258002580258170dc0177000030d40000000000000 // start of second consecutive 30U bolus
 2019-10-11 23:43:20 receive 1f04145f1c0a 1d69055db2580043bfda
@@ -332,7 +331,7 @@ during the start of second consecutive 30U bolus after 72 hours:
 2019-10-11 23:44:34 send    1f04145f3803 0e0151 // type $51 pod info request as part of `Read Pulse Log`
 2019-10-11 23:44:40 receive 1f04145f3ccd 02cb5100321d73bc822073bc022573bc022873bc022d73bc023073bc023573bc023873bc023d73bc024073bc024573bc024853bc024d73bc025073bc025573bc025873bc825d73bc826073bc820173bc800473bc800973bc800c73bc801173bc801473bc801973bc801c73bc802173bc802473bc002973bc002c53bc003173bc003473bc003973bc003c73bc004173bc004473bc004973bc004c73bc005173bc005473bc005973bc805c73bc806173bc800073bc800572bc800873bc800d73bc801053bc801573bc801873bc80
 
-$40 Fault Information returned at 2019-10-11 23:44:10:
+0x40 Fault Information returned at 2019-10-11 23:44:10:
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
 02 16 02 0d 00 0252 08 0ac1 40 10ef 03d4 10ef 00 00 19 b7 09 030d
 PP=$40 fault, RRRR=$03d4 = 980 pulses remaining (49.0U) in reservoir
