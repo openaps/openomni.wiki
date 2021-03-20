@@ -8,6 +8,6 @@ def crc16(msg):
     return acc
 ```
 
-ID2, B9, LEN and BODY all affect the checksum.
+ID2, B9, BLEN and BODY are all included in the CRC16 the checksum.
 
-B9 appears to act as a data layer counter, always incrementing by 4 and wrapping around at 0x3F. Thus every 16th message.
+The B9 byte includes a 4-bit packet sequence #, the top two bits of the 10-bit message length and an alarm bit.
