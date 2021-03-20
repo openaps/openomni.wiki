@@ -7,9 +7,9 @@ Communications
 * [[Message Structure]]
 * [[Message Types]]
 * [Message Checksum](Message-Body-Checksum)
+* [[Nonce]]
 
 Reference
-* [[Nonce]]
 * [[PDM Ref Codes]]
 * [Pod Fault Codes](Fault-Event-Codes)
 * [[Pod Progress State]]
