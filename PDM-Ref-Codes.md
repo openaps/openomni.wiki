@@ -1,12 +1,12 @@
 # PDM Ref Codes
-When a Pod fails, it will emit a screeching sound (it becomes a "screamer") and creates an 8-bit [[fault event code|Fault-Event-Codes]] that is reported to the PDM or controlling app as part of a special detailed fault response to the next submitted command. The PDM incorporates this returned fault information into a multi-part PDM Ref code #. These PDM Ref #'s are saved in the PDM's non-volatile *Alarm history* and can be retrieved by examining the details for a *Pod alarm* failure. These Ref code #'s' encode various key pieces of information about the Pod at the time of the fault (e.g., # of hours active, amount of insulin used, amount of insulin left in the reservoir, whether a bolus was in progress, etc). Thus these Ref codes are a succinct (albeit in a previously obscure) way to encode the condition of a faulted Pod for Insulet. Hopefully in time, understanding Ref code #'s might also be a convenient way for Omnipod DIYers to concisely share Pod fault information as well.
+When a Pod fails, it will emit a screeching sound (it becomes a "screamer") and creates an 8-bit [[fault event code|Fault-Event-Codes]] that is reported to the PDM or controlling app as part of a special detailed fault response to the next submitted command. The PDM incorporates this returned fault information into a multi-part PDM Ref code #. These PDM Ref #'s are saved in the PDM's non-volatile *Alarm history* and can be retrieved by examining the details for a *Pod alarm* failure. These Ref code #'s' encode various key pieces of information about the Pod at the time of the fault (e.g., # of hours active, amount of insulin used, amount of insulin left in the reservoir, whether a bolus was in progress, etc). Thus these Ref codes are a succinct (albeit in a previously obscure) way to encode the condition of a faulted Pod for Insulet.  Future versions of Loop will automatically compute and display the PDM Ref Code for all non-user error pod faults. Hopefully in time, understanding Ref code #'s might also be a convenient way for Omnipod DIYers to concisely share Pod fault information as well.
 
 
 ## Ref Code Encoding
 
 For all Pod faults values except `049`, the PDM Ref # is a 15-digit decimal value broken into 4 sections separated by dashes which is actually composed of 6 different decimal values as `Ref: TT-VVVHH-IIIRR-FFF`. All fields are fixed width zero padded decimal values.
  * `TT` (2 digits): Type of Ref: `19` for Pod error type (for all [[fault codes|Fault-Event-Codes]] *except* `020` && `049`) or `17` for Occlusion fault ([[fault code|Fault-Event-Codes]] `020`)
- * `VVV` (3 digits): `000` for `TT` == `17` or information not available or `VV` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] with various flags & state; the lowest nibble of this value is the [[Pod progress|Pod-Progress-State]] value, typically 8 for normal operation or 9 for low reservoir
+ * `VVV` (3 digits): `000` for `TT` == `17` or information not available or `VV` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] with various flags & state; the 0x10 bit of this value will be set if a bolus was in progress and the lowest nibble of this value is the [[Pod progress|Pod-Progress-State]], typically 0x8 for normal operation or 0x9 for low reservoir (<= 50 U)
  * `HH` (2 digits): # of hours Pod active at the time of the fault (`00` - `80`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `SSSS`/60
  * `III` (3 digits): # of units of insulin delivered (`000`-`200`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `NNNN`/20
  * `RR` (2 digits): # of units of insulin in reservoir or `51` if > 50U (`00` - `51`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `RRRR`/20
@@ -22,7 +22,7 @@ The 3-digit `III` field is the whole number of units of U100 insulin that the Po
 
 The 2-digit `RR` field is the whole number of units of U100 insulin in the reservoir at the time of the fault. If the reservoir has more than 50 U left, then a value of `51` is used. This value can be obtained by taking the `RRRR` word from the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] response and simply dividing by 20 (the number of pulses in a unit of U100 insulin). This works even for the > 50U where the Pod's uses a special `RRRR` value of `0x03FF` (1023) which still results in an `RR` of `51` when divided by 20.
 
-A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream. The derived meanings for the various values can be found in [[fault event codes]]. Except for a limited number of special cases for `Occlusion`, `Empty reservoir` or `Pod expired` Pod failures, these [[fault codes|Fault-event-codes]] are displayed as an `Internal pod fault` when executing `Replace Pod` on a faulted pod in Loop.
+A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream. The derived meanings for the various values can be found in [[fault event codes]]. Except for a limited number of special cases for `Occlusion`, `Empty reservoir` or `Pod expired` Pod failures, these [[fault codes|Fault-event-codes]] are displayed as an `Internal pod fault` when executing a `Read Pod Status` or `Replace Pod` command on a faulted pod in Loop.
 
 
 ### Reset Faults
@@ -32,7 +32,7 @@ The [[fault codes|Fault-Event-Codes]] `013`, `014`, `015`, `016`, `018`, `030`, 
 
 ### Special 049 Fault Code Handling
 
-If a Pod fails with an [[fault code|Fault-event-codes]] of `049`, a special fixed Ref code format of `TT-XXX-YYYY-FFFFF` is used with an `TT` type field value of `11` that indicates a PDM failure type. This is because this particular Pod fault is actually caused by the controlling software issuing a Pod command incorrectly (e.g., issuing a temporary basal rate without cancelling an already in progress temporary basal rate). For an `049` Pod fault, the PDM Ref Code is always `11-144-0018-00049`. The `144` and `0018` values are not anything that the faulting Pod provides but internal PDM constants that are used only for the `049` Pod fault.
+If a Pod fails with an [[fault code|Fault-event-codes]] of `049`, a special fixed Ref code format of `TT-XXX-YYYY-FFFFF` is used with an `TT` type field value of `11` that indicates a PDM failure type. This is because this particular Pod fault is actually caused by the controlling software issuing a Pod command incorrectly (e.g., issuing a temporary basal rate without cancelling an already in progress temporary basal rate). For an `049` Pod fault, the PDM Ref Code is always `11-144-0018-00049`. The `144` and `0018` values are not anything that the faulting Pod provides, rather they are simply internal PDM constants used only for the `049` Pod fault.
 
 
 ### Occlusion Fault Reporting
@@ -106,7 +106,7 @@ Newer versions of DIY closed loop software will print the full PDM style Ref cod
 
  * `TT`: Use `19` for all reported fault code values or `17` for an occlusion fault.
  * `VVV`: Use `000` which the value used when this information is not available, but if you're technical and determined enough you can find this value from the `VV` byte in the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] fault response in the Omnipod communication log found in the *Loop Report*.
- * `HH`: For a non reset type fault, use the # of hours Pod was active, if not available use your best guess.
+ * `HH`: For a non reset type fault, use the # of hours of Pod use before faulting, if not available use your best guess.
  * `III`: For a non reset type fault, use the # of units of insulin delivered. This value is Loop's `Read Pod Status` *Pulse Count* value times 0.05U or can be approximated by taking the Loop's `Pod Settings` *Insulin Delivered* value plus 2.8U. If this information is not available, just use your best guess.
  * `RR`: For a non reset type fault, use the # of units of insulin left in the reservoir or `51` if 50+ U or if this information is not available.
  * `FFF`: Use the reported 3-digit decimal fault code value or `000` for an occlusion fault.
@@ -115,7 +115,7 @@ Note that for a reset type [[fault code|Fault-Event-Codes]] of `013`, `014`, `01
 
 If you decide to call Insulet tech support about a faulted Pod, it's probably best to not initially mention that you were not using a PDM. When Insulet tech support asks for the PDM Ref (Alarm) code, there are a couple of ways to go. If you have a PDM available so that you can provide its serial #, you can could give the derived or actual Ref code and not even mention that this Ref # didn't come from your PDM's *Alarm history* (especially if you have exact values from looking at the Omnipod communications log or from the controlling DIY app). Alternately you can simply say that you weren't using a PDM when the Pod faulted (which means that they shouldn't be expecting to a PDM serial #) and if appropriate/needed that the Ref code was derived. Insulet tech support is generally willing to offer a replacement for a faulted Pod even if it was being run with DIY software, but it is best not to ask for or expect this. As a courtesy, ask the Insulet tech support person if Insulet might want the faulted pod back for analysis by their engineers. This hopefully can help build good will between the Omnipod DIY community and Insulet Corporation in addition to potentially helping Insulet get a better understanding of potential problems occurring in the field due to things like manufacturing variations.
 
-### Example #5: Deriving a PDM Ref Code # from a Loop Report
+### Example #5: Deriving an exact PDM Ref Code from a Loop Report
 
 In this example, a Loop user had an `Internal pod fault 064` failure. After executing an `Issue Report` and then saving & examining the resulting `Loop Report`, the actual [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] fault response was found near the end of the "Device Communication Log" section.
 ```
@@ -136,3 +136,33 @@ The actual fault code is the `PP` field which `40` (0x40) or `064` which matches
  * `FFF` = `PP` = 0x40 or `064` fault code as a 3-digit decimal value
 
 Thus the PDM Ref Code # for this Pod fault would be `19-02575-13016-064`.
+
+### Example #6: Generating an PDM Ref Code using "Read Pod Status"
+
+For this example, the pod started "screaming" and the user remembered to do a "Read Pod Status" command (and took a screenshot of it) before deactivating the pod.
+```
+Read Pod Status...
+
+Pod Active: 2 days, 18 hours, 2 minutes
+Delivery Status: Suspended
+Pulse Count: 2679
+Reservoir Level: 37.95 U
+Last Bolus Not Delivered: 0.25 U
+Alerts: No alerts
+RSSI: 34
+Receiver Low Gain: 0
+
+Fault: Internal pod fault 068
+Previous pod progress: Low reservoir
+Fault time: 2 days, 17 hours, 59 minutes
+```
+From this information it is easy to generate a PDM Ref Code of the form `TT-VVVHH-IIIRR-FFF`.
+
+ * `TT` = `19`, pod fault was not an `020` or an `049`
+ * `VVV` = `000`, using its initial (default) value
+ * `HH` = `65` hours of pod life ("Fault time" of 2 days * 24 hrs/day + 17 hours, rounded down)
+ * `III` = `133` total units of insulin delivered ("Pulse Count" of 2679 * 0.05 U/pulse, rounded down)
+ * `RR` = `37` units left in the reservoir ("Reservoir Level" of 37.95 U, rounded down) 
+ * `FFF` = `068`, the Internal pod fault code
+
+Thus a PDM Ref Code for this failure example would be `19-00065-13337-068` by just using a default `VVV` value of `000`. However an even more exact PDM Ref Code can be generated for this example by using more detailed knowledge of the `VVV` field. Since a bolus was in progress at the time of fault (as indicated by a non-zero "Last Bolus Not Delivered" value), the 0x10 bit should be set. Since the "Previous pod progress" was `Low reservoir`, the pod progress state for the lower nibble is 0x9 (as taken from [[Pod progress|Pod-Progress-State]]). Thus a better `VVV` value would be 0x10+0x09 = 0x19 or `025` which results in a (probably) exact PDM Ref Code of `19-02565-13337-068`.
