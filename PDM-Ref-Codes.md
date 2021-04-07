@@ -39,7 +39,7 @@ If a Pod fails with an [[fault code|Fault-event-codes]] of `049`, a special fixe
 The PDM will only report "Occlusion detected" for a [[fault code|Fault-event-codes]] of 020. For other occlusion-like Pod faults, the PDM treats this as any other Pod fault and generates a full Ref code with an `TT` of `19`. Versions of Loop through at least V2.2.4 had also mapped the occlusion-like [[fault codes|Fault-event-codes]] of 090, 096, 097, 098, 102, 103, 104, 105 & 106 as occlusions. Future versions of Loop that display a full 15-digit PDM-style Ref code for Pod faults will treat the occlusion-like [[fault codes|Fault-event-codes]] of 090, 096, 097, 098, 102, 103, 104, 105 & 106 as a Pod error and generate a full 15-bit Ref code with an `TT` of `19` to match the PDM behavior and generate the same Ref codes for these occlusion-like Pod failures.
 
 
-### Example 1: PDM Ref # for Internal Pod Fault 092 During Pod Setup
+### Example 1: PDM Ref Code for Internal Pod Fault 092 During Pod Setup
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-00500-00251-092
@@ -52,7 +52,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `FFF` = `092` = 0x5C, the Pod's [[fault code|Fault-event-codes]] was 092 (Prime open count too low)
 
 
-### Example 2: PDM Ref # for Internal Pod Fault 064 During a Bolus
+### Example 2: PDM Ref Code for Internal Pod Fault 064 During a Bolus
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-02404-01851-064
@@ -66,7 +66,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 The `VVV` value having its `0x10` bit set indicates that bolus was in progress at the time of the `040` Pod fault.
 
-### Example 3: PDM Ref # for Occlusion Detected Fault
+### Example 3: PDM Ref Code for Occlusion Detected Fault
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      17-00067-14926-000
@@ -80,7 +80,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 For Occlusion faults (Ref code `TT` field == `17`), the `VVV` and `FFF` fields are always reported as `000`.
 
-### Example 4: PDM Ref # for a Reset Type Fault
+### Example 4: PDM Ref Code for a Reset Type Fault
 In this example, the Pod failed with an Internal Pod Fault `016` which is a reset type fault type. For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir and thus the PDM Ref code will be of the form `19-VVV00-00051-FFF`.
 ```
 Ref: TT-VVVHH-IIIRR-FFF
