@@ -22,7 +22,7 @@ The $1D status response has the following form:
  * `0PPPSNNN` dword = `0000 pppp pppp pppp psss snnn nnnn nnnn`
    * `0000` 4 zero bits
    * `ppppppppppppp` 13 bits, total # of 0.05U pulses delivered during life of Pod
-   * `ssss` 4 bits, message sequence number (saved B9>>2)
+   * `ssss` 4 bits, message seq # (B9>>2) of last processed programming command (03, 08, 0x11, 0x19, 0x1A, 0x1C, 0x1E and 0x1F)
    * `nnn nnnn nnnn` 11 bits, total # of immediate and extended 0.05U bolus pulses not (yet) delivered in the last bolus operation
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
@@ -38,8 +38,7 @@ the second byte for a $1D status response is not a message length.
 It is speculated that this is because it was deemed important enough
 to save a byte on this often used and densely packed response.
 
-The $1D status response is the normal (i.e., non-error) response to every non-specialized (i.e., non-startup)
-command including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
+The $1D status response is the normal (i.e., non-error) response to every non-specialized (i.e., non-startup & non-zero get status) command including 0x0E, 0x11, 0x19, 0x1A, 0x1C, 0x1E & 0x1F.
 
 ## Detailed Example
 PDM: press `Home` then `Status`:
