@@ -19,7 +19,7 @@ is then used throughout the active life of the Pod for all its subsequence commu
 This ID is programmed into both the S08 MCU on both the Pod and the PDM as a packet selector.
 * B9 (1 byte): `30`.  Bit format: A0CCCCLL.
 Bit A sets a 4 minute alarm in which the pod must receive a non $E command in or else the pod will fail with a $33 fault.
-Bits CCCC are a 4-bit sequence # counter [[B9-CCCC-counter]].
+Bits CCCC are a 4-bit message sequence # counter [[B9-CCCC-counter]].
 Bits LL are the top 2 bits of the 10-bit message body length.
 * BLEN (1 byte): `20`. Bits LL and BLEN specify the total 10-bit length of the message body.
 * Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
