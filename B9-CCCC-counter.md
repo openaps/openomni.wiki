@@ -1,15 +1,15 @@
-## Command counter
-B9's CCCC 4-bit counter counts every command from 0-15 in a loop, excluding the CONs.
+## Command counter (Message sequence number)
+B9's CCCC 4-bit counter (message sequence number) incremented for every complete message from 0-15 in a loop.
 
-Setup Pod command 0x03 is the last reset command of the counter after assigning the id 0x07. It will then count forever, only a holding the B9 value when a bad nonce occurs.
+Setup Pod command 0x03 resets the message # counter after assigning the id 0x07. It will then increment forever, only a holding the message # value when a bad nonce occurs and a retry is made using the same message # with an updated nonce.
 
-When a status response keeps sending without stopping (When the PDM is out of range probably), it continues counting once it has received the expected send or receive command again:
+When a status response keeps sending without stopping (When the PDM is out of range probably), it continues incrementing once it has received the expected send or receive command again:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#regained-connectivity
 
-It stops counting if a bad nonce is received and put the B9 on the next command if the nonce is correct again:
+The message number will be repeated if a bad nonce is received and the message is resent with a corrected nonce:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-2-hours
 
-### Commands which Reset B9 counters:
+### Commands which generally use a message counter # of 0
 #### Assign ID 07:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
 
@@ -17,19 +17,19 @@ https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-prim
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#when-priming
 
 ### Examples of different commands:
-#### Status commands 0e and 1d:
+#### Status commands $0e and $1d:
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#idle-for-a-while
 
-#### Bolus command 1a
+#### Bolus command $1a
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#give-a-10u-bolus-1
 
-### Basal command 1a
+### Basal command $1a
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#change-basal-to-14uh--resume
 
-### Temp basal 1a
+### Temp basal $1a
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#set-temp-basal
 
-### Suspend command 1f
+### Suspend command $1f
 https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-(omni-flo)#suspend-for-15-hours
 
 
