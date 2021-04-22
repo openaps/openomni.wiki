@@ -17,7 +17,7 @@ The most typical [[$0E status request|Command-0E-Status-Request]] command is typ
 which returns a generic non-fault response described in [[$1D Status Response|Command-1D-Status-response]].
 The Pod information response type 0 (AKA [[$1D Status Response|Command-1D-Status-response]])
 is also the non-fault response for the following commands as outlined in [[Message Types]]:
-[[$08|Command-08-Configure-Delivery-Flags]],
+[[8|Command-08-Configure-Delivery-Flags]],
 [[$11|Command-11-Acknowledge-Alerts]],
 [[$19|Command-19-Configure-Alerts]],
 [[$1A|Command-1A-Insulin-Schedule]]
@@ -50,9 +50,9 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
  (if the alert \# is not active)
  or the alert value when the alert became active.
  The interpretation of the alert value depends on the
- [[Command 0x19|Command 19 Configure Alerts]] `b` ($04) bit that was last used to set up the alert \#:
+ [[Command $19|Command 19 Configure Alerts]] `b` ($04) bit that was last used to set up the alert \#:
    * 0 - `VVVV` is the elapsed minutes from Pod start
-   * 1 - `VVVV` is the \# of 0.05U pulses left
+   * 1 - `VVVV` is the \# of pulses left
 
 [[Example 1|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
 ```
@@ -89,22 +89,24 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 2: Temp basal active, exclusive of 1 bit
   * 4: Immediate bolus active, exclusive of 8 bit
   * 8: Extended bolus active, exclusive of 4 bit  
-* `LLLL` (2 bytes) [$5:$6]: total # of immediate and extended 0.05U bolus pulses not delivered in the last bolus operation
-* `MM` (1 byte) [$7]: message seq # (B9>>2) of last processed programming command (03, 08, 0x11, 0x19, 0x1A, 0x1C, 0x1E and 0x1F)
-* `NNNN` (1 bytes) [$8:$9]: total # of 0.05U pulses delivered during life of Pod
+* `LLLL` (2 bytes) [$5:$6]: total \# of immediate and extended bolus pulses not delivered in the last bolus operation
+* `MM` (1 byte) [$7]: message sequence # of last processed programming command (3, 8, $11, $19, $1A, $1C, $1E & $1F)
+* `NNNN` (1 bytes) [$8:$9]: total \# of pulses delivered during life of Pod
 * `PP` (1 byte) [$A]: original logged fault event, if any
 * `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff if unknown due to an unexpected MCU reset
-* `RRRR` (2 bytes) [$D:$E]: # of 0.05U pulses remaining in reservoir if <= 50U or $3ff if > 50U
-* `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation (stops at 80 hr x 60 min/hr = 4800)
+* `RRRR` (2 bytes) [$D:$E]: \# of pulses remaining in reservoir if <= 50U or $3ff if > 50U
+* `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
 * `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
 (1 << alert \#)
 from the [[$19 Command|Command-19-Configure-Alerts]],
 this bit mask is the same as the `aaaaaaaaa` bits in the
 [[$1D Response|Command-1D-Status-Response]]
-* `UU` (1 byte) [$12]: 2 if there is a fault accessing tables
-* `VV` (1 byte) [$13]: bits `abbcdddd` with information about logged fault event (or 0x00 if no pod fault)
-   * `a`: insulin state table corruption found during error logging
-   * `bb`: internal 2-bit variable set and manipulated in main loop routines
+* `UU` (1 byte) [$12]: bits `000000eo` fault flags
+   * `e`: error occurred during access, pulse information invalid
+   * `o`: occlusion fault (apparently not set in at least the Eros PM rev 2.7.0 firmware)
+* `VV` (1 byte) [$13]: bits `abbcdddd` with information about logged fault (or 0x00 if no pod fault)
+   * `a`: insulin state table corruption detected
+   * `bb`: occlusion type
    * `c`: immediate bolus in progress during error
    * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
 * `WW` (1 byte): [$14] bits `ggssssss` containing Pod radio information
@@ -127,7 +129,7 @@ This response returns up to sixty of the last (32-bit pulse log entries)[Pulse-L
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 The actual number of 32-bit pulse log entries returned (N)
 must be inferred from the value of command length `LL`.
-Sixty pulse log entries would correspond to the last 60 x 0.05U/pulse = 3.0U of insulin delivery.
+Sixty pulse log entries for 0.05U pulses would correspond to the last 60 x 0.05U/pulse = 3.0U of insulin delivery.
 ```
 OFF 1  2  3  4 5  6 7  8  9 10
 02 LL 03 PP QQQQ SSSS 04 3c XXXXXXXX ...
@@ -176,7 +178,7 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 
 Pod information response type $50 returns the last fifty [[32-bit pulse log entries|Pulse-Log-Entry]] stored in the Pod's flash memory.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
-These fifty pulse log entries corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
+These fifty pulse log entries for 0.05U pulses corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
 OFF 1  2  3 4  5 6 7 8
 02 LL 50 IIII XXXXXXXX ...
@@ -199,7 +201,7 @@ OFF 1  2  3 4  5 6 7 8
 Pod information response type $51 is similar to Type $50,
 except it returns (up to) fifty 32-bit pulse log entries as described in [[Pulse Log Entry]]
 before the last fifty entries returned by Type 50.
-If the typical fifty pulse log entries are returned (i.e., 2.5U of insulin delivery),
+If the typical fifty pulse log entries for 0.05U pulses are returned (i.e., 2.5U of insulin delivery),
 this corresponds the pulse log entries for the last 5U to 2.5U of insulin delivered.
 ```
 OFF 1  2  3 4  5 6 7 8
