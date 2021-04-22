@@ -21,9 +21,9 @@ The $1D status response has the following form:
    * 4-bit `eeee` nibble is the [[Pod Progress State]] value (`0` thru to `F`)
  * `0PPPSNNN` dword = `0000 pppp pppp pppp psss snnn nnnn nnnn`
    * `0000` 4 zero bits
-   * `ppppppppppppp` 13 bits, total # of 0.05U pulses delivered during life of Pod
-   * `ssss` 4 bits, message seq # (B9>>2) of last processed programming command (03, 08, 0x11, 0x19, 0x1A, 0x1C, 0x1E and 0x1F)
-   * `nnn nnnn nnnn` 11 bits, total # of immediate and extended 0.05U bolus pulses not (yet) delivered in the last bolus operation
+   * `ppppppppppppp` 13 bits, total # of pulses delivered during life of Pod
+   * `ssss` 4 bits, message sequence # of last processed programming command (3, 8, $11, $19, $1A, $1C, $1E & $1F)
+   * `nnn nnnn nnnn` 11 bits, total # of immediate and extended bolus pulses not (yet) delivered in the last bolus operation
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
    * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
    * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
@@ -31,7 +31,7 @@ The $1D status response has the following form:
    this bit mask is the same as the `TT` byte in the
    [[02 Error Response Type 2|Command-02-Pod-Information-Response#Type-2]]
    * `ttttttttttttt` 13 bits, Pod active time in minutes
-   * `rrrrrrrrrr` 10 bits, Reservoir 0.05U pulses remaining (if <= 50U) or $3ff (if > 50U left)
+   * `rrrrrrrrrr` 10 bits, Reservoir pulses remaining (if <= 50U) or $3ff (if > 50U left)
 
 Unlike other messages,
 the second byte for a $1D status response is not a message length.
@@ -55,16 +55,16 @@ $18: $10 => Basal active, $08 = Running
 
 0PPPSNNN = 0258f800 => 0000|0010 0101 1000 1|111 1|000 0000 0000
                        0000 pppp pppp pppp p sss s nnn nnnn nnnn
-ppppppppppppp = $4B1 (13 bits) = 1201 pulses x 0.05U/pulse = 60U total insulin delivered
+ppppppppppppp = $4B1 (13 bits) = 1201 pulses at 0.05U/pulse = 60U total insulin delivered
 ssss = $F (4 bits), sequence #
-nnnnnnnnnnn = 0 (11 bits), no units of insulin not delivered
+nnnnnnnnnnn = 0 (11 bits), no units of bolus insulin not delivered from last bolus
 
 AATTTTRR = 00146fff => 0|000 0000 0|001 0100 0110 11|11 1111 1111
                        f aaa aaaa a ttt tttt tttt tt rr rrrr rrrr
 f = 0, not in fault state $14
 aaaaaaaa = 0 (8 bits), no unacknowledged alerts
 ttttttttttttt = $51B (13 bits) = 1307 minutes, Pod active 21 hours, 47 minutes
-rrrrrrrrrr = $3FF (10 bits) = 1023 (the default value when > 50U insulin left)
+rrrrrrrrrr = $3FF (10 bits) = 1023 (the value when > 50U insulin left)
 ```
 
 ## Other Example Responses
