@@ -44,7 +44,7 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
  * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
  * `13` (1 byte) [$1]: *mlen* of a type 1 response is always $13
  * `01` (1 byte) [$2]: *type* of this status format
- * `XXXX` (2 bytes) [$3:$4]: word_278 (unknown use)
+ * `XXXX` (2 bytes) [$3:$4]: unknown, for Eros Rev 2.7.0 this is word_278 (always zero)
  * `VVVV` (8 words of 2 bytes each) [$5:$14]: 8 words for alerts \#0..7
  from [[Command 19 Configure Alerts]] of either zeroes
  (if the alert \# is not active)
@@ -98,30 +98,36 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
 * `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
 (1 << alert \#)
-from the [[$19 Command|Command-19-Configure-Alerts]],
-this bit mask is the same as the `aaaaaaaaa` bits in the
-[[$1D Response|Command-1D-Status-Response]]
+from the [[$19 Command|Command-19-Configure-Alerts]];
+same as the `aaaaaaaaa` bit mask in the [[$1D Response|Command-1D-Status-Response]]
 * `UU` (1 byte) [$12]: bits `000000eo` fault flags
    * `e`: error occurred during access, pulse information invalid
-   * `o`: occlusion fault (apparently not set in at least the Eros PM rev 2.7.0 firmware)
+   * `o`: occlusion fault (never set in at least Eros rev 2.7.0 firmware)
 * `VV` (1 byte) [$13]: bits `abbcdddd` with information about logged fault (or 0x00 if no pod fault)
    * `a`: insulin state table corruption detected
-   * `bb`: occlusion type
+   * `bb`: 2-bit occlusion type
    * `c`: immediate bolus in progress during error
    * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
 * `WW` (1 byte): [$14] bits `ggssssss` containing Pod radio information
    * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
-   * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed maximum & minimum values of 61 & 8
+   * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed max & min values of 61 & 8
 * `0X` (1 byte): [$15] [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no pod fault)
-* `YYYY` (2 bytes): [$16:$17] unknown
+* `YYYY` (2 bytes): [$16:$17] uninitialized for Eros (at least rev 2.7.0 thru 2.10.0), this value will be the previous 2 bytes at this same offset in the last message (24 byte or longer) received or sent; return address of fault handler caller for Dash
 
-[[Examples|Insulin Delivery Error during priming]]:
+Example fault returns:
 ```
 02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
+02 16 02 0d 00 0004 02 0a90 14 0e46 0201 0e46 00 00 19 5c 09 030d
+02 16 02 0f 00 0000 03 011c 31 02ec 03ff 02ee 00 00 08 92 08 621e
+02 16 02 0d 00 0006 08 0694 41 0b2b 03ff 0b2d 00 00 18 26 08 030d
 02 16 02 0d 00 0000 06 0034 5c 0001 03ff 0001 00 00 05 a1 05 0186
-02 16 02 0f 00 0000 09 0034 5c 0001 03ff 0001 00 00 05 ae 05 6029
 ```
-
+Example returns from a type 2 [[$0E Status Request|Command-0E-Status-Request]] request used to implement "Read Pod Status" in modern versions of Loop.
+```
+02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
+02 16 02 08 01 0000 02 0104 00 0000 03ff 01a9 00 00 00 20 ff 030d
+02 16 02 09 02 0000 0c 0a1f 00 0000 0238 1264 00 00 00 1c ff 735c
+```
 
 ## Type 3
 
