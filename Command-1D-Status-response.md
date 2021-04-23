@@ -23,9 +23,9 @@ The $1D status response has the following form:
    * `0000` 4 zero bits
    * `ppppppppppppp` 13 bits, total # of pulses delivered during life of Pod
    * `ssss` 4 bits, message sequence # of last processed programming command (3, 8, $11, $19, $1A, $1C, $1E & $1F)
-   * `nnn nnnn nnnn` 11 bits, total # of immediate and extended bolus pulses not (yet) delivered in the last bolus operation
+   * `nnn nnnn nnnn` 11 bits, total # of (immediate and extended) bolus pulses not (yet) delivered from the last requested bolus operation
  * `AATTTTRR` dword = `faaa aaaa attt tttt tttt ttrr rrrr rrrr`
-   * `f` 1 bit, 0 or 1 if the Pod has encountered fault event $14
+   * `f` 1 bit, 0 or 1 if the Pod has faulted with occlusion [[fault code|Fault-Event-Codes]] $14
    * `aaaaaaaa` 8 bits, bit mask of the active, unacknowledged alerts
    (1 << alert \#) from the [[Command 19 Configure Alerts]];
    this bit mask is the same as the `TT` byte in the
