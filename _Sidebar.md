@@ -1,13 +1,14 @@
 * [[Home]]
 
 Communications
+* [Message Commands and Responses](Message-Types)
+* [Message Checksum](Message-Body-Checksum)
+* [[Message Structure]]
+* [[Nonce]]
+* [Packet Exchange](https://github.com/openaps/openomni/tree/master/analysis/packets)
 * [[Protocol]]
 * [Radio Frequencies](RF-Modulation)
-* [Packet Exchange](https://github.com/openaps/openomni/tree/master/analysis/packets)
-* [[Message Structure]]
-* [[Message Types]]
-* [Message Checksum](Message-Body-Checksum)
-* [[Nonce]]
+
 
 Reference
 * [[PDM Ref Codes]]
