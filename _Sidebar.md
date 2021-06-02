@@ -1,7 +1,7 @@
 * [[Home]]
 
 Communications
-* [Message Commands and Responses](Message-Types)
+* [[Message Types]]
 * [Message Checksum](Message-Body-Checksum)
 * [[Message Structure]]
 * [[Nonce]]
