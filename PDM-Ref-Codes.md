@@ -6,11 +6,11 @@ When a Pod fails, it will emit a screeching sound (it becomes a "screamer") and 
 
 For all Pod faults values except `049`, the PDM Ref # is a 15-digit decimal value broken into 4 sections separated by dashes which is actually composed of 6 different decimal values as `Ref: TT-VVVHH-IIIRR-FFF`. All fields are fixed width zero padded decimal values.
  * `TT` (2 digits): Type of Ref: `19` for Pod error type (for all [[fault codes|Fault-Event-Codes]] *except* `020` && `049`) or `17` for Occlusion fault ([[fault code|Fault-Event-Codes]] `020`)
- * `VVV` (3 digits): `000` for `TT` == `17` or information not available or `VV` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] with various flags & state; the 0x10 bit of this value will be set if a bolus was in progress and the lowest nibble of this value is the [[Pod progress|Pod-Progress-State]], typically 0x8 for normal operation or 0x9 for low reservoir (<= 50 U)
+ * `VVV` (3 digits): `000` for `TT` == `17` or information not available or [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `VV` byte with various flags & state; the 0x10 bit of this value will be set if a bolus was in progress and the lowest nibble of this value is the [[Pod progress|Pod-Progress-State]], typically 0x8 for normal operation or 0x9 for low reservoir (<= 50 U)
  * `HH` (2 digits): # of hours Pod active at the time of the fault (`00` - `80`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `SSSS`/60
  * `III` (3 digits): # of units of insulin delivered (`000`-`200`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `NNNN`/20
  * `RR` (2 digits): # of units of insulin in reservoir or `51` if > 50U (`00` - `51`), [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `RRRR`/20
- * `FFF` (3 digits): `000` for `TT` == `17` else [[fault code|Fault-Event-Codes]], `PP` byte from [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]]
+ * `FFF` (3 digits): `000` for `TT` == `17` else [[fault code|Fault-Event-Codes]], [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] `PP` byte
 
 An `TT` value of `17` indicating an occlusion detected error will be used if the Pod fails with a [[fault code|Fault-event-codes]] of `020`. For all other [[fault codes|Fault-event-codes]] that generate a Ref code (besides `049` which is treated as a PDM failure), the `TT` value will be `19`.
 
