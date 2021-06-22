@@ -16,8 +16,8 @@ Oe 01 TT
    * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - detailed (fault) status
    * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - up to the last 60 pulse log entries and other info
    * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - various information including the Pod initialization time
-   * `$50` [[02 Response, Type 50|Command-02-Pod-Information-Response#Type-50]] - the last 50 pulse log entries
-   * `$51` [[02 Response, Type 51|Command-02-Pod-Information-Response#Type-51]] - like Type $50, but up to the last 50 entries before the last 50 entries
+   * `$50` [[02 Response, Type 80|Command-02-Pod-Information-Response#Type-80]] - the last 50 pulse log entries
+   * `$51` [[02 Response, Type 81|Command-02-Pod-Information-Response#Type-81]] - like Type 80 ($50), but up to the last 50 entries before the last 50 entries
 
 The usual PDM status request for type 0 yields a [[Command-1D-Status-response]] response from the Pod.
 This is the same response that the pod returns for all for non-fault & non-error commands after pairing.
