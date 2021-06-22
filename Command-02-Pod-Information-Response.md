@@ -180,9 +180,9 @@ OFF 1  2  3  4 5  6 7 8 9 10111213 1415161718
 02 11 05 92 0001 00000000 00000000 091912170e
 ```
 
-## Type 50
+## Type 80
 
-Pod information response type $50 returns the last fifty [[32-bit pulse log entries|Pulse-Log-Entry]] stored in the Pod's flash memory.
+Pod information response type 80 (0x50) returns the last fifty [[32-bit pulse log entries|Pulse-Log-Entry]] stored in the Pod's flash memory.
 These entries have information for each pulse delivered as described in [[Pulse Log Entry]].
 These fifty pulse log entries for 0.05U pulses corresponds to the last 50 x 0.05U/pulse = 2.5U of insulin delivery.
 ```
@@ -191,7 +191,7 @@ OFF 1  2  3 4  5 6 7 8
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of [[32-bit pulse log entries|Pulse-Log-Entry]] in the response
-* `50` (1 byte) [$2]: *type* of this status format is $50
+* `50` (1 byte) [$2]: *type* of this status format is 0x50 (80)
 * `IIII` (2 bytes) [$3:$4]: index of last [[32-bit pulse log entry|Pulse-Log-Entry]] returned (should be the total \# of pulses delivered)
 * `XXXXXXXX`... (4N bytes) [$5:--]: N [[32-bit pulse log entries|Pulse-Log-Entry]]
 
@@ -202,11 +202,11 @@ OFF 1  2  3 4  5 6 7 8
 ```
 
 
-## Type 51
+## Type 81
 
-Pod information response type $51 is similar to Type $50,
+Pod information response type 81 (0x51) is similar to Type 80,
 except it returns (up to) fifty 32-bit pulse log entries as described in [[Pulse Log Entry]]
-before the last fifty entries returned by Type 50.
+before the last fifty entries returned by Type 80.
 If the typical fifty pulse log entries for 0.05U pulses are returned (i.e., 2.5U of insulin delivery),
 this corresponds the pulse log entries for the last 5U to 2.5U of insulin delivered.
 ```
@@ -215,7 +215,7 @@ OFF 1  2  3 4  5 6 7 8
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `LL` (1 byte) [$1]: *mlen* is 4N+5 where N is the number of [[32-bit pulse log entries|Pulse-Log-Entry]] pulse log entries in the response
-* `51` (1 byte) [$2]: *type* of this status format is $51
+* `51` (1 byte) [$2]: *type* of this status format is 0x51 (81)
 * `NNNN` (2 bytes) [$3:$4]: the number of [[32-bit pulse log entries|Pulse-Log-Entry]] returned (normally `0032` = 50)
 * `XXXXXXXX` (4N bytes) [$5:--]: N [[32-bit pulse log entries|Pulse-Log-Entry]]]
 
