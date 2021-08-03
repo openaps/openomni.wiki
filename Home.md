@@ -7,9 +7,9 @@ Read further if you want to understand what has been learned about Omnipod Eros 
 
 The original [test branch](https://github.com/LoopKit/Loop/tree/omnipod-testing) of Loop was released for public testing in April 2019
 to use the Omnipod with Loop using a [Rileylink](https://getrileylink.org).
-There have been several fixes, improvements, and releases since this testing release was originally released.
+There have been several fixes, improvements, and releases since this testing branch was originally released for general use.
 At this time for Loop Omnipod use,
-it is currently recommended to use the [master branch](https://github.com/LoopKit/Loop/tree/master).
+it is recommended to use the [master branch](https://github.com/LoopKit/Loop/tree/master).
 
 ## PDM/Pod Communication Decode
 
@@ -31,7 +31,6 @@ or for a Windows machine this install guide: [[Alternate installation instructio
 * Packets are assembled into a specific **[[Message Structure|Message-Structure]]**.
 * Messages to the Pod consist of one or more **[[Commands|Message-Types#Commands]]**. 
 * Messages from the Pod consist of a single **[[Response|Message-Types#Responses]]**. 
-
 
 ## Implementations
 
