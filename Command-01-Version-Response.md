@@ -4,7 +4,7 @@ This response is sent by the Pod to the two pairing commands
 ([[07 Assign ID|Command-07-Assign-ID]] and [[03 Setup Pod|Command-03-Setup-Pod]])
 using during Pod startup and has two formats of different lengths for the two cases.
 
-## Command 07 Response (*mlen* $15)
+## Shorter Command 07 Version Response
 The 01 Version Response message with *mlen* of $15 is returned from the first pairing command
 [[07 Command|Command-07-Assign-ID]] and has the following format:
 ```
@@ -66,7 +66,7 @@ that is used as the first step of activating a new Pod,
 the Pod progress byte `0J` must be less than `03` (Pairing completed) for this format
 and except in rare cases will always be `02` (Reminder initialized).
 
-## Command 03 Response (*mlen* $1b)
+## Longer Command 03 Version Response
 
 The 01 Version Response message with a *mlen* of $1b is returned from the
 Pod for the second pairing command [[03 Command|Command-03-Setup-Pod]].
