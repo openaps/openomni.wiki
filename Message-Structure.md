@@ -12,61 +12,58 @@ The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e4000001505
 
 ## Message Structure
 
-Let's break the above message down into parts, in order:
-
-* Pod ID (4 bytes): `1f07b1ee`. This 32-bit ID is assigned by the PDM at startup and
+Let's break the above message down into parts:
+```
+IIIIIIII B9 BL <----------------------- Message Body -------------------------> CRC16
+1f07b1ee 30 20 1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d  8137
+```
+* `IIIIIIII` (Pod ID) (4 bytes): `1f07b1ee`. This 32-bit ID is assigned by the PDM at startup and
 is then used throughout the active life of the Pod for all its subsequence communication with the PDM.
 This ID is programmed into both the S08 MCU on both the Pod and the PDM as a packet selector.
-* B9 (1 byte): `30`.  Bit format: A0CCCCLL.
-Bit A sets a 4 minute alarm in which the pod must receive a non $E command in or else the pod will fail with a $33 fault.
-Bits CCCC are a 4-bit message sequence # counter [[B9-CCCC-counter]].
-Bits LL are the top 2 bits of the 10-bit message body length.
-* BLEN (1 byte): `20`. Bits LL and BLEN specify the total 10-bit length of the message body.
-* Body (variable, up to 201 bytes): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
+* `B9` (1 byte): `30`.  Bit format: A0CCCCLL.
+  * Bit `A` (`0`) if 1 sets a 4 minute alarm in which the pod must receive a non $E command in or else the pod will fail with a $33 fault.
+  * Bits `CCCC` (`1100`) are a 4-bit message sequence # counter [[B9-CCCC-counter]].
+  * Bits `LL` (`00`) are the top 2 bits of the 10-bit message body length.
+* `BL` (BLEN) (1 byte): (`20`= 32) the 2-Bit LL value and the 8-bit BLEN value specify the total 10-bit length of the message body.
+* Message Body (variable, up to 1023 bytes total): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
     * The first byte (`1a`) indicates the [message type](Message-Types)
-    * The second byte (`0e`) is the sub-command length. One message consists of one or more sub-commands. In this example, there is actually a second sub-command.
+    * The second byte (`0e`) is the (sub-)command length. One message consists of one or more sub-commands. In this example, there is actually a second `16` sub-command.
 * CRC16 (2 bytes): `8137`. This is a [pseudo CRC16](https://github.com/openaps/openomni/blob/12cd96c0df0e5d360d40ecf1b703adf532693c3d/openomni/crc16.py)
 
-The length of the message type + body above is 0x20 bytes, matching the BLEN.
+The length of the message type + body above is 0x20 bytes, matching the BLEN value.
 
-### Message sequence number (B9)
+#### Message sequence number (CCCC bits of B9 byte)
 Message sequence number is usually incremented by PDM and POD.
 But there are some cases where it is not.
 For example when nonce fake resync (# is the message sequence):
 
-`#3 PDM 1a(14)->Insulin Schedule:Nonce:851072aa(-1) Type:02 Bolus CheckSum:0088/0088 Duration:01(30 minutes) FiledA:0320 UnitRate:0032(2.5U) UnitRateSchedule:0032(2.5U) `
+`PDM 1a(14)->Insulin Schedule:Nonce:851072aa(-1) Type:02 Bolus CheckSum:0088/0088 Duration:01(30 minutes) FiledA:0320 UnitRate:0032(2.5U) UnitRateSchedule:0032(2.5U) `
 
-`#3 PDM 17(13)->InsulinExtra(short):Immediate`
+`PDM 17(13)->InsulinExtra(short):Immediate`
 
-`#4 POD 06(3)->POD Error:Type:14 Nonce ErrorHx=85ab Seed request :3 `
+`POD 06(3)->POD Error:Type:14 Nonce ErrorHx=85ab Seed request :3 `
 
-`#3 PDM 1a(14)->Insulin Schedule:Seed(3)Nonce:436a5bb5(0) Type:02 Bolus CheckSum:0088/0088 Duration:01(30 minutes) FiledA:0320 UnitRate:0032(2.5U) UnitRateSchedule:0032(2.5U) `
+`PDM 1a(14)->Insulin Schedule:Seed(3)Nonce:436a5bb5(0) Type:02 Bolus CheckSum:0088/0088 Duration:01(30 minutes) FiledA:0320 UnitRate:0032(2.5U) UnitRateSchedule:0032(2.5U) `
 
-`#3 PDM 17(13)->InsulinExtra(short):Immediate`
+`PDM 17(13)->InsulinExtra(short):Immediate`
 
 But appears also when some particular status from POD
 
-`#8 PDM 0e(1)->Get Status type 00`
+`PDM 0e(1)->Get Status type 00`
 
-`#9 POD 02(22)->Resp02:020d00001406077318117f0000117f0000195709030d`
+`POD 02(22)->Resp02:020d00001406077318117f0000117f0000195709030d`
 
-`#8 PDM 0e(1)->Get Status type 01`
+`PDM 0e(1)->Get Status type 01`
 
-`#9 POD 02(19)->Resp02:01000000000000000000000000000000000000`
+`POD 02(19)->Resp02:01000000000000000000000000000000000000`
 
-`#8 PDM 0e(1)->Get Status type 46`
+`PDM 0e(1)->Get Status type 80`
 
-`#9 POD 02(124)->Resp02:4600791f10895a1f10895ae000e0001818117f117f0000ffffffffff090507730773ff0a1e110b110000a84800066aac0000ffffffffffffff32cd50af0ff014eb01fe01fe06f9ff00ff0002fd649b14eb14eb07f83cc332cd05fa02fd58a700ffffffffffffffffffffffffffffffffffffffffffffffffffffff2e`
+`POD 02(203)->Resp02:5007733172570134734401397359013c7342014172590144724301497257014c7341015172550154734101597356815c734481617356810073438005725680087343800d7355801073458015735180187346801d734f802073498025735200287344002d7351003072450035725300387243003d7251004073450045725100487344004d7250005072430055724f00587248805d73508060734a8001734e800472448009724e800c72448011724d801473438019724c801c72428021734c002472470029724f002c714900`
 
-`#8 PDM 0e(1)->Get Status type 50`
+`PDM 0e(1)->Get Status type 81`
 
-`#9 POD 02(203)->Resp02:5007733172570134734401397359013c7342014172590144724301497257014c7341015172550154734101597356815c734481617356810073438005725680087343800d7355801073458015735180187346801d734f802073498025735200287344002d7351003072450035725300387243003d7251004073450045725100487344004d7250005072430055724f00587248805d73508060734a8001734e800472448009724e800c72448011724d801473438019724c801c72428021734c002472470029724f002c714900`
-
-`#8 PDM 0e(1)->Get Status type 51`
-
-`#8 PDM 0e(1)->Get Status type 51`
-
-`#9 POD 02(203)->Resp02:5100323172510034724400397252003c7246004173530044724800497251004c7343005173500054724680597253805c734580017254bf047247bf097254bf0c724bbf117253bf147146bf197450bf1c7247bf21734ebf247344bf2973503f2c73473f31734f3f3473493f3972513f3c73483f4172523f4473483f4973523f4c73453f5172523f5473433f5973533f5c7346bf613254bf647345bf0172548104704681097552810c7245811172538114724281197352811c7243812172568124734101297259012c734301`
+`POD 02(203)->Resp02:5100323172510034724400397252003c7246004173530044724800497251004c7343005173500054724680597253805c734580017254bf047247bf097254bf0c724bbf117253bf147146bf197450bf1c7247bf21734ebf247344bf2973503f2c73473f31734f3f3473493f3972513f3c73483f4172523f4473483f4973523f4c73453f5172523f5473433f5973533f5c7346bf613254bf647345bf0172548104704681097552810c7245811172538114724281197352811c7243812172568124734101297259012c734301`
 
 `#9 PDM 1c(4)->CancelPOD Nonce 851072aa(-1) `
 
