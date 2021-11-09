@@ -8,14 +8,14 @@ Then the POD acks with: `1f07b1ee5a1f07b1ee30`
 
 Second packet from PDM to POD is a CON packet `1f07b1ee9b6d0015051be56d8137f3`, which is decoded as `ID1:1f07b1ee PTYPE:CON SEQ:27 CON:6d0015051be56d8137 CRC:f3`
 
-The final message is `1f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d8137`.
+The assembled message from these two packets is thus `1f07b1ee30201a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d8137`.
 
 ## Message Structure
 
 Let's break the above message down into parts:
 ```
-IIIIIIII B9 BL <----------------------- Message Body -------------------------> CRC16
-1f07b1ee 30 20 1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d  8137
+IIIIIIII B9 BL <------------------------ Message Body -------------------------> CRC16
+1f07b1ee 30 20 1a0ebee0a2d001007d01384000020002 160e40000015051be56d0015051be56d  8137
 ```
 * `IIIIIIII` (Pod ID) (4 bytes): `1f07b1ee`. This 32-bit ID is assigned by the PDM at startup and
 is then used throughout the active life of the Pod for all its subsequence communication with the PDM.
@@ -25,9 +25,9 @@ This ID is programmed into both the S08 MCU on both the Pod and the PDM as a pac
   * Bits `CCCC` (`1100`) are a 4-bit message sequence # counter [[B9-CCCC-counter]].
   * Bits `LL` (`00`) are the top 2 bits of the 10-bit message body length.
 * `BL` (BLEN) (1 byte): (`20`= 32) the 2-Bit LL value and the 8-bit BLEN value specify the total 10-bit length of the message body.
-* Message Body (variable, up to 1023 bytes total): `1a0ebee0a2d001007d01384000020002160e40000015051be56d0015051be56d`
-    * The first byte (`1a`) indicates the [message type](Message-Types)
-    * The second byte (`0e`) is the (sub-)command length. One message consists of one or more sub-commands. In this example, there is actually a second `16` sub-command.
+* Message Body (variable, up to 1023 bytes total): `1a0ebee0a2d001007d01384000020002 160e40000015051be56d0015051be56d`. The message body consists of one or more sub-commands message or a single response message. In this example, there is actually a second `16` sub-command. Each sub-command message or response has the following basic format.
+    * The first byte (`1a` for the 1st sub-command and `16` for the 2nd sub-command) indicates the [type of the sub-message](Message-Types)
+    * The second byte (`0e` for both sub-commands in this example) is the length of the encoded sub-command (except for the `1d` response)
 * CRC16 (2 bytes): `8137`. This is a [pseudo CRC16](https://github.com/openaps/openomni/blob/12cd96c0df0e5d360d40ecf1b703adf532693c3d/openomni/crc16.py)
 
 The length of the message type + body above is 0x20 bytes, matching the BLEN value.
@@ -69,26 +69,26 @@ But appears also when some particular status from POD
 
 `#10 POD 06(3)->POD Error:Type:14 Nonce ErrorHx=85f7 Seed request :35 `
 
-## Message Patterns
+## PDM Message Patterns Examples
 
 #### Status Packet Exchange
 
  * PDM (0e01) (Status Request)
- * POD (1d18) (Status Response)
+ * POD (1d**) (Status Response)
  * ACK
 
 #### Bolus Packet Exchange
 
  * PDM (0e01) (Status Request)
- * POD (1d18) (Status Response)
+ * POD (1d**) (Status Response)
  * ACK
  * PDM (1a0e) (Bolus Request)
  * ACK
  * CON
- * POD (1d**) (Delivery Confirmation??)
+ * POD (1d**) (Status Response)
  * CON
  * PDM (0e01) (Status Request)
- * POD (1d18) (Status Response)
+ * POD (1d**) (Status Response)
  * ACK
 
 #### Temp Basal Packet Exchange
@@ -96,5 +96,5 @@ But appears also when some particular status from POD
  * PDM (1a0e) (Basal Change Request)
  * ACK
  * CON
- * POD (1d**) (Basal Confirmation)
+ * POD (1d**) (Status Response)
  * ACK
