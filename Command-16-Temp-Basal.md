@@ -29,7 +29,7 @@ The PDM does not use the `a` acknowledgement bit ($80)
 on the `BO` Beep Options byte to implement **Confidence Reminders**.
 Rather, the PDM itself will beep at the start of the temporary basal rate
 (presumably when this command has been acknowledged by the Pod)
-and uses the `b` completion beep bit ($40)
+and uses the `c` completion beep bit ($40)
 to have the Pod beep upon completion of the temporary basal rate.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
