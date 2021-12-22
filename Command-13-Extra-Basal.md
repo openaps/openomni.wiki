@@ -134,7 +134,7 @@ remainingPulses = pulsesPerHour * (timeRemainingInEntry-delayUntilNextTenthOfPul
 
 ## Real World Example
 
-This real world example was taken from [here](Differences-between-PDM-and-RL-with-multiple-entries-(AJsCGM-and-Lytrix#merge-notok).
+This real world example was taken from [here](Differences-between-PDM-and-RL-with-multiple-entries-\(AJsCGM-and-Lytrix\)#merge-NOTOK).
 
 * 00:00-02:59 @ 0.80 U/h
 * 03:00-04:59 @ 0.90 U/h
