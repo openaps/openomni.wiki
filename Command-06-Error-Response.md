@@ -45,7 +45,7 @@ These are the meanings for the `EE` byte.
 * 0x0E - Pod in illegal fill state
 * 0x0F - Max read/write size is too large
 * 0X10 - Read address out of range
-* 0x11 - Illegal memory Type
+* 0x11 - Illegal memory type
 * 0x12 - Pod init command wasn't successful
 * 0x13 - Command received in wrong state
 * 0x14 - Illegal security code received in message
