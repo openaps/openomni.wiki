@@ -112,7 +112,7 @@ same as the `aaaaaaaaa` bit mask in the [[$1D Response|Command-1D-Status-Respons
    * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
    * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed max & min values of 61 & 8
 * `0X` (1 byte): [$15] [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no pod fault)
-* `YYYY` (2 bytes): [$16:$17] uninitialized for Eros (at least rev 2.7.0 thru 2.10.0), this value will be the previous 2 bytes at this same offset in the last message (24 byte or longer) received or sent; return address of fault handler caller for Dash
+* `YYYY` (2 bytes): [$16:$17] uninitialized data on Eros and for non-fault cases on Dash; return address of fault handler caller for faults on Dash 
 
 Example fault returns:
 ```
