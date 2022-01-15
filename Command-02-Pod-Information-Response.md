@@ -78,7 +78,7 @@ This response can be explicitly requested anytime using a Type 2 [[Command 0E St
 or it can be returned on a Pod fault (screamer) for any command that normally returns a [[$1D Status Response|Command-1D-Status-response]].
 ```
 OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
-02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW 0X YYYY
+02 16 02 0J 0K LLLL MM NNNN PP QQQQ RRRR SSSS TT UU VV WW XX YYYY
 ```
 * `02` (1 byte) [$0]: *mtype* value of 02 specifies status information
 * `16` (1 byte) [$1]: *mlen* of a type 2 response is always $16
@@ -107,12 +107,18 @@ same as the `aaaaaaaaa` bit mask in the [[$1D Response|Command-1D-Status-Respons
    * `a`: insulin state table corruption detected
    * `bb`: 2-bit occlusion type
    * `c`: immediate bolus in progress during error
-   * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value)
-* `WW` (1 byte): [$14] bits `ggssssss` containing Pod radio information
-   * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
-   * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed max & min values of 61 & 8
-* `0X` (1 byte): [$15] [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no pod fault)
-* `YYYY` (2 bytes): [$16:$17] uninitialized data on Eros and for non-fault cases on Dash; return address of fault handler caller for faults on Dash 
+   * `dddd`: [[Pod Progress|Pod-Progress-State]] at time of first logged fault event (same as `0X` value on Eros)
+* `WW` (1 byte): [$14]
+   * Eros: bits `ggssssss` containing Pod radio information
+     * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
+     * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed max & min values of 61 & 8
+   * Dash: always `00`
+* `XX` (1 byte): [$15]
+   * Eros: `0X` [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no fault)
+   * Dash: unknown data
+* `YYYY` (2 bytes): [$16:$17]
+   * Eros: uninitialized data in all cases
+   * Dash: the return address of fault handler caller for faults, uninitialized data for non-faults
 
 Example fault returns:
 ```
