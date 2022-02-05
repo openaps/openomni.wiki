@@ -112,13 +112,13 @@ same as the `aaaaaaaaa` bit mask in the [[$1D Response|Command-1D-Status-Respons
    * Eros: bits `ggssssss` containing Pod radio information
      * `gg`: Pod's current receiver low gain, observed minimum gain is at 2 & observed maximum gain is at 0
      * `ssssss`: Pod's current Received Signal Strength Indicator (RSSI) value, observed max & min values of 61 & 8
-   * Dash: always observed as `00`
+   * Dash: always observed to be `00`
 * `XX` (1 byte): [$15]
-   * Eros: `0X` [[Pod progress|Pod-Progress-State]] at time of first logged fault event (or 0xFF if no fault)
-   * Dash: uninitialized data in all cases
+   * Eros: `0X` [[Pod progress|Pod-Progress-State]] at time of first logged fault event (same as lower nibble of `VV`) or 0xFF if no fault
+   * Dash: unknown or uninitialized data from the previous command/response at the same buffer offset
 * `YYYY` (2 bytes): [$16:$17]
-   * Eros: uninitialized data in all cases
-   * Dash: always observed as uninitialized data (possible return address of fault handler caller?)
+   * Eros: uninitialized data from the previous command/response at the same buffer offset in all cases
+   * Dash: for non-faults unknown data; for faults possibly the calling address for the initial return after a pod fault, while subsequent returns will be byte swapped data from the previous command/response at the same buffer offset
 
 Example fault returns:
 ```
