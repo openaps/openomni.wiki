@@ -9,8 +9,9 @@ are read out by the PDM during Pod deactivation using the
 [02 Response, Type 50](Command-02-Pod-Information-Response#Type-50) and
 [02 Response, Type 51](Command-02-Pod-Information-Response#Type-51) respectively.
 The [Omnikit Command Tester](https://omnikit-commands-tester.herokuapp.com)
-is currently being updated to display the results of these commands manually
-captured in newer versions of Loop having the `Read Pulse Log` command.
+will display the results of these pulse log entries which can be manually captured
+using the `Read Pulse Log` command or 
+automatically captured when deactivating a faulted pod.
 
 
 The 32-bit (dword) pulse log entries have the following form:
