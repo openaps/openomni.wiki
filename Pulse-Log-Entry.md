@@ -5,9 +5,9 @@ for each pulse delivery event during its operation.
 During normal use with a PDM,
 up to 100 of these pulse log entries (i.e., the last 5.0U of delivered)
 are read out by the PDM during Pod deactivation using the
-[Status Request](Command-0E-Status-Request) Type 50 and Type 51 which will return the
-[02 Response, Type 50](Command-02-Pod-Information-Response#Type-50) and
-[02 Response, Type 51](Command-02-Pod-Information-Response#Type-51) respectively.
+[Status Request](Command-0E-Status-Request) Type 80 and Type 81 which will return the
+[02 Response, Type 80 (0x50)](Command-02-Pod-Information-Response#Type-80) and
+[02 Response, Type 81 (0x51)](Command-02-Pod-Information-Response#Type-81) respectively.
 The [Omnikit Command Tester](https://omnikit-commands-tester.herokuapp.com)
 will display the results of these pulse log entries which can be manually captured
 using the `Read Pulse Log` command or 
@@ -70,7 +70,7 @@ This analysis of the PDM request for the Pod pulse log entries at Pod shutdown w
 after a 0x6a fault had occurred:
 
 
-### Pod Information Response Type 50
+### Pod Information Response Type 80
 ```
 OFF 1  2  3 4  5 6 7 8
 02 LL 50 IIII XXXXXXXX XXXXXXXX XXXXXXXX ...
@@ -107,7 +107,7 @@ eeeeee0a pppliiib cccccccc dfgggggg
 Since `cccccccc` = 62 and `b` = 1, `LoadCountVal` was 62 x 2 + 1 = 125 and `LOADCNT` was (125 * 976) / 1000 = 122.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
-### Pod Information Response Type 51
+### Pod Information Response Type 81
 
 ```
 OFF 1  2  3 4  5 6 7 8
@@ -155,7 +155,7 @@ This analysis is for the results of a Loop `Read Pulse Log` command
 being manually run after an induced $40 fault which occurred during
 the beginning of a second consecutive 30U bolus after 72 hours of Pod use.
 
-### Pod Information Response Type 50
+### Pod Information Response Type 80
 ```
 02 LL 50 IIII XXXXXXXX XXXXXXXX XXXXXXXX...
 02 cb 50 0ac1 1d73bc80 2073bc00 2573bc00 ...
@@ -207,7 +207,7 @@ LoadCountVal = 188 x 2 + 1 = 377 and `LOADCNT` = 377 x 976 / 1000 = 368.
 Since the last normalized encoder count (byte_71 - 25) was 0, the last byte_71 would have been 25.
 
 
-### Pod Information Response Type 51
+### Pod Information Response Type 81
 ```
 02 LL 51 NNNN XXXXXXXX XXXXXXXX XXXXXXXX ...
 02 cb 51 0032 1d73bc82 2073bc02 2573bc02 ...
@@ -314,7 +314,7 @@ PP=$6a fault, RRRR=$03ff or >= 50U remaining,
 LLLL=$0001 or 0.05U not delivered (basal pulse failure),
 SSSS=$026b = 619 min or 10h19m,
 NNNN=$00ec = 236 pulses delivered
-236 == # of pulse log entries returned in type 50 pulse log read return
+236 == # of pulse log entries returned in type 80 pulse log read return
 ```
 
 
@@ -339,5 +339,5 @@ PP=$40 fault, RRRR=$03d4 = 980 pulses remaining (49.0U) in reservoir
 LLLL=$0252=594 pulses or 29.7U not delivered
 SSSS=$10ef = 4335 min or 72h15m
 NNNN=$ac1 = 2753 pulses or 137.65U delivered
-2753 pulses == # of pulse log entries returned in type 50 pulse log read return
+2753 pulses == # of pulse log entries returned in type 80 pulse log read return
 ```
