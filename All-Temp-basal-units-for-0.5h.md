@@ -209,3 +209,11 @@ Recorded with the help of all our contributors!
 
 30.00  0.5h 1a 0e c43f85a9 01 00d3 01 3840 012c 012c 16 0e 3c 00 0bb8 000927c0 0bb8 000927c0
 ```
+
+## Dash Pods
+Dash Pods can handle a larger range for the ZZZZZZZZ value. So it uses eb49d200 (aka 6b49d200 + 0x80000000) which would be out of range for Eros Pods. Dash pods can handle either the old Eros encoding or the above Dash PDM encoding. So the ZZZZZZZZ value below is also valid for Dash Pods:
+
+```
+ U/hr  time 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+ 0.00  0.5h 1a 0e 38097175 01 0079 01 3840 0000 0000 16 0e 3c 00 0000 eb49d200 0000 6b49d200
+```
