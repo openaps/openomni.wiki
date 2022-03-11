@@ -16,7 +16,7 @@ Oe 01 TT
    * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - detailed (fault) status
    * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - up to the last 60 pulse log entries and other info
    * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - various information including the Pod initialization time
-   * `$07` [[1D Status Response|Command-1D-Status-response]] - **Dash only** standard status response
+   * `$07` [[1D Status Response|Command-1D-Status-response]] - **Dash only** standard status response with special message sequence # handling
    * `$50` [[02 Response, Type 80|Command-02-Pod-Information-Response#Type-80]] - the last 50 pulse log entries
    * `$51` [[02 Response, Type 81|Command-02-Pod-Information-Response#Type-81]] - like Type 80 ($50), but up to the last 50 entries before the last 50 entries
 
@@ -48,9 +48,9 @@ More Examples can be found here:
 * [[Status packets reservoir level 40U|Status-packets-Reservoir-level-40U]]
 * [[Status packets 40U in reservoir|Status-packets-40U-in-reservoir]]
 
-## Dash only Type 7 Request
+## Special Type 7 Request (Dash only)
 
-A type 7 request is a Dash specific type which returns the standard status response just like type 0 request, but doesn't use the typical 4-bit Omnipod message counter sequencing as with other Omnipod commands. Normally the message sequence counter (the `CCCC` bits as shown [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented on each command and response (resulting in consecutive commands having message #'s being incremented by 2), while with the type 7 get status command, this message # is not being incremented (resulting in consecutive commands having message #'s being incremented by 1). It is not understood at this time if there are any other semantics for a type 7 request or if there are any particular benefits using a type 7 request instead of a type 0 request. It appears that the Dash PDM uses type 7 requests for general connection requests while using type 0 requests only as part of certain operation sequences.
+A type 7 request is a Dash specific type which returns the standard status response just like type 0 request, but doesn't use the same message # handling as the other Omnipod commands. Normally the message sequence # (the `CCCC` bits in the "B9" byte in the generic Omnipod message header as described [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented for each command and for each response (resulting in consecutive commands having their message #'s incremented by 2), while with the type 7 get status command, this message # is only incremented once for each command/response (resulting in consecutive commands having their message #'s incremented by 1). It is not understood at this time if there are any other semantics for a type 7 request or what are the potential benefits of using a type 7 request instead of a type 0 request. It appears that the Dash PDM uses type 7 requests for general connection requests while using type 0 requests only as part of certain operation sequences.
 
 Dash PDM example:
 ```
@@ -62,7 +62,7 @@ Type 7 get status command    CCCC=1111=15   08202EAB 3C03 0E0107
                                             08202EAB 000A 1D180277A800001C4FFF
 Type 0 get status command    CCCC=0000= 0   08202EAB 0003 0E0100
                                             08202EAB 040A 1D180277A800001C53FF
-0x1A 0x17 bolus command      CCCC=0010= 2   08202EAB 0821 1A10494E532E020227020B6000B600B6004E 170D00071C00030D40030C0023366C
+            bolus command    CCCC=0010= 2   08202EAB 0821 1A10494E532E020227020B6000B600B6004E 170D00071C00030D40030C0023366C
                                             08202EAB 0C0A 1D5802779104001C53FF
 Type 7 get status command    CCCC=0011= 3   08202EAB 0C03 0E0107
                                             08202EAB 100A 1D58028690E6001C57FF
@@ -70,10 +70,11 @@ Type 7 get status command    CCCC=0100= 4   08202EAB 1003 0E0107
                                             08202EAB 0101 1D1803019000001D67FF
 Type 7 get status command    CCCC=0101= 5   08202EAB 0101 0E0107
 ```
+
 ## Restrictions
 
 This command can only be used when the current [[Pod Progress State]] is between 3 and 14.
 
 This command can be successfully used on a faulted (screaming) pod,
-but request type 0 will return a [[Type 2, Pod Info 02 Response|Command-02-Pod-Information-Response#Type-2]]
+but request type 0 (and presumably type 7) will return a [[Type 2, Pod Info 02 Response|Command-02-Pod-Information-Response#Type-2]]
 on the faulted pod while all other request types will return the requested [[Command-02-Pod-Information-Response]] information.
