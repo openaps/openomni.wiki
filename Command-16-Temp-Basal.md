@@ -34,13 +34,14 @@ to have the Pod beep upon completion of the temporary basal rate.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
-a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 5 hours between pulses).
+a maximum value of 0x6b49d200 (=1,800,000,000 decimal, i.e., 18,000 seconds or 5 hours between pulses).
 
 Another set of `YYYY ZZZZZZZZ` fields are
 added for each additional segment in the schedule.
 Fixed rate temp basal commands typically only have one `YYYY ZZZZZZZZ`
 segment except for longer requests with a very large requested basal rate
-which might require two segments.
+which might require two segments to encode the total number of needed pulses and
+Eros style zero temp basal rates which use one segment per each half hour.
 Percentage temp basal commands can consist of up to 25 segments
 depending on how many different segments in the basal program in effect
 need to be replaced by the percentage temp basal command.
@@ -67,6 +68,55 @@ fixed rate temp basal for 1.5 hours which is the same as
 Note that the `NNNN` value of `00f9b074` matches the `YYYY` value
 and that the `XXXXXXXX` value of `014a` matches the `ZZZZZZZZ` value.
 
+### Zero temp basal rates
+
+Zero temp basal rates are handled special and have a completely different encoding for Eros and Dash.
+
+### 0 U/h for 0.5 hours (Eros)
+```
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 0e 7c 00 0000 6b49d200 0000 6b49d200
+    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
+```
+With a 0 U/h rate, there are no pulses delivered, so `XXXXXXXXX` and `ZZZZZZZZ` would need to be a large value.
+Omnipod uses a timing value of $6b49d200 or 1,800,000,000 / 100,000 = 18,000 seconds or 5 hours between pulses
+with a timing of 0.01 U/h, but it doesn't encode any tenth of a pulse value (both `NNNN` and `YYYY` are `0000`).
+
+### 0 U/h for 0.5 hours (Dash)
+```
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 0e 7c 00 0001 6b49d200 0001 eb49d200
+    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
+    $eb49d200 = $80000000 + $6b49d200
+```
+A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U over 5 hours)
+using a special $80000000 bit set in the `ZZZZZZZZ` field.
+The `NNNN` and `YYYY` fields of `0001` indicate that one tenth of a pulse (1/10 * 0.05U = 0.005U) is to be delivered.
+It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
+shouldn't be accounted for in the pod's tenth of basal pulse accounting (i.e., it is a 0 U/h basal rate).
+
+### 0 U/h for 3.0 hours (Eros)
+```
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ YYYY ZZZZZZZZ
+16 2c 7c 00 0000 6b49d200 0000 6b49d200 0000 6b49d200 0000 6b49d200 0000 6b49d200 0000 6b49d200 0000 6b49d200
+     $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
+```
+Eros uses a separate `YYYY ZZZZZZZZ` segment for each half hour for encoding zero basal rates.
+Thus for a 3 hour 0.0 U/h temp basal, there will be six identical segments of `0000 6b49d200`
+which is used to encode a 0.0 U/h basal rate over one half hour.
+
+### 0 U/h for 3.0 hours (Dash)
+```
+16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
+16 0e 7c 00 0006 6b49d200 0006 eb49d200
+    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 180,000 secs = 50 hours (really 5 hours?)
+    $eb49d200 = $80000000 + $6b49d200
+```
+A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U over 5 hours)
+using a special $80000000 bit set in the `ZZZZZZZZ` field.
+The `NNNN` and `YYYY` fields of `0006` indicate that 6 tenths of a pulse (6/10 * 0.05U = 0.03U) is to be delivered.
+It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
+shouldn't be accounted for in all pod's tenth of basal pulse accounting (i.e., it is a 0 U/h basal rate).
 
 ## Fixed Temp Rate Examples
 
@@ -298,8 +348,6 @@ over 18 half hours which is the requested 1.0 U/h for 9 hours
 which matches the `YYYY ZZZZZZZZ` calculations
 with 180 pulses x 0.05U = 9U and
 180 pulses x 180 secs/pulse = 32400 secs = 9 hours.
-
-
 
 ## Percentage Temporary Basal Rates
 
