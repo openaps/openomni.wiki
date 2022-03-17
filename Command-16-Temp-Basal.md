@@ -186,7 +186,7 @@ The 0.5U total over half an hour is the requested 1.0 U/h rate and
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
     6300 pulses x 6 sec/pulse = 37,800 secs = 10.5 hours
 
-    $2328 =  9000 (decimal) / 10 =  900 pulses x 0.05U/pulse = 45U
+    $2328 =  9000 (decimal) / 10 = 900 pulses x 0.05U/pulse = 45U
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
     900 pulses x 6 sec/pulse = 5,400 secs = 1.5 hours
 ```
@@ -218,7 +218,7 @@ the $1A command which are split as an
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
     6300 pulses x 6 sec/pulse = 37,800 secs = 10.5 hours
 
-    $0bb8 =  3,000 (decimal) / 10 =  300 pulses x 0.05 U/pulse = 15U
+    $0bb8 =  3,000 (decimal) / 10 = 300 pulses x 0.05 U/pulse = 15U
     $000927c0 = 600,000 / 100,000 = 6 seconds between pulses
     300 pulses x 6 sec/pulse = 1,800 secs = 0.5 hours
 ```
@@ -274,7 +274,7 @@ From the two *InsulinScheduleElements* in the $1A command,
 273.5 x (16+8) x 0.05U = 328.2U of insulin will be delivered
 which matches the total encoded in the two `YYYY` components
 of the '$16' subcommand of 314.525U + 13.675U = 328.2U
-(ignoring possible round off issues).
+(ignoring possible round-off issues).
 328.2U / 12 hours is the requested 27.35 U/h temp basal rate for 12 hours.
 
 It can be seen that when the total number of pulses needed for
