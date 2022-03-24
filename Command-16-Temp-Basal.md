@@ -19,10 +19,10 @@ Will be a value of 0x0e + 6n where n varies between 0 to 23.
 * `NNNN` (2 bytes): Remaining 1/10th of a 0.05u pulse of insulin to deliver for first entry (i.e., # of pulses x 10).
 `NNNN` must be <= the first `YYYY` value,
 for fixed rate temp basal it will be same as the only `YYYY` value.
-* `XXXXXXXX` (4 bytes): Delay until next 1/10th of a 0.05u pulse, expressed in microseconds.
+* `XXXXXXXX` (4 bytes): Delay until next 1/10th of a 0.05u pulse, expressed in microseconds (delay to next pulse in 100s of milliseconds).
 `XXXXXXXX` must be <= the first `ZZZZZZZZ` value.
 * `YYYY` (2 bytes): Total 1/10th of a 0.05u pulses of insulin for this schedule entry (i.e., # of pulses x 10).
-* `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a 0.05u pulse, expressed in microseconds.
+* `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a 0.05u pulse, expressed in microseconds (delay to next pulse in 100s of milliseconds).
 Example: `1.0 U/hr = 20 pulses per hour = 3 min (180 secs) between pulses = 18 secs for 1/10th of a pulse = 18,000,000 uS = 0x112a880`
 
 The PDM does not use the `a` acknowledgement bit ($80)
@@ -76,13 +76,13 @@ Zero temp basal rates are handled special and have a completely different encodi
 ```
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 0000 6b49d200 0000 6b49d200
-    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
+    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours per pulse
 ```
 With a 0 U/h rate, there are no pulses delivered, so `XXXXXXXXX` and `ZZZZZZZZ` would need to be a large value.
-Omnipod uses a timing value of $6b49d200 or 1,800,000,000 / 100,000 = 18,000 seconds or 5 hours between pulses
-with a timing of 0.01 U/h, but it doesn't encode any tenth of a pulse value (both `NNNN` and `YYYY` are `0000`).
+Eros Omnipod uses a timing value of $6b49d200 or 1,800,000,000 / 100,000 = 18,000 seconds or 5 hours between pulses
+with a timing of 0.01 U/h, but it doesn't encode any tenth of a pulse value (i.e., both `NNNN` and `YYYY` are `0000`).
 
-### 0 U/h for 0.5 hours (Dash)
+### 0 U/h for 0.5 hours (DASH)
 ```
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 0001 6b49d200 0001 eb49d200
@@ -93,7 +93,7 @@ A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U ov
 using a special $80000000 bit set in the `ZZZZZZZZ` field.
 The `NNNN` and `YYYY` fields of `0001` indicate that one tenth of a pulse (1/10 * 0.05U = 0.005U) is to be delivered.
 It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
-shouldn't be accounted for in the pod's tenth of basal pulse accounting (i.e., it is a 0 U/h basal rate).
+shouldn't be accounted for in the DASH pod's tenth of basal pulse accounting (i.e., it is a zero basal rate).
 
 ### 0 U/h for 3.0 hours (Eros)
 ```
@@ -105,18 +105,18 @@ Eros uses a separate `YYYY ZZZZZZZZ` segment for each half hour for encoding zer
 Thus for a 3 hour 0.0 U/h temp basal, there will be six identical segments of `0000 6b49d200`
 which is used to encode a 0.0 U/h basal rate over one half hour.
 
-### 0 U/h for 3.0 hours (Dash)
+### 0 U/h for 3.0 hours (DASH)
 ```
 16 LL RR MM NNNN XXXXXXXX YYYY ZZZZZZZZ
 16 0e 7c 00 0006 6b49d200 0006 eb49d200
-    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 180,000 secs = 50 hours (really 5 hours?)
+    $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
     $eb49d200 = $80000000 + $6b49d200
 ```
 A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U over 5 hours)
 using a special $80000000 bit set in the `ZZZZZZZZ` field.
 The `NNNN` and `YYYY` fields of `0006` indicate that 6 tenths of a pulse (6/10 * 0.05U = 0.03U) is to be delivered.
 It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
-shouldn't be accounted for in all pod's tenth of basal pulse accounting (i.e., it is a 0 U/h basal rate).
+shouldn't be accounted for in DASH pod's tenth of basal pulse accounting (i.e., it is a zero basal rate).
 
 ## Fixed Temp Rate Examples
 
