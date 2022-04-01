@@ -68,7 +68,7 @@ fixed rate temp basal for 1.5 hours which is the same as
 Note that the `NNNN` value of `00f9b074` matches the `YYYY` value
 and that the `XXXXXXXX` value of `014a` matches the `ZZZZZZZZ` value.
 
-### Zero temp basal rates
+## Zero temp basal rates
 
 Zero temp basal rates are handled special and have a completely different encoding for Eros and Dash.
 
@@ -89,7 +89,7 @@ with a timing of 0.01 U/h, but it doesn't encode any tenth of a pulse value (i.e
     $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
     $eb49d200 = $80000000 + $6b49d200
 ```
-A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U over 5 hours)
+A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U pulse over 5 hours)
 using a special $80000000 bit set in the `ZZZZZZZZ` field.
 The `NNNN` and `YYYY` fields of `0001` indicate that one tenth of a pulse (1/10 * 0.05U = 0.005U) is to be delivered.
 It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
@@ -112,7 +112,7 @@ which is used to encode a 0.0 U/h basal rate over one half hour.
     $6b49d200 = 1,800,000,000 (decimal) / 100,000 = 18,000 secs = 5 hours
     $eb49d200 = $80000000 + $6b49d200
 ```
-A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U over 5 hours)
+A 0 U/h basal rate for Dash is implemented as a 0.01 U/h rate (a single 0.05U pulse over 5 hours)
 using a special $80000000 bit set in the `ZZZZZZZZ` field.
 The `NNNN` and `YYYY` fields of `0006` indicate that 6 tenths of a pulse (6/10 * 0.05U = 0.03U) is to be delivered.
 It is speculated that the $80000000 flag being set in `ZZZZZZZZZ` indicates that this phantom partial pulse
