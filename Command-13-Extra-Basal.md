@@ -15,7 +15,7 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `LL` (1 byte): *Length* of command.
 * `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
   * `a` bit ($80) for acknowledgement beep (basal command received), not used by PDM (see below).
-  * `c` bit ($40) for completion beep (basal command completed).
+  * `c` bit ($40) for completion beep (doesn't actually do anything, see below).
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 * `MM` (1 byte): Schedule entry index [0 .. number_of_schedule_entries - 1].
 * `NNNN` (2 bytes): Remaining 1/10th of a pulse of insulin to deliver for current entry (i.e., # of pulses x 10).
@@ -24,12 +24,14 @@ The generic format of the 0x13 basal schedule follow-on command format is:
 * `ZZZZZZZZ` (4 bytes): Delay between 1/10th of a pulse, expressed in microseconds.
 Example: `3.0 U/hr = 60 pulses per hour = 1 min between pulses = 6 secs for 1/10th of a pulse = 6,000,000 uS = 0x5b8d80`
 
-The PDM does not use the `a` acknowledgement bit ($80)
+The PDM does not use the `a` acknowledgement beep bit ($80)
 on the `BO` Beep Options byte to implement **Confidence Reminders**.
 Rather, the PDM itself will beep at the start of the basal
-(presumably when this command has been acknowledged by the Pod)
-and uses the `b` completion beep bit ($40)
-to have the Pod beep upon completion of the basal.
+(presumably when this command has been acknowledged by the Pod).
+The PDM does use the `c` completion beep bit ($40) for **Confidence Reminders**,
+however it is actually meaningless as the basal program never completes normally.
+When a basal (or other insulin delivery) is stopped using the [0x1F Cancel Command](Command-1F-Cancel-Request),
+the beep option specified in the cancel command is used and the `c` completion beep bit is never checked.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 uS, i.e., 0.2 secs between 1/10th of a pulse or 2 secs between pulses) and
