@@ -12,7 +12,7 @@ The generic format of the 0x16 basal schedule follow-on command is:
 Will be a value of 0x0e + 6n where n varies between 0 to 23.
 * `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
   * `a` bit ($80) for acknowledgement beep (temp basal command received), not used by PDM (see below).
-  * `c` bit ($40) for completion beep (temp basal command completed).
+  * `c` bit ($40) for completion beep (temp basal normally completed).
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 
 * `MM` (1 byte): Always observed to be `00`.
@@ -31,7 +31,7 @@ Rather, the PDM itself will beep at the start of the temporary basal rate
 (presumably when this command has been acknowledged by the Pod)
 and uses the `c` completion beep bit ($40)
 to have the Pod beep upon the normal completion of the temporary basal rate.
-If the temporary basal is stopped using the [0x1F Cancel Command](Command-1F-Cancel-Request),
+If the temporary basal rate is stopped using the [0x1F Cancel Command](Command-1F-Cancel-Request),
 the beep option specified in the cancel command is used and the `c` completion beep bit is not used.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
