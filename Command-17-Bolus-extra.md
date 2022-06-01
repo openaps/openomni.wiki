@@ -14,7 +14,7 @@ The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 
 * `LL` (1 byte): *Length* of the following bytes for this command, always $0d.
 * `BO` (1 byte): *Beep Options* `acrrrrrr`, formerly `RR` *Reminders*, (typical PDM values $00, $3c, $40 and $7c):
   * `a` bit ($80) for acknowledgement beep (bolus command received), not used by PDM (see below).
-  * `c` bit ($40) for completion beep (bolus command completed).
+  * `c` bit ($40) for completion beep (bolus normally completed).
   * `rrrrrr` (6 bits) # of minutes ($3c = 60 minutes) between **Program Reminder** beeps.
 * `NNNN` (2 bytes): # of 0.05U pulses x 10
 * `XXXXXXXX` (4 bytes): delay in 100 kHz to start of delivery,
@@ -28,8 +28,10 @@ on the `BO` Beep Options byte to implement **Confidence Reminders**.
 Rather, the PDM itself will beep at the start of the bolus
 (presumably when this command has been acknowledged by the Pod)
 and uses the `c` completion beep bit ($40)
-to have the Pod beep upon completion of
+to have the Pod beep upon the normal completion of
 both the immediate and extended portions of the bolus.
+If a bolus is stopped using the [0x1F Cancel Command](Command-1F-Cancel-Request),
+the beep option specified in the cancel command is used and the `c` completion beep bit is not used.
 Use of the `a` acknowledgement beep bit ($80)
 or the `c` completion beep bit ($40)
 for the special case initial prime and insert cannula immediate boluses
