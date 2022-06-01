@@ -30,7 +30,9 @@ on the `BO` Beep Options byte to implement **Confidence Reminders**.
 Rather, the PDM itself will beep at the start of the temporary basal rate
 (presumably when this command has been acknowledged by the Pod)
 and uses the `c` completion beep bit ($40)
-to have the Pod beep upon completion of the temporary basal rate.
+to have the Pod beep upon the normal completion of the temporary basal rate.
+If the temporary basal is stopped using the [0x1F Cancel Command](Command-1F-Cancel-Request),
+the beep option specified in the cancel command is used and the `c` completion beep bit is not used.
 
 The `XXXXXXXX` and `ZZZZZZZZ` values have
 a minimum value of 0x30d40 (=200,000 decimal, i.e., 2 seconds between pulses) and
