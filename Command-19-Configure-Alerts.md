@@ -76,7 +76,7 @@ Some observed values for different values of `I` (`0iii`):
                   Beep word $0602 => 2 sets of beeps every 15 minutes
 
 3 - Replace Pod Soon alert (programmable)
-3800 0ff0 0302    Pod startup #3 & Pod expiration configure, $0ff0=4080 min=68 hrs (default) Repleace Pod Soon alert
+3800 0ff0 0302    Pod startup #3 & Pod expiration configure, $0ff0=4080 min=68 hrs (default) Replace Pod Soon alert
                   Beep word of $0302 => 2 sets of beeps every minute for 3 minutes and then repeat every 15 minutes
 
 4 - Low Reservoir alert (programmable)
