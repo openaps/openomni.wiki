@@ -71,11 +71,11 @@ Some observed values for different values of `I` (`0iii`):
 
 1 - Never Observed
 
-2 - Pod Expiration alert
-2800 1283 0602    2nd alert in startup triple, $1283=4739 min=78.98 hrs Pod Expiration alert
+2 - Shutdown imminent alert
+2800 1283 0602    2nd alert in startup triple, $1283=4739 min=78.98 hrs Shutdown imminent alert
                   Beep word $0602 => 2 sets of beeps every 15 minutes
 
-3 - Replace Pod Soon alert (programmable)
+3 - Expiration reminder alert (programmable)
 3800 0ff0 0302    Pod startup #3 & Pod expiration configure, $0ff0=4080 min=68 hrs (default) Replace Pod Soon alert
                   Beep word of $0302 => 2 sets of beeps every minute for 3 minutes and then repeat every 15 minutes
 
@@ -247,7 +247,7 @@ will continue for the next 7 hours.
 * Alert \#2 is set for $1283=4739/60=78.98 hours with
 a `0J0K` beep word of $602
 (2 sets of beeps every 15 minutes).
-This alert presumably sets up the beeping that occurs at 79 hours,
+This shutdown imminent alert sets up the beeping that occurs at 79 hours,
 which is the last hour of the Pod's absolute maximum 80 hour life.
 * Alert \#0 has the 'c' ($0200) bit set which indicates
 that is an Auto-off alert.
