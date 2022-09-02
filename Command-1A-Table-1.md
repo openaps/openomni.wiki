@@ -8,7 +8,7 @@ for general background on the $1A Insulin Schedule command.
 
 Percent Temporary basal rates also use this
 same $1A Command with a `TableNum` of 1,
-but typically with more than one *InsulinScheduleElements*
+but typically with more than one [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement)
 because the PDM needs to calculate and provide a new temporary insulin schedule
 for the pod to use for the duration of the temp basal.
 
@@ -25,7 +25,7 @@ The generic $1A command format for any temporary basal command is as follows:
 * `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 dec = 30 x 60 x 8) for fixed rates
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver in the first half hour segment
-* `napp [napp...]` (2 bytes per element): One or more *InsulinScheduleElements* to describe the temporary basal rate
+* `napp [napp...]` (2 bytes per element): One or more [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) to describe the temporary basal rate
 
 * `16`... *Next Command* is always $16 for temp basals and is described in
 [[Command 16 Temp Basal]]
@@ -48,7 +48,7 @@ This command is parsed as:
 * `3840`: *SecsX8Left* secs for 30 min x 8 (30 x 60 x 8 = 14,400 dec)
 * `0002`: *Pulses*, deliver 2 pulses in the first half hour segment,
 for a fixed rate this will always be *InsulinScheduleElement* & $3ff
-* `0002`: *InsulinScheduleElement* describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
+* `0002`: [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) describes insulin delivery schedule table of [2] for the temporary bolus (one 1/2 hour entry with two 0.05U pulses)
 
 
 ## CheckSum
@@ -59,7 +59,7 @@ along with the bytes in the generated insulin schedule table.
 However for a temporary basal for a fixed rate command,
 this value will also end up being the same as sum of the
 following bytes the command due to the fixed nature of the
-bolus insulin schedule commands and the *InsulinScheduleElement* format.
+bolus insulin schedule commands and the [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) format.
 
 
 ### Example Temp Basals for Fixed Rates
@@ -72,19 +72,19 @@ Many 0.5 hour and extreme 12h temp basal examples can be found
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
 1a 0e ea2d0a3b 01 007d 01 3840 0002 0002  16...
 ```
-The *InsulinScheduleElement* value of $0002 results in two 0.05U steps in one half hour or 0.20 U/h for 0.5 hour.
+The [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) value of $0002 results in two 0.05U steps in one half hour or 0.20 U/h for 0.5 hour.
 
 ##### 0.25 U/h for 1/2 hour
 ```
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
 1a 0e 5947ac48 01 007d 01 3840 0002 0002  16...
 ```
-The *InsulinScheduleElement* value of $0002 is the same as for the
+The [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) value of $0002 is the same as for the
 previous 0.20 U/h for 0.5 hour example above
 as this is the best that the Omnipod can do as the pod
 can only deliver an integral number of pulses each half hour.
 If this same 0.25 U/h rate is requested for 1 hour,
-this could exactly obtained with an *InsulinScheduleElement*
+this could exactly obtained with an [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement)
 value of $1802 that would create an insulin schedule table of [2 3]
 to deliver a total of five 0.05U pulses for a total of 0.25 U
 over an hour as requested.
@@ -94,7 +94,7 @@ over an hour as requested.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp  16...
 1a 0e 4e2c2717 01 007f 05 3840 0000 4800  16...
 ```
-The InsulinScheduleElement* value of $4800 generates an
+The [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) value of $4800 generates an
 insulin schedule table of [0 1 0 1 0] which will deliver
 a total of 0.10 U over 2.5 hours which is 0.04 U/h for 2.5h.
 This resulting 0.04 U/h rate is close, but different than,
@@ -108,9 +108,9 @@ the requested 0.05 U/h rate.
 This example uses the maximum basal rate of 30 U/h and as well
 as the maximum temporary basal rate duration of 12 hours.
 The duration length of greater than 8 hours requires two
-*InsulinScheduleElements* to describe and thus
+[InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) to describe and thus
 has a command length *LL* value of $10.
-The two *InsulinScheduleElement* values of $f12c and $712c
+The two [InsulinScheduleElement](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) values of $f12c and $712c
 generates an insulin schedule table of 16 + 8 entries of $12c (=300 decimal)
 for a total of 24 x 300 = 7,200 pulses x 0.05U/pulse = 360U
 which is the requested 30 U/h basal rate for 12 hours.
@@ -264,7 +264,7 @@ delivered within the final half hour segment that the temp basal interval ends i
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
 1a 10 01ec4830 01 00f1 03 3298 000a 100c 0002  16...
 ```
-In this example two *InsulinScheduleElements* of `100c` and `0002`
+In this example two [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) of `100c` and `0002`
 generate a 3 entry (*Duration* = `03`) insulin schedule table of [$c $c 2]
 which effectively becomes [$a $c 2] with `PPPP` value of `000a`.
 Since this command was run at 12:01 am,
@@ -289,7 +289,7 @@ and a total of 24 pulses would have been delivered during the
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp  16...
 1a 10 4bb101b6 01 0131 03 36e0 0007 1008 0001  16...
 ```
-In this example the two *InsulinScheduleElements* values of `1008` and `0001`
+In this example the two [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) values of `1008` and `0001`
 generates a 3 entry (*Duration* = `03`) insulin schedule table of [8 8 1],
 which effectively becomes [7 8 1] with the `PPPP` value of `0007`.
 Since this command was run at 12:01 am,
@@ -313,7 +313,7 @@ exactly a -20% change as requested.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp  16...
 1a 14 90ee6b15 01 00f1 06 3530 0014 1815 1816 0018 0002  16...
 ```
-In this example the four *InsulinScheduleElements* of
+In this example the four [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) of
 `1815`, `1816`, `0018` and `0002`
 generate a six entry (*Duration* = `06`)
 insulin schedule table of [$15 $16 $16 $17 $18 2],
@@ -343,7 +343,7 @@ Thus the effective basal rate in this case was (113/94 - 1) * 100% = +20.2%
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp  16...
 1a 14 fc929c7b 01 0155 06 2ec8 000c 100e 100f 0010 0003  16...
 ```
-In this example the four *InsulinScheduleElements* of
+In this example the four [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) of
 `100e`, `100f`, `0010` and `0003`
 generate a six entry (*Duration* = `06`)
 insulin schedule table of [$e $e $f $f $10 $3],
@@ -382,7 +382,7 @@ result in an effective basal rates of (74/94 - 1) = -21.3%.
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp napp napp  16...
 1a 18 a1259057 01 0233 0b 34b8 0022 1825 1026 1028 100c 100d 0001  16...
 ```
-In this example the six *InsulinScheduleElements* of
+In this example the six [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) of
 `1825`, `1026` `1028`, `100c`, `100d` and `0001`
 generate an eleven entry (*Duration* = `0b`)
 insulin schedule table of [$25 $26 $26 $26 $28 $28 $c $c $d $d $1],
@@ -417,7 +417,7 @@ effective basal rate change of (279/234) - 1 = +19.2%
 1a LL NNNNNNNN 01 CCCC HH SSSS PPPP napp napp napp napp napp napp napp napp  16...
 1a 1c 9c7dbf58 01 019d 0b 3190 0015 1818 001a 0019 001b 001a 1008 1009 0001  16...
 ```
-In this example eight *InsulinScheduleElements* of
+In this example eight [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) of
 `1818`, `001a`, `0019`, `001b` `001a`, `1008`, `1009` and `0001` are specified
 which generates an eleven entry (*Duration* = `0b`)
 insulin schedule table of [$18 $19 $1a $19 $1b $1a $8 $8 $9 $9 $1],
