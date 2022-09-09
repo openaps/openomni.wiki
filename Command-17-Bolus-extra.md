@@ -8,6 +8,7 @@ command with Table 2 (bolus case) in the same message.
 
 The generic format of the 0x17 bolus follow-on command for a command 1A Table 2 bolus is:
 ```
+00 01 02 0304 05060708 090A 0B0C0D0E
 17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 ```
 * `17` (1 byte): *Mtype* value of $17 specifies bolus follow-on command for [Command 0x1A Table 2](Command-1A-Table-2).
