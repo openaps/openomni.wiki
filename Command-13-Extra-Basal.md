@@ -8,6 +8,7 @@ command with Table 0 (basal schedule) in the same message.
 The generic format of the 0x13 basal schedule follow-on command format is:
 
 ```
+00 01 02 03 0405 06070809 0A0B 0C0D0E0F  1011 12131415
 13 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ ...]
 ```
 
