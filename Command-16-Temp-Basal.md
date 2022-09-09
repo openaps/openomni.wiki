@@ -5,7 +5,7 @@ This command always immediately follows the 0x1A command with Table 1 (temp basa
 
 The generic format of the 0x16 basal schedule follow-on command is:
 ```
-00 01 02 03 0405 06070809 1011 12131415  1617 18192021
+00 01 02 03 0405 06070809 0A0B 0C0D0E0F  1011 12131415
 16 LL BO MM NNNN XXXXXXXX YYYY ZZZZZZZZ [YYYY ZZZZZZZZ...]
 ```
 * `16` (1 byte): *Mtype* value of $16 specifies temp basal follow-on command for a [Command 0x1A Table 1](Command-1A-Table-1).
