@@ -35,6 +35,7 @@ as documented in [[Command 17 Bolus extra]]
 
 For example, consider the following command for a normal (non-extended) 0.30U bolus:
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  1011
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17...
 1a 0e fcc35735 02 006d 01 0060 0006 0006  17...
 ```
@@ -134,6 +135,7 @@ Consider the following example taken from
 [[Bolus with extended delivery|Bolus-with-extended-delivery-(Lytrix)]]
 of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213 1415 1617  18
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp  17...
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e  17...
 ```
@@ -202,6 +204,7 @@ In this example taken from
 [[Bolus with only extended delivery|Bolus-with-only-extended-delivery-(Lytrix)]],
 a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011  18
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp  17...
 1a 10 2d312781 02 0017 03 0000 0000 0000 100a  17...
 ```
@@ -235,6 +238,7 @@ In this example taken from
 an immediate bolus of 1.0U is requested
 35 minutes into a 1.0U extended bolus over 1.5 hours.
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213  14
 1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp  17...
 1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17...
 ```
@@ -257,6 +261,7 @@ is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 ### Insert Cannula (during pairing)
 ```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  10 11 12 1314 15161718 1A1B 1C1D1E1F
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a  17 0d 00 0064 000186a0 0000 00000000
 ```
