@@ -17,7 +17,7 @@ The $1A command format for a bolus command is as follows:
 * `LL` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
-* `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes (immediate bolus) or byte sum of the following 3 fields along with the bytes in the generated insulin schedule table (extended bolus)
+* `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes (normal bolus) or byte sum of the following 3 fields along with the bytes in the generated insulin schedule table (extended bolus)
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries,
 1 for normal bolus and > 1 for extended bolus
 * `SSSS` (2 bytes): `PPPP` times $10 (for a standard two seconds between pulse immediate bolus)
