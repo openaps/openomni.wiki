@@ -110,11 +110,9 @@ print(hex(checksum))  # 0x6d
 ```
 
 In all of these examples, the `SSSS` field is
-$10 times the *InsulinScheduleElement* value.
-For some specialized cases during pod startup,
-the `SSSS` field is just 8 times the *InsulinScheduleElement*
-value instead of $10 times.
-Need to better understand how this field is actually used internally.
+$10 times the *InsulinScheduleElement* value which generates a pulse every 2 seconds for normal boluses.
+For the special priming and cannula insertion boluses used during pod startup,
+the `SSSS` field is 8 times *InsulinScheduleElement* which generates a pulse every 1 second.
 
 
 ## Extended Bolus
@@ -126,7 +124,7 @@ There can only be one active extended bolus in effect at one time.
 As illustrated in
 [[Bolus with active extended bolus|Bolus-with-active-extended-bolus-(Lytrix)]],
 it appears that the PDM apparently also needs
-to send an remaining extended bolus insulin schedule when
+to send a remaining extended bolus insulin schedule when
 a normal bolus is done while an extended bolus is still active.
 It appears that the immediate and the extended portions
 of a bolus are tightly tied together.
@@ -144,7 +142,7 @@ This command is parsed as:
 * `16`: *Length* which will be >= $10 for extended bolus, ($16-$C)/2 = Five *InsulinScheduleElements*
 * `01e475cb`: The nonce value in this example
 * `02`: *TableNum* value of $02 specifies this is a bolus command
-* `0129`: *CheckSum*, byte sum of remaining 7 bytes and of resulting insulin schedule table
+* `0129`: *CheckSum*, byte sum of remaining 7 bytes and of the resulting insulin schedule table
 * `07`: *HH*, 7 total entries in the resulting insulin schedule table
 * `0280`: *SSSS*, the first *InsulinScheduleElement* value of `0028` * $10
 * `0028`: *Pulses*, the first *InsulinScheduleElement* value of `0028` (# of pulses to deliver immediately)
@@ -161,13 +159,14 @@ expand to make the following 7 entry insulin schedule table which describes
 the immediate bolus and the 3 hour extended bolus:
 ```
 1: 40 pulses x 0.05U/pulse = 2.0U immediate
+
 2: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 3: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 4: 14 pulses x 0.05U/pulse = 0.70U 1/2 hour
 5: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 6: 13 pulses x 0.05U/pulse = 0.65U 1/2 hour
 7: 14 pulses x 0.05U/pulse = 0.70U 1/2 hour
-                             4.00U total over 3 hours extended bolus
+                             4.0U total over 3 hours extended bolus
 ```
 
 
