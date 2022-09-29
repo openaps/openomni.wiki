@@ -11,7 +11,7 @@ page for general background on the 1A Insulin Schedule command.
 The $1A command format for a bolus command is as follows:
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  1011
-1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp [napp...]  17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp [napp...]  17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
 * `LL` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
@@ -22,12 +22,11 @@ The $1A command format for a bolus command is as follows:
 1 for normal bolus and > 1 for extended bolus
 * `SSSS` (2 bytes): `PPPP` times $10 (for a standard two seconds between pulse immediate bolus)
 or times 8 (for an one second between pulse bolus during Pod startup)
-* `PPPP` (2 bytes): *Pulses*,
-same as the first *InsulinScheduleElement* value, # of pulses to deliver immediately
-* `0ppp` (2 bytes): The first *InsulinScheduleElement* describes the insulin
-to be delivered immediately in a single entry (i.e., just the # of 0.05U pulses)
-with a maximum documented value of $0258 (30U max bolus / 0.05U per pulse),
-although the firmware shows this can be as actually high as $384 (x 0.05U = 45U!)
+* `PPPP` (2 bytes): *Pulses*, # of pulses to deliver immediately
+* `napp` (2 bytes): The first *InsulinScheduleElement* normally describes the insulin
+to be delivered immediately in a single entry (i.e., the # of 0.05U pulses)
+with a maximum documented value of $0258 (30U max bolus).
+For normal boluses this field will be of the form `0ppp` and will match `PPPP`.
 * [`napp`...] (2 bytes per additional element): 1 or more *InsulinScheduleElements* used to describe any extended bolus
 
 * `17`... The *Next Command* for a bolus is always $17
@@ -134,7 +133,7 @@ Consider the following example taken from
 of an 6.0U extended bolus with 2.0U delivered now and 4.0U delivered over 3 hours:
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213 1415 1617  18
-1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp napp napp  17...
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp napp napp napp  17...
 1a 16 01e475cb 02 0129 07 0280 0028 0028 100d 000e 100d 000e  17...
 ```
 This command is parsed as:
@@ -238,7 +237,7 @@ an immediate bolus of 1.0U is requested
 35 minutes into a 1.0U extended bolus over 1.5 hours.
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213  14
-1A LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp napp napp  17...
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp napp  17...
 1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17...
 ```
 This example has 3 *InsulinScheduleElements* creates a 3 entry
@@ -261,7 +260,7 @@ is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 ### Insert Cannula (during pairing)
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  10 11 12 1314 15161718 1A1B 1C1D1E1F
-1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
 1a 0e 7e30bf16 02 0065 01 0050 000a 000a  17 0d 00 0064 000186a0 0000 00000000
 ```
 For this special case 0.5U bolus,
