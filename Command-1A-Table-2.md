@@ -19,7 +19,7 @@ The $1A command format for a bolus command is as follows:
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
 * `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes (normal bolus) or byte sum of the following 3 fields along with the bytes in the generated insulin schedule table (extended bolus)
 * `HH` (1 byte): Number of resulting Half Hour insulin table entries,
-1 for normal bolus and > 1 for extended bolus
+1 for normal bolus and >= 1 for extended bolus
 * `SSSS` (2 bytes): `PPPP` times $10 (for a standard two seconds between pulse immediate bolus)
 or times 8 (for an one second between pulse bolus during Pod startup)
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver immediately
