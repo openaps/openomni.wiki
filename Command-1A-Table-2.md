@@ -2,8 +2,7 @@
 
 When the 1A command is given a `TableNum` of 2,
 the command specifies a bolus to be delivered.
-The 1A command for Table 2 command can be either a normal bolus or an extended bolus
-(which consists of an immediately portion and extended bolus portion).
+The 1A command for Table 2 command can be either an immediate bolus &/or an extended bolus.
 This page documents the details of the 1A command for this case.
 See the [[Command 1A Insulin Schedule]]
 page for general background on the 1A Insulin Schedule command.
@@ -14,25 +13,24 @@ The $1A command format for a bolus command is as follows:
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp [napp...]  17...
 ```
 * `1a` (1 byte): *Mtype* value of $1a specifies a generic insulin schedule command
-* `LL` (1 byte): *Length*, == $0e for normal bolus & >= $10 for extended bolus
-* `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
+* `LL` (1 byte): *Length*, == $0e for a normal bolus and >= $0e for an extended bolus
+* `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers for Eros and a fixed constant value for Dash)
 * `02` (1 byte): *TableNum* of $02 specifies this is a bolus command
-* `CCCC` (2 bytes): *CheckSum*, byte sum of the remaining 7 bytes (normal bolus) or byte sum of the following 3 fields along with the bytes in the generated insulin schedule table (extended bolus)
-* `HH` (1 byte): Number of resulting Half Hour insulin table entries,
-1 for normal bolus and >= 1 for extended bolus
+* `CCCC` (2 bytes): *CheckSum*, byte sum of the following 3 fields along with the bytes in the generated insulin schedule table
+* `HH` (1 byte): Number of resulting Half Hour insulin table entries.
+For a normal (immediate) bolus this will be 1, for an extended or dual-wave bolus, `HH` will be 1 plus the # of half-hours in the extended bolus duration.
 * `SSSS` (2 bytes): `PPPP` times $10 (for a standard two seconds between pulse immediate bolus)
-or times 8 (for an one second between pulse bolus during Pod startup)
-* `PPPP` (2 bytes): *Pulses*, # of pulses to deliver immediately
-* `napp` (2 bytes): The first *InsulinScheduleElement* normally describes the insulin
-to be delivered immediately in a single entry (i.e., the # of 0.05U pulses)
-with a maximum documented value of $0258 (30U max bolus).
-For normal boluses this field will be of the form `0ppp` and will match `PPPP`.
-* [`napp`...] (2 bytes per additional element): 1 or more *InsulinScheduleElements* used to describe any extended bolus
+or times 8 (for an one second between pulse bolus during priming and cannula insertion).
+* `PPPP` (2 bytes): *Pulses*, # of pulses to deliver immediately. The maximum documented value is $0258 (30U bolus).
+* `napp` (2 bytes): For a normal immediate bolus the first *InsulinScheduleElement* will be of the form `0ppp` and will match `PPPP`. For certain "dual wave" and extended bolus only situations, the first *InsulinScheduleElement* may also describe part of or all of the extended bolus portion of the bolus. In all cases, the `ppp` value (i.e., the # of 0.05U pulses) in the first *InsulinScheduleElement*  will always match the number of immediate pulses (if any) to be delivered.
+* [`napp`...] (2 bytes per additional element): 1 or more *InsulinScheduleElements* used to describe any (remaining) extended bolus.
 
-* `17`... The *Next Command* for a bolus is always $17
-as documented in [[Command 17 Bolus extra]]
 
-For example, consider the following command for a normal (non-extended) 0.30U bolus:
+* `17`... The *Next Command* for a bolus is always a
+[[$17 Bolus Extra|Command-17-Bolus-extra]] subcommand which describes the delivery rate for the immediate and  extended bolus portions of the $1A bolus command.
+
+
+For example, consider the following command for a normal (immediate) 0.30U bolus:
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  1011
 1a LL NNNNNNNN 02 CCCC HH SSSS PPPP 0ppp  17...
@@ -45,14 +43,14 @@ This command is parsed as:
 * `02`: *TableNum* value of $02 specifies this is a bolus command
 * `006d`: *CheckSum*, byte sum of remaining 7 bytes
 * `01`: 1 entry in the resulting insulin schedule table for a normal bolus
-* `0060`: The *InsulinScheduleElement* value of `0006` x $10
+* `0060`: The *InsulinScheduleElement* value of `0006` x $10 (`0006` << 4)
 * `0006`: Same as the *InsulinScheduleElement* value of `0006`
 * `0006`: *InsulinScheduleElement* for a single six 0.05U pulse element
 
 * `17`... The start of the fixed next subcommand as documented in [[Command 17 Bolus extra]]
 
 
-### Checksum for Normal Bolus
+#### Checksum for a Normal Bolus
 For the [[1A Insulin Schedule|Command-1A-Insulin-Schedule]] commands,
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
@@ -65,17 +63,17 @@ normal bolus insulin schedule command format which always uses a single
 
 The *CheckSum* value was $006d in the given example for a normal bolus.
 The field bytes from the 3 following fields
-in this command are 01 00 60 00 06 which sum to $67.
+in this command are 01 00 60 00 06 which sums to $67.
 The insulin schedule table bytes for $0006 is just
 a single insulin schedule table entry of [6].
 $67 + 6 = $6d which matches the expected *CheckSum* value.
-Because the normal bolus command always has a single
+Because the normal immediate bolus command always has a single
 *InsulinScheduleElement* of the form `0ppp`
 (where `ppp` is the number of 0.05U pulses up to a max of $258 or 30U max/0.05U),
-this generates a single entry insulin schedule table with the value of [ppp].
+this generates a single entry insulin schedule table with the value of [`ppp`].
 Thus since for the normal bolus command the sum of the bytes for the single
 *InsulinScheduleElement* `ppp` is always the same as
-the sum of the bytes in the generated single entry insulin schedule table [ppp],
+the sum of the bytes in the generated single entry insulin schedule table [`ppp`],
 the *CheckSum* for a normal bolus command turns out to just
 be the sum of the remaining 7 bytes in the command.
 
@@ -108,16 +106,29 @@ print(hex(checksum))  # 0x6d
 1a 0e c36ef335 02 0310 01 1ff0 01ff 01ff  17... 25.55U
 ```
 
-In all of these examples, the `SSSS` field is
-$10 times the *InsulinScheduleElement* value which generates a pulse every 2 seconds for normal boluses.
+In all of these examples, the `SSSS` field is $10 times (<< 4)
+the *InsulinScheduleElement* value which generates a pulse every 2 seconds for normal boluses.
 For the special priming and cannula insertion boluses used during pod startup,
 the `SSSS` field is 8 times *InsulinScheduleElement* which generates a pulse every 1 second.
 
 
-## Extended Bolus
+### Cannula Insertion Bolus
+```
+00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  10 11 12 1314 15161718 1A1B 1C1D1E1F
+1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a 0e 7e30bf16 02 0065 01 0050 000a 000a  17 0d 00 0064 000186a0 0000 00000000
+```
+For this special case 0.50U bolus,
+the `SSSS` value is 8 times
+(instead of the typical 16 = $10 times)
+the `PPPP` value for one second between pulses instead of
+the default 2 seconds between boluses that the Pod uses for normal immediate bolus delivery.
 
-Extended bolus commands use a single 1A command
-with more than one *InsulinScheduleElement* to describe
+
+## Extended Boluses
+
+Extended bolus commands use a single $1A command
+with potentially additional *InsulinScheduleElement* to describe
 both the immediate and the extended bolus delivery.
 There can only be one active extended bolus in effect at one time.
 As illustrated in
@@ -168,8 +179,8 @@ the immediate bolus and the 3 hour extended bolus:
                              4.0U total over 3 hours extended bolus
 ```
 
-
 ### Extended Bolus Checksum
+
 For the [[1A Insulin Schedule|Command-1A-Insulin-Schedule]] command,
 the *CheckSum* is the byte sum of the bytes
 in 3 following fields in the command
@@ -225,6 +236,203 @@ of the generated insulin schedule table [0 $a $a] = $14
 and so 3 + $14 = $17 which is the expected *Checksum* value.
 
 
+### Advanced Extended Bolus Encoding
+
+The Omnipod PDM's will encode the insulin delivery using the fewest # of *InsulinScheduleElements* to correctly describe the delivery. If the # of immediate pulses to be delivered matches or is one less than the # of extended pulses to be delivered in the first half hour of the extended delivery portion, the PDM will encode the first *InsulinScheduleElement* to describe the immediate bolus portion and at least the first part of the extended bolus. Some examples help demonstrate the encoding method and the resulting insulin delivery schedule tables with the first element being the # of immediate pulses and the second element being the # of extended bolus pulses delivered in the first half hour.
+
+##### Immediate Bolus of 0.00U with Varying Extended Bolus Amounts and Durations
+
+```
+                * * * 0.05U Extended Bolus (0i 1e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1800                                       [ 0 1 ]
+1.0hr $1000 $0001                                 [ 0 0 1 ]
+
+                * * * 0.10U Extended Bolus (0i 2e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0000 $0002                                 [ 0 2 ]
+1.0hr $1800 $0001                                 [ 0 1 1 ]
+1.5hr $1000 $1001                                 [ 0 0 1 1 ]
+2.0hr $1000 $0001 $1800                           [ 0 0 1 0 1 ]
+
+                * * * 0.15U Extended Bolus (0i 3e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0000 $0003                                 [ 0 3 ]
+1.0hr $1800 $0002                                 [ 0 1 2 ]
+1.5hr $1800 $1001                                 [ 0 1 1 1 ]
+2.0hr $1000 $2001                                 [ 0 0 1 1 1 ]
+2.5hr $1000 $0001 $1800 $0001                     [ 0 0 1 0 1 1 ]
+3.0hr $1000 $0001 $3800                           [ 0 0 1 0 1 0 1 ]
+
+                * * * 0.20U Extended Bolus (0i 4e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0000 $0004                                 [ 0 4 ]
+1.0hr $0000 $1002                                 [ 0 2 2 ]
+1.5hr $1800 $1801                                 [ 0 1 1 2 ]
+2.0hr $1800 $2001                                 [ 0 1 1 1 1 ]
+2.5hr $1000 $3001                                 [ 0 0 1 1 1 1 ]
+3.0hr $1000 $1001 $1800 $0001                     [ 0 0 1 1 0 1 1 ]
+3.5hr $1000 $0001 $3800 $0001                     [ 0 0 1 0 1 0 1 1 ]
+4.0hr $1000 $0001 $5800                           [ 0 0 1 0 1 0 1 0 1 ]
+
+                * * * 0.25U Extended Bolus (0i 5e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0000 $0005                                 [ 0 5 ]
+1.0hr $0000 $1802                                 [ 0 2 3 ]
+1.5hr $1800 $1002                                 [ 0 1 2 2 ]
+2.0hr $1800 $1001 $0002                           [ 0 1 1 1 2 ]
+2.5hr $1800 $3001                                 [ 0 1 1 1 1 1 ]
+3.0hr $1000 $4001                                 [ 0 0 1 1 1 1 1 ]
+3.5hr $1000 $1001 $1800 $1001                     [ 0 0 1 1 0 1 1 1 ]
+4.0hr $1000 $0001 $1800 $0001 $1800 $0001         [ 0 0 1 0 1 1 0 1 1 ]
+4.5hr $1000 $0001 $5800 $0001                     [ 0 0 1 0 1 0 1 0 1 1 ]
+5.0hr $1000 $0001 $7800                           [ 0 0 1 0 1 0 1 0 1 0 1 ]
+```
+
+##### Immediate Bolus of 0.05U with Varying Extended Bolus Amounts and Durations
+```
+                * * * 0.05U Extended Bolus (1i 1e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1001                                       [ 1 1 ]
+1.0hr $0001 $1800                                 [ 1 0 1 ]
+
+                * * * 0.10U Extended Bolus (1i 2e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1801                                       [ 1 2 ]
+1.0hr $2001                                       [ 1 1 1 ]
+1.5hr $0001 $1800 $0001                           [ 1 0 1 1 ]
+2.0hr $0001 $3800                                 [ 1 0 1 0 1 ]
+
+                * * * 0.15U Extended Bolus (1i 3e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0001 $0003                                 [ 1 3 ]
+1.0hr $1001 $0002                                 [ 1 1 2 ]
+1.5hr $3001                                       [ 1 1 1 1 ]
+2.0hr $0001 $1800 $1001                           [ 1 0 1 1 1 ]
+2.5hr $0001 $3800 $0001                           [ 1 0 1 0 1 1 ]
+3.0hr $0001 $5800                                 [ 1 0 1 0 1 0 1 ]
+
+                * * * 0.20U Extended Bolus (1i 4e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0001 $0004                                 [ 1 4 ]
+1.0hr $1801 $0002                                 [ 1 2 2 ]
+1.5hr $2001 $0002                                 [ 1 1 1 2 ]
+2.0hr $4001                                       [ 1 1 1 1 1 ]
+2.5hr $0001 $1800 $2001                           [ 1 0 1 1 1 1 ]
+3.0hr $0001 $1800 $0001 $1800 $0001               [ 1 0 1 1 0 1 1 ]
+3.5hr $0001 $5800 $0001                           [ 1 0 1 0 1 0 1 1 ]
+4.0hr $0001 $7800                                 [ 1 0 1 0 1 0 1 0 1 ]
+
+                * * * 0.25U Extended Bolus (1i 5e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0001 $0005                                 [ 1 5 ]
+1.0hr $1801 $0003                                 [ 1 2 3 ]
+1.5hr $1001 $1002                                 [ 1 1 2 2 ]
+2.0hr $3001 $0002                                 [ 1 1 1 1 2 ]
+2.5hr $5001                                       [ 1 1 1 1 1 1 ]
+3.0hr $0001 $1800 $3001                           [ 1 0 1 1 1 1 1 ]
+3.5hr $0001 $1800 $0001 $1800 $1001               [ 1 0 1 1 0 1 1 1 ]
+4.0hr $0001 $3800 $0001 $1800 $0001               [ 1 0 1 0 1 1 0 1 1 ]
+4.5hr $0001 $7800 $0001                           [ 1 0 1 0 1 0 1 0 1 1 ]
+5.0hr $0001 $9800                                 [ 1 0 1 0 1 0 1 0 1 0 1 ]
+```
+
+##### Immediate Bolus of 0.10U with Varying Extended Bolus Amounts and Durations
+```
+                  * * * 0.05U Extended Bolus (2i 1e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0002 $0001                                 [ 2 1 ]
+1.0hr $0002 $1800                                 [ 2 0 1 ]
+
+                  * * * 0.10U Extended Bolus (2i 2e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1002                                       [ 2 2 ]
+1.0hr $0002 $1001                                 [ 2 1 1 ]
+1.5hr $0002 $1800 $0001                           [ 2 0 1 1 ]
+2.0hr $0002 $3800                                 [ 2 0 1 0 1 ]
+
+                  * * * 0.15U Extended Bolus (2i 3e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1802                                       [ 2 3 ]
+1.0hr $0002 $1801                                 [ 2 1 2 ]
+1.5hr $0002 $2001                                 [ 2 1 1 1 ]
+2.0hr $0002 $1800 $1001                           [ 2 0 1 1 1 ]
+2.5hr $0002 $3800 $0001                           [ 2 0 1 0 1 1 ]
+3.0hr $0002 $5800                                 [ 2 0 1 0 1 0 1 ]
+
+                  * * * 0.20U Extended Bolus (2i 4e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0002 $0004                                 [ 2 4 ]
+1.0hr $2002                                       [ 2 2 2 ]
+1.5hr $0002 $1001 $0002                           [ 2 1 1 2 ]
+2.0hr $0002 $3001                                 [ 2 1 1 1 1 ]
+2.5hr $0002 $1800 $2001                           [ 2 0 1 1 1 1 ]
+3.0hr $0002 $1800 $0001 $1800 $0001               [ 2 0 1 1 0 1 1 ]
+3.5hr $0002 $5800 $0001                           [ 2 0 1 0 1 0 1 1 ]
+4.0hr $0002 $7800                                 [ 2 0 1 0 1 0 1 0 1 ]
+
+                * * * 0.25U Extended Bolus (2i 5e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0002 $0005                                 [ 2 5 ]
+1.0hr $1002 $0003                                 [ 2 2 3 ]
+1.5hr $0002 $1801 $0002                           [ 2 1 2 2 ]
+2.0hr $0002 $2001 $0002                           [ 2 1 1 1 2 ]
+2.5hr $0002 $4001                                 [ 2 1 1 1 1 1 ]
+3.0hr $0002 $1800 $3001                           [ 2 0 1 1 1 1 1 ]
+3.5hr $0002 $1800 $0001 $1800 $1001               [ 2 0 1 1 0 1 1 1 ]
+4.0hr $0002 $3800 $0001 $1800 $0001               [ 2 0 1 0 1 1 0 1 1 ]
+4.5hr $0002 $7800 $0001                           [ 2 0 1 0 1 0 1 0 1 1 ]
+5.0hr $0002 $9800                                 [ 2 0 1 0 1 0 1 0 1 0 1 ]
+```
+
+##### Immediate Bolus of 0.15U with Varying Extended Bolus Amounts and Durations
+```
+                * * * 0.05U Extended Bolus (3i 1e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0003 $0001                                 [ 3 1 ]
+1.0hr $0003 $1800                                 [ 3 0 1 ]
+
+                * * * 0.10U Extended Bolus (3i 2e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0003 $0002                                 [ 3 2 ]
+1.0hr $0003 $1001                                 [ 3 1 1 ]
+1.5hr $0003 $1800 $0001                           [ 3 0 1 1 ]
+2.0hr $0003 $3800                                 [ 3 0 1 0 1 ]
+
+                * * * 0.15U Extended Bolus (3i 3e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1003                                       [ 3 3 ]
+1.0hr $0003 $1801                                 [ 3 1 2 ]
+1.5hr $0003 $2001                                 [ 3 1 1 1 ]
+2.0hr $0003 $1800 $1001                           [ 3 0 1 1 1 ]
+2.5hr $0003 $3800 $0001                           [ 3 0 1 0 1 1 ]
+3.0hr $0003 $5800                                 [ 3 0 1 0 1 0 1 ]
+
+                * * * 0.20U Extended Bolus (3i 4e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $1803                                       [ 3 4 ]
+1.0hr $0003 $1002                                 [ 3 2 2 ]
+1.5hr $0003 $1001 $0002                           [ 3 1 1 2 ]
+2.0hr $0003 $3001                                 [ 3 1 1 1 1 ]
+2.5hr $0003 $1800 $2001                           [ 3 0 1 1 1 1 ]
+3.0hr $0003 $1800 $0001 $1800 $0001               [ 3 0 1 1 0 1 1 ]
+3.5hr $0003 $5800 $0001                           [ 3 0 1 0 1 0 1 1 ]
+4.0hr $0003 $7800                                 [ 3 0 1 0 1 0 1 0 1 ]
+
+                * * * 0.25U Extended Bolus (3i 5e) * * *
+       napp  napp  napp  napp  napp  napp         Insulin Schedule Table
+0.5hr $0003 $0005                                 [ 3 5 ]
+1.0hr $0003 $1802                                 [ 3 2 3 ]
+1.5hr $0003 $1801 $0002                           [ 3 1 2 2 ]
+2.0hr $0003 $2001 $0002                           [ 3 1 1 1 2 ]
+2.5hr $0003 $4001                                 [ 3 1 1 1 1 1 ]
+3.0hr $0003 $1800 $3001                           [ 3 0 1 1 1 1 1 ]
+3.5hr $0003 $1800 $0001 $1800 $1001               [ 3 0 1 1 0 1 1 1 ]
+4.0hr $0003 $3800 $0001 $1800 $0001               [ 3 0 1 0 1 1 0 1 1 ]
+4.5hr $0003 $7800 $0001                           [ 3 0 1 0 1 0 1 0 1 1 ]
+```
+
+
 ### Immediate Bolus with an Active Extended Delivery
 
 The Omnipod only supports one active extended bolus.
@@ -234,11 +442,12 @@ the PDM also needs to send information for the remaining extended bolus.
 In this example taken from
 [[Bolus extended with superimposed immediate bolus|Bolus-extended-with-superimposed-immediate-bolus-(csholmq)]],
 an immediate bolus of 1.0U is requested
-35 minutes into a 1.0U extended bolus over 1.5 hours.
+35 minutes into a 1.0U extended bolus over 1.5 hours
+(which is an extended pulse every 4.5 minutes).
 ```
 00 01 02030405 06 0708 09 0A0B 0C0D 0E0F 1011 1213  14
 1A LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp napp  17...
-1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17...
+1a 12 31f9bb6b 02 0079 03 0140 0014 0014 0007 0006  17 0d 7c 0000 00030d40 00c8 019bfcc0
 ```
 This example has 3 *InsulinScheduleElements* creates a 3 entry
 insulin schedule table of [20 7 6]
@@ -246,9 +455,9 @@ to deliver the requested immediate 1.0U bolus
 along with the remaining extended bolus as shown:
 ```
 1: 20 pulses x 0.05U/pulse = 1.0U immediate
-2:  7 pulses x 0.05U/pulse = 0.35U 1/2 hour
-3:  6 pulses x 0.05U/pulse = 0.30U 1/2 hour (probably actually 25 minutes)
-                             0.65U total over 55 minute remaining extended bolus
+2:  7 pulses x 0.05U/pulse = 0.35U 30 min
+3:  6 pulses x 0.05U/pulse = 0.30U 27 min (6 pulses x 4.5 min/pulse)
+                             0.65U total over 57 minute remaining extended bolus
 ```
 The remaining extended bolus calculations values make sense
 as 35m/90m of the 1.0U (20 pulses) = 7.8 pulses
@@ -257,20 +466,9 @@ as 35m/90m of the 1.0U (20 pulses) = 7.8 pulses
 is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 
-### Insert Cannula (during pairing)
-```
-00 01 02030405 06 0708 09 0A0B 0C0D 0E0F  10 11 12 1314 15161718 1A1B 1C1D1E1F
-1a LL NNNNNNNN 02 CCCC HH SSSS PPPP napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
-1a 0e 7e30bf16 02 0065 01 0050 000a 000a  17 0d 00 0064 000186a0 0000 00000000
-```
-For this special case 0.5U bolus,
-the `SSSS` value is 8 times
-(instead of the typical 16 = $10 times)
-the `PPPP` value for one second between pulses instead of
-the default 2 seconds between boluses that the Pod uses for normal immediate bolus delivery.
-
-
 ## Restrictions
+
+Extended boluses are a minimum of 30 minutes and are limited to an hour per the number of extended pulses to be delivered (i.e., the lowest supported extended bolus rate is 0.05U/hr) up to a maximum of 8 hours.
 
 The restrictions for use of the $1A Command for Table 2 (Bolus) are those of the accompanying
 [[$17 Bolus Extra|Command-17-Bolus-extra#Restrictions]] subcommand.
