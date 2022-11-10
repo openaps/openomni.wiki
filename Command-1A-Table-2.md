@@ -194,7 +194,7 @@ The field bytes from the 3 following fields
 in this example are 07 02 80 00 28 which sum to $b1.
 The insulin schedule table for
 the five *InsulinScheduleElement* values of $0028, $100d, $000e, $100d, $000e
-is [40 13 13 14 13 13 14] which sums to 120 or $78.
+is [40i+13 13 14 13 13 14] which sums to 120 or $78.
 $b1 + $78 = $129 which matches the expected *CheckSum* value.
 
 One can verify that all of these bytes sum to $129 (=297 decimal)
@@ -219,7 +219,7 @@ a 1.0U extended bolus is given over 1 hour with no immediate bolus:
 ```
 This example with 2 *InsulinScheduleElements* creates a 3 entry
 (as specified by the `03` value in the `HH` field)
-insulin schedule table of [0 10 10]
+insulin schedule table of [0i+10e 10e]
 to deliver the extended bolus with no immediate bolus as shown:
 ```
 1:  0 pulses x 0.05U/pulse = 0.0U immediate
@@ -238,198 +238,199 @@ and so 3 + $14 = $17 which is the expected *Checksum* value.
 
 ### Advanced Extended Bolus Encoding
 
-The Omnipod PDM's will encode the insulin delivery using the fewest # of *InsulinScheduleElements* to correctly describe the delivery. If the # of immediate pulses to be delivered matches or is one less than the # of extended pulses to be delivered in the first half hour of the extended delivery portion, the PDM will encode the first *InsulinScheduleElement* to describe the immediate bolus portion and at least the first part of the extended bolus. Some examples help demonstrate the encoding method and the resulting insulin delivery schedule tables with the first element being the # of immediate pulses and the second element being the # of extended bolus pulses delivered in the first half hour.
+The Omnipod PDM's will encode the insulin delivery using the fewest # of *InsulinScheduleElements* to correctly describe the delivery. If the # of immediate pulses to be delivered matches or is one less than the # of extended pulses to be delivered in the first half hour of the extended delivery portion, the PDM will encode the first *InsulinScheduleElement* to describe the immediate bolus portion and at least the first part of the extended bolus. Some examples help demonstrate the encoding method and the resulting insulin delivery schedule tables. The first half hour element is composed of an immediate and extended pulse portion.
 
 ##### Immediate Bolus of 0.00U with Varying Extended Bolus Amounts and Durations
 
 ```
                 * * * 0.05U Extended Bolus (0i 1e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1800                                       [ 0 1 ]
-1.0hr $1000 $0001                                 [ 0 0 1 ]
+0.5hr $1800                                       [ 0i+1 ]
+1.0hr $1000 $0001                                 [ 0i+0 1 ]
 
                 * * * 0.10U Extended Bolus (0i 2e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0000 $0002                                 [ 0 2 ]
-1.0hr $1800 $0001                                 [ 0 1 1 ]
-1.5hr $1000 $1001                                 [ 0 0 1 1 ]
-2.0hr $1000 $0001 $1800                           [ 0 0 1 0 1 ]
+0.5hr $0000 $0002                                 [ 0i+2 ]
+1.0hr $1800 $0001                                 [ 0i+1 1 ]
+1.5hr $1000 $1001                                 [ 0i+0 1 1 ]
+2.0hr $1000 $0001 $1800                           [ 0i+0 1 0 1 ]
 
                 * * * 0.15U Extended Bolus (0i 3e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0000 $0003                                 [ 0 3 ]
-1.0hr $1800 $0002                                 [ 0 1 2 ]
-1.5hr $1800 $1001                                 [ 0 1 1 1 ]
-2.0hr $1000 $2001                                 [ 0 0 1 1 1 ]
-2.5hr $1000 $0001 $1800 $0001                     [ 0 0 1 0 1 1 ]
-3.0hr $1000 $0001 $3800                           [ 0 0 1 0 1 0 1 ]
+0.5hr $0000 $0003                                 [ 0i+3 ]
+1.0hr $1800 $0002                                 [ 0i+1 2 ]
+1.5hr $1800 $1001                                 [ 0i+1 1 1 ]
+2.0hr $1000 $2001                                 [ 0i+0 1 1 1 ]
+2.5hr $1000 $0001 $1800 $0001                     [ 0i+0 1 0 1 1 ]
+3.0hr $1000 $0001 $3800                           [ 0i+0 1 0 1 0 1 ]
 
                 * * * 0.20U Extended Bolus (0i 4e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0000 $0004                                 [ 0 4 ]
-1.0hr $0000 $1002                                 [ 0 2 2 ]
-1.5hr $1800 $1801                                 [ 0 1 1 2 ]
-2.0hr $1800 $2001                                 [ 0 1 1 1 1 ]
-2.5hr $1000 $3001                                 [ 0 0 1 1 1 1 ]
-3.0hr $1000 $1001 $1800 $0001                     [ 0 0 1 1 0 1 1 ]
-3.5hr $1000 $0001 $3800 $0001                     [ 0 0 1 0 1 0 1 1 ]
-4.0hr $1000 $0001 $5800                           [ 0 0 1 0 1 0 1 0 1 ]
+0.5hr $0000 $0004                                 [ 0i+4 ]
+1.0hr $0000 $1002                                 [ 0i+2 2 ]
+1.5hr $1800 $1801                                 [ 0i+1 1 2 ]
+2.0hr $1800 $2001                                 [ 0i+1 1 1 1 ]
+2.5hr $1000 $3001                                 [ 0i+0 1 1 1 1 ]
+3.0hr $1000 $1001 $1800 $0001                     [ 0i+0 1 1 0 1 1 ]
+3.5hr $1000 $0001 $3800 $0001                     [ 0i+0 1 0 1 0 1 1 ]
+4.0hr $1000 $0001 $5800                           [ 0i+0 1 0 1 0 1 0 1 ]
 
                 * * * 0.25U Extended Bolus (0i 5e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0000 $0005                                 [ 0 5 ]
-1.0hr $0000 $1802                                 [ 0 2 3 ]
-1.5hr $1800 $1002                                 [ 0 1 2 2 ]
-2.0hr $1800 $1001 $0002                           [ 0 1 1 1 2 ]
-2.5hr $1800 $3001                                 [ 0 1 1 1 1 1 ]
-3.0hr $1000 $4001                                 [ 0 0 1 1 1 1 1 ]
-3.5hr $1000 $1001 $1800 $1001                     [ 0 0 1 1 0 1 1 1 ]
-4.0hr $1000 $0001 $1800 $0001 $1800 $0001         [ 0 0 1 0 1 1 0 1 1 ]
-4.5hr $1000 $0001 $5800 $0001                     [ 0 0 1 0 1 0 1 0 1 1 ]
-5.0hr $1000 $0001 $7800                           [ 0 0 1 0 1 0 1 0 1 0 1 ]
+0.5hr $0000 $0005                                 [ 0i+5 ]
+1.0hr $0000 $1802                                 [ 0i+2 3 ]
+1.5hr $1800 $1002                                 [ 0i+1 2 2 ]
+2.0hr $1800 $1001 $0002                           [ 0i+1 1 1 2 ]
+2.5hr $1800 $3001                                 [ 0i+1 1 1 1 1 ]
+3.0hr $1000 $4001                                 [ 0i+0 1 1 1 1 1 ]
+3.5hr $1000 $1001 $1800 $1001                     [ 0i+0 1 1 0 1 1 1 ]
+4.0hr $1000 $0001 $1800 $0001 $1800 $0001         [ 0i+0 1 0 1 1 0 1 1 ]
+4.5hr $1000 $0001 $5800 $0001                     [ 0i+0 1 0 1 0 1 0 1 1 ]
+5.0hr $1000 $0001 $7800                           [ 0i+0 1 0 1 0 1 0 1 0 1 ]
 ```
 
 ##### Immediate Bolus of 0.05U with Varying Extended Bolus Amounts and Durations
 ```
                 * * * 0.05U Extended Bolus (1i 1e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1001                                       [ 1 1 ]
-1.0hr $0001 $1800                                 [ 1 0 1 ]
+0.5hr $1001                                       [ 1i+1 ]
+1.0hr $0001 $1800                                 [ 1i+0 1 ]
 
                 * * * 0.10U Extended Bolus (1i 2e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1801                                       [ 1 2 ]
-1.0hr $2001                                       [ 1 1 1 ]
-1.5hr $0001 $1800 $0001                           [ 1 0 1 1 ]
-2.0hr $0001 $3800                                 [ 1 0 1 0 1 ]
+0.5hr $1801                                       [ 1i+2 ]
+1.0hr $2001                                       [ 1i+1 1 ]
+1.5hr $0001 $1800 $0001                           [ 1i+0 1 1 ]
+2.0hr $0001 $3800                                 [ 1i+0 1 0 1 ]
 
                 * * * 0.15U Extended Bolus (1i 3e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0001 $0003                                 [ 1 3 ]
-1.0hr $1001 $0002                                 [ 1 1 2 ]
-1.5hr $3001                                       [ 1 1 1 1 ]
-2.0hr $0001 $1800 $1001                           [ 1 0 1 1 1 ]
-2.5hr $0001 $3800 $0001                           [ 1 0 1 0 1 1 ]
-3.0hr $0001 $5800                                 [ 1 0 1 0 1 0 1 ]
+0.5hr $0001 $0003                                 [ 1i+3 ]
+1.0hr $1001 $0002                                 [ 1i+1 2 ]
+1.5hr $3001                                       [ 1i+1 1 1 ]
+2.0hr $0001 $1800 $1001                           [ 1i+0 1 1 1 ]
+2.5hr $0001 $3800 $0001                           [ 1i+0 1 0 1 1 ]
+3.0hr $0001 $5800                                 [ 1i+0 1 0 1 0 1 ]
 
                 * * * 0.20U Extended Bolus (1i 4e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0001 $0004                                 [ 1 4 ]
-1.0hr $1801 $0002                                 [ 1 2 2 ]
-1.5hr $2001 $0002                                 [ 1 1 1 2 ]
-2.0hr $4001                                       [ 1 1 1 1 1 ]
-2.5hr $0001 $1800 $2001                           [ 1 0 1 1 1 1 ]
-3.0hr $0001 $1800 $0001 $1800 $0001               [ 1 0 1 1 0 1 1 ]
-3.5hr $0001 $5800 $0001                           [ 1 0 1 0 1 0 1 1 ]
-4.0hr $0001 $7800                                 [ 1 0 1 0 1 0 1 0 1 ]
+0.5hr $0001 $0004                                 [ 1i+4 ]
+1.0hr $1801 $0002                                 [ 1i+2 2 ]
+1.5hr $2001 $0002                                 [ 1i+1 1 2 ]
+2.0hr $4001                                       [ 1i+1 1 1 1 ]
+2.5hr $0001 $1800 $2001                           [ 1i+0 1 1 1 1 ]
+3.0hr $0001 $1800 $0001 $1800 $0001               [ 1i+0 1 1 0 1 1 ]
+3.5hr $0001 $5800 $0001                           [ 1i+0 1 0 1 0 1 1 ]
+4.0hr $0001 $7800                                 [ 1i+0 1 0 1 0 1 0 1 ]
 
                 * * * 0.25U Extended Bolus (1i 5e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0001 $0005                                 [ 1 5 ]
-1.0hr $1801 $0003                                 [ 1 2 3 ]
-1.5hr $1001 $1002                                 [ 1 1 2 2 ]
-2.0hr $3001 $0002                                 [ 1 1 1 1 2 ]
-2.5hr $5001                                       [ 1 1 1 1 1 1 ]
-3.0hr $0001 $1800 $3001                           [ 1 0 1 1 1 1 1 ]
-3.5hr $0001 $1800 $0001 $1800 $1001               [ 1 0 1 1 0 1 1 1 ]
-4.0hr $0001 $3800 $0001 $1800 $0001               [ 1 0 1 0 1 1 0 1 1 ]
-4.5hr $0001 $7800 $0001                           [ 1 0 1 0 1 0 1 0 1 1 ]
-5.0hr $0001 $9800                                 [ 1 0 1 0 1 0 1 0 1 0 1 ]
+0.5hr $0001 $0005                                 [ 1i+5 ]
+1.0hr $1801 $0003                                 [ 1i+2 3 ]
+1.5hr $1001 $1002                                 [ 1i+1 2 2 ]
+2.0hr $3001 $0002                                 [ 1i+1 1 1 2 ]
+2.5hr $5001                                       [ 1i+1 1 1 1 1 ]
+3.0hr $0001 $1800 $3001                           [ 1i+0 1 1 1 1 1 ]
+3.5hr $0001 $1800 $0001 $1800 $1001               [ 1i+0 1 1 0 1 1 1 ]
+4.0hr $0001 $3800 $0001 $1800 $0001               [ 1i+0 1 0 1 1 0 1 1 ]
+4.5hr $0001 $7800 $0001                           [ 1i+0 1 0 1 0 1 0 1 1 ]
+5.0hr $0001 $9800                                 [ 1i+0 1 0 1 0 1 0 1 0 1 ]
 ```
 
 ##### Immediate Bolus of 0.10U with Varying Extended Bolus Amounts and Durations
 ```
                   * * * 0.05U Extended Bolus (2i 1e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0002 $0001                                 [ 2 1 ]
-1.0hr $0002 $1800                                 [ 2 0 1 ]
+0.5hr $0002 $0001                                 [ 2i+1 ]
+1.0hr $0002 $1800                                 [ 2i+0 1 ]
 
                   * * * 0.10U Extended Bolus (2i 2e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1002                                       [ 2 2 ]
-1.0hr $0002 $1001                                 [ 2 1 1 ]
-1.5hr $0002 $1800 $0001                           [ 2 0 1 1 ]
-2.0hr $0002 $3800                                 [ 2 0 1 0 1 ]
+0.5hr $1002                                       [ 2i+2 ]
+1.0hr $0002 $1001                                 [ 2i+1 1 ]
+1.5hr $0002 $1800 $0001                           [ 2i+0 1 1 ]
+2.0hr $0002 $3800                                 [ 2i+0 1 0 1 ]
 
                   * * * 0.15U Extended Bolus (2i 3e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1802                                       [ 2 3 ]
-1.0hr $0002 $1801                                 [ 2 1 2 ]
-1.5hr $0002 $2001                                 [ 2 1 1 1 ]
-2.0hr $0002 $1800 $1001                           [ 2 0 1 1 1 ]
-2.5hr $0002 $3800 $0001                           [ 2 0 1 0 1 1 ]
-3.0hr $0002 $5800                                 [ 2 0 1 0 1 0 1 ]
+0.5hr $1802                                       [ 2i+3 ]
+1.0hr $0002 $1801                                 [ 2i+1 2 ]
+1.5hr $0002 $2001                                 [ 2i+1 1 1 ]
+2.0hr $0002 $1800 $1001                           [ 2i+0 1 1 1 ]
+2.5hr $0002 $3800 $0001                           [ 2i+0 1 0 1 1 ]
+3.0hr $0002 $5800                                 [ 2i+0 1 0 1 0 1 ]
 
                   * * * 0.20U Extended Bolus (2i 4e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0002 $0004                                 [ 2 4 ]
-1.0hr $2002                                       [ 2 2 2 ]
-1.5hr $0002 $1001 $0002                           [ 2 1 1 2 ]
-2.0hr $0002 $3001                                 [ 2 1 1 1 1 ]
-2.5hr $0002 $1800 $2001                           [ 2 0 1 1 1 1 ]
-3.0hr $0002 $1800 $0001 $1800 $0001               [ 2 0 1 1 0 1 1 ]
-3.5hr $0002 $5800 $0001                           [ 2 0 1 0 1 0 1 1 ]
-4.0hr $0002 $7800                                 [ 2 0 1 0 1 0 1 0 1 ]
+0.5hr $0002 $0004                                 [ 2i+4 ]
+1.0hr $2002                                       [ 2i+2 2 ]
+1.5hr $0002 $1001 $0002                           [ 2i+1 1 2 ]
+2.0hr $0002 $3001                                 [ 2i+1 1 1 1 ]
+2.5hr $0002 $1800 $2001                           [ 2i+0 1 1 1 1 ]
+3.0hr $0002 $1800 $0001 $1800 $0001               [ 2i+0 1 1 0 1 1 ]
+3.5hr $0002 $5800 $0001                           [ 2i+0 1 0 1 0 1 1 ]
+4.0hr $0002 $7800                                 [ 2i+0 1 0 1 0 1 0 1 ]
 
                 * * * 0.25U Extended Bolus (2i 5e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0002 $0005                                 [ 2 5 ]
-1.0hr $1002 $0003                                 [ 2 2 3 ]
-1.5hr $0002 $1801 $0002                           [ 2 1 2 2 ]
-2.0hr $0002 $2001 $0002                           [ 2 1 1 1 2 ]
-2.5hr $0002 $4001                                 [ 2 1 1 1 1 1 ]
-3.0hr $0002 $1800 $3001                           [ 2 0 1 1 1 1 1 ]
-3.5hr $0002 $1800 $0001 $1800 $1001               [ 2 0 1 1 0 1 1 1 ]
-4.0hr $0002 $3800 $0001 $1800 $0001               [ 2 0 1 0 1 1 0 1 1 ]
-4.5hr $0002 $7800 $0001                           [ 2 0 1 0 1 0 1 0 1 1 ]
-5.0hr $0002 $9800                                 [ 2 0 1 0 1 0 1 0 1 0 1 ]
+0.5hr $0002 $0005                                 [ 2i+5 ]
+1.0hr $1002 $0003                                 [ 2i+2 3 ]
+1.5hr $0002 $1801 $0002                           [ 2i+1 2 2 ]
+2.0hr $0002 $2001 $0002                           [ 2i+1 1 1 2 ]
+2.5hr $0002 $4001                                 [ 2i+1 1 1 1 1 ]
+3.0hr $0002 $1800 $3001                           [ 2i+0 1 1 1 1 1 ]
+3.5hr $0002 $1800 $0001 $1800 $1001               [ 2i+0 1 1 0 1 1 1 ]
+4.0hr $0002 $3800 $0001 $1800 $0001               [ 2i+0 1 0 1 1 0 1 1 ]
+4.5hr $0002 $7800 $0001                           [ 2i+0 1 0 1 0 1 0 1 1 ]
+5.0hr $0002 $9800                                 [ 2i+0 1 0 1 0 1 0 1 0 1 ]
 ```
 
 ##### Immediate Bolus of 0.15U with Varying Extended Bolus Amounts and Durations
 ```
                 * * * 0.05U Extended Bolus (3i 1e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0003 $0001                                 [ 3 1 ]
-1.0hr $0003 $1800                                 [ 3 0 1 ]
+0.5hr $0003 $0001                                 [ 3i+1 ]
+1.0hr $0003 $1800                                 [ 3i+0 1 ]
 
                 * * * 0.10U Extended Bolus (3i 2e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0003 $0002                                 [ 3 2 ]
-1.0hr $0003 $1001                                 [ 3 1 1 ]
-1.5hr $0003 $1800 $0001                           [ 3 0 1 1 ]
-2.0hr $0003 $3800                                 [ 3 0 1 0 1 ]
+0.5hr $0003 $0002                                 [ 3i+2 ]
+1.0hr $0003 $1001                                 [ 3i+1 1 ]
+1.5hr $0003 $1800 $0001                           [ 3i+0 1 1 ]
+2.0hr $0003 $3800                                 [ 3i+0 1 0 1 ]
 
                 * * * 0.15U Extended Bolus (3i 3e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1003                                       [ 3 3 ]
-1.0hr $0003 $1801                                 [ 3 1 2 ]
-1.5hr $0003 $2001                                 [ 3 1 1 1 ]
-2.0hr $0003 $1800 $1001                           [ 3 0 1 1 1 ]
-2.5hr $0003 $3800 $0001                           [ 3 0 1 0 1 1 ]
-3.0hr $0003 $5800                                 [ 3 0 1 0 1 0 1 ]
+0.5hr $1003                                       [ 3i+3 ]
+1.0hr $0003 $1801                                 [ 3i+1 2 ]
+1.5hr $0003 $2001                                 [ 3i+1 1 1 ]
+2.0hr $0003 $1800 $1001                           [ 3i+0 1 1 1 ]
+2.5hr $0003 $3800 $0001                           [ 3i+0 1 0 1 1 ]
+3.0hr $0003 $5800                                 [ 3i+0 1 0 1 0 1 ]
 
                 * * * 0.20U Extended Bolus (3i 4e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $1803                                       [ 3 4 ]
-1.0hr $0003 $1002                                 [ 3 2 2 ]
-1.5hr $0003 $1001 $0002                           [ 3 1 1 2 ]
-2.0hr $0003 $3001                                 [ 3 1 1 1 1 ]
-2.5hr $0003 $1800 $2001                           [ 3 0 1 1 1 1 ]
-3.0hr $0003 $1800 $0001 $1800 $0001               [ 3 0 1 1 0 1 1 ]
-3.5hr $0003 $5800 $0001                           [ 3 0 1 0 1 0 1 1 ]
-4.0hr $0003 $7800                                 [ 3 0 1 0 1 0 1 0 1 ]
+0.5hr $1803                                       [ 3i+4 ]
+1.0hr $0003 $1002                                 [ 3i+2 2 ]
+1.5hr $0003 $1001 $0002                           [ 3i+1 1 2 ]
+2.0hr $0003 $3001                                 [ 3i+1 1 1 1 ]
+2.5hr $0003 $1800 $2001                           [ 3i+0 1 1 1 1 ]
+3.0hr $0003 $1800 $0001 $1800 $0001               [ 3i+0 1 1 0 1 1 ]
+3.5hr $0003 $5800 $0001                           [ 3i+0 1 0 1 0 1 1 ]
+4.0hr $0003 $7800                                 [ 3i+0 1 0 1 0 1 0 1 ]
 
                 * * * 0.25U Extended Bolus (3i 5e) * * *
        napp  napp  napp  napp  napp  napp         Insulin Schedule Table
-0.5hr $0003 $0005                                 [ 3 5 ]
-1.0hr $0003 $1802                                 [ 3 2 3 ]
-1.5hr $0003 $1801 $0002                           [ 3 1 2 2 ]
-2.0hr $0003 $2001 $0002                           [ 3 1 1 1 2 ]
-2.5hr $0003 $4001                                 [ 3 1 1 1 1 1 ]
-3.0hr $0003 $1800 $3001                           [ 3 0 1 1 1 1 1 ]
-3.5hr $0003 $1800 $0001 $1800 $1001               [ 3 0 1 1 0 1 1 1 ]
-4.0hr $0003 $3800 $0001 $1800 $0001               [ 3 0 1 0 1 1 0 1 1 ]
-4.5hr $0003 $7800 $0001                           [ 3 0 1 0 1 0 1 0 1 1 ]
+0.5hr $0003 $0005                                 [ 3i+5 ]
+1.0hr $0003 $1802                                 [ 3i+2 3 ]
+1.5hr $0003 $1801 $0002                           [ 3i+1 2 2 ]
+2.0hr $0003 $2001 $0002                           [ 3i+1 1 1 2 ]
+2.5hr $0003 $4001                                 [ 3i+1 1 1 1 1 ]
+3.0hr $0003 $1800 $3001                           [ 3i+0 1 1 1 1 1 ]
+3.5hr $0003 $1800 $0001 $1800 $1001               [ 3i+0 1 1 0 1 1 1 ]
+4.0hr $0003 $3800 $0001 $1800 $0001               [ 3i+0 1 0 1 1 0 1 1 ]
+4.5hr $0003 $7800 $0001                           [ 3i+0 1 0 1 0 1 0 1 1 ]
+5.0hr $0003 $9800                                 [ 3i+0 1 0 1 0 1 0 1 0 1 ]
 ```
 
 
