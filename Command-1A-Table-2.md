@@ -439,7 +439,8 @@ The Omnipod PDM's will encode the insulin delivery using the fewest # of *Insuli
 The Omnipod only supports one active extended bolus.
 The way the bolus commands are defined,
 when another immediate bolus command is given to a pod with an active extended bolus,
-the PDM also needs to send information for the remaining extended bolus.
+the PDM needs to cancel the in-progress extended bolus and then
+send information for the remaining extended bolus on the subsequent bolus command.
 In this example taken from
 [[Bolus extended with superimposed immediate bolus|Bolus-extended-with-superimposed-immediate-bolus-(csholmq)]],
 an immediate bolus of 1.0U is requested
@@ -467,12 +468,60 @@ as 35m/90m of the 1.0U (20 pulses) = 7.8 pulses
 is 12.2 pulses (which will be rounded up for the needed 20 total pulses).
 
 
-## Restrictions
+###  Immediate Bolus with 2:32 Remaining in a 3.5 Hour Extended Bolus
 
-Extended boluses are a minimum of 30 minutes and are limited to an hour per the number of extended pulses to be delivered (i.e., the lowest supported extended bolus rate is 0.05U/hr) up to a maximum of 8 hours.
+An immediate 1.0U bolus is given with 2:32 remaining in a 1.0U extended bolus over 3.5 hours.
+The [[$1D Status Response|Command-1D-Status-response]] from the cancel bolus command done before this bolus command returned 15 bolus pulses not yet delivered.
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp napp napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a 14 d3039c04 02 007f 07 0140 0014 0014 1802 2003 0001  17 0d 00 00c8 00030d40 0096 03a00a20
+```
++ napp napp napp napp = $0014 $1802 $2003 $0001 => [ 20i+2 3 3 3 3 1 ] or 20i 15e, 1.0U immediate and 0.75U extended
++ NNNN $00c8 = 1.0U immediate bolus
++ XXXXXXXX $00030d40 = 200000/100000 = 2 sec/immediate pulse
++ YYYY $0096 = 150/10 = 15 extended pulses = 0.75U extended bolus
++ ZZZZZZZZ $03a00a20 = 60820000/100000 = 608.2 sec/extended pulse
++ 15 extended pulses x 608.2 sec/pulse = 9123 seconds = 2:32:05
+
+
+###  Immediate Bolus with 56 Minutes Remaining in a 3.5 Hour Extended Bolus
+
+An immediate 1.0U bolus is given with 56 minutes remaining in a 1.0U extended bolus over 3.5 hours.
+The [[$1D Status Response|Command-1D-Status-response]] from the cancel bolus command done before this bolus command returned 6 bolus pulses not yet delivered.
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a 10 1304de22 02 0072 03 0140 0014 0014 1003  17 0d 00 00c8 00030d40 003c 03574150
+```
++ napp napp = $0014 $1003 => [ 20i+3 3 ] or 20i 6e, 1.0U immediate and 0.3U extended
++ NNNN $00c8 = 1.0U immediate bolus
++ XXXXXXXX $00030d40 = 200000/100000 = 2 sec/immediate pulse
++ YYYY $003c = 60/10 = 6 extended pulses = 0.3U extended bolus
++ ZZZZZZZZ $03574150 = 56050000/100000 = 560.5 sec/extended pulse
++ 6 extended pulses x 560.5 sec/pulse = 3363 seconds = 56:03
+
+
+###  Immediate Bolus with 6 Minutes Remaining in a 3.5 Hour Extended Bolus
+
+An immediate 1.0U bolus is given with 6 minutes remaining in a 1.0U extended bolus over 3.5 hours.
+The [[$1D Status Response|Command-1D-Status-response]] from the cancel bolus command done before this bolus command returned 1 bolus pulse not yet delivered.
+```
+1A LL NNNNNNNN 02 CCCC HH SSSS PPPP napp napp  17 LL BO NNNN XXXXXXXX YYYY ZZZZZZZZ
+1a 10 10bbea5c 02 006c 02 0140 0014 0014 0001  17 0d 00 00c8 00030d40 000a 0246e2c0
+```
++ napp napp = $0014 $0001 => [ 20i+1 ] or 20i 1e, 1.0U immediate and 0.05U extended
++ NNNN $00c8 = 1.0U immediate bolus
++ XXXXXXXX $00030d40 = 200000/100000 = 2 sec/immediate pulse
++ YYYY $000a = 10/10 = 1 pulses = 0.05U extended bolus
++ ZZZZZZZZ $0246e2c0 = 38200000/100000 = 382 sec/extended pulse
++ 1 extended pulse x 382 sec/pulse = 382 seconds = 6:22
+
+
+## Restrictions
 
 The restrictions for use of the $1A Command for Table 2 (Bolus) are those of the accompanying
 [[$17 Bolus Extra|Command-17-Bolus-extra#Restrictions]] subcommand.
 The $17 subcommand must always appear directly after the
 [[$1A Command for Table 2|Command-1A-Table-2]] (Bolus)
 and cannot be combined with any other commands in the same message.
+
+Extended bolus durations are limited to an hour per the number of extended pulses to be delivered (i.e., the lowest supported extended bolus rate is 0.05U/hr) up to a maximum of 8 hours.
