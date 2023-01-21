@@ -14,7 +14,7 @@ The $1E Beep Configure Command has the following format:
  * `04` (1 byte): length (fixed)
  * `0ABBCCDD` (4 bytes)
 
-The `A` nibble is the beep type to be sounded immediately. Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]]. The `A` beep type nibble behaves just as the `K` beep type nibble in [[Command-19-Configure-Alerts]]. Values not listed for the `A` beep type nibble will fail and return Error Response 6, code 7.
+The `A` nibble is the beep type to be sounded immediately. Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]]. The `A` beep type nibble behaves just as the `K` beep type nibble in the [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]]. Values not listed for the `A` beep type nibble will fail with an [[0x6 Error Response|Command-06-Error-Response]], code 7.
 * `0x1` _BeepBeepBeepBeep_
 * `0x2` _BipBeep BipBeep BipBeep BipBeep_
 * `0x3` _BipBip_
