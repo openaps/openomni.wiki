@@ -6,50 +6,53 @@ Command `$1F` is the Cancel command. It has the following format:
 OFF 1  2 3 4 5  6
 1f 05 NNNNNNNN AX
 ```
- * `1f` (1 byte): *Mtype* value of $1f specifies a cancel command
+ * `1f` (1 byte): *Mtype* value of 0x1F specifies a cancel command
  * `05` (1 byte): The cancel command always has a fixed length of `05`
  * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
  * `AX` (1 byte): Command byte of the form `aaaa0bcd`:
-   * The `aaaa` (`A`) nibble in the range of (0..8) is a beep type value from 0 (silent) to 8 as given in [[Beep types|All-possible-Pod-Beeps-recordings-(Lytrix)]]. Values of `A` larger than 8 are out of range and can fault the Pod.
-     * 0 - No Sound
-     * 1 - _BeepBeepBeepBeep_
-     * 2 - _BipBeep BipBeep  BipBeep BipBeep_
-     * 3 - _BipBip_
-     * 4 - _Beep_
-     * 5 - _BeepBeepBeep_
-     * 6 - _Beeeeeep_
-     * 7 - _BipBipBip BipBipBip_
-     * 8 - _BeeepBeeep_
-   * The `b` ($04) bit being set will cancel any ongoing bolus
-   and will turn off the `RR` reminder variables set
-   from the [[$17 Bolus Extra|Command-17-Bolus-extra]] command.
-   * The `c` ($02) bit being set will cancel any ongoing temporary basal
-   and will turn off the `RR` reminder variables set
-   from the [[$16 Temp Basal|Command-16-Temp-Basal]] command.
-   * The `d` ($01) bit being set will cancel the basal program
-   and will turn off the `RR` reminder variables set
-   from the [[$13 Basal Schedule|Command-13-Extra-Basal]] command.
+   * The `aaaa` (`A`) nibble is a beep type value. An `A` value of 0xF for the beep type in the `0x1F` command will result in a pod fault! Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]].
+   
+     * `0x0` No Sound
+     * `0x1` _BeepBeepBeepBeep_
+     * `0x2` _BipBeep BipBeep BipBeep BipBeep_
+     * `0x3` _BipBip_
+     * `0x4` _Beep_
+     * `0x5` _BeepBeepBeep_
+     * `0x6` _Beeeeeep_
+     * `0x7` _BipBipBip BipBipBip_
+     * `0x8` _BeeepBeeep_
+     * `0x9` No Sound
+     * `0xA` No Sound
+     * `0xB` _BeepBeep_
+     * `0xC` _Beeep_
+     * `0xD` _BipBeeeeep_
+     * `0xE` Continuous beep for 5 seconds if Pod is suspended
+     * `0xF` Will result in a 055 pod fault if used
 
-The Pod responds to the `$1F` cancel command with a `$1D` status message.
-At least one insulin delivery type bits of `b`, `c` or `d` must be specified.
-If more than one of the `b`, `c` and `d` bits are specified
-with a non zero (i.e., non silent) value for `A`,
-then the specified beep sequence will play for each insulin delivery type being cancelled.
-(e.g., an `AX` value of `$67` will emit a type 6 beep three times,
-an `AX` value of `$43` will emit a type 4 beep two times, etc).
+   * The `b` (0x04) bit being set will cancel any ongoing bolus and will turn off the `RR` reminder variables set from the [[0x17 Bolus Extra|Command-17-Bolus-extra]] command.
+   * The `c` (0x02) bit being set will cancel any ongoing temporary basal and will turn off the `RR` reminder variables set from the [[0x16 Temp Basal Extra|Command-16-Temp-Basal]] command.
+   * The `d` (0x01) bit being set will cancel the basal program and will turn off the `RR` reminder variables set from the [[0x13 Basal Schedule Extra|Command-13-Extra-Basal]] command.
+
+If none of the `b`, `c`, or `d` bits are set, then the beep type value is not examined or used and
+no insulin delivery is cancelled (i.e., it functions as a `Cancel None` command).
+If more than one of the `b`, `c` and `d` bits are specified with a non-silent value for `A`,
+then the specified beep sequence will play once for each insulin delivery type being cancelled
+(e.g., an `AX` value of `0x67` will emit a type 6 beep three times,
+an `AX` value of `0x53` will emit a type 5 beep two times,
+an `AX` value of `0x82` will emit a type 8 beep one time, etc).
 
 ## Cancel Temp Basal
-An important use of the `$1F` cancel command for closed loop use is to cancel a temporary basal rate.
+An important use of the `0x1F` cancel command for closed loop use is to cancel a temporary basal rate.
 
 An example from [[Temp Basal Packets]]:
 ```
 1f 05 NNNNNNNN AX
 1f 05 d88df895 62
 ```
-The `AX` value of `$62` has an `aaaa` nibble value of 6
-which will cause the Pod to emit a a single longer beep.
-The `c` ($02) bit being set cancels the in-progress temporary basal
-and clears any associated completion beep and Program Reminders.
+The `AX` value of `0x62` has an `aaaa` nibble value of 6
+which will cause the Pod to emit a a single longer type 6 beep.
+The `c` (0x02) bit being set cancels the in-progress temporary basal
+and clears any associated temp basal completion beep and Program Reminders.
 
 An example cancel temporary basal sequence:
 ```
@@ -66,9 +69,9 @@ A cancel is also done as part of a
 1f 05 NNNNNNNN AX
 1f 05 e1f78752 07
 ```
-The `AX` value of `$07` will cancel any ongoing
+The `AX` value of `0x07` will cancel any on-going
 bolus, temporary basal, and basal program in effect
-and clears any associated completion beep and Program Reminders.
+and clears all completion beep and Program Reminders.
 
 
 ## Suspend
@@ -82,16 +85,15 @@ Consider this example Suspend for 0.5 hours taken from
 1f 05 b15898b0 03  19 10 b15898b0 580f 000f 0604 6800 001e 0302
 ```
 In this example,
-the Cancel Command `AX` value of `$03` won't sound a beep with an
-`A` nibble value of 0
-while the `c` ($02) and `d` ($01) bits being set will cancel
+the Cancel Command `AX` value of `0x03` is silent with an `A` nibble value of 0
+while the `c` (0x02) and `d` (0x01) bits being set will cancel
 the current temporary basal and basal programs
-and clears any associated completion beeps and Program Reminders.
+and clears the associated completion beeps and Program Reminders.
 The subsequent [[Command 19 Configure Alerts]] then sets the Suspend related beeps.
 
 
 ## Cancel Insulin Delivery
-Yet, another `$1F` command variation is to
+Yet, another `0x1F` command variation is to
 cancel a bolus operation before it is finished.
 The PDM reports the partially delivered amount.
 ```
@@ -105,10 +107,10 @@ The PDM reports the partially delivered amount.
 1f 05 3b9a7028 64
 ```
 In this cancel bolus example,
-the `$1F` command `AX` value is `64`.
-The `aaaa` nibble value will generate one longer beep
-and the `b` ($04) bit being set specifies to cancel the bolus
-and clears any associated completion beep and Program Reminders.
+the `$1F` command `AX` value is `0x64`.
+The `aaaa` nibble value will generate one longer type 6 beep
+and the `b` (0x04) bit being set specifies to cancel the bolus
+and clears the bolus completion beep and Program Reminders.
 
 
 ## Restrictions
