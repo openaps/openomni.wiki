@@ -8,32 +8,26 @@ Command 0x1E is used to set beep configurations for completion & interval remind
 The $1E Beep Configure Command has the following format:
 
 ```
-1e 04 AABBCCDD
+1e 04 0ABBCCDD
 ```
  * `1e` (1 byte): mtype of Beep Configure Command is $1E
  * `04` (1 byte): length (fixed)
- * `AABBCCDD` (4 bytes)
+ * `0ABBCCDD` (4 bytes)
 
-The `AA` byte is a test beep to be sounded immediately.
-* `$01` _BeepBeepBeepBeep_
-* `$02` _BipBeep BipBeep BipBeep BipBeep_
-* `$03` _BipBip_
-* `$04` _Beep_
-* `$05` _BeepBeepBeep_
-* `$06` _Beeeeeep_
-* `$07` _BipBipBip BipBipBip_
-* `$08` _BeeepBeeep_
-* `$0B` _BeepBeep_
-* `$0C` _Beeep_
-* `$0D` _BipBeeeeep_
-* `$0E` Continuous beep for 5 seconds if Pod is suspended
-* `$0F` No beep (silent)
-
-Other values for `AA` return an Error Response 6, code 7.
-Note that the values `1` to `8` for the beep byte `AA` are the same as those used in the beep nibble of
-[0x19 Configure Alerts Command](Command-19-Configure-Alerts.md) and
-[0x1F Cancel Commmand](Command-1F-Cancel-Request),
-but in these commands `0` is used for no beep and values `9` thru `$F` can fault the Pod.
+The `A` nibble is the beep type to be sounded immediately. Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]]. The `A` beep type nibble behaves just as the `K` beep type nibble in [[Command-19-Configure-Alerts]]. Values not listed for the `A` beep type nibble will fail and return Error Response 6, code 7.
+* `0x1` _BeepBeepBeepBeep_
+* `0x2` _BipBeep BipBeep BipBeep BipBeep_
+* `0x3` _BipBip_
+* `0x4` _Beep_
+* `0x5` _BeepBeepBeep_
+* `0x6` _Beeeeeep_
+* `0x7` _BipBipBip BipBipBip_
+* `0x8` _BeeepBeeep_
+* `0xB` _BeepBeep_
+* `0xC` _Beeep_
+* `0xD` _BipBeeeeep_
+* `0xE` Continuous beep for 5 seconds if Pod is suspended
+* `0xF` No beep (silent)
 
 The `BB` byte corresponds to the `BO` Beep-Options-byte & ~0x80 (i.e., `0crrrrrr`)
 in the [[$13 Basal Schedule|Command-13-Extra-Basal]] subcommand and can be used to set or clear the completion and interval beeps for any in-progress basal program.
