@@ -26,8 +26,8 @@ OFF 1  2 3 4 5  6
      * `0xB` _BeepBeep_
      * `0xC` _Beeep_
      * `0xD` _BipBeeeeep_
-     * `0xE` Continuous beep for 5 seconds if Pod is suspended
-     * `0xF` Will result in a 055 pod fault if used
+     * `0xE` Continuous beep for 5 seconds (if Pod is suspended)
+     * `0xF` Will result in a 055 pod fault if used!
 
    * The `b` (0x04) bit being set will cancel any ongoing bolus and will turn off the `RR` reminder variables set from the [[0x17 Bolus Extra|Command-17-Bolus-extra]] command.
    * The `c` (0x02) bit being set will cancel any ongoing temporary basal and will turn off the `RR` reminder variables set from the [[0x16 Temp Basal Extra|Command-16-Temp-Basal]] command.
