@@ -1,6 +1,6 @@
 # 0x19 Configure Alerts Command
 
-Command $19 can used to configure a number of different alerts.
+Command 0x19 can used to configure a number of different alerts.
 This command is used multiple times during initial setup
 and for various other configuration situations like changing
 the Low Reservoir or Replace Pod Soon alerts and
@@ -11,7 +11,7 @@ when the user issues a suspend.
 `19 LL NNNNNNNN IVXX YYYY 0J0K [IVXX YYYY 0J0K]...`
 
 * `19` (1 byte): *Mtype* of $19 specifies a Configure Alerts Command
-* `LL` (1 byte): *Length* of command (typically $0a, $10 or $16)
+* `LL` (1 byte): *Length* of command (typically 0x0a, 0x10 or 0x16)
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `IVXX` (2 bytes): bit format `0iiiabcx xxxxxxxx` as follows:
   * `0iii` is the 3-bit alert \#.
@@ -19,9 +19,9 @@ when the user issues a suspend.
   `aaaaaaaa` bits and in the `TT` byte of the
   [[$02 Pod Information Response Type 2|Command-02-Pod-Information-Response#Type-2]],
   active, unacknowledged alerts are returned as a bit mask (1 << alert \#).
-  * The `a` ($0800) bit being set indicates that this alert is active.
-  * The `b` ($0400) bit being set indicates that this alert is for setting a low reservoir alert and not a time based alert.
-  * The `c` ($0200) bit being set indicates that this alert is for the Auto-Off function.
+  * The `a` (0x0800) bit being set indicates that this alert is active.
+  * The `b` (0x0400) bit being set indicates that this alert is for setting a low reservoir alert and not a time based alert.
+  * The `c` (0x0200) bit being set indicates that this alert is for the Auto-Off function.
   * `x xxxxxxxx` is a 9-bit value for the alert duration in minutes
 * `YYYY` (2 bytes): 14-bit alert value
   * If `b` bit is 0,
@@ -42,24 +42,27 @@ when the user issues a suspend.
     * 6 - Beep every 15 minutes
     * 7 - Beep at 14, 29, 44 and 59 minutes
     * 8 - Beep every 5 minutes
-  * The `K` nibble is a beep type value from 0 (silent) to 8 as given in
-[[Beep types|All-possible-Pod-Beeps-recordings-(Lytrix)]]:
-    * 0 - No Sound
-    * 1 - _BeepBeepBeepBeep_
-    * 2 - _BipBeep BipBeep  BipBeep BipBeep_
-    * 3 - _BipBip_
-    * 4 - _Beep_
-    * 5 - _BeepBeepBeep_
-    * 6 - _Beeeeeep_
-    * 7 - _BipBipBip BipBipBip_
-    * 8 - _BeeepBeeep_
 
+  * The `K` nibble is the beep type to be sounded with the alert is activated. Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]]. The `K` beep type nibble behaves just as the `A` beep type nibble in the [[0x1E Beep Configure Command|Command-1E-Beep-Configure]]. Values not listed for the `K` beep type nibble will fail and return an [[0x6 Error Response|Command-06-Error-Response]], code 7.
+    * `0x1` _BeepBeepBeepBeep_
+    * `0x2` _BipBeep BipBeep BipBeep BipBeep_
+    * `0x3` _BipBip_
+    * `0x4` _Beep_
+    * `0x5` _BeepBeepBeep_
+    * `0x6` _Beeeeeep_
+    * `0x7` _BipBipBip BipBipBip_
+    * `0x8` _BeeepBeeep_
+    * `0xB` _BeepBeep_
+    * `0xC` _Beeep_
+    * `0xD` _BipBeeeeep_
+    * `0xF` No beep (silent)
+    
 The three-word entries can be repeated an arbitrary number of times
 for setting multiple alerts with the same $19 command.
 The command length `LL`
-for a single alert $19 command is $0a,
-for a double alert $19 command is $10,
-and for a triple alert $19 command is $16.
+for a single alert 0x19 command is 0x0a,
+for a double alert 0x19 command is 0x10,
+and for a triple alert 0x19 command is 0x16.
 
 Some observed values for different values of `I` (`0iii`):
 ```
