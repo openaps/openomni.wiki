@@ -11,8 +11,8 @@ Communications
 
 
 Reference
-* [Beep Types](All-possible-Pod-Beeps-recordings-(Lytrix))
 * [[PDM Ref Codes]]
+* [Pod Beep Types](All-possible-Pod-Beeps-recordings-(Lytrix))
 * [Pod Fault Codes](Fault-Event-Codes)
 * [[Pod Progress State]]
 * [[Pulse Log Entry]]
