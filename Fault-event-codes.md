@@ -15,13 +15,16 @@ For an *Empty reservoir* failure the Pod generates an 024 fault code and for an 
 ## Pod Fault Code Table
 
 The known Pod fault codes are listed in the following table as both decimal and hex values in numeric order. The firmware discovery interpretations were obtained from an examination of the Pod firmware as obtained from this [Loop Swift source file](https://github.com/ps2/rileylink_ios/blob/master/OmniKit/Model/FaultEventCode.swift). This table also includes some additional information obtained from previous discussions with Insulet tech support reps for selected fault codes as reported in [this FUDiabetes article](https://forum.fudiabetes.org/t/omnipod-alarm-explanations/3022). Values not shown indicates that this fault code was not found in the reference 2.7.0 Pod firmware nor was there any additional information on this fault code derived from Insulet tech support.
+Decimal fault values less than 152 are common to both Eros and DASH pods while values
+more than 152 are BLE specific pod faults obtained from an examination of the DASH PDM firmware.
 
-| Internal Pod Fault | Hex Value| Pod Firmware Discovery | Additional Information |
+| Internal Pod Fault | Hex Value | Pod Firmware Discovery | Additional Information |
 | ---| ----- | --------------- | ----------- |
 | 000 | 0x00 | Not used by Pod firmware for errors | Used in [[PDM Ref Codes]] for Occlusions in alarm history |
 | 001 | 0x01 | Flash erase failed |  |
 | 002 | 0x02 | Flash store failed |  |
 | 003 | 0x03 | Basal subcommand table corruption |  |
+| 004 | 0x04 | Basal ppulse corruption |  |
 | 005 | 0x05 | Basal step corruption |  |
 | 006 | 0x06 | RTC interrupt or pump encoder table corruption |  |
 | 007 | 0x07 | Wire overdriven timeout |  |
@@ -52,6 +55,7 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 033 | 0x21 | Bad timer variable state |  |
 | 034 | 0x22 | Unexpected RTC Modulo Register value during reset |  |
 | 035 | 0x23 | Calibrate timer problem |  |
+| 036 | 0x24 | Tick count error RTC |  |
 | 037 | 0x25 | Tick interrupt handler unexpectedly called |  |
 | 039 | 0x27 | Failed to set up alerts for tank fill operation |  |
 | 040 | 0x28 | Bad arg or state |  |
@@ -139,6 +143,28 @@ The known Pod fault codes are listed in the following table as both decimal and 
 | 149 | 0x95 | Bad insulin command table specification |  |
 | 150 | 0x96 | Bolus termination with incorrect values |  |
 | 151 | 0x97 | Bad open transitions pod progress or count |  |
+
+
+| Decimal | Hex | BLE Specific Pod Faults |
+| ---| ----- | --------------- |
+| 160 | 0xA0 | BLE Timeout |
+| 161 | 0xA1 | BLE Initiated |
+| 162 | 0xA2 | BLE Unknown alarm |
+| 166 | 0xA6 | BLE IAAS failure |
+| 168 | 0xA8 | BLE CRC failure |
+| 169 | 0xA9 | BLE Ping timeout |
+| 170 | 0xAA | BLE Excessive resets |
+| 171 | 0xAB | BLE NACK error |
+| 172 | 0xAC | BLE Req high timeout |
+| 173 | 0xAD | BLE Unknown response |
+| 175 | 0xAF | BLE Request stuck high |
+| 177 | 0xB1 | BLE State machine error 1 |
+| 178 | 0xB2 | BLE State machine error 2 |
+| 180 | 0xB4 | BLE Arb lost |
+| 192 | 0xC0 | BLE Dual NACK error |
+| 193 | 0xC1 | BLE Qn max retry exceeded |
+| 194 | 0xC2 | BLE Qn critical variable failure |
+
 
 
 ### Note on Loop Pod Faults
