@@ -10,7 +10,7 @@ OFF 1  2 3 4 5  6
  * `05` (1 byte): The cancel command always has a fixed length of `05`
  * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
  * `AX` (1 byte): Command byte of the form `aaaa0bcd`:
-   * The `aaaa` (`A`) nibble is a beep type value. An `A` value of 0xF for the beep type in the `0x1F` command will result in a pod fault! Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]].
+   * The `aaaa` (`A`) nibble is a beep type value. An `A` value of 0xF for the beep type in the `0x1F` command will result in a pod fault! Recordings for common beep values are given in [[All Beep Types|All-possible-beep-types]].
    
      * `0x0` No Sound
      * `0x1` _BeepBeepBeepBeep_
