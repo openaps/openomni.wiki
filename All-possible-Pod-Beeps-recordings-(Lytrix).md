@@ -21,10 +21,12 @@ https://github.com/ps2/rileylink_ios/blob/dev/OmniKit/OmnipodCommon/MessageBlock
 
 Beep types 0x0, 0x9 & 0xA will have no beeps or errors (when used with the [[0x1F Cancel Command|Command-1F-Cancel-Request]])
 or will return an [[0x6 Error Response|Command-06-Error-Response]], code 7
-(when used with the [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]] or
+(when used with either
+the [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]] or
 the [[0x1E Beep Configure Command|Command-1E-Beep-Configure]]).
 
 Beep type 0xF will generate a 0x37 pod fault
 (when used with the [[0x1F Cancel Command|Command-1F-Cancel-Request]] or
-will have no beeps or errors (when used with the [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]]) or
+will have no beeps or errors (when used with either
+the [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]] or
 the [[0x1E Beep Configure Command|Command-1E-Beep-Configure]]).
