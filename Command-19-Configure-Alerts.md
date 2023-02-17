@@ -43,7 +43,7 @@ when the user issues a suspend.
     * 7 - Beep at 14, 29, 44 and 59 minutes
     * 8 - Beep every 5 minutes
 
-  * The `K` nibble is the beep type to be sounded when the alert is activated. Recordings for common beep values are given in [[Pod Beep Recordings|All-possible-Pod-Beeps-recordings-(Lytrix)]]. The `K` beep type nibble behaves just as the `A` beep type nibble in the [[0x1E Beep Configure Command|Command-1E-Beep-Configure]]. Values not listed for the `K` beep type nibble will fail and return an [[0x6 Error Response|Command-06-Error-Response]], code 7.
+  * The `K` nibble is the beep type to be sounded when the alert is activated. Recordings for common beep values are given in [[All Possible Beep Types|All-possible-beep-types]]. The `K` beep type nibble behaves just as the `A` beep type nibble in the [[0x1E Beep Configure Command|Command-1E-Beep-Configure]]. Values not listed for the `K` beep type nibble will fail and return an [[0x6 Error Response|Command-06-Error-Response]], code 7.
     * `0x1` _BeepBeepBeepBeep_
     * `0x2` _BipBeep BipBeep BipBeep BipBeep_
     * `0x3` _BipBip_
