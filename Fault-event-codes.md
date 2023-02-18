@@ -32,6 +32,7 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 | 009 | 0x09 | Invalid beep repeat pattern value |  |
 | 010 | 0x0A | Temp basal step corruption |  |
 | 011 | 0x0B | Temp basal subcommand table corruption |  |
+| 012 | 0x0C | Bolus overflow |  |
 | 013 | 0x0D | Reset due to COP |  |
 | 014 | 0x0E | Reset due to illegal opcode |  |
 | 015 | 0x0F | Reset due to illegal address |  |
@@ -147,7 +148,7 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 
 | Decimal | Hex | BLE Specific Pod Faults |
 | ---| ----- | --------------- |
-| 160 | 0xA0 | BLE Timeout |
+| 160 | 0xA0 | BLE Retry Timeout |
 | 161 | 0xA1 | BLE Initiated |
 | 162 | 0xA2 | BLE Unknown alarm |
 | 166 | 0xA6 | BLE IAAS failure |
