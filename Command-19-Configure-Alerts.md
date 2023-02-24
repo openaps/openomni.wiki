@@ -43,7 +43,7 @@ when the user issues a suspend.
     * `7` - Beep at 14, 29, 44 and 59 minutes
     * `8` - Beep every 5 minutes
 
-  * The `K` nibble is the beep type to be sounded when the alert is triggered. Recordings for common beep values are given in [[All Beep Types|All-possible-beep-types]]. When deactivating an alert (`a` == 0), PDMs use a `K` nibble value of `0x0`. However `0x0` cannot be used as a beep type for an actual alert that can be triggered (`a` == 1). To implement a non-sounding silent alert, a `K` nibble value of `0xF` must be used instead. Values not listed for the `K` beep type nibble will fail and return an [[0x6 Error Response|Command-06-Error-Response]], code 7.
+  * The `K` nibble is the beep type to be sounded when the alert is triggered. Recordings for common beep values can be found in [[All Beep Types]]. When deactivating an alert (`a` == 0), PDMs use a `K` nibble value of `0x0`. However `0x0` cannot be used as a beep type for an actual alert that can be triggered (`a` == 1). To implement a non-sounding silent alert, a `K` nibble value of `0xF` must be used instead. Values not listed for the `K` beep type nibble will fail and return an [[0x6 Error Response|Command-06-Error-Response]], code 7.
     * `0x0` No beep (only with `a` bit == 0 for alert deactivation)
     * `0x1` _BeepBeepBeepBeep_
     * `0x2` _BipBeep BipBeep BipBeep BipBeep_
