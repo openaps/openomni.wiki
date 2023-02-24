@@ -24,10 +24,10 @@ These audio files recorded by Eelke Jager can be found [here](https://soundcloud
 * `0xB` _BeepBeep_ (no audio recording available)
 * `0xC` _Beeep_ (no audio recording available)
 * `0xD` _BipBeeeeep_ (no audio recording available)
-* `0xE` Five second beep __if pod is currently suspended__ (no audio recording available)
+* `0xE` Five second beep *if pod is currently suspended* (no audio recording available)
 * `0xF` Silent for [[0x1E Beep Configure|Command-1E-Beep-Configure]] & [[0x19 Configure Alerts|Command-19-Configure-Alerts]], but will generate a 0x37 pod fault for [[0x1F Cancel|Command-1F-Cancel-Request]]!
 
-Beep types 0x0, 0x9 & 0xA (as well as 0xE when the pod isn't currently suspended) will have no beeps or errors when used
+Beep types 0x0, 0x9 & 0xA (as well as 0xE if the pod isn't currently suspended) will have no beeps or errors when used
 in a [[0x19 Configure Alerts Command|Command-19-Configure-Alerts]] with an `a` bit of 0 or
 in a [[0x1F Cancel Command|Command-1F-Cancel-Request]],
 but will return a [[0x6 Error Response|Command-06-Error-Response]], code 7
