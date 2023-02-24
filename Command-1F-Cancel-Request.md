@@ -10,7 +10,7 @@ OFF 1  2 3 4 5  6
  * `05` (1 byte): The cancel command always has a fixed length of `05`
  * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
  * `AX` (1 byte): Command byte of the form `aaaa0bcd`:
-   * The `aaaa` (`A`) nibble is a beep type value. An `A` value of 0xF for the beep type in the `0x1F` command will result in a pod fault! Recordings for common beep values are given in [[All Beep Types|All-possible-beep-types]].
+   * The `aaaa` (`A`) nibble is a beep type value. Recordings for common beep values can be found in [[All Beep Types]].
    
      * `0x0` No Sound
      * `0x1` _BeepBeepBeepBeep_
@@ -27,7 +27,6 @@ OFF 1  2 3 4 5  6
      * `0xC` _Beeep_
      * `0xD` _BipBeeeeep_
      * `0xE` Continuous beep for 5 seconds (if Pod is suspended)
-     * `0xF` Will result in a 055 pod fault if used!
 
    * The `b` (0x04) bit being set will cancel any ongoing bolus and will turn off the `RR` reminder variables set from the [[0x17 Bolus Extra|Command-17-Bolus-extra]] command.
    * The `c` (0x02) bit being set will cancel any ongoing temporary basal and will turn off the `RR` reminder variables set from the [[0x16 Temp Basal Extra|Command-16-Temp-Basal]] command.
