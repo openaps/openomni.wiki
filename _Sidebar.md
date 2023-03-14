@@ -12,7 +12,7 @@ Communications
 
 Reference
 * [[PDM Ref Codes]]
-* [Pod Beep Types](All-possible-beep-types)
+* [Pod Beep Types](All-Beep-Types)
 * [Pod Fault Codes](Fault-Event-Codes)
 * [[Pod Progress State]]
 * [[Pulse Log Entry]]
