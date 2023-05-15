@@ -2,15 +2,20 @@
 # Openomni Wiki
 
 Welcome to the openomni wiki! 
-Here we describe how the Eros Omnipod (the previous Omnipod before the bluetooth enabled Omnipod DASH) and PDM communicate with each other. 
+Here we describe how the Eros ("Classic") Omnipod and PDM communicate with each other. 
 Because of the Pod is designed to be controlled by a single controller, we have to completely replace the PDM to use it for DIY closed loop.
-Read further if you want to understand what has been learned about Omnipod Eros for DIY use.
+Read further if you want to understand what has been learned about Omnipod for DIY use.
 
 The original [test branch](https://github.com/LoopKit/Loop/tree/omnipod-testing) of Loop was released for public testing in April 2019
 to use the Omnipod with Loop using a [Rileylink](https://getrileylink.org).
 There have been several fixes, improvements, and releases since this testing branch was originally released for general use.
 At this time for Loop Omnipod use,
 it is recommended to use the [master branch](https://github.com/LoopKit/Loop/tree/master).
+
+The Omnipod DASH uses all the same commands at the Message level as the Omnipod Eros,
+but uses bundled Bluetooth messages (not described here) instead of RF packets for the transport.
+Most modern DIY closed loop apps now support both Eros and DASH Omnipods.
+Omnipod 5 is a variant of Omnipod DASH and is not described here. 
 
 ## PDM/Pod Communication Decode
 
@@ -35,6 +40,7 @@ or for a Windows machine this install guide: [[Alternate installation instructio
 
 ## Implementations
 
-1. [Rileylink for Loop](https://github.com/ps2/rileylink_ios/tree/dev/OmniKit) Loop device driver
-2. [RileyLink for AndroidAPS](https://github.com/andyrozman/RileyLinkAAPS) Android device driver
+1. [OmniKit RileyLink](https://github.com/LoopKit/OmniKit) Loop device driver for Eros
+2. [AndroidAPS RileyLink](https://github.com/andyrozman/RileyLinkAAPS) Android device driver for Eros
 3. [OpenAPS](https://github.com/openaps/oref0) GoLang device driver
+4. [OmniBLE](https://github.com/LoopKit/OmniBLE) Loop device driver for DASH
