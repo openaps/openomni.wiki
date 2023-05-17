@@ -36,26 +36,26 @@ The 2-digit `RR` field is the whole number of units of U100 insulin in the reser
 A non-zero 3-digit `FFF` field is the 8-bit [[fault code|Fault-event-codes]] returned by Pod on its first response after the detected a failure and starts to scream except for an Eros *Occlusion* fault (`TT` == `17`, [[fault code|Fault-Event-Codes]] == `020`) where it is reported as `000`. The derived meanings for the various values can be found in [[fault event codes]]. Except for *Occlusion* (`020`), *Empty reservoir* (`014`) *Pod expired* (`028`) and (the currently unused) *Auto-off* (`041` to `048`) faults, these [[fault codes|Fault-event-codes]] represent an *Internal pod fault*.
 
 
-### Special 049 (0x31) Fault Code Handling (Eros only)
+## Special Eros 049 (0x31) Fault Code Handling
 
 An Eros `049` (0x31) [[Pod fault|Fault-event-codes]] uses a special alternate PDM Ref Code format of `TT-XXX-YYYY-FFFFF`. The unique `TT` type field value of `11` indicates a PDM failure type. This particular Pod fault is actually caused by the controlling software (i.e., the PDM or Loop) issuing a Pod command incorrectly (e.g., issuing a temporary basal rate without cancelling an already in-progress temporary basal rate). For an Eros `049` [[Pod fault|Fault-Event-Codes]], the PDM Ref Code is always a fixed `11-144-0018-00049` value. The `144` and `0018` fields are not anything that the faulting Eros Pod provides, rather they are simply internal Eros PDM constants used only for an Eros `049` [[Pod fault|Fault-Event-Codes]].
 
-If an DASH Pod fails with an `049` (0x31) [[fault code|Fault-event-codes]], the DASH PDM will treat this just any other pod fault and thus the PDM Ref Code will have a standard `TT` of `19` with `VVV`, `HH`, `III` and `RR` values derived from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]].
+A DASH `049` (0x31) [[Pod fault|Fault-event-codes]] is handled by the DASH PDM as any other Pod fault and thus its PDM Ref Code will have a standard `TT` of `19` with `VVV`, `HH`, `III` and `RR` values derived from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]].
 
 
-### Reset Faults
+## Reset Faults
 
-The `013`, `014`, `015`, `016`, `018`, `030`, `034`, `052`, `054`, `059`, `060` and `079` [[fault codes|Fault-Event-Codes]] occur as a result of a main Micro-Processor Unit (MCU) reset. For these types of reset faults, a number of internal pod variables will be re-initialized to their initial starting values including active time, insulin delivered, and reservoir level. Thus for these reset type [[fault codes|Fault-Event-Codes]], the `HH`, `III` and `RR` values are not the actual # of hours, units of insulin delivered & units remaining in the reservoir at the time of the fault but their initial default values of `00`, `000` and `51` respectively. Thus for these reset type [[fault codes|Fault-Event-Codes]], the PDM Ref code will always be of the form `19-VVV00-00051-FFF`.
-
-
-### Occlusion Fault Reporting
-
-The Eros and DASH PDMs will report "Occlusion detected" for a [[fault code|Fault-event-codes]] of `020`. For occlusion faults, the Eros ("Classic") PDM Ref Code will always have a `VVV` and `FFF` values of `000` while the DASH PDM Ref Code will have the usual derived values for all the fields.
+The `013`, `014`, `015`, `016`, `018`, `030`, `034`, `052`, `054`, `059`, `060` and `079` [[fault codes|Fault-Event-Codes]] occur as a result of a Micro Processor Unit (MCU) reset on both Eros and DASH Pods. The DASH-specific `214` (0xd6) and `215` (0xd7) [[fault codes|Fault-Event-Codes]] are also reset type faults, but their underlying cause and meaning are currently not understood. For these types of reset faults, a number of internal pod variables will be re-initialized to their initial starting values including active time, insulin delivered, and reservoir level. Thus for these reset type [[fault codes|Fault-Event-Codes]], the `HH`, `III` and `RR` values are not the actual # of hours, units of insulin delivered & units remaining in the reservoir at the time of the fault but their initial default values of `00`, `000` and `51` respectively. Thus for these reset type [[fault codes|Fault-Event-Codes]], the PDM Ref code will always be of the form `19-VVV00-00051-FFF`.
 
 
-### Example PDM Ref Codes
+## Occlusion Fault Reporting
 
-#### Example 1: PDM Ref Code for Internal Pod Fault 092 During Pod Setup
+The Eros and DASH PDMs will report "Occlusion detected" for a [[fault code|Fault-event-codes]] of `020`. For occlusion faults, the Eros ("Classic") PDM Ref Code will always have a `VVV` and `FFF` values of `000` while the DASH PDM Ref Code will have the usual derived values for all the PDM Ref Code fields.
+
+
+## Example PDM Ref Codes
+
+### Example 1: PDM Ref Code for Internal Pod Fault 092 During Pod Setup
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-00500-00251-092
@@ -69,7 +69,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 
 
-#### Example 2: PDM Ref Code for Internal Pod Fault 064 During a Bolus
+### Example 2: PDM Ref Code for Internal Pod Fault 064 During a Bolus
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-02404-01851-064
@@ -83,11 +83,11 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 
 
-#### Example 3: PDM Ref Code for an Occlusion Detected Fault
+### Example 3: PDM Ref Code for an Occlusion Detected Fault
 
 An Eros PDM Ref Code for an Occlusion fault will always have `000` for both `VVV` and `FFF` while a DASH PDM Ref Code for an Occlusion fault will always have a non-zero `VVV` value and a fixed `FFF` value of `020` as shown in these examples.
 
-##### Eros PDM Occlusion Fault
+#### Eros PDM Occlusion Fault
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      17-00067-14926-000
@@ -99,7 +99,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `RR` = `26`, the reservoir level was 26+ U at the time of the fault
 * `FFF` = `000`, always `000` for an Eros occlusion [[fault|Fault-event-codes]]
 
-##### DASH PDM Occlusion Fault
+#### DASH PDM Occlusion Fault
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      17-02467-14926-020
@@ -113,7 +113,7 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 
 
-#### Example 4: PDM Ref Code for a Reset Type Fault
+### Example 4: PDM Ref Code for a Reset Type Fault
 
 In this example, the Pod failed with [[Internal Pod fault code|Fault-event-codes]] `018` which is a reset type fault type. For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir and thus the PDM Ref code will be of the form `19-VVV00-00051-FFF`.
 ```
@@ -143,10 +143,7 @@ Note that for a reset type [[fault code|Fault-Event-Codes]] of `013`, `014`, `01
 
 If you decide to call Insulet tech support about a faulted Pod, it's best not to initially mention that you were not using a PDM if you can. If Insulet tech support asks for the PDM Ref (Alarm) code, there are a couple of ways to go. If you have a PDM available so that you can provide its serial #, you can could give the derived or actual Ref code and not even mention that this Ref # didn't come from your PDM's *Alarm history* (especially if you have exact values from the controlling DIY app or deriving it from the Omnipod communications log). Alternately you can simply state that you weren't using a PDM when the Pod faulted (which means that they shouldn't be expecting to a PDM serial #) and if appropriate/needed that the Ref code was derived. Insulet tech support is generally willing to offer a replacement Pod for any faulted Pod (except for out of insulin or exceeding 80 hours) even if it was being run with DIY software, but it is best not to ask or expect this. As a courtesy, ask the Insulet tech support person if Insulet might want the faulted Pod back for analysis by their engineers. This hopefully can help build good will between the Omnipod DIY community and Insulet Corporation in addition to potentially helping Insulet get a better understanding of potential problems occurring in the field due to things like manufacturing variations. Also, you can ask the Insulet support representative if they know if there have been other reported Pod faults from the Lot number of your Pod.
 
-
-### Derived Ref Code Examples
-
-#### Example #5: Deriving a Ref Code from a Loop Report
+### Example #5: Deriving a Ref Code from a Loop Report
 
 In this example a Loop 2.x user had an `Internal pod fault 064` failure and didn't record the displayed Ref code,
 but did remember to do a "Issue Report" and later examined the resulting `Loop Report`.
@@ -172,7 +169,7 @@ The other relevant fields from this fault response needed to derive the PDM Ref 
 
 Thus the derived PDM Ref Code # for this [[Pod fault|Fault-event-codes]] would be `19-02575-13016-064`.
 
-#### Example #6: Creating an approximate PDM Ref Code
+### Example #6: Creating an approximate PDM Ref Code
 
 In this hypothetical example, Loop 2.x or FreeAPS had a Pod failed with a `066` [[Pod fault|Fault-event-codes]] a couple hours after its nominal 72 hour pod life and the user didn't record the PDM Ref code displayed during the `Replace Pod` operation on the faulted Pod.
 The user remembered that the reservoir icon in the HUD on the main page still hadn't starting displaying values and
