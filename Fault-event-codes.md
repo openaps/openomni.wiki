@@ -146,7 +146,7 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 | 151 | 0x97 | Bad open transitions pod progress or count |  |
 
 
-| Decimal | Hex | BLE Specific Pod Faults |
+| Decimal | Hex | DASH Specific Pod Faults |
 | ---| ----- | --------------- |
 | 160 | 0xA0 | BLE Retry Timeout |
 | 161 | 0xA1 | BLE Initiated |
@@ -165,7 +165,9 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 | 192 | 0xC0 | BLE Dual NACK error |
 | 193 | 0xC1 | BLE Qn max retry exceeded |
 | 194 | 0xC2 | BLE Qn critical variable failure |
-
+| 203 | 0xCB | Unknown fault |
+| 214 | 0xD6 | Reset type fault of unknown origin |
+| 215 | 0xD7 | Reset type fault of unknown origin |
 
 
 ### Note on Loop Pod Faults
