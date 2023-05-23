@@ -4,10 +4,12 @@ A faulted Omnipod emits a screeching sound (it becomes a "screamer") and creates
 In Loop 3.x the Ref Code can typically be found under `Previous Pod Information` (for the previous Pod)
 or `Device Details` (for the current Pod).
 In Loop 2.x or FreeAPS, the PDM Ref code is prominently displayed when doing a `Replace Pod` operation on a faulted Pod
-(and can also be displayed by doing a `Read Pod Status` command on a faulted Pod),
+(and can also be displayed by running a `Read Pod Status` command on a faulted Pod),
 but this Ref Code value is not saved and so it should be recorded (or captured with a screen save) for later reference.
-Generating a "Loop Report" for an expected faulted Pod is always a good thing to do and will allow the PDM Ref code to be found
+Generating a "Loop Report" for an expected faulted Pod is always a good thing to do and will allow the PDM Ref Code to be found
 or re-derived for the faulted Pod if needed and will provide information to DIY developers to better understand what happened.
+Including the PDM Ref Code (which includes the fault code value)
+when reporting faulted Pods on public forums is appreciated by DIY developers.
 
 
 ## Ref Code Encoding
@@ -45,7 +47,7 @@ A DASH `049` (0x31) [[Pod fault|Fault-event-codes]] is handled by the DASH PDM a
 
 ## Reset Faults
 
-The `013`, `014`, `015`, `016`, `018`, `030`, `034`, `052`, `054`, `059`, `060` and `079` [[fault codes|Fault-Event-Codes]] occur as a result of a Micro Processor Unit (MCU) reset on both Eros and DASH Pods. The DASH-specific `214` (0xd6) and `215` (0xd7) [[fault codes|Fault-Event-Codes]] are also reset type faults, but their underlying cause and meaning are currently not understood. For these types of reset faults, a number of internal pod variables will be re-initialized to their initial starting values including active time, insulin delivered, and reservoir level. Thus for these reset type [[fault codes|Fault-Event-Codes]], the `HH`, `III` and `RR` values are not the actual # of hours, units of insulin delivered & units remaining in the reservoir at the time of the fault but their initial default values of `00`, `000` and `51` respectively. Thus for these reset type [[fault codes|Fault-Event-Codes]], the PDM Ref code will always be of the form `19-VVV00-00051-FFF`.
+The `013`, `014`, `015`, `016`, `018`, `030`, `034`, `052`, `054`, `059`, `060` and `079` [[fault codes|Fault-Event-Codes]] occur as a result of a Micro Processor Unit (MCU) reset on both Eros and DASH Pods. The DASH-specific `214` (0xd6) and `215` (0xd7) [[fault codes|Fault-Event-Codes]] are also reset type faults, but their underlying cause and meaning are currently not understood. For these types of reset faults, a number of internal pod variables will be re-initialized to their initial starting values including active time, insulin delivered, and reservoir level. Thus for these reset type [[fault codes|Fault-Event-Codes]], the `HH`, `III` and `RR` values are not the actual # of hours, units of insulin delivered & units remaining in the reservoir at the time of the fault but their initial default values of `00`, `000` and `51` respectively. Thus for these reset type [[fault codes|Fault-Event-Codes]], the PDM Ref code will always be of the form `19-VVV00-00051-FFF`. Reset type faults are generally caused by excessive DIY Pod load, static electricity &/or marginal/defective Pods.
 
 
 ## Occlusion Fault Reporting
@@ -115,7 +117,11 @@ Ref: TT-VVVHH-IIIRR-FFF
 
 ### Example 4: PDM Ref Code for a Reset Type Fault
 
-In this example, the Pod failed with [[Internal Pod fault code|Fault-event-codes]] `018` which is a reset type fault type. For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir and thus the PDM Ref code will be of the form `19-VVV00-00051-FFF`.
+In this example, the Pod failed with
+[[Internal Pod fault code|Fault-event-codes]] `018` (Reset due to Low Voltage Detect) which is a reset type fault type.
+For these types of faults, the `HH`, `III` and `RR` values are reset to their initial default values and do not
+represent the actual # of hours of pod life, units of insulin delivered, or units of insulin remaining in the reservoir and thus the PDM Ref code will be of the form `19-VVV00-00051-FFF`.
+
 ```
 Ref: TT-VVVHH-IIIRR-FFF
      19-13700-00051-018
@@ -127,7 +133,6 @@ Ref: TT-VVVHH-IIIRR-FFF
 * `RR` = `51`, initial default `RR` value since `018` is a reset type fault
 * `FFF` = `018` = 0x12, the Pod's [[fault code|Fault-event-codes]] was a reset type fault of `018` (Reset due to Low Voltage Detect)
 
-
 ## Deriving Ref Codes
 
 It can be helpful to be able to provide Insulet tech support a PDM style Ref code for unexpected Pod faults (i.e., not for out of insulin or exceeding 80 hours) for their internal tracking & diagnostic purposes. However, a [[Pod fault code|Fault-event-codes]] of `049` is always due to an error in the controlling software (i.e., Loop) and never the Pod itself and thus should *never* be called into Insulet for DIY use but should instead definitely reported only to the appropriate DIY support community along with a captured "Loop Report". Various parts of the standard 6-section `TT-VVVHH-IIIRR-FFF` Ref code can be derived using the 3-digit decimal fault code value and other information from the Pod's status. All fields are zero padded decimal values that are rounded down to the nearest whole integer value.
@@ -135,7 +140,7 @@ It can be helpful to be able to provide Insulet tech support a PDM style Ref cod
  * `TT`: Use `19` for most internal [[Pod fault codes|Fault-event-codes]] or `17` for an occlusion fault.
  * `VVV`: Use `000` which the value used when this information is not available, but if you're technical and determined enough you can find this value from the `VV` byte in the [[Pod Info, Type 2|Command-02-Pod-Information-Response#Type-2]] fault response in the communication log contained in the *Loop Report*.
  * `HH`: For a non reset type fault, use the # of hours of Pod use before faulting, if not available use your best guess.
- * `III`: For a non reset type fault, use the # of units of insulin delivered. This value is Loop's `Read Pod Status` *Pulse Count* value times 0.05U (in Loop 2.x or FreeAPS) or can be approximated by taking the Loop's `Pod Settings` *Insulin Delivered* value plus 2.8U (an average amount consumed during Pod setup). If this information is not available, just use your best guess.
+ * `III`: For a non reset type fault, use the # of units of insulin delivered. This value is the `Read Pod Status` *Pulse Count* value times 0.05U in Loop 2.x or FreeAPS or can be approximated by taking the Loop's `Pod Settings` *Insulin Delivered* value plus 2.8U (an average amount consumed during Pod setup). If this information is not available, just use your best guess.
  * `RR`: For a non reset type fault, use the # of units of insulin left in the reservoir or `51` if 50+ U or if this information is not available.
  * `FFF`: Use the reported 3-digit decimal fault code value or `000` for an occlusion fault on Eros and `020` for an occlusion fault on DASH.
 
@@ -206,7 +211,3 @@ If the `Issue Report` is not done immediately, it can be generally be performed 
 If it is believed that Loop might have caused the Pod fault in any way (especially for any `049` [[Pod faults|Fault-event-codes]] which is *always* due to some failure in the controlling software),
 post the resulting `Loop Report` and the PDM Ref # on the Loop group on Zulip (https://loop.zulipchat.com)
 or to some other appropriate social group (e.g., the Facebook `Looped` group) as an attachment along with any relevant information about what was happening at the time of the fault.
-Many Pod faults involving reset type [[Pod faults|Fault-event-codes]]
-(`013`, `014`, `015`, `016`, `018`, `030`, `034`, `052`, `054`, `059`, `060` or `079`)
-and *potentially* the DASH `203` (0xCB) [[Pod fault|Fault-event-codes]]
-can be caused by excessive Pod load, static electricity &/or marginal/defective Pods.
