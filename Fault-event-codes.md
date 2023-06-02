@@ -170,6 +170,7 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 |     |      |  |
 | 214 | 0xD6 | Reset type fault of unknown origin |
 | 215 | 0xD7 | Reset type fault of unknown origin |
+| 217 | 0xD9 | Unknown fault |
 
 
 ### Note on Loop Pod Faults
