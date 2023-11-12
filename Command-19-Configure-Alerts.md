@@ -84,7 +84,7 @@ Some observed values for different values of `I` (`0iii`):
                   Beep word of $0302 => 2 sets of beeps every minute for 3 minutes and then repeat every 15 minutes
 
 4 - Low Reservoir alert (programmable)
-4c00 00c8 0102    Pod startup #1 & low reservoir configure, $00c8=200=10U ('b' bit set) Low Reservoir advisory alert
+4c00 00c8 0102    Pod startup #1 & low reservoir configure, $00c8=200/10=20U ('b' bit set) Low Reservoir advisory alert
                   Beep word $0102 => 2 sets of beeps every minute for 3 minutes and then repeat every 60 minutes
 
 5 - Suspend in Progress alert (configurable, always observed paired with #6)
