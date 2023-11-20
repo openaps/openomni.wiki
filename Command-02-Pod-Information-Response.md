@@ -34,7 +34,7 @@ and
 ## Type 1
 
 Pod information response type 1 response provides
-values for all the alert types as described in
+values for previously triggered and (and for DASH at least unacknowledged) alerts as configured using
 [[Command 19 Configure Alerts]].
 The format for this response type is as follows:
 ```
@@ -45,14 +45,16 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
  * `13` (1 byte) [$1]: *mlen* of a type 1 response is always $13
  * `01` (1 byte) [$2]: *type* of this status format
  * `XXXX` (2 bytes) [$3:$4]: unknown, for Eros Rev 2.7.0 this is word_278 (always zero)
- * `VVVV` (8 words of 2 bytes each) [$5:$14]: 8 words for alerts \#0..7
- from [[Command 19 Configure Alerts]] of either zeroes
- (if the alert \# is not active)
- or the alert value when the alert became active.
- The interpretation of the alert value depends on the
- [[Command $19|Command 19 Configure Alerts]] `b` ($04) bit that was last used to set up the alert \#:
-   * 0 - `VVVV` is the elapsed minutes from Pod start
-   * 1 - `VVVV` is the \# of pulses left
+ * `VVVV` (8 words of 2 bytes each) [$5:$14]: 8 words for alerts \#0..7 from
+[[Command 19 Configure Alerts]] of zero or triggered and (for DASH at least unacknowledged) alert values.
+A zero value indicates that the alert \# has either
+never been configured,
+has not triggered since it was configured,
+or (for DASH at least) has triggered and then acknowledged with a [[Command 11 Acknowledge Alerts]] command.
+The interpretation of a non-zero alert value depends on the
+[[Command $19|Command 19 Configure Alerts]] `b` ($04) bit that was last used to set up the alert \#:
+   * 0 - `VVVV` is the elapsed minutes from Pod start when the alert was triggered (all alert #'s but 4)
+   * 1 - `VVVV` is the \# of pulses left when the alert was triggered (alert #4)
 
 [[Example 1|Deactivate-POD-after-running-out-of-Insulin-(Lytrix)]]:
 ```
@@ -60,15 +62,20 @@ OFF 1  2  3 4  5 6  7 8  910 1112 1314 1516 1718 1920
 02 13 01 0000 0000 0000 0000 0000 0000 0000 0000 0000
 ```
 In this example during Pod deactivation,
-none of alerts 0 through 7 are active.
+none of alerts 0 through 7 have a triggered value.
 
 [[Example 2|https://github.com/openaps/openomni/wiki/Full-life-of-a-pod-%28omni-flo%29]]:
 ```
 02 13 01 XXXX VVVV VVVV VVVV VVVV VVVV VVVV VVVV VVVV
 02 13 01 0000 0000 0000 0000 0000 0000 0bd7 0c40 0000
 ```
-In this example a 2 hour suspend is being deactivated after 2:30 hours
-
+In this example a 2 hour suspend was performed at 50 hours, 16 minutes and the pod subsequently resumed after two and a half hours.
+Alert #5 (suspended reminder) triggered at `0bd7` = 3031m or 50 hours, 31 minutes
+(15 minutes after the suspend start time) while
+alert #6 (suspend time expired) triggered at `0c40` = 3136m or 52 hours, 16 minutes
+(2 hours after the suspend start time).
+The suspend related alerts are typically cancelled using a new set of [[Command 19 Configure Alerts]] commands upon pod resume,
+but not acknowledged with a [[Command 11 Acknowledge Alerts]] command.
 
 ## Type 2
 
