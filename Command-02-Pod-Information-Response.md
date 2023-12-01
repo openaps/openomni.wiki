@@ -165,6 +165,19 @@ OFF 1  2  3  4 5  6 7  8  9 10
 * `3c` (1 byte) [$9]: always `$3c` = 60 (maximum number of [[32-bit pulse log entries|Pulse-Log-Entry]])
 * `XXXXXXXX`... (4N bytes) [$A:--]: [[32-bit pulse log|Pulse-Log-Entry]] data
 
+The type 3 pod information response has never been seen being used by any PDM.
+It is speculated that this response was intended for use when deactivating pods,
+but its use was replaced with the type 80 and 81 responses for a number of reasons.
+The fault information contained in the type 3 response is redundant and not as
+complete as what will have been previously returned by the type 2 response for any pod fault.
+The pulse log information for a type 3 pod info response has no indication of the pulse #
+and no pulse information will be returned for any reset-type pod faults whereas
+the type 80 & 81 pod info responses do not suffer from these pulse log limitations.
+Additionally the type 3 response is the largest of these pod information responses
+(its `LL` value is `f8` is near its maximum value) which will stress the transport
+more than just using two more modest type 80 & 81 pod information responses which will
+by more reliable and return more total pulse log entries (100).
+
 Example:
 ```
 OFF 1  2  3  4 5  6 7  8  9 10
