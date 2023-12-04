@@ -22,7 +22,7 @@ The generic $1A command format for any temporary basal command is as follows:
 * `NNNNNNNN` (4 bytes): *Nonce*, the 32-bit validator (random looking numbers)
 * `01` (1 byte): *TableNum* of $01 specifies this is a temp basal command
 * `CCCC` (2 bytes): *CheckSum*, is the sum of the bytes in the following 3 fields along with the bytes in the generated insulin schedule table
-* `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table
+* `HH` (1 byte): *Duration*, # of resulting Half Hour entries in resulting temp basal insulin schedule table, must be a value between 1 and 24
 * `SSSS` (2 bytes): *SecsX8Left*, $3840 (=14,400 dec = 30 x 60 x 8) for fixed rates
 * `PPPP` (2 bytes): *Pulses*, # of pulses to deliver in the first half hour segment
 * `napp [napp...]` (2 bytes per element): One or more [InsulinScheduleElements](https://github.com/openaps/openomni/wiki/Command-1A-Insulin-Schedule#InsulinScheduleElement) to describe the temporary basal rate
