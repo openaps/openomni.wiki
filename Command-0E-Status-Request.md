@@ -55,19 +55,19 @@ A type 7 request is a Dash specific type which returns the standard status respo
 Dash PDM example:
 ```
 Type 7 get status command    CCCC=1101=13   08202EAB 3403 0E0107
-                                            08202EAB 380A 1D1802742800001BDBFF
+                             CCCC=1101=14   08202EAB 380A 1D1802742800001BDBFF
 Type 7 get status command    CCCC=1110=14   08202EAB 3803 0E0107
-                                            08202EAB 3C0A 1D180274A800001BEFFF
+                             CCCC=1110=15   08202EAB 3C0A 1D180274A800001BEFFF
 Type 7 get status command    CCCC=1111=15   08202EAB 3C03 0E0107
-                                            08202EAB 000A 1D180277A800001C4FFF
+                             CCCC=0000= 0   08202EAB 000A 1D180277A800001C4FFF
 Type 0 get status command    CCCC=0000= 0   08202EAB 0003 0E0100
-                                            08202EAB 040A 1D180277A800001C53FF
+                             CCCC=0001= 1   08202EAB 040A 1D180277A800001C53FF
             bolus command    CCCC=0010= 2   08202EAB 0821 1A10494E532E020227020B6000B600B6004E 170D00071C00030D40030C0023366C
-                                            08202EAB 0C0A 1D5802779104001C53FF
+                             CCCC=0011= 3   08202EAB 0C0A 1D5802779104001C53FF
 Type 7 get status command    CCCC=0011= 3   08202EAB 0C03 0E0107
-                                            08202EAB 100A 1D58028690E6001C57FF
+                             CCCC=0100= 4   08202EAB 100A 1D58028690E6001C57FF
 Type 7 get status command    CCCC=0100= 4   08202EAB 1003 0E0107
-                                            08202EAB 0101 1D1803019000001D67FF
+                             CCCC=0101= 5   08202EAB 0101 1D1803019000001D67FF
 Type 7 get status command    CCCC=0101= 5   08202EAB 0101 0E0107
 ```
 
