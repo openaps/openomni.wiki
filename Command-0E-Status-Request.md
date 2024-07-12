@@ -16,7 +16,7 @@ Oe 01 TT
    * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - detailed (fault) status
    * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - up to the last 60 pulse log entries and other info
    * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - various information including the Pod initialization time
-   * `$07` [[1D Status Response|Command-1D-Status-response]] - **Dash only** standard status response with special message sequence # handling
+   * `$07` [[1D Status Response|Command-1D-Status-response]] - **DASH only** standard status response with special message sequence # handling
    * `$50` [[02 Response, Type 80|Command-02-Pod-Information-Response#Type-80]] - the last 50 pulse log entries
    * `$51` [[02 Response, Type 81|Command-02-Pod-Information-Response#Type-81]] - like Type 80 ($50), but up to the last 50 entries before the last 50 entries
 
@@ -48,9 +48,9 @@ More Examples can be found here:
 * [[Status packets reservoir level 40U|Status-packets-Reservoir-level-40U]]
 * [[Status packets 40U in reservoir|Status-packets-40U-in-reservoir]]
 
-## Special Type 7 Request (Dash only)
+## DASH Type 7 Request
 
-A type 7 request is a Dash specific type which returns the standard status response just like type 0 request, but doesn't use the same message # handling as the other Omnipod commands. Normally the message sequence # (the `CCCC` bits in the "B9" byte in the generic Omnipod message header as described [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented for each command and for each response (resulting in consecutive commands having their message #'s incremented by 2), while with the type 7 get status command, this message # is only incremented once for each command/response (resulting in consecutive commands having their message #'s incremented by 1). It is not understood at this time if there are any other semantics for a type 7 request or what are the potential benefits of using a type 7 request instead of a type 0 request. It appears that the Dash PDM uses type 7 requests for general connection requests while using type 0 requests only as part of certain operation sequences.
+A type 7 request is a DASH specific type which returns the standard status response just like type 0 request, but doesn't use the same message # handling as the other Omnipod commands. Normally the message sequence # (the `CCCC` bits in the "B9" byte in the generic Omnipod message header as described [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented for each command and for each response (resulting in consecutive commands having their message #'s incremented by 2), while with the type 7 get status command, this message # is only incremented once for each command/response (resulting in consecutive commands having their message #'s incremented by 1). It is not understood at this time if there are any other semantics for a type 7 request or what are the potential benefits of using a type 7 request instead of a type 0 request. It appears that the Dash PDM uses type 7 requests for general connection requests while using type 0 requests only as part of certain operation sequences.
 
 Dash PDM example:
 ```
