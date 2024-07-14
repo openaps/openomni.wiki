@@ -16,11 +16,11 @@ Oe 01 TT
    * `$02` [[02 Response, Type 2|Command-02-Pod-Information-Response#Type-2]] - detailed (fault) status
    * `$03` [[02 Response, Type 3|Command-02-Pod-Information-Response#Type-3]] - up to the last 60 pulse log entries and other info
    * `$05` [[02 Response, Type 5|Command-02-Pod-Information-Response#Type-5]] - various information including the Pod initialization time
-   * `$07` [[1D Status Response|Command-1D-Status-response]] - **DASH only** standard status response with special message sequence # handling
+   * `$07` [[1D Status Response|Command-1D-Status-response]] - **DASH only** standard status response using special message # handling
    * `$50` [[02 Response, Type 80|Command-02-Pod-Information-Response#Type-80]] - the last 50 pulse log entries
    * `$51` [[02 Response, Type 81|Command-02-Pod-Information-Response#Type-81]] - like Type 80 ($50), but up to the last 50 entries before the last 50 entries
 
-The usual PDM status request for type 0 yields a [[Command-1D-Status-response]] response from the Pod.
+The usual PDM status request for type 0 (or for type 7 with a DASH) yields a [[Command-1D-Status-response]] response from the Pod.
 This is the same response that the pod returns for all for non-fault & non-error commands after pairing.
 All of the other $0e command type requests will generate a [[Command-02-Pod-Information-Response]]
 from the Pod of varying different formats depending on the request type.
@@ -50,9 +50,9 @@ More Examples can be found here:
 
 ## DASH Type 7 Request
 
-A type 7 request is a DASH specific type which returns the standard status response just like type 0 request, but doesn't use the same message # handling as the other Omnipod commands. Normally the message sequence # (the `CCCC` bits in the "B9" byte in the generic Omnipod message header as described [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented for each command and for each response (resulting in consecutive commands having their message #'s incremented by 2), while with the type 7 get status command, this message # is only incremented once for each command/response (resulting in consecutive commands having their message #'s incremented by 1). It is not understood at this time if there are any other semantics for a type 7 request or what are the potential benefits of using a type 7 request instead of a type 0 request. It appears that the Dash PDM uses type 7 requests for general connection requests while using type 0 requests only as part of certain operation sequences.
+A type 7 request is a DASH specific type which returns the standard status response just like type 0 request, but doesn't use the same Omnipod message number handling as the other Omnipod commands. Normally the 4-bit message sequence # (the `CCCC` bits in the "B9" byte in the generic Omnipod message header as described [here](https://github.com/openaps/openomni/wiki/Message-Structure)) is incremented for each command and for each response (resulting in consecutive commands having their message #'s incremented by 2), while with the type 7 get status command, this message # is only incremented once for each command/response (resulting in consecutive commands having their message #'s incremented by 1). The DASH PDM uses type 7 requests for general connection and status requests and uses type 0 requests only as part of certain operation sequences. It is not understood at this time if there are any other semantics for a type 7 request or what are the potential benefits of using a type 7 request instead of a type 0 request. 
 
-Dash PDM example:
+DASH PDM example:
 ```
 Type 7 get status command    CCCC=1101=13   08202EAB 3403 0E0107
                              CCCC=1101=14   08202EAB 380A 1D1802742800001BDBFF
@@ -76,5 +76,5 @@ Type 7 get status command    CCCC=0101= 5   08202EAB 0101 0E0107
 This command can only be used when the current [[Pod Progress State]] is between 3 and 14.
 
 This command can be successfully used on a faulted (screaming) pod,
-but request type 0 (and presumably type 7) will return a [[Type 2, Pod Info 02 Response|Command-02-Pod-Information-Response#Type-2]]
+but request types 0 and 7 will return a [[Type 2, Pod Info 02 Response|Command-02-Pod-Information-Response#Type-2]]
 on the faulted pod while all other request types will return the requested [[Command-02-Pod-Information-Response]] information.
