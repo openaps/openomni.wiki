@@ -20,11 +20,11 @@ more than 152 are BLE specific pod faults obtained from an examination of the DA
 
 | Internal Pod Fault | Hex Value | Pod Firmware Discovery | Additional Information |
 | ---| ----- | --------------- | ----------- |
-| 000 | 0x00 | Not used by Pod firmware for errors | Used in [[PDM Ref Codes]] for Eros Occlusions in Alarm history |
+| 000 | 0x00 | Not used by Pod firmware for errors (Indicates there is no error) | Used in [[PDM Ref Codes]] for Eros Occlusions in Alarm history.|
 | 001 | 0x01 | Flash erase failed |  |
 | 002 | 0x02 | Flash store failed |  |
 | 003 | 0x03 | Basal subcommand table corruption |  |
-| 004 | 0x04 | Basal ppulse corruption |  |
+| 004 | 0x04 | Basal pulse corruption |  |
 | 005 | 0x05 | Basal step corruption |  |
 | 006 | 0x06 | RTC interrupt or pump encoder table corruption |  |
 | 007 | 0x07 | Wire overdriven timeout |  |
