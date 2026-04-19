@@ -29,7 +29,7 @@ For all [[Pod fault|Fault-Event-Codes]] values (except for an Eros `049` [[fault
 
 The 3-digit `VVV` decimal value is taken directly from the `VV` byte from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]] except for an Eros occlusion fault (`TT` == `17`, [[fault code|Fault-Event-Codes]] == `020`) when it is always reported as `000`. If a non-zero value, the low nibble (4 bits) of this byte value is the [[Pod Progress|Pod-Progress-State]] which is 0x8 for running with a reservoir level of > 50 U or 0x9 when running with <= 50U. The high nibble of this byte value contains various bits of information about internal pod state. Of particular note is that the 0x10 bit will be set if a bolus was in progress at the time of the fault.
 
-The 2-digit `HH` field is the whole number of hours that the Pod was active before it faulted. This value is obtained by taking the `SSSS` word from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]] and dividing by 60.
+The 2-digit `HH` field is the whole number of hours that the Pod was active before it faulted. This value is obtained by taking the `QQQQ` word from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]] and dividing by 60.
 
 The 3-digit `III` field is the whole number of units of U100 insulin that the Pod delivered before it faulted. This value is obtained by taking the `NNNN` word from the [[Pod fault response|Command-02-Pod-Information-Response#Type-2]] and dividing by 20 (the number of pulses in a unit of U100 insulin). This value includes the pulses used for priming and cannula insertion which typically amount to an additional 2.75U to 2.85U that is not included in Loop's `Pod Settings` *Insulin Delivered* value.
 
@@ -161,11 +161,11 @@ Extracting the hex bytes starting with `021602` and breaking them into sections 
 ```
 The actual fault code is the `PP` field which `40` (0x40) or `064` which matches the reported 3-digit decimal `Internal pod fault` value.
 The other relevant fields from this fault response needed to derive the PDM Ref # of the form `TT-VVVHH-IIIRR-FFF` are
-`VV` (`19`), `SSSS` (`11be`), `NNNN` (`0a28`) and `RRRR` (`014c`).
+`VV` (`19`), `QQQQ` (`11b8`), `NNNN` (`0a28`) and `RRRR` (`014c`).
 
  * `TT` = `19`, default Type of `19` since it was not an `020` Occlusion or an `049` ("PDM") fault
  * `VVV` = `VV` = 0x19 or `025` as a 3-digit decimal value
- * `HH` = `SSSS`/60 = 0x11be/60 = 4542/60 = `75` hours of pod life
+ * `HH` = `QQQQ`/60 = 0x11b8/60 = 4536/60 = `75` hours of pod life
  * `III` = `NNNN`/20 = 0x0a28/20 = 2600/20 = `130` total whole units of insulin delivered
  * `RR` = `RRRR`/20 = 0x014c/20 = 332/20 = `16` whole units left in the reservoir
  * `FFF` = `PP` = 0x40 or `064` [[fault code|Fault-event-codes]] as a 3-digit decimal value
