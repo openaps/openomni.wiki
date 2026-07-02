@@ -99,7 +99,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
 * `MM` (1 byte) [$7]: message sequence # of last processed programming command (3, 8, $11, $19, $1A, $1C, $1E & $1F)
 * `NNNN` (1 bytes) [$8:$9]: total \# of pulses delivered during life of Pod
 * `PP` (1 byte) [$A]: original logged fault event, if any
-* `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $ffff (Eros) or $0000 (DASH) if unknown due to an unexpected MCU reset
+* `QQQQ` (2 bytes) [$B:$C]: fault event time in minutes since Pod activation or $0000 or $ffff if unknown due to an unexpected MCU reset
 * `RRRR` (2 bytes) [$D:$E]: \# of pulses remaining in reservoir if <= 50U or $3ff if > 50U
 * `SSSS` (2 bytes) [$F:$10]: minutes since Pod activation
 * `TT` (1 byte) [$11]: bit mask of the active, unacknowledged alerts
