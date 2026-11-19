@@ -143,7 +143,7 @@ should always be `03` (Pairing success) for this response format.
 
 The shorter *mlen* $15 format message is the response for the
 first pairing command [[07 Command|Command-07-Assign-ID]]
-and fits in a single packet.
+and fits in a single Eros packet.
 This shorter format contains the `GS` byte with the pod's
 radio information which can be used to verify suitable communication quality
 by the PDM or other controlling software before proceeding with the second step of pairing.
@@ -151,6 +151,6 @@ by the PDM or other controlling software before proceeding with the second step 
 The longer *mlen* $1b format message is the response for the
 second pairing command [[03 Command|Command-03-Setup-Pod]].
 This longer format doesn't contain a `GS` byte,
-but has a 7-byte sequence of six basic Pod constants which makes the longer version response span a packet.
+but has a 7-byte sequence of six basic Pod constants which makes the longer version response span 2 Eros packets.
 The pod's radio configuration will not actually be fully completed
 until the after this longer response has been successfully acknowledged.
