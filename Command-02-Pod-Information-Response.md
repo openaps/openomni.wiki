@@ -95,7 +95,7 @@ OFF 1  2  3  4  5 6  7  8 9 10 1112 1314 1516 17 18 19 20 21 2223
   * 2: Temp basal active, exclusive of 1 bit
   * 4: Immediate bolus active, exclusive of 8 bit
   * 8: Extended bolus active, exclusive of 4 bit  
-* `LLLL` (2 bytes) [$5:$6]: total \# of immediate and extended bolus pulses not delivered in the last bolus operation
+* `LLLL` (2 bytes) [$5:$6]: total \# of immediate and extended bolus pulses not delivered in the last bolus operation. This value can sometimes also be an illegal $07ff instead of $0000 for some reset pod faults in certain circumstances.
 * `MM` (1 byte) [$7]: message sequence # of last processed programming command (3, 8, $11, $19, $1A, $1C, $1E & $1F)
 * `NNNN` (1 bytes) [$8:$9]: total \# of pulses delivered during life of Pod
 * `PP` (1 byte) [$A]: original logged fault event, if any
